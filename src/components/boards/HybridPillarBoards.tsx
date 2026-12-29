@@ -41,10 +41,11 @@ function parseTimecodeSeconds(tc: string): number {
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, motionPaused, copy, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, isCleanView, motionPaused, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
+  const [viewMode, setViewMode] = useState<'pgm' | 'quad'>('pgm');
   const [wipeKey, setWipeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -52,6 +53,21 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const currentTimecode = chapters[activeChapter]?.time || '00:00';
   const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const quadSources: Array<{
+    key: 'hero' | 'frame1' | 'frame2' | 'frame3';
+    code: string;
+    label: string;
+    src: string | undefined;
+    chapterIdx: number;
+    feed: BroadcastFeed;
+  }> = [
+    { key: 'hero', code: 'CAM 01', label: 'STMM ON AIR CTRL', src: project.coverImageUrl || slot('hero'), chapterIdx: 0, feed: 'PGM' },
+    { key: 'frame1', code: 'CAM 02', label: 'FLOW MEDIA CAM', src: slot('frame1'), chapterIdx: 1, feed: 'CAM 1' },
+    { key: 'frame2', code: 'CAM 03', label: 'ACE ONE PLAYBACK', src: slot('frame2'), chapterIdx: 2, feed: 'PGM' },
+    { key: 'frame3', code: 'CAM 04', label: 'EVIO MULTIMEDIA VMIX', src: slot('frame3'), chapterIdx: 3, feed: 'PVW' }
+  ];
+  const activeQuadIdx = Math.max(0, quadSources.findIndex((q) => q.key === selectedMonitorKey));
+  const previewQuadIdx = (activeQuadIdx + 1) % quadSources.length;
   const feedOptions: Array<{
     id: BroadcastFeed;
     n: 1 | 2 | 3;
@@ -99,6 +115,26 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             <span className="bbr-pill bbr-pill--pgm">{activeFeed}</span>
             <span className="bbr-pill">{currentTimecode}</span>
             <span className="bbr-pill">1080p60</span>
+            {!isCleanView && !safeEmbedUrl && !project.videoFileUrl && (
+              <div className="bbr-mv-switch print-hide" role="group" aria-label={copy.multiviewAria}>
+                <button
+                  type="button"
+                  className={`bbr-mv-btn ${viewMode === 'pgm' ? 'is-active' : ''}`}
+                  aria-pressed={viewMode === 'pgm'}
+                  onClick={() => setViewMode('pgm')}
+                >
+                  {copy.pgmView}
+                </button>
+                <button
+                  type="button"
+                  className={`bbr-mv-btn ${viewMode === 'quad' ? 'is-active' : ''}`}
+                  aria-pressed={viewMode === 'quad'}
+                  onClick={() => setViewMode('quad')}
+                >
+                  {copy.quadView}
+                </button>
+              </div>
+            )}
           </div>
           <h3 id={`${project.id}-h`} className="bbr-title">{project.title}</h3>
           <p className="bbr-sub">{project.subtitle}</p>
@@ -132,6 +168,44 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               preload="metadata"
               className="bbr-video"
             />
+          ) : viewMode === 'quad' ? (
+            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
+              {quadSources.map((q, qIdx) => {
+                const isPgm = qIdx === activeQuadIdx;
+                const isPvw = qIdx === previewQuadIdx;
+                return (
+                  <button
+                    key={q.key}
+                    type="button"
+                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
+                    aria-pressed={isPgm}
+                    onClick={() => {
+                      setSelectedMonitorKey(q.key);
+                      setActiveChapter(q.chapterIdx);
+                      setActiveFeed(q.feed);
+                      setWipeKey((k) => k + 1);
+                    }}
+                  >
+                    {q.src ? (
+                      <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />
+                    ) : (
+                      <ArtBroadcastFrame n={((qIdx % 3) + 1) as 1 | 2 | 3} active={isPgm} />
+                    )}
+                    <span className="bbr-quad-scrim" aria-hidden="true" />
+                    <span className="bbr-quad-umd">
+                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
+                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
+                      </span>
+                      <span className="bbr-quad-label">{q.label}</span>
+                    </span>
+                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
+                      <span className="bbr-vu-bar bbr-vu-bar--l" />
+                      <span className="bbr-vu-bar bbr-vu-bar--r" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           ) : (
             <div className="bbr-stage-relative">
               <SlotVisual
@@ -203,11 +277,87 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                       <img src={feedSrc} alt={`${feed.shortLabel} ${feed.label}`} loading="lazy" />
                       <span className={`bbr-feed-tag ${isSelected ? 'is-live' : ''}`}>{feed.shortLabel}</span>
                     </span>
-                  ) : (
+                  ) : viewMode === 'quad' ? (
+            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
+              {quadSources.map((q, qIdx) => {
+                const isPgm = qIdx === activeQuadIdx;
+                const isPvw = qIdx === previewQuadIdx;
+                return (
+                  <button
+                    key={q.key}
+                    type="button"
+                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
+                    aria-pressed={isPgm}
+                    onClick={() => {
+                      setSelectedMonitorKey(q.key);
+                      setActiveChapter(q.chapterIdx);
+                      setActiveFeed(q.feed);
+                      setWipeKey((k) => k + 1);
+                    }}
+                  >
+                    {q.src ? (
+                      <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />
+                    ) : (
+                      <ArtBroadcastFrame n={((qIdx % 3) + 1) as 1 | 2 | 3} active={isPgm} />
+                    )}
+                    <span className="bbr-quad-scrim" aria-hidden="true" />
+                    <span className="bbr-quad-umd">
+                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
+                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
+                      </span>
+                      <span className="bbr-quad-label">{q.label}</span>
+                    </span>
+                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
+                      <span className="bbr-vu-bar bbr-vu-bar--l" />
+                      <span className="bbr-vu-bar bbr-vu-bar--r" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
                     <ArtBroadcastFrame n={feed.n} active={isSelected} />
                   )}
                 </button>
-              ) : (
+              ) : viewMode === 'quad' ? (
+            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
+              {quadSources.map((q, qIdx) => {
+                const isPgm = qIdx === activeQuadIdx;
+                const isPvw = qIdx === previewQuadIdx;
+                return (
+                  <button
+                    key={q.key}
+                    type="button"
+                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
+                    aria-pressed={isPgm}
+                    onClick={() => {
+                      setSelectedMonitorKey(q.key);
+                      setActiveChapter(q.chapterIdx);
+                      setActiveFeed(q.feed);
+                      setWipeKey((k) => k + 1);
+                    }}
+                  >
+                    {q.src ? (
+                      <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />
+                    ) : (
+                      <ArtBroadcastFrame n={((qIdx % 3) + 1) as 1 | 2 | 3} active={isPgm} />
+                    )}
+                    <span className="bbr-quad-scrim" aria-hidden="true" />
+                    <span className="bbr-quad-umd">
+                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
+                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
+                      </span>
+                      <span className="bbr-quad-label">{q.label}</span>
+                    </span>
+                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
+                      <span className="bbr-vu-bar bbr-vu-bar--l" />
+                      <span className="bbr-vu-bar bbr-vu-bar--r" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
                 <SlotVisual
                   src={feedSrc}
                   label={feed.label}

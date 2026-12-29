@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import {
   Art02ABadgeStrip,
-  Art02ASceneMain,
   Art02AStill,
   Art02BCompacts,
   Art02BTriptych,
@@ -45,61 +44,144 @@ function BillboardTrussSvg() {
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const motionReels = [
+    {
+      id: 'ilm',
+      code: '01',
+      label: 'ILM Balik Botolnya (1080p25)',
+      duration: '0:20',
+      poster: slot('sceneMain') || '/media/ingested/proj-02a/02-02-scene-ilm-sajian.webp',
+      videoSrc: '/media/reels/motion-ilm-balik-botol.mp4'
+    },
+    {
+      id: 'algo',
+      code: '02',
+      label: 'Algoritma Scroll (16:9)',
+      duration: '0:20',
+      poster: project.coverImageUrl || slot('hero') || '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
+      videoSrc: '/media/reels/motion-algoritma-scroll.mp4'
+    }
+  ];
+  const [activeMotionIdx, setActiveMotionIdx] = useState(0);
+  const [playingMotion, setPlayingMotion] = useState(false);
+  const activeMotion = motionReels[activeMotionIdx] ?? motionReels[0];
+
   return (
     <article id={project.id} className="bh-board bh-board--navy theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
-      <div className="b02a-hero-bleed">
-        <SlotVisual
-          src={project.coverImageUrl || slot('hero')}
-          label="Hero CGI Render (16:9)"
-          ratio="16 / 9.1"
-          fallbackArt={<img src="/assets/boards/b02a-hero.webp" alt="Futuristic pearl-white sports crossover coupe speeding along neon-lit twilight boulevard" className="art-img-cover" loading="lazy" />}
-          editMode={showEditControls}
-          onUpload={upload('hero')}
-          onZoom={openZoom}
-          className="bh-round-none b02a-hero-slot"
-        />
-        <div className="b02a-hero-scrim" aria-hidden="true" />
-        <div className="b02a-badge-slot" aria-hidden="true">STMM</div>
-        <div className="b02a-hero-meta-overlay">
+      <div className="b02a-split-head">
+        <div className="b02a-split-copy">
+          <div className="b02a-meta-badges">
+            <span className="b02a-badge-pill">STMM MMTC // MOTION</span>
+            <span className="bbr-pill">1080p25</span>
+          </div>
           <h3 id={`${project.id}-h`} className="b02a-title">{project.title}</h3>
           <p className="b02a-sub">{project.subtitle}</p>
-          <div className="bh-kv-lines bh-kv-lines--end">
+          <div className="bh-kv-lines">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)', maxWidth: '38ch' }}>{project.summary}</p>
-        </div>
-      </div>
-
-      <div className="b02a-mid">
-        <div className="b02a-contrib">
-          <h4 className="b02a-h4">{project.contributionHeading}</h4>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.contributionText}</p>
-          <div className="bh-qr-row">
-            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
-            <div>
-              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
-              <a
-                href={safeDeliverableUrl || '#'}
-                target={safeDeliverableUrl ? '_blank' : undefined}
-                rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
-                className="bh-qr-link"
-                style={{ color: 'var(--theme-navy-accent)' }}
-              >
-                {safeDeliverableUrl || copy.setLink}
-              </a>
+          <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.summary}</p>
+          <div className="b02a-contrib">
+            <h4 className="b02a-h4">{project.contributionHeading}</h4>
+            <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.contributionText}</p>
+            <div className="bh-qr-row">
+              <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
+              <div>
+                <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
+                <a
+                  href={safeDeliverableUrl || '#'}
+                  target={safeDeliverableUrl ? '_blank' : undefined}
+                  rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
+                  className="bh-qr-link"
+                  style={{ color: 'var(--theme-navy-accent)' }}
+                >
+                  {safeDeliverableUrl || copy.setLink}
+                </a>
+              </div>
             </div>
           </div>
         </div>
-        <SlotVisual src={slot('sceneMain')} label="Main Environment Frame (16:9)" ratio="16 / 9" fallbackArt={<Art02ASceneMain />} editMode={showEditControls} onUpload={upload('sceneMain')} onZoom={openZoom} className="bh-round-md" />
+
+        <div className="b02a-player-shell">
+          <div className="reel-pill-row print-hide" role="group" aria-label={copy.selectReelAria}>
+            {motionReels.map((reel, idx) => (
+              <button
+                key={reel.id}
+                type="button"
+                className={`reel-pill-btn ${idx === activeMotionIdx ? 'is-active' : ''}`}
+                aria-pressed={idx === activeMotionIdx}
+                onClick={() => {
+                  setActiveMotionIdx(idx);
+                  setPlayingMotion(false);
+                }}
+              >
+                <span className="reel-pill-code">{reel.code}</span>
+                <span>{reel.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="b02a-monitor-frame">
+            {playingMotion ? (
+              <>
+                <video
+                  key={activeMotion.videoSrc}
+                  src={activeMotion.videoSrc}
+                  poster={activeMotion.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="reel-video-el print-hide"
+                />
+                <img src={activeMotion.poster} alt={activeMotion.label} className="print-only-art reel-print-poster" />
+              </>
+            ) : (
+              <>
+                <img
+                  src={activeMotion.poster}
+                  alt={activeMotion.label}
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="art-img-cover"
+                />
+                <button
+                  type="button"
+                  className="reel-play-overlay print-hide"
+                  aria-label={`${copy.watchReel} \u2022 ${activeMotion.duration}, ${activeMotion.label}`}
+                  onClick={() => setPlayingMotion(true)}
+                >
+                  <span className="reel-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+                      <polygon points="8 5 19 12 8 19 8 5" />
+                    </svg>
+                  </span>
+                  <span className="reel-play-label">
+                    {copy.watchReel} &bull; {activeMotion.duration}
+                  </span>
+                </button>
+              </>
+            )}
+          </div>
+          {playingMotion && (
+            <button
+              type="button"
+              className="reel-close-btn print-hide"
+              onClick={() => setPlayingMotion(false)}
+            >
+              {copy.closePlayer}
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="b02a-bottom">
         <div className="b02a-filmstrip">
-          <SlotVisual src={slot('still1')} label="Scene Still 01" ratio="16 / 10" fallbackArt={<Art02AStill n={1} />} editMode={showEditControls} onUpload={upload('still1')} onZoom={openZoom} className="bh-round-none" />
-          <SlotVisual src={slot('still2')} label="Scene Still 02" ratio="16 / 10" fallbackArt={<Art02AStill n={2} />} editMode={showEditControls} onUpload={upload('still2')} onZoom={openZoom} className="bh-round-none" />
-          <SlotVisual src={slot('still3')} label="Scene Still 03" ratio="16 / 10" fallbackArt={<Art02AStill n={3} />} editMode={showEditControls} onUpload={upload('still3')} onZoom={openZoom} className="bh-round-none" />
+          <SlotVisual src={slot('still1')} label="ILM 47.5% Data Graphic" ratio="16 / 10" fallbackArt={<Art02AStill n={1} />} editMode={showEditControls} onUpload={upload('still1')} onZoom={openZoom} className="bh-round-none" />
+          <SlotVisual src={slot('still3')} label="ILM Daily Limit Graphic" ratio="16 / 10" fallbackArt={<Art02AStill n={3} />} editMode={showEditControls} onUpload={upload('still3')} onZoom={openZoom} className="bh-round-none" />
+          <SlotVisual src={slot('still2')} label="Algoritma Scroll Frame" ratio="16 / 10" fallbackArt={<Art02AStill n={2} />} editMode={showEditControls} onUpload={upload('still2')} onZoom={openZoom} className="bh-round-none" />
         </div>
         <SlotVisual src={slot('badgeStrip')} label="2D Graphic Assets Strip" ratio="9.2 / 1" fallbackArt={<Art02ABadgeStrip />} frameless editMode={showEditControls} onUpload={upload('badgeStrip')} onZoom={openZoom} />
       </div>
@@ -162,6 +244,43 @@ export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const reels = [
+    {
+      id: 'fomo',
+      code: '01',
+      badge: '01 FOMO',
+      shortLabel: 'Fomo Gelisah',
+      title: 'Fomo Bikin Gelisah (9:16)',
+      duration: '0:16',
+      posterKey: 'reelVertical',
+      videoSrc: '/media/reels/ningkost-01-fomo.mp4'
+    },
+    {
+      id: 'klitih',
+      code: '02',
+      badge: '02 KLITIH',
+      shortLabel: 'Remaja Klitih',
+      title: 'Remaja Ikut Klitih (9:16)',
+      duration: '0:16',
+      posterKey: 'still1',
+      videoSrc: '/media/reels/ningkost-02-klitih.mp4'
+    },
+    {
+      id: 'zul',
+      code: '03',
+      badge: '03 ZUL',
+      shortLabel: 'Fomo Zul',
+      title: 'Fomo Bukan Salah Zul (9:16)',
+      duration: '0:16',
+      posterKey: 'still3',
+      videoSrc: '/media/reels/ningkost-03-zul.mp4'
+    }
+  ];
+  const [activeReelIdx, setActiveReelIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const activeReel = reels[activeReelIdx] ?? reels[0];
+  const activePoster = slot(activeReel.posterKey) || slot('reelVertical') || project.coverImageUrl;
+
   return (
     <article id={project.id} className="bh-board bh-board--crimson theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
@@ -177,23 +296,99 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
           <BillboardTrussSvg />
         </div>
-        <div className="b02c-right">
-          <SlotVisual
-            src={project.coverImageUrl || slot('hero')}
-            label="3D Character Hero"
-            ratio="4 / 3.4"
-            fallbackArt={<img src="/assets/boards/b02c-hero.webp" alt="Glossy crimson-red and gold 3D campaign gift box suspended by steel cables in sunlit sky" className="art-img-cover" loading="lazy" />}
-            frameless
-            editMode={showEditControls}
-            onUpload={upload('hero')}
-            onZoom={openZoom}
-            className="bh-round-none b02c-hero-overlap"
-          />
+        <div className="b02c-right b02c-strip-bay">
+          <div className="b02c-strip-3up" role="group" aria-label={copy.selectReelAria}>
+            {reels.map((r, idx) => {
+              const posterUrl = slot(r.posterKey);
+              const isSelected = idx === activeReelIdx;
+              return showEditControls ? (
+                <SlotVisual
+                  key={r.id}
+                  src={posterUrl}
+                  label={r.title}
+                  ratio="9 / 16"
+                  fallbackArt={<Art02CStill n={(idx + 1) as 1 | 2 | 3} />}
+                  editMode={showEditControls}
+                  onUpload={upload(r.posterKey)}
+                  onZoom={openZoom}
+                  className="bh-round-sm"
+                />
+              ) : (
+                <button
+                  key={r.id}
+                  type="button"
+                  className={`b02c-strip-tile ${isSelected ? 'is-active' : ''}`}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setActiveReelIdx(idx);
+                    setIsPlaying(false);
+                  }}
+                >
+                  {posterUrl ? (
+                    <img src={posterUrl} alt={r.title} width={270} height={480} loading="lazy" />
+                  ) : (
+                    <Art02CStill n={(idx + 1) as 1 | 2 | 3} />
+                  )}
+                  <span className="b02c-strip-tag">{r.badge}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       <div className="b02c-bottom">
-        <SlotVisual src={slot('reelVertical')} label="Vertical Reel (9:16)" ratio="9 / 15.2" fallbackArt={<Art02CReel />} editMode={showEditControls} onUpload={upload('reelVertical')} onZoom={openZoom} className="bh-round-md b02c-reel-rim" />
+        <div className="b02c-reel-player-wrap">
+          <div className="b02c-reel-player bh-round-md b02c-reel-rim">
+            {isPlaying ? (
+              <>
+                <video
+                  key={activeReel.videoSrc}
+                  src={activeReel.videoSrc}
+                  poster={activePoster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="reel-video-el print-hide"
+                />
+                {activePoster && (
+                  <img src={activePoster} alt={activeReel.title} className="print-only-art reel-print-poster" />
+                )}
+              </>
+            ) : activePoster ? (
+              <>
+                <img src={activePoster} alt={activeReel.title} loading="lazy" className="art-img-cover" />
+                <button
+                  type="button"
+                  className="reel-play-overlay print-hide"
+                  aria-label={`${copy.watchReel} \u2022 ${activeReel.duration}, ${activeReel.title}`}
+                  onClick={() => setIsPlaying(true)}
+                >
+                  <span className="reel-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+                      <polygon points="8 5 19 12 8 19 8 5" />
+                    </svg>
+                  </span>
+                  <span className="reel-play-label">
+                    {copy.watchReel} &bull; {activeReel.duration}
+                  </span>
+                </button>
+              </>
+            ) : (
+              <Art02CReel />
+            )}
+          </div>
+          {isPlaying && (
+            <button
+              type="button"
+              className="reel-close-btn print-hide"
+              onClick={() => setIsPlaying(false)}
+            >
+              {copy.closePlayer}
+            </button>
+          )}
+        </div>
 
         <div className="b02c-bot-right">
           <div className="stack-grid" style={{ gap: 10, textAlign: 'right' }}>
@@ -201,6 +396,23 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
               {project.contributionHeading}
             </h4>
             <p className="bh-copy-sm" style={{ color: '#D0D6E2' }}>{project.contributionText}</p>
+          </div>
+          <div className="reel-pill-row reel-pill-row--end print-hide" role="group" aria-label={copy.selectReelAria}>
+            {reels.map((r, idx) => (
+              <button
+                key={r.id}
+                type="button"
+                className={`reel-pill-btn ${idx === activeReelIdx ? 'is-active' : ''}`}
+                aria-pressed={idx === activeReelIdx}
+                onClick={() => {
+                  setActiveReelIdx(idx);
+                  setIsPlaying(false);
+                }}
+              >
+                <span className="reel-pill-code">{r.code}</span>
+                <span>{r.shortLabel}</span>
+              </button>
+            ))}
           </div>
           <div className="bh-qr-row bh-qr-row--end">
             <div style={{ textAlign: 'right' }}>

@@ -128,6 +128,12 @@ export interface UiCopy {
     showAllBoards: string;
     finalArtwork: string;
     setLink: string;
+    pgmView: string;
+    quadView: string;
+    watchReel: string;
+    closePlayer: string;
+    selectReelAria: string;
+    multiviewAria: string;
   };
 }
 
@@ -288,7 +294,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         `Try a different search keyword or reset the filter to view all ${count} boards.`,
       showAllBoards: 'Show All Boards',
       finalArtwork: 'Final Artwork',
-      setLink: 'Set link in Edit Board'
+      setLink: 'Set link in Edit Board',
+      pgmView: 'PGM',
+      quadView: 'QUAD MV',
+      watchReel: 'Watch Reel',
+      closePlayer: 'Show Poster',
+      selectReelAria: 'Select video reel',
+      multiviewAria: 'Broadcast multiviewer mode'
     }
   },
   id: {
@@ -447,7 +459,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         `Coba kata kunci lain atau reset filter untuk melihat seluruh ${count} board.`,
       showAllBoards: 'Tampilkan Semua Board',
       finalArtwork: 'Karya Akhir',
-      setLink: 'Atur tautan di Edit Board'
+      setLink: 'Atur tautan di Edit Board',
+      pgmView: 'PGM',
+      quadView: 'QUAD MV',
+      watchReel: 'Putar Reel',
+      closePlayer: 'Tutup Video',
+      selectReelAria: 'Pilih reel video',
+      multiviewAria: 'Mode multiviewer siaran'
     }
   }
 };

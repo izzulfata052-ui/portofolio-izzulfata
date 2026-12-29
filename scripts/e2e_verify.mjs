@@ -142,7 +142,14 @@ try {
   await page.locator('#proj-01a .bbr-feed-btn').first().click();
   const pgmAfterFeed = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
   assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected PGM to switch to flow-camera, got ${pgmAfterFeed}`);
-  console.log('CHECK 4 PASS: Broadcast showreel live PGM switcher (chapters + feed cards)');
+  // Check 4b: Quad-Split Multiviewer toggle
+  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'QUAD MV' }).click();
+  const quadCells = page.locator('#proj-01a .bbr-quad-cell');
+  assert.equal(await quadCells.count(), 4, 'Expected 4 cells in QUAD MV multiviewer');
+  await quadCells.nth(2).click();
+  assert.equal(await quadCells.nth(2).getAttribute('aria-pressed'), 'true');
+  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'PGM' }).click();
+  console.log('CHECK 4 PASS: Broadcast showreel live PGM switcher + QUAD MV multiviewer');
 
   // CHECK 5: Web & 3D Lab (#proj-04a Dhanis Pro + #proj-04b Watch Studio)
   await page.locator('#proj-04a').scrollIntoViewIfNeeded();
@@ -282,11 +289,41 @@ try {
   assert.equal(await page.locator('.cv-sheet').count(), 0);
   console.log(`CHECK 11 PASS: Real scannable QR codes (${qrModules.join('/')} modules) + 1-page CV modal`);
 
-  // CHECK 12: Zero console/page errors
+  // CHECK 12: 01B & 02A real playable video reels (HTTP 200 + click-to-play mount)
+  await page.locator('#proj-01b').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01b .reel-pill-btn', { hasText: 'Remaja Klitih' }).click();
+  await page.locator('#proj-01b .reel-play-overlay').click();
+  await page.waitForSelector('#proj-01b video.reel-video-el');
+  const vid01bSrc = await page.locator('#proj-01b video.reel-video-el').getAttribute('src');
+  assert.ok(vid01bSrc?.includes('/media/reels/ningkost-02-klitih.mp4'), `Unexpected 01B video src: ${vid01bSrc}`);
+  const r01b = await fetch(new URL(vid01bSrc, BASE_URL).href, { method: 'HEAD' });
+  assert.equal(r01b.status, 200, `01B reel returned HTTP ${r01b.status}`);
+  await page.locator('#proj-01b .reel-close-btn').click();
+
+  await page.locator('#proj-02a').scrollIntoViewIfNeeded();
+  await page.locator('#proj-02a .reel-pill-btn', { hasText: 'Algoritma Scroll' }).click();
+  await page.locator('#proj-02a .reel-play-overlay').click();
+  await page.waitForSelector('#proj-02a video.reel-video-el');
+  const vid02aSrc = await page.locator('#proj-02a video.reel-video-el').getAttribute('src');
+  assert.ok(vid02aSrc?.includes('/media/reels/motion-algoritma-scroll.mp4'), `Unexpected 02A video src: ${vid02aSrc}`);
+  const r02a = await fetch(new URL(vid02aSrc, BASE_URL).href, { method: 'HEAD' });
+  assert.equal(r02a.status, 200, `02A reel returned HTTP ${r02a.status}`);
+  await page.locator('#proj-02a .reel-close-btn').click();
+  console.log('CHECK 12 PASS: 01B & 02A playable MP4 reels verified (HTTP 200 + click-to-play)');
+
+  // CHECK 13: Hero above-the-fold at 1360x900
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  const heroBottom = await page.locator('.bh-hero-actions').evaluate((el) => el.getBoundingClientRect().bottom);
+  assert.ok(heroBottom <= 910, `Hero actions pushed below fold at 1360x900: bottom=${Math.round(heroBottom)}px`);
+  console.log(`CHECK 13 PASS: Hero fits cleanly above the fold at 1360x900 (bottom=${Math.round(heroBottom)}px)`);
+
+  // CHECK 14: Zero console/page errors
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 12 PASS: 0 console errors & 0 page errors');
-  console.log('E2E VERIFICATION COMPLETE: 12/12 CHECKS PASSED');
+  console.log('CHECK 14 PASS: 0 console errors & 0 page errors');
+  console.log('E2E VERIFICATION COMPLETE: 14/14 CHECKS PASSED');
 } finally {
   await browser.close();
 }

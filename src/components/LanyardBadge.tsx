@@ -34,13 +34,18 @@ export function LanyardBadge({ profile }: LanyardBadgeProps) {
             <path id="lyLoopPathR" d="M268 -6C250 54 224 94 186 122" />
           </defs>
 
+          {/* Machined dark-aluminum top mounting bar */}
+          <rect x="116" y="1" width="192" height="10" rx="5" fill="#171B24" stroke="#363E50" strokeWidth="1" />
+          <circle cx="128" cy="6" r="2.2" fill="#6D7686" />
+          <circle cx="296" cy="6" r="2.2" fill="#6D7686" />
+
           {/* Matte obsidian woven crew straps */}
           <path
-            d="M148 -14L194 -14C186 38 182 78 180 118L148 118C148 76 146 34 148 -14Z"
+            d="M148 8L194 8C186 48 182 82 180 118L148 118C148 80 146 44 148 8Z"
             fill="url(#lyStrapObsidianA)"
           />
           <path
-            d="M246 -14L286 -14C268 58 238 96 192 122L176 96C216 76 234 40 246 -14Z"
+            d="M246 8L286 8C268 64 238 98 192 122L176 96C216 76 234 46 246 8Z"
             fill="url(#lyStrapObsidianB)"
           />
 
