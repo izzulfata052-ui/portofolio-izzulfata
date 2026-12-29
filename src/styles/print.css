@@ -109,29 +109,53 @@
   .bh-pgm-scrim { display: block !important; }
   .bh-hero-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 
-  /* Page 2: Warm Archival Paper Profile (1 exact A4 page) */
+  /* Page 2: Warm Archival Paper Profile Card + Lanyard (1 exact A4 page, restored v14) */
   .bh-profile-wrap {
-    background: #F2EFE9 !important;
-    color: #141413 !important;
-    padding: 16px 8px !important;
-    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
     break-before: page !important;
     page-break-before: always !important;
     break-after: page !important;
     page-break-after: always !important;
+    overflow: hidden !important;
   }
-  .bh-profile-board { gap: 18px !important; }
-  .bh-profile-top { grid-template-columns: 1.45fr 0.55fr !important; gap: 20px !important; }
-  .bh-profile-lead { gap: 10px !important; }
-  .bh-profile-bottom { grid-template-columns: 1fr 1fr !important; gap: 20px !important; padding-top: 4px !important; }
-  .bh-ledger-col { gap: 16px !important; }
-  .bh-portrait-figure { max-width: 185px !important; }
-  .bh-ed-h2 { font-size: 1.8rem !important; }
-  .bh-ed-copy { font-size: 0.84rem !important; line-height: 1.44 !important; }
-  .bh-bare-link { min-height: 30px !important; font-size: 0.8rem !important; }
-  .bh-tl-row { padding: 5px 0 !important; }
-  .bh-tool-cell { min-height: 42px !important; padding: 6px 8px !important; }
-  .bh-bare-caps-col li { padding: 5px 0 !important; font-size: 0.8rem !important; }
+  .bh-profile-board {
+    box-shadow: none !important;
+    border: 1px solid #D5CEBE !important;
+    padding: 20px 22px !important;
+    gap: 16px !important;
+    overflow: hidden !important;
+  }
+  .bh-profile-top { grid-template-columns: 1.32fr 0.68fr !important; gap: 16px !important; align-items: start !important; }
+  .bh-profile-board .bh-ed-h2 { font-size: 1.3rem !important; margin-bottom: 6px !important; }
+  .bh-profile-board .bh-ed-copy { font-size: 0.84rem !important; line-height: 1.45 !important; }
+  .bh-profile-board .stack-grid { gap: 10px !important; }
+  .bh-bare-connect { gap: 6px 12px !important; }
+  .bh-bare-link { font-size: 0.82rem !important; }
+  .bh-lanyard-stage {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    max-height: 265px !important;
+    min-height: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+  .bh-lanyard-stage > * {
+    transform: scale(0.76) !important;
+    transform-origin: top center !important;
+    margin-top: -12px !important;
+  }
+  .ly-swing { margin-top: 0 !important; }
+  .bh-profile-bottom { grid-template-columns: 1fr 1fr !important; gap: 16px 20px !important; padding-top: 10px !important; }
+  .bh-profile-bottom .stack-grid { gap: 14px !important; }
+  .bh-tl-list { gap: 6px !important; }
+  .bh-tl-org { font-size: 0.84rem !important; }
+  .bh-tl-role, .bh-tl-dates { font-size: 0.72rem !important; }
+  .bh-toolkit-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; max-width: none !important; }
+  .bh-keycap-3d { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1 !important; min-height: 0 !important; border-radius: 8px !important; box-shadow: none !important; }
+  .bh-keycap-3d strong { font-size: 0.86rem !important; }
 
   /* Divider + Board pagination (exact 1 page per board: Pages 3..10) */
   .bh-divider {

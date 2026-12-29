@@ -251,7 +251,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'id', 'Expected html[lang="id"] after toggle');
   assert.ok(page.url().includes('lang=id'), `Expected lang=id in URL, got ${page.url()}`);
   assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Di Balik Visual');
-  assert.ok((await page.locator('.bh-avail-note').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
+  assert.ok((await page.locator('.bh-avail-pill').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
   assert.equal((await page.locator('#clients-heading').textContent())?.trim(), 'Klien & Pengalaman Proyek');
   assert.ok((await page.locator('#proj-04a').textContent())?.includes('Dhanis AI'));
   assert.ok((await page.locator('#proj-04b').textContent())?.includes('Lab 3D WebGL Interaktif'));
