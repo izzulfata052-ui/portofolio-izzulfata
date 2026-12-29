@@ -220,35 +220,50 @@ export function Art02AStill({ n }: { n: 1 | 2 | 3 }) {
 }
 
 export function Art02ABadgeStrip() {
+  const items = [
+    { label: 'AFTER EFFECTS', accent: '#78D6FF' },
+    { label: 'PREMIERE PRO', accent: '#C8B6FF' },
+    { label: 'EFFECTCRAFT', accent: '#FF6B9E' },
+    { label: '1080p25 / 60', accent: '#F6CE46' },
+    { label: '16:9 MASTER', accent: '#78D6FF' }
+  ];
   return (
-    <svg viewBox="0 0 920 104" preserveAspectRatio="xMidYMid meet" className="art-svg">
-      <circle cx="62" cy="52" r="34" fill="none" stroke="#F6CE46" strokeWidth="4" />
-      <line x1="34" y1="52" x2="90" y2="52" stroke="#FF6B9E" strokeWidth="5" />
-      <line x1="40" y1="64" x2="84" y2="64" stroke="#F6CE46" strokeWidth="4" />
-      <g fill="#E63946">
-        <polygon points="132,26 154,52 132,78 150,78 172,52 150,26" />
-        <polygon points="168,26 190,52 168,78 186,78 208,52 186,26" />
-      </g>
-      <text x="272" y="64" textAnchor="middle" fill="#78D6FF" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="26" fontWeight="800" fontStyle="italic">
-        TURBO
-      </text>
-      <g transform="translate(348, 30)">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <rect key={i} x={(i % 6) * 20} y={Math.floor(i / 6) * 22} width="18" height="18" fill={(i + Math.floor(i / 6)) % 2 === 0 ? '#78D6FF' : '#252B5C'} />
-        ))}
-      </g>
-      <polygon points="512,30 546,52 512,74 532,52" fill="#F6CE46" />
-      <polygon points="582,30 548,52 582,74 562,52" fill="#F6CE46" />
-      <g stroke="#78D6FF" strokeWidth="5" strokeLinecap="round">
-        <line x1="636" y1="74" x2="660" y2="30" />
-        <line x1="658" y1="74" x2="682" y2="30" />
-        <line x1="680" y1="74" x2="704" y2="30" />
-      </g>
-      <rect x="742" y="24" width="60" height="56" rx="8" fill="none" stroke="#78D6FF" strokeWidth="3" />
-      <line x1="742" y1="42" x2="802" y2="42" stroke="#78D6FF" strokeWidth="2" />
-      <line x1="742" y1="60" x2="802" y2="60" stroke="#78D6FF" strokeWidth="2" />
-      <circle cx="862" cy="52" r="30" fill="#1E285A" stroke="#78D6FF" strokeWidth="4" />
-      <circle cx="862" cy="52" r="12" fill="#FF6B9E" />
+    <svg viewBox="0 0 920 88" preserveAspectRatio="xMidYMid meet" className="art-svg" aria-hidden="true">
+      <rect x="6" y="8" width="908" height="72" rx="14" fill="#17143A" stroke="#2D2B63" strokeWidth="1.5" />
+      <line x1="28" y1="68" x2="892" y2="68" stroke="#2F336B" strokeWidth="1.5" />
+      {Array.from({ length: 28 }).map((_, i) => (
+        <line
+          key={i}
+          x1={28 + i * 32}
+          y1={i % 4 === 0 ? 61 : 64}
+          x2={28 + i * 32}
+          y2={68}
+          stroke={i % 4 === 0 ? '#78D6FF' : '#404585'}
+          strokeWidth="1.5"
+        />
+      ))}
+      {items.map((item, idx) => {
+        const cx = 104 + idx * 178;
+        return (
+          <g key={item.label}>
+            <polygon
+              points={`${cx - 58},36 ${cx - 50},28 ${cx - 42},36 ${cx - 50},44`}
+              fill={item.accent}
+            />
+            <text
+              x={cx - 32}
+              y={41}
+              fill="#FFFFFF"
+              fontFamily="IBM Plex Mono, monospace"
+              fontSize="13.5"
+              fontWeight="700"
+              letterSpacing="0.8"
+            >
+              {item.label}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

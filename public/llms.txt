@@ -6,7 +6,7 @@
 
 - [Cover & Hero](https://izzulfata.portfolio/#top): Animated zero-CLS portfolio cover with parallax risograph art layers and Three.js accents.
 - [Behind the Visuals](https://izzulfata.portfolio/#behind-the-visuals): STMM MMTC Matekstosi education, career overview, interactive toolkit keycaps, capabilities, and direct contact links.
-- [Selected Works (9 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A`), Ningkost Podcast & Reels (`01B`), Short Films & Documentary (`01C`: Sebab Akibat DOP, How's It Going to End Assistant Camera, Dokumenter Garis Tangan Pengrajin), Motion Graphics & ILM (`02A`), 3D Product Study (`02B`), From Spark to Motion (`02C`), Bukanofficial Stage & Editorial (`03A`), Event Coverage & Visual Posters (`03B`), and Dhanis Pro & Interactive Web (`04A`).
+- [Selected Works (8 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A`), Ningkost Podcast & Reels (`01B`), Short Films & Documentary (`01C`: Sebab Akibat DOP, How's It Going to End Assistant Camera, Dokumenter Garis Tangan Pengrajin), Motion Graphics & ILM (`02A`), 3D Product Study (`02B`), Bukanofficial Stage & Editorial (`03A`), Event Coverage & Visual Posters (`03B`), and Dhanis Pro & Interactive Web (`04A`).
 - [Contact & Collaborations](https://izzulfata.portfolio/#contact): 10 verified project partners and direct collaboration links.
 
 ## Live Projects & Contact

@@ -9,7 +9,7 @@ interface State {
   message: string;
 }
 
-const STORAGE_KEY = 'izzul_fata_portfolio_2026_v10';
+const STORAGE_KEY = 'izzul_fata_portfolio_2026_v11';
 
 export class PortfolioErrorBoundary extends Component<Props, State> {
   state: State = {

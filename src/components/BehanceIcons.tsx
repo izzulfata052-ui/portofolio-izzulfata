@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import qrcode from 'qrcode-generator';
 
 export function MailIcon({ size = 18 }: { size?: number }) {
   return (
@@ -132,30 +132,43 @@ export function CurvedArrowSvg({ flip = false, color = '#212A2F' }: { flip?: boo
   );
 }
 
-export function QrCodeSvg({ seed = 1, size = 46 }: { seed?: number; size?: number }) {
-  const cells: ReactElement[] = [];
-  const n = 9;
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      const inTL = r < 3 && c < 3;
-      const inTR = r < 3 && c >= n - 3;
-      const inBL = r >= n - 3 && c < 3;
-      let filled = false;
-      if (inTL || inTR || inBL) {
-        const lr = inBL ? r - (n - 3) : r;
-        const lc = inTR ? c - (n - 3) : c;
-        filled = lr === 0 || lr === 2 || lc === 0 || lc === 2 || (lr === 1 && lc === 1);
-      } else {
-        filled = ((r * 13 + c * 7 + seed * 17) % 5) < 2;
-      }
-      if (filled) {
-        cells.push(<rect key={`${r}-${c}`} x={2 + c * 4} y={2 + r * 4} width="3.6" height="3.6" rx="0.5" fill="#212A2F" />);
+export function QrCodeSvg({
+  value,
+  size = 46,
+  label
+}: {
+  value: string;
+  size?: number;
+  label?: string;
+}) {
+  const qr = qrcode(0, 'M');
+  qr.addData(value, 'Byte');
+  qr.make();
+  const count = qr.getModuleCount();
+  const margin = 2;
+  const total = count + margin * 2;
+  const parts: string[] = [];
+  for (let r = 0; r < count; r++) {
+    for (let c = 0; c < count; c++) {
+      if (qr.isDark(r, c)) {
+        parts.push(`M${c + margin},${r + margin}h1v1h-1z`);
       }
     }
   }
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" style={{ background: '#FFFFFF', borderRadius: 6, padding: 2, flexShrink: 0 }} aria-hidden="true">
-      {cells}
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${total} ${total}`}
+      shapeRendering="crispEdges"
+      data-qr-modules={count}
+      style={{ background: '#FFFFFF', borderRadius: 6, flexShrink: 0, display: 'block' }}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
+      <rect width={total} height={total} fill="#FFFFFF" />
+      <path d={parts.join('')} fill="#111622" />
     </svg>
   );
 }

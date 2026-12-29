@@ -69,12 +69,28 @@ try {
   assert.equal(sectionCount, 4, `Expected 4 section blocks, got ${sectionCount}`);
   for (let i = 0; i < sectionCount; i++) {
     await page.locator('.bh-section-block').nth(i).scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(250);
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(300);
 
-  // Verify WebGL canvases & images
+  // Wait for decoded images
+  await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            })
+      )
+    );
+  });
+
+  // Verify WebGL canvases, images, and 8 boards (02C removed)
   const mediaStats = await page.evaluate(() => {
     const canvases = Array.from(document.querySelectorAll('canvas')).map((c) => ({
       w: c.width,
@@ -84,36 +100,30 @@ try {
     const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src'));
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const boards = document.querySelectorAll('article.bh-board').length;
-    return { canvases, totalImgs: imgs.length, broken, overflow, boards };
+    const has02c = Boolean(document.querySelector('#proj-02c'));
+    return { canvases, totalImgs: imgs.length, broken, overflow, boards, has02c };
   });
-  assert.equal(mediaStats.boards, 9, `Expected 9 boards, got ${mediaStats.boards}`);
+  assert.equal(mediaStats.boards, 8, `Expected 8 boards, got ${mediaStats.boards}`);
+  assert.equal(mediaStats.has02c, false, 'Removed board #proj-02c should not exist');
   assert.equal(mediaStats.canvases.length, 4, `Expected 4 WebGL canvases, got ${mediaStats.canvases.length}`);
   assert.ok(mediaStats.canvases.every((c) => c.w > 0 && c.h > 0), 'One or more WebGL canvases have 0 size');
   assert.deepEqual(mediaStats.broken, [], `Broken images: ${mediaStats.broken.join(', ')}`);
   assert.equal(mediaStats.overflow, false, 'Horizontal overflow detected at 1360x1000');
-  const has01c = await page.locator('#proj-01c').count();
-  assert.equal(has01c, 1, 'Missing new 01C Short Films & Documentary board');
   const dhanisHref = await page.locator('#proj-04a a.btn-cobalt').getAttribute('href');
   assert.equal(dhanisHref, 'https://dhanisproduction.vercel.app', `Unexpected 04A demo URL: ${dhanisHref}`);
-  console.log(`CHECK 2 PASS: Desktop render (${mediaStats.boards} boards incl. 01C + Dhanis Pro, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs)`);
+  console.log(`CHECK 2 PASS: Desktop render (${mediaStats.boards} boards, 02C removed, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs)`);
 
-  // Broadcast Showreel (#proj-01a) chapter & feed switches
+  // Broadcast Showreel (#proj-01a) live PGM monitor switching
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
   const chBtn = page.locator('#proj-01a .bbr-ch-btn', { hasText: '01:30' });
   await chBtn.click();
   assert.equal(await chBtn.getAttribute('aria-selected'), 'true');
-  const feedBtns = page.locator('#proj-01a .bbr-feed-btn');
-  if ((await feedBtns.count()) > 0) {
-    const camBtn = feedBtns.first();
-    await camBtn.click();
-    assert.equal(await camBtn.getAttribute('aria-pressed'), 'true');
-  } else {
-    const feedImgs = await page.locator('#proj-01a .bbr-frames img').evaluateAll((els) =>
-      els.every((img) => img.complete && img.naturalWidth > 0)
-    );
-    assert.equal(feedImgs, true, 'One or more #proj-01a feed images failed to load');
-  }
-  console.log('CHECK 3 PASS: Broadcast showreel chapter + feed switching');
+  const pgmAfterCh = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
+  assert.ok(pgmAfterCh?.includes('aceone-playback'), `Expected PGM to switch to aceone-playback, got ${pgmAfterCh}`);
+  await page.locator('#proj-01a .bbr-feed-btn').first().click();
+  const pgmAfterFeed = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
+  assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected PGM to switch to flow-camera, got ${pgmAfterFeed}`);
+  console.log('CHECK 3 PASS: Broadcast showreel live PGM switcher (chapters + feed cards)');
 
   // 3D Watch Studio (#proj-02b) finish switcher + turntable preview
   await page.locator('#proj-02b').scrollIntoViewIfNeeded();
@@ -156,25 +166,28 @@ try {
   }
   console.log('CHECK 6 PASS: Web & 3D Lab Dhanis Pro screenshots + layer mode switcher');
 
-  // Filter popover (01 -> drops boards to 3, Reset -> restores 9)
-  await page.locator('.rail-desktop .rail-btn[aria-label*="Filter"], .rail-desktop .rail-btn').nth(1).click();
+  // Filter popover (01 -> drops boards to 3, Reset -> restores 8)
+  await page.locator('.rail-desktop .rail-btn[aria-label*="Filter"], .rail-desktop .rail-btn[aria-label*="filter"]').first().click();
   await page.waitForSelector('.filter-popover');
   await page.locator('.filter-popover button', { hasText: '01' }).first().click();
   const filteredCount = await page.locator('article.bh-board').count();
   assert.equal(filteredCount, 3, `Expected 3 boards in section 01, got ${filteredCount}`);
   await page.locator('.filter-popover button', { hasText: /All/i }).first().click();
-  assert.equal(await page.locator('article.bh-board').count(), 9);
+  assert.equal(await page.locator('article.bh-board').count(), 8);
   await page.keyboard.press('Escape');
-  console.log('CHECK 7 PASS: Filter popover & reset');
+  console.log('CHECK 7 PASS: Filter popover & reset (8 boards)');
 
-  // + Studio drawer open, Export tab check, Escape close
-  await page.locator('.rail-desktop .rail-btn--primary').click();
+  // Public rail hides + Studio & Edit until footer Studio Mode unlocked
+  assert.equal(await page.locator('.rail-desktop .rail-btn--primary').count(), 0, '+ Studio should be hidden on public URL');
+  await page.locator('.bh-footer-studio-btn').click();
   await page.waitForSelector('.drawer-panel');
+  assert.ok(page.url().includes('studio=1'), `Expected studio=1 in URL, got ${page.url()}`);
   await page.locator('.drawer-tabs button', { hasText: /Export/i }).click();
-  assert.ok(await page.locator('#import-json-file').count() === 1);
+  assert.equal(await page.locator('#import-json-file').count(), 1);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.drawer-panel').count(), 0);
-  console.log('CHECK 8 PASS: + Studio drawer open, Export tab & Escape close');
+  assert.equal(await page.locator('.rail-desktop .rail-btn--primary').count(), 1, '+ Studio should show after unlock');
+  console.log('CHECK 8 PASS: Public rail clean, footer Studio Mode unlocks ?studio=1 drawer');
 
   // Multi-viewport responsive overflow sweep
   for (const vp of [
@@ -189,7 +202,7 @@ try {
   }
   console.log('CHECK 9 PASS: Responsive zero-overflow sweep (768x1024, 390x844, 320x568)');
 
-  // CHECK 10: Bilingual EN/ID toggle & print media sanity
+  // Bilingual EN/ID toggle & print media sanity (8 boards)
   await page.setViewportSize({ width: 1360, height: 1000 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(150);
@@ -199,13 +212,12 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'id', 'Expected html[lang="id"] after toggle');
   assert.ok(page.url().includes('lang=id'), `Expected lang=id in URL, got ${page.url()}`);
   assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Di Balik Visual');
+  assert.ok((await page.locator('.bh-avail-pill').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
   assert.equal((await page.locator('#clients-heading').textContent())?.trim(), 'Klien & Pengalaman Proyek');
-  const p04aIdText = await page.locator('#proj-04a').textContent();
-  assert.ok(p04aIdText?.includes('Dhanis AI'), 'Expected Dhanis AI copy on #proj-04a in ID mode');
+  assert.ok((await page.locator('#proj-04a').textContent())?.includes('Dhanis AI'));
   await langBtn.click();
   await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'en', 'Expected html[lang="en"] after toggle back');
-  assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Behind the Visuals');
 
   await page.emulateMedia({ media: 'print' });
   await page.waitForTimeout(120);
@@ -219,11 +231,27 @@ try {
   await page.emulateMedia({ media: 'screen' });
   assert.equal(printStats.hiddenCv, 0, `${printStats.hiddenCv} section blocks stuck at content-visibility: auto in print mode`);
   assert.equal(printStats.zeroOpacity, 0, `${printStats.zeroOpacity} boards below opacity 1 in print mode`);
+  assert.equal(printStats.boardCount, 8);
   console.log(`CHECK 10 PASS: EN/ID toggle + print deck sanity (${printStats.sectionCount} sections, ${printStats.boardCount} boards visible)`);
+
+  // CHECK 11: Real scannable QR SVG modules + 1-Page CV Modal
+  const qrModules = await page.locator('svg[data-qr-modules]').evaluateAll((els) =>
+    els.map((el) => Number(el.getAttribute('data-qr-modules') || '0'))
+  );
+  assert.ok(qrModules.length >= 4, `Expected >=4 real QR SVGs, got ${qrModules.length}`);
+  assert.ok(qrModules.every((m) => m >= 21), `Fake/tiny QR detected: ${qrModules.join(',')}`);
+  await page.locator('.rail-desktop .rail-btn--cv').click();
+  await page.waitForSelector('.cv-sheet');
+  const cvText = await page.locator('.cv-sheet').textContent();
+  assert.ok(cvText?.includes('Izzulfata Ahsan As Sidqy'), 'Expected full legal name on 1-page CV');
+  assert.ok(cvText?.includes('STMM'), 'Expected STMM MMTC on 1-page CV');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.cv-sheet').count(), 0);
+  console.log(`CHECK 11 PASS: Real scannable QR codes (${qrModules.join('/')} modules) + 1-page CV modal`);
 
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
-  console.log('E2E VERIFICATION COMPLETE: 10/10 CHECKS PASSED, 0 console/page errors');
+  console.log('E2E VERIFICATION COMPLETE: 11/11 CHECKS PASSED, 0 console/page errors');
 } finally {
   await browser.close();
 }

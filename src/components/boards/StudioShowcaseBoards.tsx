@@ -73,7 +73,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           className="bh-round-none b02a-hero-slot"
         />
         <div className="b02a-hero-scrim" aria-hidden="true" />
-        <div className="b02a-badge-slot" aria-hidden="true">BRAND</div>
+        <div className="b02a-badge-slot" aria-hidden="true">STMM</div>
         <div className="b02a-hero-meta-overlay">
           <h3 id={`${project.id}-h`} className="b02a-title">{project.title}</h3>
           <p className="b02a-sub">{project.subtitle}</p>
@@ -91,7 +91,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h4 className="b02a-h4">{project.contributionHeading}</h4>
           <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.contributionText}</p>
           <div className="bh-qr-row">
-            <QrCodeSvg seed={21} size={44} />
+            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
             <div>
               <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
               <a
@@ -229,7 +229,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                 {safeDeliverableUrl || copy.setLink}
               </a>
             </div>
-            <QrCodeSvg seed={37} size={44} />
+            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
           </div>
           <div className="bh-grid-3 b02c-stills">
             <SlotVisual src={slot('still1')} label="Reel 01" ratio="3 / 4" fallbackArt={<Art02CStill n={1} />} editMode={showEditControls} onUpload={upload('still1')} onZoom={openZoom} className="bh-round-sm" />
@@ -281,7 +281,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
             </h4>
             <p className="bh-copy-sm" style={{ color: '#FFF4EE' }}>{project.contributionText}</p>
             <div className="bh-qr-row">
-              <QrCodeSvg seed={51} size={44} />
+              <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
                 <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
                 <a

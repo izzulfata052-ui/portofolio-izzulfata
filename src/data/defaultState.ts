@@ -124,26 +124,6 @@ const baseProjects: PortfolioState['projects'] = [
     createdAt: '2026-01-05'
   },
   {
-    id: 'proj-02c',
-    code: '02C',
-    section: '02',
-    layout: 'spark-pipeline',
-    title: 'From Spark to Motion',
-    subtitle: 'Sketch to Stylized 2D x 3D Visual Workflow',
-    clientLabel: 'Personal Exploration',
-    role: 'Visual Designer & Animator',
-    summary:
-      'Process breakdown connecting rough composition sketches, grayscale value studies, and finished textured artwork used across this portfolio theme.',
-    contributionHeading:
-      'Stage progression from initial blockout and flat value pass to final textured frame.',
-    contributionText: '',
-    paletteHexes: ['#FFFFFF', '#E4E9EC', '#D2E2FB', '#544DDA'],
-    slotImages: {},
-    galleryImages: [],
-    isTemplateSlot: false,
-    createdAt: '2026-01-06'
-  },
-  {
     id: 'proj-03a',
     code: '03A',
     section: '03',
@@ -255,7 +235,7 @@ export const defaultPortfolioState: PortfolioState = {
         id: 'whatsapp',
         label: 'WhatsApp',
         value: '088233790806',
-        href: 'https://wa.me/6288233790806',
+        href: 'https://wa.me/6288233790806?text=Halo%20Izzul%2C%20saya%20melihat%20portofolio%202026%20kamu%20dan%20ingin%20berdiskusi%20soal%20proyek%20atau%20magang.',
         external: true
       },
       {

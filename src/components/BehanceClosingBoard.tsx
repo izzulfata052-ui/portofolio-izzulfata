@@ -10,6 +10,7 @@ interface BehanceClosingBoardProps {
   isCleanView: boolean;
   motionPaused: boolean;
   copy: UiCopy['closing'];
+  onUnlockStudio: () => void;
 }
 
 const WORDMARK_CLASSES = [
@@ -25,7 +26,13 @@ const WORDMARK_CLASSES = [
   'wm-client--mono'
 ];
 
-export function BehanceClosingBoard({ profile, isCleanView, motionPaused, copy }: BehanceClosingBoardProps) {
+export function BehanceClosingBoard({
+  profile,
+  isCleanView,
+  motionPaused,
+  copy,
+  onUnlockStudio
+}: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
   const secondLeft =
     profile.contacts.find((c) => c.id === 'whatsapp') ||
@@ -188,6 +195,9 @@ export function BehanceClosingBoard({ profile, isCleanView, motionPaused, copy }
             <a href="#behind-the-visuals">{copy.profile}</a>
             <a href="#works">{copy.works}</a>
             <a href="?view=clean">{copy.cleanView}</a>
+            <button type="button" className="bh-footer-studio-btn" onClick={onUnlockStudio}>
+              {copy.studioMode}
+            </button>
           </div>
         </footer>
       )}

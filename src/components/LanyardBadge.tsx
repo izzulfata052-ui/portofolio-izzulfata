@@ -128,7 +128,7 @@ export function LanyardBadge({ profile }: LanyardBadgeProps) {
               <span>{profile.roleLine}</span>
               <span>{profile.birthLine}</span>
             </div>
-            <QrCodeSvg seed={19} size={38} />
+            <QrCodeSvg value="https://wa.me/6288233790806" size={42} label="WhatsApp QR code" />
           </div>
         </div>
 

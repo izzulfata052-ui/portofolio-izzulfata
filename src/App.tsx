@@ -4,6 +4,7 @@ import { BehanceHero } from './components/BehanceHero';
 import { BehanceProfileBoard } from './components/BehanceProfileBoard';
 import { BehanceSectionDivider } from './components/BehanceSectionDivider';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
+import { CvModal } from './components/CvModal';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { FloatingStudioRail } from './components/FloatingStudioRail';
 import { TemplateStudioDrawer, type StudioTab } from './components/TemplateStudioDrawer';
@@ -29,6 +30,10 @@ function readCleanView(): boolean {
   return new URLSearchParams(window.location.search).get('view') === 'clean';
 }
 
+function readStudioAccess(): boolean {
+  return new URLSearchParams(window.location.search).get('studio') === '1';
+}
+
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const store = usePortfolioStore();
@@ -38,6 +43,8 @@ export function App() {
   const [inlineEditMode, setInlineEditMode] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
   const [studioOpen, setStudioOpen] = useState(false);
+  const [studioUnlocked, setStudioUnlocked] = useState<boolean>(readStudioAccess);
+  const [cvOpen, setCvOpen] = useState(false);
   const [studioTab, setStudioTab] = useState<StudioTab>('projects');
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
@@ -105,6 +112,24 @@ export function App() {
     setStudioOpen(true);
   };
 
+  const handleUnlockStudio = () => {
+    setStudioUnlocked(true);
+    const url = new URL(window.location.href);
+    url.searchParams.set('studio', '1');
+    window.history.replaceState({}, '', url.toString());
+    openStudio('projects');
+  };
+
+  const handlePrintCv = () => {
+    document.body.classList.add('print-cv-only');
+    const cleanup = () => {
+      document.body.classList.remove('print-cv-only');
+    };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.setTimeout(cleanup, 2500);
+    window.print();
+  };
+
   const handleFilterChange = (next: FilterId) => {
     setFilter(next);
     const url = new URL(window.location.href);
@@ -168,6 +193,7 @@ export function App() {
 
       <FloatingStudioRail
         isCleanView={isCleanView}
+        showStudioTools={studioUnlocked}
         inlineEditMode={inlineEditMode}
         motionPaused={motionPaused}
         filterOpen={filterOpen}
@@ -184,6 +210,7 @@ export function App() {
         onToggleEditMode={() => setInlineEditMode((m) => !m)}
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleLocale={handleToggleLocale}
+        onOpenCv={() => setCvOpen(true)}
         onPrintPdf={handleExportPdf}
         onOpenStudio={(tab) => openStudio(tab)}
       />
@@ -192,7 +219,12 @@ export function App() {
         <main id="main-content">
           <BehanceHero profile={displayState.profile} motionPaused={motionPaused} />
 
-          <BehanceProfileBoard profile={displayState.profile} isCleanView={isCleanView} copy={copy.profile} />
+          <BehanceProfileBoard
+            profile={displayState.profile}
+            isCleanView={isCleanView}
+            copy={copy.profile}
+            onOpenCv={() => setCvOpen(true)}
+          />
 
           <section id="works" aria-label="Portfolio project boards">
             {groupedSections.length === 0 ? (
@@ -220,7 +252,7 @@ export function App() {
                     <CaseStudyBoard
                       key={project.id}
                       project={project}
-                      showEditControls={!isCleanView && inlineEditMode}
+                      showEditControls={!isCleanView && studioUnlocked && inlineEditMode}
                       isCleanView={isCleanView}
                       motionPaused={motionPaused}
                       copy={copy.boards}
@@ -238,9 +270,18 @@ export function App() {
             isCleanView={isCleanView}
             motionPaused={motionPaused}
             copy={copy.closing}
+            onUnlockStudio={handleUnlockStudio}
           />
         </main>
       </div>
+
+      <CvModal
+        open={cvOpen}
+        profile={displayState.profile}
+        copy={copy.cv}
+        onPrintCv={handlePrintCv}
+        onClose={() => setCvOpen(false)}
+      />
 
       <TemplateStudioDrawer
         open={studioOpen}

@@ -8,6 +8,7 @@ interface BehanceProfileBoardProps {
   profile: ProfileInfo;
   isCleanView: boolean;
   copy: UiCopy['profile'];
+  onOpenCv: () => void;
 }
 
 const CLAY_TILTS = ['-5deg', '6deg', '11deg', '-4deg', '4deg', '7deg'];
@@ -49,7 +50,7 @@ function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
   return <strong>{tool.code}</strong>;
 }
 
-export function BehanceProfileBoard({ profile, isCleanView, copy }: BehanceProfileBoardProps) {
+export function BehanceProfileBoard({ profile, isCleanView, copy, onOpenCv }: BehanceProfileBoardProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolkitKeycap | null>(null);
 
@@ -79,6 +80,18 @@ export function BehanceProfileBoard({ profile, isCleanView, copy }: BehanceProfi
       <article className="bh-profile-board matted-card">
         <div className="bh-profile-top">
           <div className="stack-grid" style={{ gap: 16 }}>
+            <div className="bh-avail-row">
+              <span className="bh-avail-pill">
+                <span className="bh-avail-dot" aria-hidden="true" />
+                <span>{copy.availability}</span>
+              </span>
+              {!isCleanView && (
+                <button type="button" className="btn btn-dark bh-cv-trigger print-hide" onClick={onOpenCv}>
+                  {copy.openCv}
+                </button>
+              )}
+            </div>
+
             <h2 id="profile-heading" className="bh-ed-h2">
               {copy.behindVisuals}
             </h2>

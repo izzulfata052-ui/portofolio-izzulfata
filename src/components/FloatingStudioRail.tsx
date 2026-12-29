@@ -3,6 +3,7 @@ import type { UiCopy } from '../i18n/translations';
 
 interface FloatingStudioRailProps {
   isCleanView: boolean;
+  showStudioTools: boolean;
   inlineEditMode: boolean;
   motionPaused: boolean;
   filterOpen: boolean;
@@ -19,12 +20,14 @@ interface FloatingStudioRailProps {
   onToggleEditMode: () => void;
   onToggleMotion: () => void;
   onToggleLocale: () => void;
+  onOpenCv: () => void;
   onPrintPdf: () => void;
   onOpenStudio: (tab: 'profile' | 'projects' | 'clients' | 'export') => void;
 }
 
 export function FloatingStudioRail({
   isCleanView,
+  showStudioTools,
   inlineEditMode,
   motionPaused,
   filterOpen,
@@ -41,6 +44,7 @@ export function FloatingStudioRail({
   onToggleEditMode,
   onToggleMotion,
   onToggleLocale,
+  onOpenCv,
   onPrintPdf,
   onOpenStudio
 }: FloatingStudioRailProps) {
@@ -49,19 +53,21 @@ export function FloatingStudioRail({
   return (
     <>
       <aside className="rail-desktop print-hide" aria-label={copy.ariaLabel}>
-        <div className="rail-node">
-          <button
-            type="button"
-            className="rail-btn rail-btn--primary"
-            aria-label={copy.studioAria}
-            onClick={() => onOpenStudio('projects')}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-          <span className="rail-label">{copy.studio}</span>
-        </div>
+        {showStudioTools && (
+          <div className="rail-node">
+            <button
+              type="button"
+              className="rail-btn rail-btn--primary"
+              aria-label={copy.studioAria}
+              onClick={() => onOpenStudio('projects')}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <span className="rail-label">{copy.studio}</span>
+          </div>
+        )}
 
         <div className="rail-node">
           <button
@@ -79,21 +85,23 @@ export function FloatingStudioRail({
           <span className="rail-label">{copy.filter}</span>
         </div>
 
-        <div className="rail-node">
-          <button
-            type="button"
-            className="rail-btn"
-            aria-pressed={inlineEditMode}
-            aria-label={copy.editAria}
-            onClick={onToggleEditMode}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
-          </button>
-          <span className="rail-label">{copy.edit}</span>
-        </div>
+        {showStudioTools && (
+          <div className="rail-node">
+            <button
+              type="button"
+              className="rail-btn"
+              aria-pressed={inlineEditMode}
+              aria-label={copy.editAria}
+              onClick={onToggleEditMode}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </button>
+            <span className="rail-label">{copy.edit}</span>
+          </div>
+        )}
 
         <div className="rail-node">
           <button
@@ -127,6 +135,18 @@ export function FloatingStudioRail({
             {copy.langButton}
           </button>
           <span className="rail-label">{copy.langCaption}</span>
+        </div>
+
+        <div className="rail-node">
+          <button
+            type="button"
+            className="rail-btn rail-btn--cv"
+            aria-label={copy.cvAria}
+            onClick={onOpenCv}
+          >
+            {copy.cv}
+          </button>
+          <span className="rail-label">{copy.cv}</span>
         </div>
 
         <div className="rail-node">
@@ -175,10 +195,20 @@ export function FloatingStudioRail({
         <button
           type="button"
           className="rail-fab-btn rail-fab-btn--primary"
-          onClick={() => onOpenStudio('projects')}
+          aria-label={copy.cvAria}
+          onClick={onOpenCv}
         >
-          {copy.studio} ({totalCount})
+          {copy.cv}
         </button>
+        {showStudioTools && (
+          <button
+            type="button"
+            className="rail-fab-btn"
+            onClick={() => onOpenStudio('projects')}
+          >
+            {copy.studio}
+          </button>
+        )}
       </div>
 
       {filterOpen && (
@@ -228,9 +258,11 @@ export function FloatingStudioRail({
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
             <span>{visibleCount} / {totalCount} {copy.visibleSuffix}</span>
-            <button type="button" className="btn btn-light" onClick={() => onOpenStudio('export')}>
-              {copy.exportJson}
-            </button>
+            {showStudioTools && (
+              <button type="button" className="btn btn-light" onClick={() => onOpenStudio('export')}>
+                {copy.exportJson}
+              </button>
+            )}
           </div>
         </div>
       )}

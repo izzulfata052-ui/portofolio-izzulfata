@@ -444,4 +444,58 @@
   .bh-closing-cutout {
     margin-top: 0 !important;
   }
+
+  /* 1-Page CV standalone print mode (body.print-cv-only) */
+  body.print-cv-only .behance-board,
+  body.print-cv-only .cv-modal-toolbar,
+  body.print-cv-only .drawer-backdrop {
+    display: none !important;
+  }
+
+  body.print-cv-only .cv-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-cv-only .cv-modal-box {
+    width: 100% !important;
+    max-width: none !important;
+    display: block !important;
+  }
+
+  body.print-cv-only .cv-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 6mm 6mm !important;
+    gap: 12px !important;
+    break-inside: avoid !important;
+  }
+
+  body.print-cv-only .cv-header {
+    padding-bottom: 10px !important;
+  }
+
+  body.print-cv-only .cv-name {
+    font-size: 1.75rem !important;
+  }
+
+  body.print-cv-only .cv-grid {
+    grid-template-columns: 1.48fr 0.88fr !important;
+    gap: 18px !important;
+  }
+
+  body.print-cv-only .cv-col-main,
+  body.print-cv-only .cv-col-side {
+    gap: 11px !important;
+  }
+
+  body.print-cv-only .cv-list {
+    gap: 6px !important;
+  }
 }

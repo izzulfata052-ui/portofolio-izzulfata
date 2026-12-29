@@ -44,6 +44,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, motionPaused, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
+  const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
   const [wipeKey, setWipeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -51,14 +52,37 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const currentTimecode = chapters[activeChapter]?.time || '00:00';
   const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
-  const feedOptions: Array<{ id: BroadcastFeed; n: 1 | 2 | 3; slotKey: string; label: string; shortLabel: string }> = [
+  const feedOptions: Array<{
+    id: BroadcastFeed;
+    n: 1 | 2 | 3;
+    slotKey: 'frame1' | 'frame2' | 'frame3';
+    label: string;
+    shortLabel: string;
+  }> = [
     { id: 'CAM 1', n: 1, slotKey: 'frame1', label: 'camera feed', shortLabel: 'CAM 01' },
-    { id: 'PGM', n: 2, slotKey: 'frame2', label: 'overlay feed', shortLabel: 'VMIX GFX' },
-    { id: 'PVW', n: 3, slotKey: 'frame3', label: 'replay feed', shortLabel: 'PLAYBACK' }
+    { id: 'PGM', n: 2, slotKey: 'frame2', label: 'playback feed', shortLabel: 'PLAYBACK' },
+    { id: 'PVW', n: 3, slotKey: 'frame3', label: 'vmix live feed', shortLabel: 'VMIX LIVE' }
   ];
+
+  const chapterKeys: Array<'hero' | 'frame1' | 'frame2' | 'frame3'> = ['hero', 'frame1', 'frame2', 'frame3'];
+  const chapterFeeds: BroadcastFeed[] = ['PGM', 'CAM 1', 'PGM', 'PVW'];
+  const activeMonitorSrc =
+    selectedMonitorKey === 'hero'
+      ? project.coverImageUrl || slot('hero')
+      : slot(selectedMonitorKey) || project.coverImageUrl || slot('hero');
+  const activeMonitorLabel =
+    selectedMonitorKey === 'hero'
+      ? 'Showreel Cover (16:9)'
+      : selectedMonitorKey === 'frame1'
+        ? 'Flow Media Camera Feed'
+        : selectedMonitorKey === 'frame2'
+          ? 'Ace One Playback Feed'
+          : 'Evio Multimedia vMix Live';
 
   const handleSelectChapter = (idx: number, tc: string) => {
     setActiveChapter(idx);
+    setSelectedMonitorKey(chapterKeys[idx] ?? 'hero');
+    setActiveFeed(chapterFeeds[idx] ?? 'PGM');
     setWipeKey((k) => k + 1);
     if (videoRef.current) {
       videoRef.current.currentTime = parseTimecodeSeconds(tc);
@@ -111,8 +135,8 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
           ) : (
             <div className="bbr-stage-relative">
               <SlotVisual
-                src={project.coverImageUrl || slot('hero')}
-                label="Showreel Cover (16:9)"
+                src={activeMonitorSrc}
+                label={activeMonitorLabel}
                 ratio="16 / 9"
                 fallbackArt={
                   <ArtShowreelStage
@@ -152,39 +176,52 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
       )}
 
       <div className="bbr-frames">
-        {feedOptions.map((feed) => (
-          <div key={feed.id} className={`bbr-feed-cell ${activeFeed === feed.id ? 'is-active' : ''}`}>
-            {!showEditControls && !slot(feed.slotKey) ? (
-              <button
-                type="button"
-                className="bbr-feed-btn"
-                aria-pressed={activeFeed === feed.id}
-                aria-label={
-                  activeFeed === feed.id
-                    ? `${feed.shortLabel} LIVE, active ${feed.label}`
-                    : `${feed.shortLabel}, switch main monitor to ${feed.label}`
-                }
-                onClick={() => {
-                  setActiveFeed(feed.id);
-                  setWipeKey((k) => k + 1);
-                }}
-              >
-                <ArtBroadcastFrame n={feed.n} active={activeFeed === feed.id} />
-              </button>
-            ) : (
-              <SlotVisual
-                src={slot(feed.slotKey)}
-                label={feed.label}
-                ratio="16 / 9"
-                fallbackArt={<ArtBroadcastFrame n={feed.n} active={activeFeed === feed.id} />}
-                editMode={showEditControls}
-                onUpload={upload(feed.slotKey)}
-                onZoom={openZoom}
-                className="bh-round-sm"
-              />
-            )}
-          </div>
-        ))}
+        {feedOptions.map((feed, fIdx) => {
+          const isSelected = selectedMonitorKey === feed.slotKey || (!slot(feed.slotKey) && activeFeed === feed.id);
+          const feedSrc = slot(feed.slotKey);
+          return (
+            <div key={feed.id} className={`bbr-feed-cell ${isSelected ? 'is-active' : ''}`}>
+              {!showEditControls ? (
+                <button
+                  type="button"
+                  className="bbr-feed-btn"
+                  aria-pressed={isSelected}
+                  aria-label={
+                    isSelected
+                      ? `${feed.shortLabel}, active on program monitor`
+                      : `${feed.shortLabel}, switch program monitor to ${feed.label}`
+                  }
+                  onClick={() => {
+                    setSelectedMonitorKey(feed.slotKey);
+                    setActiveFeed(feed.id);
+                    if (fIdx + 1 < chapters.length) setActiveChapter(fIdx + 1);
+                    setWipeKey((k) => k + 1);
+                  }}
+                >
+                  {feedSrc ? (
+                    <span className="bbr-feed-img-wrap">
+                      <img src={feedSrc} alt={`${feed.shortLabel} ${feed.label}`} loading="lazy" />
+                      <span className={`bbr-feed-tag ${isSelected ? 'is-live' : ''}`}>{feed.shortLabel}</span>
+                    </span>
+                  ) : (
+                    <ArtBroadcastFrame n={feed.n} active={isSelected} />
+                  )}
+                </button>
+              ) : (
+                <SlotVisual
+                  src={feedSrc}
+                  label={feed.label}
+                  ratio="16 / 9"
+                  fallbackArt={<ArtBroadcastFrame n={feed.n} active={isSelected} />}
+                  editMode={showEditControls}
+                  onUpload={upload(feed.slotKey)}
+                  onZoom={openZoom}
+                  className="bh-round-sm"
+                />
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="bbr-footer">

@@ -26,6 +26,8 @@ export interface UiCopy {
     playAria: string;
     pdf: string;
     pdfAria: string;
+    cv: string;
+    cvAria: string;
     langButton: string;
     langCaption: string;
     langAria: string;
@@ -48,6 +50,22 @@ export interface UiCopy {
     copied: string;
     copyEmail: string;
     copiedAnnouncement: string;
+    availability: string;
+    openCv: string;
+  };
+  cv: {
+    dialogLabel: string;
+    printBtn: string;
+    close: string;
+    fullNameSub: string;
+    summaryHeading: string;
+    summaryText: string;
+    experienceHeading: string;
+    projectsHeading: string;
+    educationHeading: string;
+    toolsHeading: string;
+    capabilitiesHeading: string;
+    qrCaption: string;
   };
   closing: {
     clientsHeading: string;
@@ -57,6 +75,7 @@ export interface UiCopy {
     profile: string;
     works: string;
     cleanView: string;
+    studioMode: string;
   };
   boards: {
     client: string;
@@ -107,7 +126,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       pauseAria: 'Pause animations',
       playAria: 'Resume animations',
       pdf: 'PDF',
-      pdfAria: 'Print or save PDF Deck',
+      pdfAria: 'PDF, print or save 11-page Portfolio Deck',
+      cv: 'CV',
+      cvAria: 'CV, open 1-page printable resume',
       langButton: 'EN',
       langCaption: 'EN/ID',
       langAria: 'EN, switch language to Bahasa Indonesia',
@@ -129,7 +150,24 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toolkitHint: 'Hover or select a tool to inspect',
       copied: 'Copied',
       copyEmail: 'Copy email address',
-      copiedAnnouncement: 'Email address copied to clipboard.'
+      copiedAnnouncement: 'Email address copied to clipboard.',
+      availability: 'Open for Broadcast Internship (KP) & Freelance 2026',
+      openCv: '1-Page CV'
+    },
+    cv: {
+      dialogLabel: '1-Page Printable CV of Izzulfata Ahsan As Sidqy',
+      printBtn: 'Print / Save 1-Page CV (PDF)',
+      close: 'Close',
+      fullNameSub: 'Known as Izzul Fata  |  Yogyakarta, Indonesia',
+      summaryHeading: 'Profile Summary',
+      summaryText:
+        'Matekstosi (Broadcast Studio Engineering Management) student at STMM "MMTC" Yogyakarta with hands-on production experience in live broadcast (vMix, streaming, playback, camera operation), short film & documentary cinematography, video editing, motion graphics, stage photography (Bukanofficial), and production web development.',
+      experienceHeading: 'Broadcast & Production Experience',
+      projectsHeading: 'Selected Film, Motion, Photo & Web Projects',
+      educationHeading: 'Education',
+      toolsHeading: 'Tools & Tech Stack',
+      capabilitiesHeading: 'Capabilities',
+      qrCaption: 'Scan for WhatsApp'
     },
     closing: {
       clientsHeading: 'Clients & Project Experience',
@@ -138,7 +176,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
-      cleanView: 'Clean View'
+      cleanView: 'Clean View',
+      studioMode: 'Studio Mode'
     },
     boards: {
       client: 'Client:',
@@ -188,7 +227,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       pauseAria: 'Jeda animasi',
       playAria: 'Putar kembali animasi',
       pdf: 'PDF',
-      pdfAria: 'Cetak atau simpan PDF Deck',
+      pdfAria: 'PDF, cetak atau simpan Portfolio Deck 11 halaman',
+      cv: 'CV',
+      cvAria: 'CV, buka ringkasan CV 1 halaman',
       langButton: 'ID',
       langCaption: 'ID/EN',
       langAria: 'ID, ganti bahasa ke English',
@@ -210,7 +251,24 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toolkitHint: 'Arahkan atau pilih ikon alat untuk melihat nama',
       copied: 'Disalin',
       copyEmail: 'Salin alamat email',
-      copiedAnnouncement: 'Alamat email disalin ke papan klip.'
+      copiedAnnouncement: 'Alamat email disalin ke papan klip.',
+      availability: 'Terbuka untuk Magang/KP Broadcast & Proyek Freelance 2026',
+      openCv: 'CV 1 Halaman'
+    },
+    cv: {
+      dialogLabel: 'CV Ringkas 1 Halaman Izzulfata Ahsan As Sidqy',
+      printBtn: 'Cetak / Simpan CV 1 Halaman (PDF)',
+      close: 'Tutup',
+      fullNameSub: 'Izzul Fata  |  Yogyakarta, Indonesia',
+      summaryHeading: 'Ringkasan Profil',
+      summaryText:
+        'Mahasiswa Manajemen Teknik Studio Produksi (Matekstosi) STMM "MMTC" Yogyakarta dengan pengalaman langsung di live broadcast (operator vMix, stream, playback, camera person), sinematografi film pendek & dokumenter, editing video, motion graphics, fotografi panggung (Bukanofficial), serta pengembangan web produksi.',
+      experienceHeading: 'Pengalaman Broadcast & Produksi',
+      projectsHeading: 'Proyek Film, Motion, Fotografi & Web Pilihan',
+      educationHeading: 'Pendidikan',
+      toolsHeading: 'Perangkat & Stack Teknologi',
+      capabilitiesHeading: 'Keahlian Utama',
+      qrCaption: 'Pindai untuk WhatsApp'
     },
     closing: {
       clientsHeading: 'Klien & Pengalaman Proyek',
@@ -219,7 +277,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
-      cleanView: 'Mode Bersih'
+      cleanView: 'Mode Bersih',
+      studioMode: 'Mode Studio'
     },
     boards: {
       client: 'Klien:',
@@ -420,16 +479,6 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     summary:
       'Adegan produk Three.js interaktif dengan material titanium brushed anisotropik, tekstur tali anyaman, jarum OLED aktif, pengganti finishing, dan pencahayaan studio.',
     contributionHeading: 'Visualisasi 3D real-time dibangun dengan Three.js r188'
-  },
-  'proj-02c': {
-    title: 'Dari Sketsa ke Motion',
-    subtitle: 'Alur Visual Sketsa ke Ilustrasi 2D x 3D',
-    clientLabel: 'Eksplorasi Pribadi',
-    role: 'Visual Designer & Animator',
-    summary:
-      'Rangkaian proses dari sketsa komposisi kasar, studi nilai abu-abu, hingga karya akhir bertekstur yang dipakai pada tema portofolio ini.',
-    contributionHeading:
-      'Tahapan progres dari blockout awal dan warna dasar menuju frame bertekstur akhir.'
   },
   'proj-03a': {
     title: 'Bukanofficial: Panggung & Editorial',
