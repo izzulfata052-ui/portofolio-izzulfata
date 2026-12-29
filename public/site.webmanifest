@@ -1,0 +1,22 @@
+{
+  "name": "Izzul Fata Portfolio 2026",
+  "short_name": "Izzul Fata",
+  "description": "Multimedia, live broadcast, motion graphics, 3D, photography, and creative web development portfolio by Izzul Fata.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

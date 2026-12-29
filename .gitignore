@@ -1,0 +1,31 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Workspace skill manager junctions & metadata
+.agents/skills/
+.agents/.asm-managed.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Legacy template backup snapshots
+portfolio-template-*.json
+
+# Raw dropped media in my-assets/ (keep folder structure & README tracked)
+# Processed lightweight WebP assets in public/media/ingested/ stay tracked for Vercel builds.
+my-assets/*
+!my-assets/README-DROP-HERE.md
+!my-assets/*/
+my-assets/*/*
+!my-assets/*/.gitkeep

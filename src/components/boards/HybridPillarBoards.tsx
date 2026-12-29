@@ -1,0 +1,468 @@
+import { useRef, useState, type RefObject } from 'react';
+import type { PortfolioProject } from '../../data/types';
+import {
+  ArtBroadcastFrame,
+  ArtPhotoFrame,
+  ArtShowreelStage,
+  ArtWebDesktop,
+  ArtWebMobile,
+  type BroadcastFeed,
+  type WebStageMode
+} from '../art/HybridArt';
+import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
+import { SlotVisual } from '../SlotVisual';
+
+export interface BoardRenderContext {
+  project: PortfolioProject;
+  showEditControls: boolean;
+  isCleanView: boolean;
+  motionPaused: boolean;
+  slot: (key: string) => string | undefined;
+  upload: (key: string) => (url: string) => void;
+  openZoom: (src: string, label: string) => void;
+  renderEditBar: (dark?: boolean) => React.ReactNode;
+}
+
+export const PHOTO_FRAMES = [
+  { key: 'photo1', label: 'Stage Lights', n: 1 as const },
+  { key: 'photo2', label: 'Portrait', n: 2 as const },
+  { key: 'photo3', label: 'Documentary', n: 3 as const },
+  { key: 'photo4', label: 'Backstage', n: 4 as const }
+];
+
+function parseTimecodeSeconds(tc: string): number {
+  const parts = tc.split(':').map((n) => Number(n));
+  if (parts.length === 2 && parts.every((n) => Number.isFinite(n))) {
+    return parts[0] * 60 + parts[1];
+  }
+  return 0;
+}
+
+export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
+  const { project, showEditControls, motionPaused, slot, upload, openZoom, renderEditBar } = ctx;
+  const [activeChapter, setActiveChapter] = useState(0);
+  const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
+  const [wipeKey, setWipeKey] = useState(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const chapters = project.chapters || [];
+  const currentTimecode = chapters[activeChapter]?.time || '00:00';
+  const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
+  const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const feedOptions: Array<{ id: BroadcastFeed; n: 1 | 2 | 3; slotKey: string; label: string; shortLabel: string }> = [
+    { id: 'CAM 1', n: 1, slotKey: 'frame1', label: 'camera feed', shortLabel: 'CAM 01' },
+    { id: 'PGM', n: 2, slotKey: 'frame2', label: 'overlay feed', shortLabel: 'VMIX GFX' },
+    { id: 'PVW', n: 3, slotKey: 'frame3', label: 'replay feed', shortLabel: 'PLAYBACK' }
+  ];
+
+  const handleSelectChapter = (idx: number, tc: string) => {
+    setActiveChapter(idx);
+    setWipeKey((k) => k + 1);
+    if (videoRef.current) {
+      videoRef.current.currentTime = parseTimecodeSeconds(tc);
+    }
+  };
+
+  return (
+    <article id={project.id} className="bh-board bh-board--broadcast theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+      {renderEditBar(true)}
+      <div className="bbr-header">
+        <div className="bbr-meta">
+          <div className="bbr-badges">
+            <span className="bbr-pill bbr-pill--onair">ON AIR</span>
+            <span className="bbr-pill bbr-pill--pgm">{activeFeed}</span>
+            <span className="bbr-pill">{currentTimecode}</span>
+            <span className="bbr-pill">1080p60</span>
+          </div>
+          <h3 id={`${project.id}-h`} className="bbr-title">{project.title}</h3>
+          <p className="bbr-sub">{project.subtitle}</p>
+          <div className="bh-kv-lines">
+            <div><strong>Client:</strong> {project.clientLabel}</div>
+            <div><strong>Role:</strong> {project.role}</div>
+          </div>
+          <p className="bh-copy-sm" style={{ color: '#C4CEE0' }}>{project.summary}</p>
+        </div>
+
+        <div className="bbr-player-wrap">
+          {safeEmbedUrl ? (
+            <iframe
+              src={safeEmbedUrl}
+              title={project.title}
+              width={960}
+              height={540}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="bbr-iframe"
+            />
+          ) : project.videoFileUrl ? (
+            <video
+              ref={videoRef}
+              src={project.videoFileUrl}
+              poster={project.coverImageUrl || slot('hero')}
+              controls
+              playsInline
+              preload="metadata"
+              className="bbr-video"
+            />
+          ) : (
+            <div className="bbr-stage-relative">
+              <SlotVisual
+                src={project.coverImageUrl || slot('hero')}
+                label="Showreel Cover (16:9)"
+                ratio="16 / 9"
+                fallbackArt={
+                  <ArtShowreelStage
+                    activeChapter={activeChapter}
+                    timecode={currentTimecode}
+                    activeFeed={activeFeed}
+                    paused={motionPaused}
+                  />
+                }
+                editMode={showEditControls}
+                onUpload={upload('hero')}
+                onZoom={openZoom}
+                className="bh-round-md"
+              />
+              {wipeKey > 0 && <span key={wipeKey} className="bbr-wipe-flash" aria-hidden="true" />}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {chapters.length > 0 && (
+        <div className="bbr-chapters" role="tablist" aria-label="Showreel chapter timestamps">
+          {chapters.map((ch, idx) => (
+            <button
+              key={`${ch.time}-${ch.label}`}
+              type="button"
+              role="tab"
+              aria-selected={activeChapter === idx}
+              className={`bbr-ch-btn ${activeChapter === idx ? 'is-active' : ''}`}
+              onClick={() => handleSelectChapter(idx, ch.time)}
+            >
+              <span className="bbr-ch-time">{ch.time}</span>
+              <span>{ch.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="bbr-frames">
+        {feedOptions.map((feed) => (
+          <div key={feed.id} className={`bbr-feed-cell ${activeFeed === feed.id ? 'is-active' : ''}`}>
+            {!showEditControls && !slot(feed.slotKey) ? (
+              <button
+                type="button"
+                className="bbr-feed-btn"
+                aria-pressed={activeFeed === feed.id}
+                aria-label={
+                  activeFeed === feed.id
+                    ? `${feed.shortLabel} LIVE, active ${feed.label}`
+                    : `${feed.shortLabel}, switch main monitor to ${feed.label}`
+                }
+                onClick={() => {
+                  setActiveFeed(feed.id);
+                  setWipeKey((k) => k + 1);
+                }}
+              >
+                <ArtBroadcastFrame n={feed.n} active={activeFeed === feed.id} />
+              </button>
+            ) : (
+              <SlotVisual
+                src={slot(feed.slotKey)}
+                label={feed.label}
+                ratio="16 / 9"
+                fallbackArt={<ArtBroadcastFrame n={feed.n} active={activeFeed === feed.id} />}
+                editMode={showEditControls}
+                onUpload={upload(feed.slotKey)}
+                onZoom={openZoom}
+                className="bh-round-sm"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="bbr-footer">
+        <div className="bbr-stack">
+          {(project.techStack || ['vMix', 'OBS Studio', 'Multi-Cam']).map((item) => (
+            <span key={item} className="bbr-tag">{item}</span>
+          ))}
+        </div>
+        {safeDeliverableUrl && (
+          <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+            View Channel / Reel
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function PhotoEditorialBoard({
+  ctx,
+  onOpenLightbox
+}: {
+  ctx: BoardRenderContext;
+  onOpenLightbox: (idx: number) => void;
+}) {
+  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const exif = project.exifMeta || ['35mm', 'f/1.8', '1/250s', 'ISO 400'];
+
+  const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
+    const item = PHOTO_FRAMES[idx];
+    const src = idx === 0 ? project.coverImageUrl || slot(item.key) || slot('hero') : slot(item.key);
+    if (showEditControls) {
+      return (
+        <SlotVisual
+          src={src}
+          label={`${item.label} Frame`}
+          ratio={ratio}
+          fallbackArt={<ArtPhotoFrame n={item.n} />}
+          editMode={showEditControls}
+          onUpload={upload(item.key)}
+          onZoom={openZoom}
+          className={fill ? 'bh-round-md bph-fill' : 'bh-round-md'}
+        />
+      );
+    }
+    return (
+      <button
+        type="button"
+        className={`bph-frame-btn bh-round-md ${fill ? 'bph-fill' : ''}`}
+        style={{ aspectRatio: ratio }}
+        aria-label={`Open ${item.label} frame in gallery lightbox`}
+        onClick={() => onOpenLightbox(idx)}
+      >
+        <span className="bph-frame-media">
+          {src ? (
+            <img src={src} alt={`${item.label} photography frame`} loading="lazy" />
+          ) : (
+            <ArtPhotoFrame n={item.n} />
+          )}
+        </span>
+      </button>
+    );
+  };
+
+  return (
+    <article id={project.id} className="bh-board bh-board--photo matted-card" aria-labelledby={`${project.id}-h`}>
+      {renderEditBar()}
+      <div className="bph-top">
+        <div className="bph-meta">
+          <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
+          <p className="b01a-sub">{project.subtitle}</p>
+          <div className="bh-kv-lines">
+            <div><strong>Client:</strong> {project.clientLabel}</div>
+            <div><strong>Role:</strong> {project.role}</div>
+          </div>
+          <p className="bh-copy-sm">{project.summary}</p>
+        </div>
+        <div className="bph-exif-wrap">
+          <strong className="bph-exif-head">{project.contributionHeading}</strong>
+          <div className="bph-exif-pills" aria-label="Camera EXIF settings">
+            {exif.map((tag) => (
+              <span key={tag} className="bph-exif-pill">{tag}</span>
+            ))}
+          </div>
+          <p className="bh-copy-sm">{project.contributionText}</p>
+        </div>
+      </div>
+
+      <div className="bph-grid">
+        <div className="bph-main">{renderPhotoCell(0, '4 / 3', true)}</div>
+        <div className="bph-side">{renderPhotoCell(1, '3 / 4', true)}</div>
+        <div className="bph-sub">
+          {renderPhotoCell(2, '16 / 10')}
+          {renderPhotoCell(3, '16 / 10')}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
+  const { project, showEditControls, isCleanView, slot, upload, openZoom, renderEditBar } = ctx;
+  const [webStageMode, setWebStageMode] = useState<WebStageMode>('preview');
+  const modeOptions: Array<{ id: WebStageMode; label: string }> = [
+    { id: 'preview', label: 'Preview' },
+    { id: 'wireframe', label: 'Wireframe' },
+    { id: 'grid', label: 'Grid' }
+  ];
+  const safeDemoUrl = sanitizeHref(project.deliverableUrl);
+  const safeRepoUrl = sanitizeHref(project.repoUrl);
+
+  return (
+    <article id={project.id} className="bh-board bh-board--web3d theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+      {renderEditBar(true)}
+      <div className="bwb-top">
+        <div className="bwb-meta">
+          <span className="bwb-badge">WEB &bull; INTERACTIVE</span>
+          <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
+          <p className="bwb-sub">{project.subtitle}</p>
+          <div className="bh-kv-lines">
+            <div><strong>Client:</strong> {project.clientLabel}</div>
+            <div><strong>Role:</strong> {project.role}</div>
+          </div>
+          <p className="bh-copy-sm" style={{ color: '#C8D3E6' }}>{project.summary}</p>
+          <div className="bwb-stack">
+            {(project.techStack || ['React 19', 'TypeScript', 'GSAP', 'Three.js']).map((item) => (
+              <span key={item} className="bwb-chip">{item}</span>
+            ))}
+          </div>
+          <div className="bwb-actions">
+            {safeDemoUrl && (
+              <a href={safeDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cobalt">
+                Live Demo
+              </a>
+            )}
+            {safeRepoUrl && (
+              <a href={safeRepoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+                GitHub Repo
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="bwb-stage" data-depth-stage="web3d">
+          {!isCleanView && (
+            <div className="bwb-mode-bar print-hide" role="group" aria-label="Interactive viewport layer mode">
+              {modeOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`bwb-mode-btn ${webStageMode === opt.id ? 'is-active' : ''}`}
+                  aria-pressed={webStageMode === opt.id}
+                  onClick={() => setWebStageMode(opt.id)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="bwb-browser">
+            <div className="bwb-browser-bar" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <SlotVisual
+              src={webStageMode === 'preview' ? project.coverImageUrl || slot('desktopMock') || slot('hero') : undefined}
+              label="Desktop Preview (16:10)"
+              ratio="16 / 10"
+              fallbackArt={<ArtWebDesktop mode={webStageMode} />}
+              editMode={showEditControls}
+              onUpload={upload('desktopMock')}
+              onZoom={openZoom}
+              className="bh-round-none"
+            />
+          </div>
+          <div className="bwb-mobile">
+            <SlotVisual
+              src={webStageMode === 'preview' ? slot('mobileMock') : undefined}
+              label="Mobile Preview (9:18)"
+              ratio="9 / 18"
+              fallbackArt={<ArtWebMobile mode={webStageMode} />}
+              editMode={showEditControls}
+              onUpload={upload('mobileMock')}
+              onZoom={openZoom}
+              className="bh-round-none"
+            />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function PhotoGalleryLightbox({
+  project,
+  index,
+  slot,
+  closeRef,
+  onChangeIndex,
+  onClose
+}: {
+  project: PortfolioProject;
+  index: number;
+  slot: (key: string) => string | undefined;
+  closeRef: RefObject<HTMLButtonElement | null>;
+  onChangeIndex: (next: number) => void;
+  onClose: () => void;
+}) {
+  const current = PHOTO_FRAMES[index];
+  const src = index === 0 ? project.coverImageUrl || slot(current.key) || slot('hero') : slot(current.key);
+  const exif = project.exifMeta || ['35mm', 'f/1.8', '1/250s', 'ISO 400'];
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="photo-lb-title">
+        <div className="lightbox-head">
+          <div>
+            <h4 id="photo-lb-title" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
+              {current.label} ({index + 1} / {PHOTO_FRAMES.length})
+            </h4>
+            <div className="lightbox-exif">
+              {exif.map((tag) => (
+                <span key={tag} className="bph-exif-pill">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <button ref={closeRef} type="button" className="btn btn-light" onClick={onClose}>
+            Close
+          </button>
+        </div>
+        <div className="lightbox-media">
+          {src ? (
+            <img
+              src={src}
+              alt={`${current.label} frame`}
+              style={{ width: '100%', height: 'auto', maxHeight: '62dvh', objectFit: 'contain', borderRadius: 12 }}
+            />
+          ) : (
+            <div
+              style={{
+                height: current.n === 2 ? 'min(58dvh, 480px)' : 'auto',
+                width: current.n === 2 ? 'auto' : '100%',
+                maxWidth: '100%',
+                aspectRatio: current.n === 2 ? '3 / 4' : current.n === 1 ? '4 / 3' : '16 / 10',
+                borderRadius: 12,
+                overflow: 'hidden',
+                margin: '0 auto'
+              }}
+            >
+              <ArtPhotoFrame n={current.n} />
+            </div>
+          )}
+        </div>
+        <div className="lightbox-nav">
+          <button
+            type="button"
+            className="btn btn-light"
+            onClick={() => onChangeIndex((index - 1 + PHOTO_FRAMES.length) % PHOTO_FRAMES.length)}
+          >
+            Prev Frame
+          </button>
+          <span className="mono-tag" style={{ color: 'var(--ink-secondary)' }}>
+            Arrow keys / Esc
+          </span>
+          <button
+            type="button"
+            className="btn btn-dark"
+            onClick={() => onChangeIndex((index + 1) % PHOTO_FRAMES.length)}
+          >
+            Next Frame
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

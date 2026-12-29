@@ -1,0 +1,18 @@
+{
+  "specVersion": "1.0",
+  "host": "izzulfata.portfolio",
+  "entries": [
+    {
+      "identifier": "urn:air:izzulfata.portfolio:web:portfolio",
+      "displayName": "Izzul Fata Portfolio 2026",
+      "type": "application/ai-skill",
+      "url": "https://izzulfata.portfolio/llms.txt",
+      "description": "Portfolio of Izzul Fata (STMM MMTC Yogyakarta, Matekstosi 2024): live broadcast (Evio Multimedia, Flow Media, Ace One Radio, Native Radio), short films & documentary (DOP/Camera/Editor), motion graphics (ILM), Bukanofficial photography, and web builds (Dhanis Production, React + GSAP + Three.js).",
+      "representativeQueries": [
+        "Who is Izzul Fata and what multimedia or broadcast services does he offer?",
+        "Show Izzul Fata's live broadcast, motion graphics, photography, and web development portfolio projects.",
+        "How can I contact Izzul Fata for a project or collaboration in Yogyakarta?"
+      ]
+    }
+  ]
+}

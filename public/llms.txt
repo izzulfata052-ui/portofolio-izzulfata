@@ -1,0 +1,24 @@
+# Izzul Fata | Portfolio 2026
+
+> Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present; SMA Negeri 1 Wedung, 2024). Live broadcast operator (Evio Multimedia Batch #4, Flow Media, Ace One Radio, Native Radio), DOP, video editor, motion designer, stage photographer (Bukanofficial), and creative web developer (Dhanis Production, React + GSAP + Three.js).
+
+## Sections
+
+- [Cover & Hero](https://izzulfata.portfolio/#top): Animated zero-CLS portfolio cover with parallax risograph art layers and Three.js accents.
+- [Behind the Visuals](https://izzulfata.portfolio/#behind-the-visuals): STMM MMTC Matekstosi education, career overview, interactive toolkit keycaps, capabilities, and direct contact links.
+- [Selected Works (9 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A`), Ningkost Podcast & Reels (`01B`), Short Films & Documentary (`01C`: Sebab Akibat DOP, How's It Going to End Assistant Camera, Dokumenter Garis Tangan Pengrajin), Motion Graphics & ILM (`02A`), 3D Product Study (`02B`), From Spark to Motion (`02C`), Bukanofficial Stage & Editorial (`03A`), Event Coverage & Visual Posters (`03B`), and Dhanis Pro & Interactive Web (`04A`).
+- [Contact & Collaborations](https://izzulfata.portfolio/#contact): 10 verified project partners and direct collaboration links.
+
+## Live Projects & Contact
+
+- [Dhanis Production](https://dhanisproduction.vercel.app): Event equipment rental website and internal operations portal.
+- [Dhanis Production GitHub](https://github.com/izzulfata052-ui/dhanisproduction): Source repository.
+- [Email](mailto:izzulfata052@gmail.com): izzulfata052@gmail.com
+- [WhatsApp](https://wa.me/6288233790806): +62 882-3379-0806
+- [Instagram](https://instagram.com/izzulft): @izzulft
+- [GitHub](https://github.com/izzulfata052-ui): izzulfata052-ui
+
+## Project Docs
+
+- [Product Context](https://izzulfata.portfolio/PRODUCT.md): Portfolio product positioning and architecture.
+- [Agentic Resource Discovery](https://izzulfata.portfolio/.well-known/ard.json): Machine-readable discovery manifest for this portfolio.

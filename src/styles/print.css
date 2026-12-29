@@ -1,0 +1,74 @@
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .behance-board {
+    max-width: 100% !important;
+    border: 0 !important;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    padding: 0 !important;
+  }
+
+  .chapter-nav,
+  .rail-desktop,
+  .rail-mobile-fab,
+  .filter-popover,
+  .slot-upload-btn,
+  .bh-board-editbar,
+  .bh-bare-copy,
+  .drawer-backdrop,
+  .modal-backdrop,
+  .three-watch-hint,
+  .b03a-finish-bar,
+  .b03a-play-trigger,
+  .b03a-exit-cinema,
+  .bwb-mode-bar,
+  .bh-toolkit-readout,
+  .print-hide {
+    display: none !important;
+  }
+
+  .matted-card,
+  .bh-hero-stage,
+  .bh-closing-window,
+  .bh-clients-card {
+    box-shadow: none !important;
+    border: 1px solid #CCCCCC !important;
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  .theme-dark,
+  .bh-board--navy,
+  .bh-board--crimson,
+  .bh-board--broadcast,
+  .bh-board--web3d,
+  .b02c-left,
+  .b02c-bottom,
+  .b02d-bottom {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .theme-dark *,
+  .bh-board--navy *,
+  .bh-board--crimson *,
+  .bh-board--broadcast *,
+  .bh-board--web3d *,
+  .b02c-left *,
+  .b02c-bottom *,
+  .b02d-bottom * {
+    color: #000000 !important;
+  }
+
+  .bh-closing-composition {
+    padding-top: 0 !important;
+  }
+
+  .bh-closing-cutout {
+    margin-top: 0 !important;
+  }
+}

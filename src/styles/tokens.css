@@ -1,0 +1,108 @@
+:root {
+  /* Behance 244739993 Pure Reference Template Tokens (WCAG AA Verified >= 4.5:1) */
+  --outer-backdrop: #F9F9F9;
+  --outer-hairline: #E7E7E7;
+  --board-bg: #F6F6F6;
+  --board-dot: #DCDCDC;
+
+  --bezel-white: #FFFFFF;
+  --profile-surface: #F4F4F6;
+
+  --hero-sky: #D2E2FB;
+  --closing-sky: #D2E2FE;
+
+  --ink-primary: #212A2F;
+  --ink-secondary: #4A5562;
+  --border-soft: #E0E3E8;
+  --border-strong: #C2C8D1;
+
+  --lanyard-cobalt: #544DDA;
+  --badge-coral: #C8352D;
+  --star-gold: #EBC538;
+
+  /* Flat-Front Retro LCD Monitor Colors */
+  --lcd-cyan: #38D1F0;
+  --lcd-coral: #F05846;
+  --lcd-yellow: #F5D849;
+  --lcd-screen: #DFDACB;
+
+  /* Functional State Tokens */
+  --state-ok: #0E7A4B;
+  --state-err: #C8352D;
+
+  /* Board 02-A: Midnight Navy CGI */
+  --theme-navy-bg: #100E2B;
+  --theme-navy-panel: #1A1742;
+  --theme-navy-ink: #FFFFFF;
+  --theme-navy-sec: #C4C8E8;
+  --theme-navy-accent: #78D6FF;
+
+  /* Board 02-B: Cool Neutral + Mint Aqua Product */
+  --theme-neutral-top: #E8EAEE;
+  --theme-mint-bg: #B8F2EC;
+  --theme-magenta: #B52357;
+  --theme-mint-sec: #34424D;
+
+  /* Board 02-C: Billboard Crimson + Sky */
+  --theme-crimson-top: #C4242B;
+  --theme-sky-right: #59C3F7;
+  --theme-crimson-deep: #9E1F26;
+  --theme-gold-ink: #F6CE46;
+
+  /* Board 02-D: Warm Cream + Burnt Orange */
+  --theme-cream-bg: #F5DFCC;
+  --theme-terracotta: #9F310A;
+  --theme-orange-band: #C23D0A;
+
+  /* Board 02-E: Sky Blue Explainer */
+  --theme-sky-top: #BAE9FC;
+  --theme-sky-bot: #A8E1F8;
+  --theme-sky-ink: #1A2B3C;
+
+  /* Board 03-A: Ice Blue 3D */
+  --theme-ice-bg: #DFE8EA;
+  --theme-ice-ink: #1A242B;
+  --theme-ice-sec: #3B4A54;
+
+  /* Board 03-B: Studio Cool Gray */
+  --theme-gray-band: #E4E9EC;
+  --theme-gray-sec: #44515C;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.14vw, 0.96rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+  --text-lg: clamp(1.08rem, 1rem + 0.3vw, 1.28rem);
+  --text-h3: clamp(1.35rem, 1.15rem + 0.75vw, 2rem);
+  --text-h2: clamp(1.65rem, 1.32rem + 1.2vw, 2.4rem);
+
+  /* Behance 1280px Artboard Proportions */
+  --board-max: 1280px;
+  --board-pad: clamp(16px, 5vw, 84px);
+  --bezel-w: 6px;
+  --card-radius: 22px;
+  --inner-radius: 16px;
+  --btn-radius: 11px;
+  --pill-radius: 999px;
+
+  /* Soft Behance Elevation */
+  --shadow-board: 0 22px 54px -22px rgba(33, 42, 47, 0.16), 0 3px 12px rgba(33, 42, 47, 0.05);
+  --shadow-pill: 0 12px 28px -12px rgba(33, 42, 47, 0.22), 0 2px 5px rgba(33, 42, 47, 0.06);
+  --shadow-keycap: 0 12px 22px -10px rgba(33, 42, 47, 0.38);
+
+  --focus-ring: #544DDA;
+  --focus-ring-dark: #8EA8FF;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --bezel-w: 12px;
+    --card-radius: 36px;
+  }
+}

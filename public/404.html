@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | Izzul Fata</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background-color: #F7F8FA;
+        background-image: radial-gradient(#D4D8DF 1.6px, transparent 1.6px);
+        background-size: 32px 32px;
+        color: #212A2F;
+      }
+      .card {
+        width: min(100%, 520px);
+        background: #FFFFFF;
+        border: 8px solid #FFFFFF;
+        border-radius: 28px;
+        padding: 36px 32px;
+        text-align: center;
+        box-shadow: 0 22px 54px -22px rgba(33, 42, 47, 0.16), 0 3px 12px rgba(33, 42, 47, 0.05);
+      }
+      .screen {
+        width: 148px;
+        margin: 0 auto 20px;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: #D6D1BF;
+        border: 8px solid #212A2F;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #1C2227;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #4A5562;
+        line-height: 1.55;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+      .primary {
+        background: #544DDA;
+        color: #FFFFFF;
+      }
+      .secondary {
+        background: #F4F4F6;
+        color: #212A2F;
+      }
+      a:focus-visible {
+        outline: 3px solid #544DDA;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="screen" aria-hidden="true">404</div>
+      <h1>This page is off air</h1>
+      <p>The link you opened does not exist in Izzul Fata's portfolio. Return to the main reel or jump straight to contact details.</p>
+      <div class="actions">
+        <a class="primary" href="/">Back to Portfolio</a>
+        <a class="secondary" href="/#contact">Contact Izzul</a>
+      </div>
+    </main>
+  </body>
+</html>

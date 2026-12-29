@@ -1,0 +1,14 @@
+{
+  "profiles": [
+    "gsap-three"
+  ],
+  "pinned": [],
+  "excluded": [
+    "ai-sdk",
+    "cdn-caching",
+    "env-vars",
+    "routing-middleware",
+    "vercel-cli",
+    "vercel-storage"
+  ]
+}
