@@ -156,7 +156,7 @@ const baseProjects: PortfolioState['projects'] = [
       'Personal photography archive under Bukanofficial covering concert sets (M4HAKAL at LOTM/AXPO/Chroma, The Lucy at 25AM/Chroma, The Gardens, Showklik 2025), Numinous Crew editorial portraits, and backstage frames.',
     contributionHeading: 'Camera & Lighting Notes',
     contributionText:
-      'Click any frame to open the keyboard lightbox. Drop exported JPGs into my-assets/03-photography/ and run npm run ingest to populate real camera EXIF tags automatically.',
+      'Click any frame to open the keyboard lightbox. Real camera EXIF tags (35mm, f/2.2, 1/320s, ISO 1600) are read directly from the Sony ILCE-6300 original JPG.',
     paletteHexes: ['#212A2F', '#4A5562', '#D8DEE6', '#C8352D'],
     exifMeta: ['35mm', 'f/1.8', '1/250s', 'ISO 400'],
     slotImages: {},

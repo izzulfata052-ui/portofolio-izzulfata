@@ -17,7 +17,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from PIL import ExifTags, Image
+from PIL import ExifTags, Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 DROP_DIR = ROOT / "my-assets"
@@ -127,30 +127,40 @@ def extract_exif(im: Image.Image) -> list[str]:
         raw = im.getexif()
         if not raw:
             return tags
-        fl_id = EXIF_TAG_NAMES.get("FocalLength")
-        fn_id = EXIF_TAG_NAMES.get("FNumber")
-        exp_id = EXIF_TAG_NAMES.get("ExposureTime")
-        iso_id = EXIF_TAG_NAMES.get("ISOSpeedRatings") or EXIF_TAG_NAMES.get("PhotographicSensitivity")
+        try:
+            sub = raw.get_ifd(0x8769) or {}
+        except Exception:
+            sub = {}
 
-        if fl_id and fl_id in raw:
-            val = raw[fl_id]
-            fl = float(val) if not isinstance(val, tuple) else (val[0] / val[1] if val[1] else 0)
+        def get_tag(name: str) -> Any:
+            tid = EXIF_TAG_NAMES.get(name)
+            if not tid:
+                return None
+            return sub.get(tid, raw.get(tid))
+
+        fl_val = get_tag("FocalLength")
+        fn_val = get_tag("FNumber")
+        exp_val = get_tag("ExposureTime")
+        iso_val = get_tag("ISOSpeedRatings") or get_tag("PhotographicSensitivity")
+
+        if fl_val is not None:
+            fl = float(fl_val) if not isinstance(fl_val, tuple) else (fl_val[0] / fl_val[1] if fl_val[1] else 0)
             if fl > 0:
                 tags.append(f"{round(fl)}mm")
-        if fn_id and fn_id in raw:
-            val = raw[fn_id]
-            fn = float(val) if not isinstance(val, tuple) else (val[0] / val[1] if val[1] else 0)
+        if fn_val is not None:
+            fn = float(fn_val) if not isinstance(fn_val, tuple) else (fn_val[0] / fn_val[1] if fn_val[1] else 0)
             if fn > 0:
                 tags.append(f"f/{fn:.1f}".rstrip("0").rstrip("."))
-        if exp_id and exp_id in raw:
-            val = raw[exp_id]
-            exp = float(val) if not isinstance(val, tuple) else (val[0] / val[1] if val[1] else 0)
+        if exp_val is not None:
+            exp = float(exp_val) if not isinstance(exp_val, tuple) else (exp_val[0] / exp_val[1] if exp_val[1] else 0)
             if 0 < exp < 1:
                 tags.append(f"1/{round(1/exp)}s")
             elif exp >= 1:
                 tags.append(f"{exp:.1f}s")
-        if iso_id and iso_id in raw:
-            tags.append(f"ISO {raw[iso_id]}")
+        if iso_val is not None:
+            if isinstance(iso_val, (list, tuple)) and iso_val:
+                iso_val = iso_val[0]
+            tags.append(f"ISO {iso_val}")
     except Exception:
         return []
     return tags[:4]
@@ -240,7 +250,7 @@ def optimize_image(
 ) -> tuple[float, list[str], list[str]]:
     im = Image.open(src)
     exif_tags = extract_exif(im)
-    rgb = im.convert("RGB")
+    rgb = ImageOps.exif_transpose(im).convert("RGB")
     palette = extract_palette(rgb)
     ar = rgb.width / rgb.height if rgb.height > 0 else 4 / 3
     if square_size:
@@ -465,7 +475,7 @@ def process_media(
             if len(image_items) == 1 or not palette:
                 palette = pal
                 first_ar = ar
-            if not exif_meta and ex:
+            if len(ex) > len(exif_meta):
                 exif_meta = ex
         elif ext in VIDEO_EXTS:
             if mf.stat().st_size <= MAX_VIDEO_BYTES:

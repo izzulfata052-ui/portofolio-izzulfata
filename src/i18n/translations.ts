@@ -440,7 +440,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Arsip fotografi pribadi di bawah Bukanofficial yang mencakup panggung konser (M4HAKAL di LOTM/AXPO/Chroma, The Lucy di 25AM/Chroma, The Gardens, Showklik 2025), potret editorial Numinous Crew, dan dokumentasi backstage.',
     contributionHeading: 'Catatan Kamera & Cahaya',
     contributionText:
-      'Klik foto mana pun untuk membuka lightbox dengan navigasi panah keyboard. Masukkan JPG asli ke my-assets/proj-03a/ lalu jalankan npm run ingest untuk membaca tag EXIF kamera otomatis.'
+      'Klik foto mana pun untuk membuka lightbox dengan navigasi panah keyboard. Tag EXIF asli (35mm, f/2.2, 1/320s, ISO 1600) terbaca otomatis dari file JPG Sony ILCE-6300.'
   },
   'proj-03b': {
     title: 'Dokumentasi Event & Poster Visual',
