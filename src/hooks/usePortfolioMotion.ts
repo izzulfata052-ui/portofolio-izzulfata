@@ -55,6 +55,7 @@ export function usePortfolioMotion(
     // Lightweight scroll spy active even when motion is paused or reduced
     const trackedIds = [
       'top',
+      'index',
       'behind-the-visuals',
       'section-01',
       'section-02',
@@ -73,7 +74,7 @@ export function usePortfolioMotion(
         const el = document.getElementById(id);
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
-        if (top <= 180) current = id;
+        if (top <= 160) current = id;
       }
       reportActive(current);
     };

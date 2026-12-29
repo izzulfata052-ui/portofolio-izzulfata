@@ -28,6 +28,7 @@ export interface UiCopy {
     frames: HeroFrameCopy[];
   };
   nav: {
+    indexLabel: string;
     profile: string;
     contact: string;
     backToTop: string;
@@ -201,13 +202,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ]
     },
     nav: {
+      indexLabel: 'Index',
       profile: 'Profile',
       contact: 'Contact',
       backToTop: 'Back to top',
       ariaLabel: 'Portfolio sections',
-      coverLabel: 'MASTER COVER',
-      profileTelemetry: 'PROFILE',
-      endSlateTelemetry: 'END SLATE'
+      coverLabel: 'Cover',
+      profileTelemetry: 'Profile',
+      endSlateTelemetry: 'Contact'
     },
     rail: {
       ariaLabel: 'Portfolio template controls',
@@ -268,8 +270,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     closing: {
       clientsHeading: 'Clients & Project Experience',
       collaborate: 'Ready for the next production.',
-      thankYou: 'Thank You',
-      slateTag: 'SLATE 08 // TAKE 2026 // YOGYAKARTA, ID',
+      thankYou: 'Thank You.',
+      slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
         'Available for Broadcast Internships (KP), Live Production Crew, Photography & Web Builds',
       scanQr: 'Scan for WhatsApp',
@@ -312,12 +314,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       multiviewAria: 'Broadcast multiviewer mode'
     },
     index: {
-      eyebrow: 'PRODUCTION INDEX // 01A - 04B',
-      heading: 'Selected Works Directory',
-      sub: '8 verified productions across broadcast, cinema, photography, and web. Hover or focus any line to preview; select to jump directly to the board.',
-      monitorLabel: 'PREVIEW MONITOR',
-      jumpLabel: 'Jump to board',
-      countLabel: '08 BOARDS',
+      eyebrow: 'Selected Works (08)',
+      heading: 'Production Index',
+      sub: 'Eight verified productions across live broadcast, film, motion, photography, and web. Select any entry to jump directly to its board.',
+      monitorLabel: 'Preview Frame',
+      jumpLabel: 'View',
+      countLabel: '08',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',
@@ -384,13 +386,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ]
     },
     nav: {
+      indexLabel: 'Indeks',
       profile: 'Profil',
       contact: 'Kontak',
       backToTop: 'Kembali ke atas',
       ariaLabel: 'Bagian portofolio',
-      coverLabel: 'SAMPUL UTAMA',
-      profileTelemetry: 'PROFIL',
-      endSlateTelemetry: 'PENUTUP'
+      coverLabel: 'Sampul',
+      profileTelemetry: 'Profil',
+      endSlateTelemetry: 'Kontak'
     },
     rail: {
       ariaLabel: 'Kontrol template portofolio',
@@ -451,8 +454,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     closing: {
       clientsHeading: 'Klien & Pengalaman Proyek',
       collaborate: 'Siap untuk produksi berikutnya.',
-      thankYou: 'Terima Kasih',
-      slateTag: 'SLATE 08 // TAKE 2026 // YOGYAKARTA, ID',
+      thankYou: 'Terima Kasih.',
+      slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
         'Terbuka untuk Magang/KP Broadcast, Kru Produksi Live, Fotografi & Pengembangan Web',
       scanQr: 'Pindai WhatsApp',
@@ -495,12 +498,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       multiviewAria: 'Mode multiviewer siaran'
     },
     index: {
-      eyebrow: 'INDEKS PRODUKSI // 01A - 04B',
-      heading: 'Direktori Karya Pilihan',
-      sub: '8 produksi terverifikasi di bidang siaran langsung, film, fotografi, dan web. Arahkan kursor atau fokus pada baris untuk pratinjau; klik untuk langsung melompat ke board.',
-      monitorLabel: 'MONITOR PRATINJAU',
-      jumpLabel: 'Buka board',
-      countLabel: '08 BOARD',
+      eyebrow: 'Karya Pilihan (08)',
+      heading: 'Indeks Produksi',
+      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film, motion, fotografi, dan web. Pilih baris mana pun untuk membuka board.',
+      monitorLabel: 'Pratinjau Karya',
+      jumpLabel: 'Lihat',
+      countLabel: '08',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',

@@ -214,7 +214,7 @@ export function CaseStudyBoard({
         return <Ice3DVideoBoard ctx={ctx} />;
       case 'key-visual':
         return (
-          <article id={project.id} className="bh-board bh-board--kv matted-card" aria-labelledby={`${project.id}-h`}>
+          <article id={project.id} className="bh-board bh-board--kv" aria-labelledby={`${project.id}-h`}>
             {renderEditBar()}
             <div className="b01a-top">
               <div className="b01a-left">
@@ -226,7 +226,7 @@ export function CaseStudyBoard({
                   editMode={showEditControls}
                   onUpload={upload('hero')}
                   onZoom={openZoom}
-                  className="bh-round-md"
+                  className="bh-round-none"
                 />
                 <SlotVisual
                   src={slot('bannerTop')}
@@ -236,7 +236,7 @@ export function CaseStudyBoard({
                   editMode={showEditControls}
                   onUpload={upload('bannerTop')}
                   onZoom={openZoom}
-                  className="bh-round-sm"
+                  className="bh-round-none"
                 />
               </div>
 
@@ -250,13 +250,6 @@ export function CaseStudyBoard({
                   <div><strong>{copy.role}</strong> {project.role}</div>
                 </div>
                 <p className="bh-copy-sm">{project.summary}</p>
-                {project.paletteHexes.length > 0 && (
-                  <div className="bh-dot-swatches" aria-label="Color palette">
-                    {project.paletteHexes.slice(0, 8).map((hex, i) => (
-                      <span key={`${hex}-${i}`} style={{ background: hex }} title={hex} />
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
 
@@ -267,35 +260,23 @@ export function CaseStudyBoard({
                     <h4 className="bh-serif-sub">{project.contributionHeading}</h4>
                     <p className="bh-copy-sm">{project.contributionText}</p>
                   </div>
-                  <div className="b01a-arrow-to-b" aria-hidden="true">
-                    <svg width="46" height="44" viewBox="0 0 46 44" fill="none">
-                      <path d="M8 4C22 8 32 18 32 36" stroke="#212A2F" strokeWidth="2" strokeLinecap="round" />
-                      <path d="M25 30L32 38L39 30" stroke="#212A2F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
                 </div>
                 <div className="b01a-ab-row">
-                  <SlotVisual src={slot('sketchA')} label="Sketch A" ratio="4 / 3" fallbackArt={<Art01ASketch variant="A" />} editMode={showEditControls} onUpload={upload('sketchA')} onZoom={openZoom} className="bh-round-sm">
-                    <span className="sketch-letter">A</span>
-                  </SlotVisual>
-                  <SlotVisual src={slot('sketchB')} label="Sketch B" ratio="4 / 3" fallbackArt={<Art01ASketch variant="B" />} editMode={showEditControls} onUpload={upload('sketchB')} onZoom={openZoom} className="bh-round-sm">
-                    <span className="sketch-letter sketch-letter--active">B</span>
-                  </SlotVisual>
+                  <SlotVisual src={slot('sketchA')} label="Production Frame A" ratio="4 / 3" fallbackArt={<Art01ASketch variant="A" />} editMode={showEditControls} onUpload={upload('sketchA')} onZoom={openZoom} className="bh-round-none" />
+                  <SlotVisual src={slot('sketchB')} label="Production Frame B" ratio="4 / 3" fallbackArt={<Art01ASketch variant="B" />} editMode={showEditControls} onUpload={upload('sketchB')} onZoom={openZoom} className="bh-round-none" />
                 </div>
               </div>
 
               <div className="b01a-mosaic-mockup">
-                <SlotVisual src={slot('mockup')} label="Print / Booklet Mockup" ratio="16 / 11" fallbackArt={<Art01AMockup />} editMode={showEditControls} onUpload={upload('mockup')} onZoom={openZoom} className="bh-round-md" />
+                <SlotVisual src={slot('mockup')} label="Coverage Feature" ratio="16 / 11" fallbackArt={<Art01AMockup />} editMode={showEditControls} onUpload={upload('mockup')} onZoom={openZoom} className="bh-round-none" />
               </div>
 
               <div className="b01a-mosaic-c">
-                <SlotVisual src={slot('sketchC')} label="Sketch C" ratio="4 / 3" fallbackArt={<Art01ASketch variant="C" />} editMode={showEditControls} onUpload={upload('sketchC')} onZoom={openZoom} className="bh-round-sm">
-                  <span className="sketch-letter">C</span>
-                </SlotVisual>
+                <SlotVisual src={slot('sketchC')} label="Production Frame C" ratio="4 / 3" fallbackArt={<Art01ASketch variant="C" />} editMode={showEditControls} onUpload={upload('sketchC')} onZoom={openZoom} className="bh-round-none" />
               </div>
 
               <div className="b01a-mosaic-banner">
-                <SlotVisual src={slot('bannerBottom')} label="Application Banner (6:1)" ratio="6 / 1.35" fallbackArt={<Art01ABanner />} editMode={showEditControls} onUpload={upload('bannerBottom')} onZoom={openZoom} className="bh-round-sm" />
+                <SlotVisual src={slot('bannerBottom')} label="Application Banner (6:1)" ratio="6 / 1.35" fallbackArt={<Art01ABanner />} editMode={showEditControls} onUpload={upload('bannerBottom')} onZoom={openZoom} className="bh-round-none" />
               </div>
             </div>
           </article>

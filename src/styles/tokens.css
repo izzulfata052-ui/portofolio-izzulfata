@@ -1,89 +1,88 @@
 :root {
-  /* Obsidian Broadcast x A24 Editorial Design Tokens (v12, WCAG AA/AAA Verified) */
-  --outer-backdrop: #07080B;
-  --outer-hairline: rgba(243, 240, 234, 0.11);
-  --board-bg: #0B0D12;
-  --board-dot: rgba(243, 240, 234, 0.06);
+  /* Studio Monograph Design Tokens (v15, Neutral Carbon & Archival Paper) */
+  --outer-backdrop: #0F0F0E;
+  --outer-hairline: rgba(239, 236, 230, 0.12);
+  --board-bg: #0F0F0E;
+  --board-dot: transparent;
 
-  /* Primary Obsidian Surfaces */
-  --surface-panel: #11141C;
-  --surface-panel-2: #171C26;
-  --surface-elevated: #1D2331;
+  /* Primary Matte Carbon Surfaces (zero blue cast) */
+  --surface-panel: #151514;
+  --surface-panel-2: #1B1B19;
+  --surface-elevated: #22221F;
 
-  /* Intentional Archival Warm-Paper Contrast Surfaces (Profile, 03A, 03B) */
-  --surface-paper: #F3EFE6;
-  --surface-paper-2: #EAE4D7;
-  --bezel-white: rgba(243, 240, 234, 0.14);
-  --profile-surface: #F3EFE6;
+  /* Full-Bleed Warm Archival Gallery Paper (Profile, 03A, 03B) */
+  --surface-paper: #F2EFE9;
+  --surface-paper-2: #E8E3D9;
+  --bezel-white: transparent;
+  --profile-surface: #F2EFE9;
 
-  --hero-sky: #11141C;
-  --closing-sky: #11141C;
+  --hero-sky: #0F0F0E;
+  --closing-sky: #0F0F0E;
 
-  /* Typography Ink Pairs */
-  --ink-on-dark: #F3F0EA;
-  --ink-on-dark-sec: #A8B0BF;
-  --ink-primary: #13161D;
-  --ink-secondary: #48505E;
+  /* Typography Ink Pairs (WCAG AA >= 4.5:1) */
+  --ink-on-dark: #EFECE6;
+  --ink-on-dark-sec: #A59F95;
+  --ink-primary: #141413;
+  --ink-secondary: #56524A;
 
-  /* Borders */
-  --border-dark: rgba(243, 240, 234, 0.13);
-  --border-dark-strong: rgba(243, 240, 234, 0.26);
-  --border-soft: #D5CEBE;
-  --border-strong: #B8AF9C;
+  /* Hairlines */
+  --border-dark: rgba(239, 236, 230, 0.14);
+  --border-dark-strong: rgba(239, 236, 230, 0.28);
+  --border-soft: #D6D0C4;
+  --border-strong: #B5AD9E;
 
-  /* Broadcast Tally & Tungsten Accent Palette */
-  --accent-crimson: #E03A3E;
-  --accent-crimson-deep: #C82E33;
-  --accent-crimson-text: #FF787B;
-  --accent-amber: #E5A93B;
-  --accent-cyan: #56C2F0;
+  /* Single Restrained Cinema Vermilion Accent (active/live states only) */
+  --accent-crimson: #C83E2B;
+  --accent-crimson-deep: #A93222;
+  --accent-crimson-text: #E97868;
+  --accent-amber: #C69C53;
+  --accent-cyan: #C9C3B8;
 
-  /* Legacy alias mappings kept for compatibility with child components */
-  --lanyard-cobalt: #C82E33;
-  --badge-coral: #C82E33;
-  --star-gold: #E5A93B;
+  /* Legacy alias mappings kept for child component compatibility */
+  --lanyard-cobalt: #A93222;
+  --badge-coral: #A93222;
+  --star-gold: #C69C53;
 
-  /* Field Monitor OLED Accents */
-  --lcd-cyan: #56C2F0;
-  --lcd-coral: #E03A3E;
-  --lcd-yellow: #E5A93B;
-  --lcd-screen: #07090D;
+  --lcd-cyan: #EFECE6;
+  --lcd-coral: #C83E2B;
+  --lcd-yellow: #C69C53;
+  --lcd-screen: #0C0C0B;
 
   /* Functional State Tokens */
-  --state-ok: #147A4B;
-  --state-err: #E03A3E;
+  --state-ok: #1F6E47;
+  --state-err: #C83E2B;
 
-  /* Unified Obsidian Board Palette Roles */
-  --theme-navy-bg: #10131B;
-  --theme-navy-panel: #171C26;
-  --theme-navy-ink: #F3F0EA;
-  --theme-navy-sec: #A8B0BF;
-  --theme-navy-accent: #E5A93B;
+  /* Unified Neutral Monograph Palette Roles */
+  --theme-navy-bg: #0F0F0E;
+  --theme-navy-panel: #151514;
+  --theme-navy-ink: #EFECE6;
+  --theme-navy-sec: #A59F95;
+  --theme-navy-accent: #EFECE6;
 
-  --theme-neutral-top: #151923;
-  --theme-mint-bg: #10141D;
-  --theme-magenta: #E03A3E;
-  --theme-mint-sec: #A8B0BF;
+  --theme-neutral-top: #0F0F0E;
+  --theme-mint-bg: #0F0F0E;
+  --theme-magenta: #C83E2B;
+  --theme-mint-sec: #A59F95;
 
-  --theme-crimson-top: #12141B;
-  --theme-sky-right: #1A1F2B;
-  --theme-crimson-deep: #171217;
-  --theme-gold-ink: #E5A93B;
+  --theme-crimson-top: #0F0F0E;
+  --theme-sky-right: #151514;
+  --theme-crimson-deep: #151514;
+  --theme-gold-ink: #EFECE6;
 
-  --theme-cream-bg: #13161E;
-  --theme-terracotta: #E5A93B;
-  --theme-orange-band: #0D1016;
+  --theme-cream-bg: #0F0F0E;
+  --theme-terracotta: #C83E2B;
+  --theme-orange-band: #151514;
 
-  --theme-sky-top: #121620;
-  --theme-sky-bot: #0D1017;
-  --theme-sky-ink: #F3F0EA;
+  --theme-sky-top: #0F0F0E;
+  --theme-sky-bot: #0F0F0E;
+  --theme-sky-ink: #EFECE6;
 
-  --theme-ice-bg: #11151E;
-  --theme-ice-ink: #F3F0EA;
-  --theme-ice-sec: #A8B0BF;
+  --theme-ice-bg: #0F0F0E;
+  --theme-ice-ink: #EFECE6;
+  --theme-ice-sec: #A59F95;
 
-  --theme-gray-band: #171C26;
-  --theme-gray-sec: #A8B0BF;
+  --theme-gray-band: #151514;
+  --theme-gray-sec: #A59F95;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -92,35 +91,28 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Fluid Scale */
-  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
-  --text-sm: clamp(0.875rem, 0.84rem + 0.14vw, 0.96rem);
-  --text-base: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
-  --text-lg: clamp(1.08rem, 1rem + 0.3vw, 1.28rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.12vw, 0.95rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.12vw, 1.02rem);
+  --text-lg: clamp(1.08rem, 1rem + 0.25vw, 1.25rem);
   --text-h3: clamp(1.35rem, 1.15rem + 0.75vw, 2rem);
   --text-h2: clamp(1.65rem, 1.32rem + 1.2vw, 2.4rem);
 
-  /* Architectural Artboard Proportions */
-  --board-max: 1280px;
-  --board-pad: clamp(14px, 4.2vw, 64px);
-  --bezel-w: 1px;
-  --card-radius: 16px;
-  --inner-radius: 12px;
-  --btn-radius: 10px;
-  --pill-radius: 999px;
+  /* Editorial Artboard Proportions */
+  --board-max: 1320px;
+  --board-pad: clamp(18px, 4vw, 56px);
+  --bezel-w: 0px;
+  --card-radius: 0px;
+  --inner-radius: 0px;
+  --btn-radius: 0px;
+  --pill-radius: 0px;
 
-  /* Single Elevation System */
-  --shadow-board: 0 28px 64px -32px rgba(0, 0, 0, 0.78);
-  --shadow-pill: 0 12px 30px -14px rgba(0, 0, 0, 0.72);
-  --shadow-keycap: 0 10px 20px -10px rgba(0, 0, 0, 0.55);
+  /* Flat Exhibition Surfaces (zero floating drop shadows) */
+  --shadow-board: none;
+  --shadow-pill: none;
+  --shadow-keycap: none;
 
-  --focus-ring: #E5A93B;
-  --focus-ring-dark: #E5A93B;
-  --focus-ring-light: #B8292D;
-}
-
-@media (min-width: 720px) {
-  :root {
-    --bezel-w: 1px;
-    --card-radius: 20px;
-  }
+  --focus-ring: #EFECE6;
+  --focus-ring-dark: #EFECE6;
+  --focus-ring-light: #141413;
 }

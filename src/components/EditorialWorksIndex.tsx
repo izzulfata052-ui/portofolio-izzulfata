@@ -57,86 +57,65 @@ export function EditorialWorksIndex({
       className="bh-works-index print-hide"
       aria-labelledby="works-index-heading"
     >
-      <div className="bwi-header">
-        <div className="bwi-header-main">
-          <span className="bwi-eyebrow">{copy.eyebrow}</span>
-          <h2 id="works-index-heading" className="bwi-heading">
-            {copy.heading}
-          </h2>
-          <p className="bwi-sub">{copy.sub}</p>
+      <div className="ed-container">
+        <div className="bwi-header">
+          <div className="bwi-header-main">
+            <h2 id="works-index-heading" className="bwi-heading">
+              {copy.heading}{' '}
+              <span className="bwi-count-inline">({projects.length})</span>
+            </h2>
+            <p className="bwi-sub">{copy.sub}</p>
+          </div>
         </div>
-        <span className="bwi-count-pill">{copy.countLabel}</span>
-      </div>
 
-      <div className="bwi-grid">
-        <ol className="bwi-list">
-          {projects.map((project) => {
-            const isActive = project.id === activeProject.id;
-            const formatBadge = copy.formatBadges[project.id] ?? project.section;
-            return (
-              <li key={project.id} className="bwi-item">
-                <a
-                  href={`#${project.id}`}
-                  className={`bwi-row ${isActive ? 'is-active' : ''}`}
-                  data-cursor="OPEN"
-                  onMouseEnter={() => setActiveId(project.id)}
-                  onFocus={() => setActiveId(project.id)}
-                  onClick={() => onSelectProject(project.id)}
-                >
-                  <span className="bwi-code">{project.code}</span>
-                  <span className="bwi-meta">
-                    <span className="bwi-title">{project.title}</span>
-                    <span className="bwi-client">{project.clientLabel}</span>
-                  </span>
-                  <span className="bwi-format">{formatBadge}</span>
-                  <span className="bwi-arrow" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="bwi-grid">
+          <ol className="bwi-list">
+            {projects.map((project) => {
+              const isActive = project.id === activeProject.id;
+              const formatBadge = copy.formatBadges[project.id] ?? project.section;
+              return (
+                <li key={project.id} className="bwi-item">
+                  <a
+                    href={`#${project.id}`}
+                    className={`bwi-row ${isActive ? 'is-active' : ''}`}
+                    onMouseEnter={() => setActiveId(project.id)}
+                    onFocus={() => setActiveId(project.id)}
+                    onClick={() => onSelectProject(project.id)}
+                  >
+                    <span className="bwi-code">{project.code}</span>
+                    <span className="bwi-meta">
+                      <span className="bwi-title">{project.title}</span>
+                      <span className="bwi-client">{project.clientLabel}</span>
+                    </span>
+                    <span className="bwi-format">{formatBadge}</span>
+                    <span className="bwi-jump-text">{copy.jumpLabel}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
 
-        <aside className="bwi-monitor" aria-label={copy.monitorLabel}>
-          <div className="bwi-monitor-bar">
-            <span className="bwi-monitor-status">
-              <span className="bwi-monitor-dot" aria-hidden="true" />
-              <span>{copy.monitorLabel}</span>
-            </span>
-            <span className="bwi-monitor-code">
-              {activeProject.code} // {activeFormat}
-            </span>
-          </div>
+          <aside className="bwi-monitor" aria-label={copy.monitorLabel}>
+            <div className="bwi-monitor-frame">
+              <img
+                key={activeProject.id}
+                src={activePreviewSrc}
+                alt={`${activeProject.title} (${activeProject.clientLabel})`}
+                width={640}
+                height={400}
+                loading="eager"
+                className={`bwi-monitor-img ${activeProject.id === 'proj-04b' ? 'is-contain' : ''}`}
+              />
+            </div>
 
-          <div className="bwi-monitor-frame">
-            <img
-              key={activeProject.id}
-              src={activePreviewSrc}
-              alt={`${activeProject.title} (${activeProject.clientLabel})`}
-              width={640}
-              height={400}
-              loading="eager"
-              className={`bwi-monitor-img ${activeProject.id === 'proj-04b' ? 'is-contain' : ''}`}
-            />
-          </div>
-
-          <div className="bwi-monitor-caption">
-            <span className="bwi-monitor-role">{activeProject.role}</span>
-            <span className="bwi-monitor-jump">{copy.jumpLabel}</span>
-          </div>
-        </aside>
+            <div className="bwi-monitor-bar">
+              <span className="bwi-monitor-role">{activeProject.role}</span>
+              <span className="bwi-monitor-code">
+                {activeProject.code} &middot; {activeFormat}
+              </span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

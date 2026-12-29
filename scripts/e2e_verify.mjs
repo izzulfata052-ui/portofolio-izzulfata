@@ -251,7 +251,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'id', 'Expected html[lang="id"] after toggle');
   assert.ok(page.url().includes('lang=id'), `Expected lang=id in URL, got ${page.url()}`);
   assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Di Balik Visual');
-  assert.ok((await page.locator('.bh-avail-pill').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
+  assert.ok((await page.locator('.bh-avail-note').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
   assert.equal((await page.locator('#clients-heading').textContent())?.trim(), 'Klien & Pengalaman Proyek');
   assert.ok((await page.locator('#proj-04a').textContent())?.includes('Dhanis AI'));
   assert.ok((await page.locator('#proj-04b').textContent())?.includes('Lab 3D WebGL Interaktif'));
@@ -345,7 +345,7 @@ try {
   assert.equal(indexPrintDisplay, 'none', `Expected #index hidden in print mode, got ${indexPrintDisplay}`);
   console.log('CHECK 14 PASS: Editorial Works Index (8 rows, hover/focus monitor sync, 04B preview, print-hidden)');
 
-  // CHECK 15: Custom GLSL optical shader backdrop mounted inside Hero & Closing
+  // CHECK 15: Custom GLSL optical shader backdrop mounted inside Hero & Closing + zero // cyber-slash chrome
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(150);
   const shaderCanvases = await page.locator('[data-shader="optical-glsl"] canvas').evaluateAll((els) =>
@@ -353,7 +353,12 @@ try {
   );
   assert.equal(shaderCanvases.length, 2, `Expected 2 optical-glsl shader canvases, got ${shaderCanvases.length}`);
   assert.ok(shaderCanvases.every((c) => c.w > 0 && c.h > 0), 'One or more optical-glsl shader canvases have 0 size');
-  console.log(`CHECK 15 PASS: Custom GLSL optical shader active on Hero & Closing (${shaderCanvases.length} shader canvases, 4 total WebGL)`);
+  const slashLeaks = await page.evaluate(() => {
+    const els = Array.from(document.querySelectorAll('h1, h2, h3, .bh-slate-tag, .studio-header, .bwi-monitor-code'));
+    return els.map((e) => e.textContent || '').filter((t) => t.includes('//'));
+  });
+  assert.deepEqual(slashLeaks, [], `Cyber-slash // leaked into visible chrome: ${slashLeaks.join(' | ')}`);
+  console.log(`CHECK 15 PASS: Monochrome GLSL grain active (${shaderCanvases.length} shader, 4 total WebGL) & 0 // slash chrome`);
 
   // CHECK 16: Zero console/page errors
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);

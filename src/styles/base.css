@@ -18,7 +18,7 @@ html:not(.lenis) {
 section[id],
 article[id],
 div[id^='section-'] {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 68px;
 }
 
 /* Global pause switch & OS reduced-motion support */
@@ -91,13 +91,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #293040;
-  border-radius: 999px;
+  background: #2C2B28;
+  border-radius: 0;
   border: 2px solid var(--outer-backdrop);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E485E;
+  background: #46443F;
 }
 
 h1,

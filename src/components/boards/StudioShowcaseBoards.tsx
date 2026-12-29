@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
 import {
-  Art02ABadgeStrip,
   Art02AStill,
   Art02BCompacts,
   Art02BTriptych,
@@ -13,10 +12,7 @@ import {
   Art02EStoryboard
 } from '../art/Section02Art';
 import {
-  Art03ABlueprint,
   Art03AHeroWatch,
-  Art03AMacro,
-  Art03ATrayWatch,
   Art03AVideoThumb
 } from '../art/Section03Art';
 import { QrCodeSvg } from '../BehanceIcons';
@@ -31,15 +27,6 @@ const ThreeWatchHero = lazy(() =>
 const ThreeWatchTrio = lazy(() =>
   import('../three/ThreeWatchStudio').then((m) => ({ default: m.ThreeWatchTrio }))
 );
-
-function BillboardTrussSvg() {
-  return (
-    <div className="b02c-reel-strip" aria-hidden="true">
-      <span className="b02c-reel-dot" />
-      <span>9:16 VERTICAL MASTER // 1080&times;1920 // COLOR GRADED</span>
-    </div>
-  );
-}
 
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
@@ -67,34 +54,29 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const activeMotion = motionReels[activeMotionIdx] ?? motionReels[0];
 
   return (
-    <article id={project.id} className="bh-board bh-board--navy theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--navy theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="b02a-split-head">
         <div className="b02a-split-copy">
-          <div className="b02a-meta-badges">
-            <span className="b02a-badge-pill">STMM MMTC // MOTION</span>
-            <span className="bbr-pill">1080p25</span>
-          </div>
           <h3 id={`${project.id}-h`} className="b02a-title">{project.title}</h3>
           <p className="b02a-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
           <div className="b02a-contrib">
             <h4 className="b02a-h4">{project.contributionHeading}</h4>
-            <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)' }}>{project.contributionText}</p>
+            <p className="bh-copy-sm">{project.contributionText}</p>
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || '#'}
                   target={safeDeliverableUrl ? '_blank' : undefined}
                   rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
                   className="bh-qr-link"
-                  style={{ color: 'var(--theme-navy-accent)' }}
                 >
                   {safeDeliverableUrl || copy.setLink}
                 </a>
@@ -154,7 +136,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
                   onClick={() => setPlayingMotion(true)}
                 >
                   <span className="reel-play-circle" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
                       <polygon points="8 5 19 12 8 19 8 5" />
                     </svg>
                   </span>
@@ -183,7 +165,9 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           <SlotVisual src={slot('still3')} label="ILM Daily Limit Graphic" ratio="16 / 10" fallbackArt={<Art02AStill n={3} />} editMode={showEditControls} onUpload={upload('still3')} onZoom={openZoom} className="bh-round-none" />
           <SlotVisual src={slot('still2')} label="Algoritma Scroll Frame" ratio="16 / 10" fallbackArt={<Art02AStill n={2} />} editMode={showEditControls} onUpload={upload('still2')} onZoom={openZoom} className="bh-round-none" />
         </div>
-        <SlotVisual src={slot('badgeStrip')} label="2D Graphic Assets Strip" ratio="9.2 / 1" fallbackArt={<Art02ABadgeStrip />} frameless editMode={showEditControls} onUpload={upload('badgeStrip')} onZoom={openZoom} />
+        <p className="b02a-credit-line">
+          After Effects &middot; Premiere Pro &middot; EffectCraft &middot; 1080p25 / 16:9 Master
+        </p>
       </div>
     </article>
   );
@@ -192,7 +176,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   return (
-    <article id={project.id} className="bh-board bh-board--mint matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--mint" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
       <div className="b02b-top">
         <div className="b02b-hero-flush">
@@ -209,24 +193,21 @@ export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
           />
         </div>
         <div className="b02b-meta">
-          <span className="b02b-emblem" aria-hidden="true">LOGO</span>
           <h3 id={`${project.id}-h`} className="b02b-title">{project.title}</h3>
           <p className="b02b-sub">{project.subtitle}</p>
           <div className="bh-kv-lines bh-kv-lines--end">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-mint-sec)' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
         </div>
       </div>
 
       <div className="b02b-bottom">
         <div className="b02b-mid">
           <div className="stack-grid" style={{ gap: 10 }}>
-            <h4 style={{ color: 'var(--theme-magenta)', fontSize: '1.25rem', fontWeight: 800 }}>
-              {project.contributionHeading}
-            </h4>
-            <p className="bh-copy-sm" style={{ color: 'var(--theme-mint-sec)' }}>{project.contributionText}</p>
+            <h4 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{project.contributionHeading}</h4>
+            <p className="bh-copy-sm">{project.contributionText}</p>
           </div>
           <SlotVisual src={slot('productCutout')} label="Product Render Cutout" ratio="16 / 8.8" fallbackArt={<Art02BCompacts />} frameless editMode={showEditControls} onUpload={upload('productCutout')} onZoom={openZoom} />
         </div>
@@ -282,19 +263,19 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const activePoster = slot(activeReel.posterKey) || slot('reelVertical') || project.coverImageUrl;
 
   return (
-    <article id={project.id} className="bh-board bh-board--crimson theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--crimson theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="b02c-top">
         <div className="b02c-left">
           <div className="b02c-copy-pad">
             <h3 id={`${project.id}-h`} className="b02c-title">{project.title}</h3>
+            <p className="b02c-sub">1080&times;1920 Vertical Series &middot; Color Graded</p>
             <div className="bh-kv-lines">
               <div><strong>{copy.client}</strong> {project.clientLabel}</div>
               <div><strong>{copy.role}</strong> {project.role}</div>
             </div>
-            <p className="bh-copy-sm" style={{ color: '#D0D6E2' }}>{project.summary}</p>
+            <p className="bh-copy-sm">{project.summary}</p>
           </div>
-          <BillboardTrussSvg />
         </div>
         <div className="b02c-right b02c-strip-bay">
           <div className="b02c-strip-3up" role="group" aria-label={copy.selectReelAria}>
@@ -311,7 +292,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                   editMode={showEditControls}
                   onUpload={upload(r.posterKey)}
                   onZoom={openZoom}
-                  className="bh-round-sm"
+                  className="bh-round-none"
                 />
               ) : (
                 <button
@@ -339,7 +320,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 
       <div className="b02c-bottom">
         <div className="b02c-reel-player-wrap">
-          <div className="b02c-reel-player bh-round-md b02c-reel-rim">
+          <div className="b02c-reel-player">
             {isPlaying ? (
               <>
                 <video
@@ -366,7 +347,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                   onClick={() => setIsPlaying(true)}
                 >
                   <span className="reel-play-circle" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
                       <polygon points="8 5 19 12 8 19 8 5" />
                     </svg>
                   </span>
@@ -391,13 +372,11 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
 
         <div className="b02c-bot-right">
-          <div className="stack-grid" style={{ gap: 10, textAlign: 'right' }}>
-            <h4 style={{ color: 'var(--theme-gold-ink)', fontSize: '1.25rem', fontWeight: 800 }}>
-              {project.contributionHeading}
-            </h4>
-            <p className="bh-copy-sm" style={{ color: '#D0D6E2' }}>{project.contributionText}</p>
+          <div className="stack-grid" style={{ gap: 10 }}>
+            <h4 className="b02c-h4">{project.contributionHeading}</h4>
+            <p className="bh-copy-sm">{project.contributionText}</p>
           </div>
-          <div className="reel-pill-row reel-pill-row--end print-hide" role="group" aria-label={copy.selectReelAria}>
+          <div className="reel-pill-row print-hide" role="group" aria-label={copy.selectReelAria}>
             {reels.map((r, idx) => (
               <button
                 key={r.id}
@@ -414,25 +393,24 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
               </button>
             ))}
           </div>
-          <div className="bh-qr-row bh-qr-row--end">
-            <div style={{ textAlign: 'right' }}>
-              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
+          <div className="bh-qr-row">
+            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
+            <div>
+              <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
               <a
                 href={safeDeliverableUrl || '#'}
                 target={safeDeliverableUrl ? '_blank' : undefined}
                 rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
                 className="bh-qr-link"
-                style={{ color: 'var(--theme-gold-ink)' }}
               >
                 {safeDeliverableUrl || copy.setLink}
               </a>
             </div>
-            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
           </div>
           <div className="bh-grid-3 b02c-stills">
-            <SlotVisual src={slot('still1')} label="Reel 01" ratio="3 / 4" fallbackArt={<Art02CStill n={1} />} editMode={showEditControls} onUpload={upload('still1')} onZoom={openZoom} className="bh-round-sm" />
-            <SlotVisual src={slot('still2')} label="Reel 02" ratio="3 / 4" fallbackArt={<Art02CStill n={2} />} editMode={showEditControls} onUpload={upload('still2')} onZoom={openZoom} className="bh-round-sm" />
-            <SlotVisual src={slot('still3')} label="Reel 03" ratio="3 / 4" fallbackArt={<Art02CStill n={3} />} editMode={showEditControls} onUpload={upload('still3')} onZoom={openZoom} className="bh-round-sm" />
+            <SlotVisual src={slot('still1')} label="Reel 01" ratio="3 / 4" fallbackArt={<Art02CStill n={1} />} editMode={showEditControls} onUpload={upload('still1')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('still2')} label="Reel 02" ratio="3 / 4" fallbackArt={<Art02CStill n={2} />} editMode={showEditControls} onUpload={upload('still2')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('still3')} label="Reel 03" ratio="3 / 4" fallbackArt={<Art02CStill n={3} />} editMode={showEditControls} onUpload={upload('still3')} onZoom={openZoom} className="bh-round-none" />
           </div>
         </div>
       </div>
@@ -444,7 +422,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
-    <article id={project.id} className="bh-board bh-board--cream theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--cream theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="b02d-top">
         <div className="b02d-hero-flush">
@@ -463,38 +441,35 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="b02d-meta">
           <h3 id={`${project.id}-h`} className="b02d-title">{project.title}</h3>
           <p className="b02d-sub">{project.subtitle}</p>
-          <div className="bh-kv-lines bh-kv-lines--end">
+          <div className="bh-kv-lines">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: '#C5CDD9' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
         </div>
       </div>
 
       <div className="b02d-bottom theme-dark">
         <div className="b02d-mid">
           <div className="stack-grid" style={{ gap: 12 }}>
-            <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#F3F0EA' }}>
-              {project.contributionHeading}
-            </h4>
-            <p className="bh-copy-sm" style={{ color: '#C5CDD9' }}>{project.contributionText}</p>
+            <h4 className="b02d-h4">{project.contributionHeading}</h4>
+            <p className="bh-copy-sm">{project.contributionText}</p>
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: '#F3F0EA', fontWeight: 700 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || '#'}
                   target={safeDeliverableUrl ? '_blank' : undefined}
                   rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
                   className="bh-qr-link"
-                  style={{ color: '#E5A93B' }}
                 >
                   {safeDeliverableUrl || copy.setLink}
                 </a>
               </div>
             </div>
           </div>
-          <SlotVisual src={slot('keyPack')} label="Product Packaging Card" ratio="16 / 9.5" fallbackArt={<Art02DPackCard />} editMode={showEditControls} onUpload={upload('keyPack')} onZoom={openZoom} className="bh-round-md" />
+          <SlotVisual src={slot('keyPack')} label="Product Packaging Card" ratio="16 / 9.5" fallbackArt={<Art02DPackCard />} editMode={showEditControls} onUpload={upload('keyPack')} onZoom={openZoom} className="bh-round-none" />
         </div>
 
         <div className="b02d-strip-bleed">
@@ -510,7 +485,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function SkyStoryboardBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   return (
-    <article id={project.id} className="bh-board bh-board--sky matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--sky" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
       <div className="b02e-hero-full">
         <SlotVisual
@@ -532,30 +507,26 @@ export function SkyStoryboardBoard({ ctx }: { ctx: BoardRenderContext }) {
               <div><strong>{copy.client}</strong> {project.clientLabel}</div>
               <div><strong>{copy.role}</strong> {project.role}</div>
             </div>
-            <p className="bh-copy-sm" style={{ color: 'var(--theme-sky-ink)' }}>{project.summary}</p>
+            <p className="bh-copy-sm">{project.summary}</p>
           </div>
         </div>
       </div>
 
       <div className="b02e-bottom">
         <div className="b02e-head">
-          <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--theme-sky-ink)' }}>
-            {project.contributionHeading}
-          </h4>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-sky-ink)', maxWidth: '58ch' }}>
-            {project.contributionText}
-          </p>
+          <h4 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{project.contributionHeading}</h4>
+          <p className="bh-copy-sm" style={{ maxWidth: '58ch' }}>{project.contributionText}</p>
         </div>
         <div className="b02e-storyboard">
           <div className="b02e-sb-row">
-            <SlotVisual src={slot('final1')} label="Final Frame 01" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={1} sketch={false} />} editMode={showEditControls} onUpload={upload('final1')} onZoom={openZoom} className="bh-round-sm" />
-            <SlotVisual src={slot('final2')} label="Final Frame 02" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={2} sketch={false} />} editMode={showEditControls} onUpload={upload('final2')} onZoom={openZoom} className="bh-round-sm" />
-            <SlotVisual src={slot('final3')} label="Final Frame 03" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={3} sketch={false} />} editMode={showEditControls} onUpload={upload('final3')} onZoom={openZoom} className="bh-round-sm" />
+            <SlotVisual src={slot('final1')} label="Final Frame 01" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={1} sketch={false} />} editMode={showEditControls} onUpload={upload('final1')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('final2')} label="Final Frame 02" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={2} sketch={false} />} editMode={showEditControls} onUpload={upload('final2')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('final3')} label="Final Frame 03" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={3} sketch={false} />} editMode={showEditControls} onUpload={upload('final3')} onZoom={openZoom} className="bh-round-none" />
           </div>
           <div className="b02e-sb-row">
-            <SlotVisual src={slot('sk1')} label="Line Sketch 01" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={1} sketch />} editMode={showEditControls} onUpload={upload('sk1')} onZoom={openZoom} className="bh-round-sm b02e-sketch-card" />
-            <SlotVisual src={slot('sk2')} label="Line Sketch 02" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={2} sketch />} editMode={showEditControls} onUpload={upload('sk2')} onZoom={openZoom} className="bh-round-sm b02e-sketch-card" />
-            <SlotVisual src={slot('sk3')} label="Line Sketch 03" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={3} sketch />} editMode={showEditControls} onUpload={upload('sk3')} onZoom={openZoom} className="bh-round-sm b02e-sketch-card" />
+            <SlotVisual src={slot('sk1')} label="Line Sketch 01" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={1} sketch />} editMode={showEditControls} onUpload={upload('sk1')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('sk2')} label="Line Sketch 02" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={2} sketch />} editMode={showEditControls} onUpload={upload('sk2')} onZoom={openZoom} className="bh-round-none" />
+            <SlotVisual src={slot('sk3')} label="Line Sketch 03" ratio="16 / 10" fallbackArt={<Art02EStoryboard index={3} sketch />} editMode={showEditControls} onUpload={upload('sk3')} onZoom={openZoom} className="bh-round-none" />
           </div>
         </div>
       </div>
@@ -571,14 +542,14 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
   const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
 
   return (
-    <article id={project.id} className="bh-board bh-board--ice theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--ice theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="b03a-top">
         <div className="b03a-meta">
           <h3 id={`${project.id}-h`} className="b03a-title">{project.title}</h3>
           <p className="b03a-sub">{project.subtitle}</p>
           <p className="b03a-pipeline">{project.contributionHeading}</p>
-          <p className="bh-copy-sm" style={{ color: 'var(--theme-ice-sec)' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
         </div>
         <div className="b03a-render-wrap">
           <SlotVisual
@@ -605,8 +576,6 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
             onUpload={upload('hero')}
             onZoom={openZoom}
           />
-          <span className="b03a-guide-top" aria-hidden="true" />
-          <span className="b03a-guide-bot" aria-hidden="true" />
           {!isCleanView && !project.coverImageUrl && !slot('hero') && (
             <div className="b03a-finish-bar print-hide" role="group" aria-label={copy.watchFinishAria}>
               {(['titanium', 'obsidian', 'alpine'] as WatchFinish[]).map((fin) => (
@@ -660,7 +629,7 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
                 onClick={() => setTrioCinemaMode(true)}
               >
                 <span className="b03a-play-circle" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
                     <polygon points="8 5 19 12 8 19 8 5" />
                   </svg>
                 </span>
@@ -679,38 +648,20 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
         )}
       </div>
 
-      <div className="b03a-bottom">
-        <div className="b03a-dark-strip">
-          <SlotVisual src={slot('render1')} label="Macro Still 01" ratio="16 / 9" fallbackArt={<Art03AMacro n={1} />} editMode={showEditControls} onUpload={upload('render1')} onZoom={openZoom} className="bh-round-none" />
-          <SlotVisual src={slot('render2')} label="Macro Still 02" ratio="16 / 9" fallbackArt={<Art03AMacro n={2} />} editMode={showEditControls} onUpload={upload('render2')} onZoom={openZoom} className="bh-round-none" />
-          <SlotVisual src={slot('render3')} label="Macro Still 03" ratio="16 / 9" fallbackArt={<Art03AMacro n={3} />} editMode={showEditControls} onUpload={upload('render3')} onZoom={openZoom} className="bh-round-none" />
+      <dl className="b03a-spec-grid">
+        <div className="b03a-spec-cell">
+          <dt>Materials</dt>
+          <dd>Brushed titanium anisotropy &amp; woven polymer strap sheen</dd>
         </div>
-
-        <div className="b03a-wire-row">
-          <SlotVisual src={slot('wireS5')} label="Top View" ratio="16 / 10" fallbackArt={<Art03ABlueprint code="S5" />} editMode={showEditControls} onUpload={upload('wireS5')} onZoom={openZoom} className="bh-round-sm">
-            <span className="bp-tag">S5</span>
-          </SlotVisual>
-          <SlotVisual src={slot('wireS4')} label="Surface Map" ratio="16 / 10" fallbackArt={<Art03ABlueprint code="S4" />} editMode={showEditControls} onUpload={upload('wireS4')} onZoom={openZoom} className="bh-round-sm">
-            <span className="bp-tag">S4</span>
-          </SlotVisual>
-          <SlotVisual src={slot('wireS3')} label="Side Profile" ratio="16 / 10" fallbackArt={<Art03ABlueprint code="S3" />} editMode={showEditControls} onUpload={upload('wireS3')} onZoom={openZoom} className="bh-round-sm">
-            <span className="bp-tag">S3</span>
-          </SlotVisual>
+        <div className="b03a-spec-cell">
+          <dt>Lighting</dt>
+          <dd>ACES Filmic tone mapping &amp; PMREM studio room environment</dd>
         </div>
-
-        <div className="bh-grid-2">
-          <div className="b03a-tray">
-            <SlotVisual src={slot('clay1')} label="Clay 01" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="clay" variant={1} />} frameless editMode={showEditControls} onUpload={upload('clay1')} onZoom={openZoom} />
-            <SlotVisual src={slot('clay2')} label="Clay 02" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="clay" variant={2} />} frameless editMode={showEditControls} onUpload={upload('clay2')} onZoom={openZoom} />
-            <SlotVisual src={slot('clay3')} label="Clay 03" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="clay" variant={3} />} frameless editMode={showEditControls} onUpload={upload('clay3')} onZoom={openZoom} />
-          </div>
-          <div className="b03a-tray">
-            <SlotVisual src={slot('var1')} label="Variant 01" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="final" variant={1} />} frameless editMode={showEditControls} onUpload={upload('var1')} onZoom={openZoom} />
-            <SlotVisual src={slot('var2')} label="Variant 02" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="final" variant={2} />} frameless editMode={showEditControls} onUpload={upload('var2')} onZoom={openZoom} />
-            <SlotVisual src={slot('var3')} label="Variant 03" ratio="1 / 1.15" fallbackArt={<Art03ATrayWatch mode="final" variant={3} />} frameless editMode={showEditControls} onUpload={upload('var3')} onZoom={openZoom} />
-          </div>
+        <div className="b03a-spec-cell">
+          <dt>Renderer</dt>
+          <dd>Three.js r188 real-time WebGL with live ticking OLED dial</dd>
         </div>
-      </div>
+      </dl>
     </article>
   );
 }
@@ -718,13 +669,13 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function SparkPipelineBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, slot, renderEditBar } = ctx;
   return (
-    <article id={project.id} className="bh-board bh-board--spark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--spark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
       <div className="b03b-top">
         <div className="b03b-meta">
           <h3 id={`${project.id}-h`} className="b03b-title">{project.title}</h3>
           <p className="b03b-sub">{project.subtitle}</p>
-          <p className="bh-copy-sm" style={{ color: 'var(--ink-secondary)' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
         </div>
         <div className="b03b-art">
           <img
@@ -743,28 +694,22 @@ export function SparkPipelineBoard({ ctx }: { ctx: BoardRenderContext }) {
 
         <div className="b03b-prog-grid">
           <div className="b03b-prog-card b03b-prog-card--gray">
-            <div className="b03b-inner-bg b03b-inner-bg--gray" aria-hidden="true" />
             <img src={slot('p1a') || '/assets/art/hero-riso-alpha.webp'} alt="Stage 1 hero grayscale blockout" loading="lazy" />
           </div>
           <div className="b03b-prog-card b03b-prog-card--block">
-            <div className="b03b-inner-bg b03b-inner-bg--sky" aria-hidden="true" />
             <img src={slot('p1b') || '/assets/art/hero-riso-alpha.webp'} alt="Stage 2 hero flat color block" loading="lazy" />
           </div>
           <div className="b03b-prog-card">
-            <div className="b03b-inner-bg b03b-inner-bg--sky" aria-hidden="true" />
             <img src={slot('p1c') || '/assets/art/hero-riso-alpha.webp'} alt="Stage 3 hero final grainy risograph render" loading="lazy" />
           </div>
 
           <div className="b03b-prog-card b03b-prog-card--gray">
-            <div className="b03b-inner-bg b03b-inner-bg--gray" aria-hidden="true" />
             <img src={slot('p2a') || '/assets/art/closing-riso-alpha.webp'} alt="Stage 1 closing grayscale blockout" loading="lazy" />
           </div>
           <div className="b03b-prog-card b03b-prog-card--block">
-            <div className="b03b-inner-bg b03b-inner-bg--sky" aria-hidden="true" />
             <img src={slot('p2b') || '/assets/art/closing-riso-alpha.webp'} alt="Stage 2 closing flat color block" loading="lazy" />
           </div>
           <div className="b03b-prog-card">
-            <div className="b03b-inner-bg b03b-inner-bg--sky" aria-hidden="true" />
             <img src={slot('p2c') || '/assets/art/closing-riso-alpha.webp'} alt="Stage 3 closing final grainy risograph render" loading="lazy" />
           </div>
         </div>

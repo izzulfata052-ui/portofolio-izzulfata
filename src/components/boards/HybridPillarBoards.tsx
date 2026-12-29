@@ -106,15 +106,15 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   };
 
   return (
-    <article id={project.id} className="bh-board bh-board--broadcast theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--broadcast theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="bbr-header">
         <div className="bbr-meta">
-          <div className="bbr-badges">
-            <span className="bbr-pill bbr-pill--onair">ON AIR</span>
-            <span className="bbr-pill bbr-pill--pgm">{activeFeed}</span>
-            <span className="bbr-pill">{currentTimecode}</span>
-            <span className="bbr-pill">1080p60</span>
+          <div className="bbr-spec-bar">
+            <span className="bbr-spec-readout">
+              <span className="bbr-spec-live">{activeFeed}</span>
+              <span> &middot; {currentTimecode} &middot; 1080p60</span>
+            </span>
             {!isCleanView && !safeEmbedUrl && !project.videoFileUrl && (
               <div className="bbr-mv-switch print-hide" role="group" aria-label={copy.multiviewAria}>
                 <button
@@ -142,7 +142,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--ink-on-dark-sec)' }}>{project.summary}</p>
+          <p className="bh-copy-sm">{project.summary}</p>
         </div>
 
         <div className="bbr-player-wrap">
@@ -223,7 +223,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                 editMode={showEditControls}
                 onUpload={upload('hero')}
                 onZoom={openZoom}
-                className="bh-round-md"
+                className="bh-round-none"
               />
               {wipeKey > 0 && <span key={wipeKey} className="bbr-wipe-flash" aria-hidden="true" />}
             </div>
@@ -277,87 +277,11 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                       <img src={feedSrc} alt={`${feed.shortLabel} ${feed.label}`} loading="lazy" />
                       <span className={`bbr-feed-tag ${isSelected ? 'is-live' : ''}`}>{feed.shortLabel}</span>
                     </span>
-                  ) : viewMode === 'quad' ? (
-            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
-              {quadSources.map((q, qIdx) => {
-                const isPgm = qIdx === activeQuadIdx;
-                const isPvw = qIdx === previewQuadIdx;
-                return (
-                  <button
-                    key={q.key}
-                    type="button"
-                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
-                    aria-pressed={isPgm}
-                    onClick={() => {
-                      setSelectedMonitorKey(q.key);
-                      setActiveChapter(q.chapterIdx);
-                      setActiveFeed(q.feed);
-                      setWipeKey((k) => k + 1);
-                    }}
-                  >
-                    {q.src ? (
-                      <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />
-                    ) : (
-                      <ArtBroadcastFrame n={((qIdx % 3) + 1) as 1 | 2 | 3} active={isPgm} />
-                    )}
-                    <span className="bbr-quad-scrim" aria-hidden="true" />
-                    <span className="bbr-quad-umd">
-                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
-                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
-                      </span>
-                      <span className="bbr-quad-label">{q.label}</span>
-                    </span>
-                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
-                      <span className="bbr-vu-bar bbr-vu-bar--l" />
-                      <span className="bbr-vu-bar bbr-vu-bar--r" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
+                  ) : (
                     <ArtBroadcastFrame n={feed.n} active={isSelected} />
                   )}
                 </button>
-              ) : viewMode === 'quad' ? (
-            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
-              {quadSources.map((q, qIdx) => {
-                const isPgm = qIdx === activeQuadIdx;
-                const isPvw = qIdx === previewQuadIdx;
-                return (
-                  <button
-                    key={q.key}
-                    type="button"
-                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
-                    aria-pressed={isPgm}
-                    onClick={() => {
-                      setSelectedMonitorKey(q.key);
-                      setActiveChapter(q.chapterIdx);
-                      setActiveFeed(q.feed);
-                      setWipeKey((k) => k + 1);
-                    }}
-                  >
-                    {q.src ? (
-                      <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />
-                    ) : (
-                      <ArtBroadcastFrame n={((qIdx % 3) + 1) as 1 | 2 | 3} active={isPgm} />
-                    )}
-                    <span className="bbr-quad-scrim" aria-hidden="true" />
-                    <span className="bbr-quad-umd">
-                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
-                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
-                      </span>
-                      <span className="bbr-quad-label">{q.label}</span>
-                    </span>
-                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
-                      <span className="bbr-vu-bar bbr-vu-bar--l" />
-                      <span className="bbr-vu-bar bbr-vu-bar--r" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
+              ) : (
                 <SlotVisual
                   src={feedSrc}
                   label={feed.label}
@@ -366,7 +290,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                   editMode={showEditControls}
                   onUpload={upload(feed.slotKey)}
                   onZoom={openZoom}
-                  className="bh-round-sm"
+                  className="bh-round-none"
                 />
               )}
             </div>
@@ -375,11 +299,9 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
       </div>
 
       <div className="bbr-footer">
-        <div className="bbr-stack">
-          {(project.techStack || ['vMix', 'OBS Studio', 'Multi-Cam']).map((item) => (
-            <span key={item} className="bbr-tag">{item}</span>
-          ))}
-        </div>
+        <p className="bbr-stack-line">
+          {(project.techStack || ['vMix', 'OBS Studio', 'Multi-Cam']).join(' \u00b7 ')}
+        </p>
         {safeDeliverableUrl && (
           <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
             {copy.viewChannel}
@@ -413,14 +335,14 @@ export function PhotoEditorialBoard({
           editMode={showEditControls}
           onUpload={upload(item.key)}
           onZoom={openZoom}
-          className={fill ? 'bh-round-md bph-fill' : 'bh-round-md'}
+          className={fill ? 'bh-round-none bph-fill' : 'bh-round-none'}
         />
       );
     }
     return (
       <button
         type="button"
-        className={`bph-frame-btn bh-round-md ${fill ? 'bph-fill' : ''}`}
+        className={`bph-frame-btn bh-round-none ${fill ? 'bph-fill' : ''}`}
         style={{ aspectRatio: ratio }}
         aria-label={`Open ${item.label} frame in gallery lightbox`}
         onClick={() => onOpenLightbox(idx)}
@@ -437,7 +359,7 @@ export function PhotoEditorialBoard({
   };
 
   return (
-    <article id={project.id} className="bh-board bh-board--photo matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--photo" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
       <div className="bph-top">
         <div className="bph-meta">
@@ -451,11 +373,9 @@ export function PhotoEditorialBoard({
         </div>
         <div className="bph-exif-wrap">
           <strong className="bph-exif-head">{project.contributionHeading}</strong>
-          <div className="bph-exif-pills" aria-label="Camera EXIF settings">
-            {exif.map((tag) => (
-              <span key={tag} className="bph-exif-pill">{tag}</span>
-            ))}
-          </div>
+          <p className="bph-exif-line" aria-label="Camera EXIF settings">
+            {exif.join(' \u00b7 ')}
+          </p>
           <p className="bh-copy-sm">{project.contributionText}</p>
         </div>
       </div>
@@ -484,23 +404,20 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
   const safeRepoUrl = sanitizeHref(project.repoUrl);
 
   return (
-    <article id={project.id} className="bh-board bh-board--web3d theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--web3d theme-dark" aria-labelledby={`${project.id}-h`}>
       {renderEditBar(true)}
       <div className="bwb-top">
         <div className="bwb-meta">
-          <span className="bwb-badge">WEB &bull; INTERACTIVE</span>
           <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
           <p className="bwb-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--ink-on-dark-sec)' }}>{project.summary}</p>
-          <div className="bwb-stack">
-            {(project.techStack || ['React 19', 'TypeScript', 'GSAP', 'Three.js']).map((item) => (
-              <span key={item} className="bwb-chip">{item}</span>
-            ))}
-          </div>
+          <p className="bh-copy-sm">{project.summary}</p>
+          <p className="bwb-stack-line">
+            {(project.techStack || ['React 19', 'TypeScript', 'GSAP', 'Three.js']).join(' \u00b7 ')}
+          </p>
           <div className="bwb-actions">
             {safeDemoUrl && (
               <a href={safeDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cobalt">
@@ -533,9 +450,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           )}
           <div className="bwb-browser">
             <div className="bwb-browser-bar" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+              <span className="bwb-browser-url">dhanisproduction.vercel.app</span>
             </div>
             <SlotVisual
               src={webStageMode === 'preview' ? project.coverImageUrl || slot('desktopMock') || slot('hero') : undefined}
@@ -601,11 +516,7 @@ export function PhotoGalleryLightbox({
             <h4 id="photo-lb-title" className="lightbox-title">
               {current.label} ({index + 1} / {PHOTO_FRAMES.length})
             </h4>
-            <div className="lightbox-exif">
-              {exif.map((tag) => (
-                <span key={tag} className="bph-exif-pill bph-exif-pill--dark">{tag}</span>
-              ))}
-            </div>
+            <p className="lightbox-exif-line">{exif.join(' \u00b7 ')}</p>
           </div>
           <button ref={closeRef} type="button" className="btn btn-ghost-dark" onClick={onClose}>
             {copy.close}
@@ -616,7 +527,7 @@ export function PhotoGalleryLightbox({
             <img
               src={src}
               alt={`${current.label} frame`}
-              style={{ width: '100%', height: 'auto', maxHeight: '62dvh', objectFit: 'contain', borderRadius: 12 }}
+              style={{ width: '100%', height: 'auto', maxHeight: '62dvh', objectFit: 'contain' }}
             />
           ) : (
             <div
@@ -625,7 +536,6 @@ export function PhotoGalleryLightbox({
                 width: current.n === 2 ? 'auto' : '100%',
                 maxWidth: '100%',
                 aspectRatio: current.n === 2 ? '3 / 4' : current.n === 1 ? '4 / 3' : '16 / 10',
-                borderRadius: 12,
                 overflow: 'hidden',
                 margin: '0 auto'
               }}
@@ -647,7 +557,7 @@ export function PhotoGalleryLightbox({
           </span>
           <button
             type="button"
-            className="btn btn-cobalt"
+            className="btn btn-paper-ink"
             onClick={() => onChangeIndex((index + 1) % PHOTO_FRAMES.length)}
           >
             {copy.nextFrame}

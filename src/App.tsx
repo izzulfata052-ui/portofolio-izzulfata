@@ -5,7 +5,6 @@ import { BehanceProfileBoard } from './components/BehanceProfileBoard';
 import { BehanceSectionDivider } from './components/BehanceSectionDivider';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
 import { CvModal } from './components/CvModal';
-import { DirectorCursor } from './components/DirectorCursor';
 import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { FloatingStudioRail } from './components/FloatingStudioRail';
@@ -50,7 +49,6 @@ export function App() {
   const [studioTab, setStudioTab] = useState<StudioTab>('projects');
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
-  const [navVisible, setNavVisible] = useState(false);
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const isCleanView = readCleanView();
   const copy = UI_COPY[locale];
@@ -190,8 +188,7 @@ export function App() {
   };
 
   usePortfolioMotion(rootRef, motionPaused, `${filter}|${search}|${visibleProjects.length}|${locale}`, {
-    onActiveSection: setActiveSectionId,
-    onNavVisible: setNavVisible
+    onActiveSection: setActiveSectionId
   });
 
   return (
@@ -202,17 +199,27 @@ export function App() {
 
       <FloatingChapterNav
         isCleanView={isCleanView}
-        sections={groupedSections.map((g) => g.section)}
+        showStudioTools={studioUnlocked}
+        inlineEditMode={inlineEditMode}
+        filterOpen={filterOpen}
+        hasActiveFilter={hasActiveFilter}
+        sections={displayState.sections}
         activeId={activeSectionId}
-        visible={navVisible}
         motionPaused={motionPaused}
         copy={copy.nav}
+        railCopy={copy.rail}
+        onToggleFilter={() => setFilterOpen((o) => !o)}
+        onToggleEditMode={() => setInlineEditMode((m) => !m)}
+        onToggleMotion={() => setMotionPaused((p) => !p)}
+        onToggleLocale={handleToggleLocale}
+        onOpenCv={() => setCvOpen(true)}
+        onPrintPdf={handleExportPdf}
+        onOpenStudio={(tab) => openStudio(tab)}
       />
 
       <FloatingStudioRail
         isCleanView={isCleanView}
         showStudioTools={studioUnlocked}
-        inlineEditMode={inlineEditMode}
         motionPaused={motionPaused}
         filterOpen={filterOpen}
         filter={filter}
@@ -225,11 +232,9 @@ export function App() {
         onToggleFilter={() => setFilterOpen((o) => !o)}
         onChangeFilter={handleFilterChange}
         onChangeSearch={setSearch}
-        onToggleEditMode={() => setInlineEditMode((m) => !m)}
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
-        onPrintPdf={handleExportPdf}
         onOpenStudio={(tab) => openStudio(tab)}
       />
 
@@ -243,6 +248,12 @@ export function App() {
             onOpenCv={() => setCvOpen(true)}
           />
 
+          <EditorialWorksIndex
+            projects={displayState.projects}
+            copy={copy.index}
+            onSelectProject={handleSelectIndexProject}
+          />
+
           <BehanceProfileBoard
             profile={displayState.profile}
             isCleanView={isCleanView}
@@ -250,46 +261,45 @@ export function App() {
             onOpenCv={() => setCvOpen(true)}
           />
 
-          <EditorialWorksIndex
-            projects={displayState.projects}
-            copy={copy.index}
-            onSelectProject={handleSelectIndexProject}
-          />
-
           <section id="works" aria-label="Portfolio project boards">
             {groupedSections.length === 0 ? (
-              <div className="empty-state" role="status">
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>{copy.boards.noMatchTitle}</h2>
-                <p style={{ color: 'var(--ink-secondary)', maxWidth: '46ch' }}>
-                  {copy.boards.noMatchBody(displayState.projects.length)}
-                </p>
-                <button
-                  type="button"
-                  className="btn btn-dark"
-                  onClick={() => {
-                    setSearch('');
-                    handleFilterChange('all');
-                  }}
-                >
-                  {copy.boards.showAllBoards}
-                </button>
+              <div className="ed-container">
+                <div className="empty-state" role="status">
+                  <h2>{copy.boards.noMatchTitle}</h2>
+                  <p>{copy.boards.noMatchBody(displayState.projects.length)}</p>
+                  <button
+                    type="button"
+                    className="btn btn-light"
+                    onClick={() => {
+                      setSearch('');
+                      handleFilterChange('all');
+                    }}
+                  >
+                    {copy.boards.showAllBoards}
+                  </button>
+                </div>
               </div>
             ) : (
               groupedSections.map(({ section, items }) => (
-                <div key={section.code} className="bh-section-block">
-                  <BehanceSectionDivider section={section} />
-                  {items.map((project) => (
-                    <CaseStudyBoard
-                      key={project.id}
-                      project={project}
-                      showEditControls={!isCleanView && studioUnlocked && inlineEditMode}
-                      isCleanView={isCleanView}
-                      motionPaused={motionPaused}
-                      copy={copy.boards}
-                      onEditProject={(id) => openStudio('projects', id)}
-                      onUpdateSlotImage={store.updateProjectSlotImage}
-                    />
-                  ))}
+                <div
+                  key={section.code}
+                  className={`bh-section-block ${section.code === '03' ? 'bh-section-block--paper paper-band' : ''}`}
+                >
+                  <div className="ed-container">
+                    <BehanceSectionDivider section={section} />
+                    {items.map((project) => (
+                      <CaseStudyBoard
+                        key={project.id}
+                        project={project}
+                        showEditControls={!isCleanView && studioUnlocked && inlineEditMode}
+                        isCleanView={isCleanView}
+                        motionPaused={motionPaused}
+                        copy={copy.boards}
+                        onEditProject={(id) => openStudio('projects', id)}
+                        onUpdateSlotImage={store.updateProjectSlotImage}
+                      />
+                    ))}
+                  </div>
                 </div>
               ))
             )}
@@ -333,8 +343,6 @@ export function App() {
         onGenerateTsExport={store.generateTsExport}
         onResetToDefault={store.resetToDefault}
       />
-
-      <DirectorCursor disabled={motionPaused || isCleanView} />
     </div>
   );
 }
