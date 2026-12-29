@@ -1,4 +1,5 @@
 import type { FilterId, PortfolioSectionMeta } from '../data/types';
+import type { UiCopy } from '../i18n/translations';
 
 interface FloatingStudioRailProps {
   isCleanView: boolean;
@@ -11,11 +12,14 @@ interface FloatingStudioRailProps {
   sections: PortfolioSectionMeta[];
   totalCount: number;
   visibleCount: number;
+  copy: UiCopy['rail'];
   onToggleFilter: () => void;
   onChangeFilter: (next: FilterId) => void;
   onChangeSearch: (q: string) => void;
   onToggleEditMode: () => void;
   onToggleMotion: () => void;
+  onToggleLocale: () => void;
+  onPrintPdf: () => void;
   onOpenStudio: (tab: 'profile' | 'projects' | 'clients' | 'export') => void;
 }
 
@@ -30,30 +34,33 @@ export function FloatingStudioRail({
   sections,
   totalCount,
   visibleCount,
+  copy,
   onToggleFilter,
   onChangeFilter,
   onChangeSearch,
   onToggleEditMode,
   onToggleMotion,
+  onToggleLocale,
+  onPrintPdf,
   onOpenStudio
 }: FloatingStudioRailProps) {
   if (isCleanView) return null;
 
   return (
     <>
-      <aside className="rail-desktop print-hide" aria-label="Portfolio template controls">
+      <aside className="rail-desktop print-hide" aria-label={copy.ariaLabel}>
         <div className="rail-node">
           <button
             type="button"
             className="rail-btn rail-btn--primary"
-            aria-label="Open Template Studio to customize boards and profile"
+            aria-label={copy.studioAria}
             onClick={() => onOpenStudio('projects')}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
           </button>
-          <span className="rail-label">Studio</span>
+          <span className="rail-label">{copy.studio}</span>
         </div>
 
         <div className="rail-node">
@@ -61,7 +68,7 @@ export function FloatingStudioRail({
             type="button"
             className={`rail-btn ${hasActiveFilter ? 'is-filtered' : ''}`}
             aria-expanded={filterOpen}
-            aria-label="Open section filter and search"
+            aria-label={copy.filterAria}
             onClick={onToggleFilter}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -69,7 +76,7 @@ export function FloatingStudioRail({
               <line x1="20" y1="20" x2="16.2" y2="16.2" />
             </svg>
           </button>
-          <span className="rail-label">Filter</span>
+          <span className="rail-label">{copy.filter}</span>
         </div>
 
         <div className="rail-node">
@@ -77,7 +84,7 @@ export function FloatingStudioRail({
             type="button"
             className="rail-btn"
             aria-pressed={inlineEditMode}
-            aria-label="Toggle inline edit and upload buttons on boards"
+            aria-label={copy.editAria}
             onClick={onToggleEditMode}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -85,7 +92,7 @@ export function FloatingStudioRail({
               <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
             </svg>
           </button>
-          <span className="rail-label">Edit</span>
+          <span className="rail-label">{copy.edit}</span>
         </div>
 
         <div className="rail-node">
@@ -93,7 +100,7 @@ export function FloatingStudioRail({
             type="button"
             className="rail-btn"
             aria-pressed={motionPaused}
-            aria-label={motionPaused ? 'Resume animations' : 'Pause animations'}
+            aria-label={motionPaused ? copy.playAria : copy.pauseAria}
             onClick={onToggleMotion}
           >
             {motionPaused ? (
@@ -107,15 +114,27 @@ export function FloatingStudioRail({
               </svg>
             )}
           </button>
-          <span className="rail-label">{motionPaused ? 'Play' : 'Pause'}</span>
+          <span className="rail-label">{motionPaused ? copy.play : copy.pause}</span>
+        </div>
+
+        <div className="rail-node">
+          <button
+            type="button"
+            className="rail-btn rail-btn--lang"
+            aria-label={copy.langAria}
+            onClick={onToggleLocale}
+          >
+            {copy.langButton}
+          </button>
+          <span className="rail-label">{copy.langCaption}</span>
         </div>
 
         <div className="rail-node">
           <button
             type="button"
             className="rail-btn"
-            aria-label="Print or save PDF"
-            onClick={() => window.print()}
+            aria-label={copy.pdfAria}
+            onClick={onPrintPdf}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9" />
@@ -123,19 +142,27 @@ export function FloatingStudioRail({
               <rect x="6" y="14" width="12" height="8" />
             </svg>
           </button>
-          <span className="rail-label">PDF</span>
+          <span className="rail-label">{copy.pdf}</span>
         </div>
       </aside>
 
       <div className="rail-mobile-fab print-hide">
         <button
           type="button"
+          className="rail-fab-btn rail-fab-btn--lang"
+          aria-label={copy.langAria}
+          onClick={onToggleLocale}
+        >
+          {copy.langButton}
+        </button>
+        <button
+          type="button"
           className="rail-fab-btn"
           aria-pressed={motionPaused}
-          aria-label={motionPaused ? 'Resume animations' : 'Pause animations'}
+          aria-label={motionPaused ? `${copy.play}, ${copy.playAria}` : `${copy.pause}, ${copy.pauseAria}`}
           onClick={onToggleMotion}
         >
-          {motionPaused ? 'Play' : 'Pause'}
+          {motionPaused ? copy.play : copy.pause}
         </button>
         <button
           type="button"
@@ -143,23 +170,23 @@ export function FloatingStudioRail({
           aria-expanded={filterOpen}
           onClick={onToggleFilter}
         >
-          {hasActiveFilter ? `Filter (${visibleCount})` : 'Filter'}
+          {hasActiveFilter ? `${copy.filter} (${visibleCount})` : copy.filter}
         </button>
         <button
           type="button"
           className="rail-fab-btn rail-fab-btn--primary"
           onClick={() => onOpenStudio('projects')}
         >
-          Studio ({totalCount})
+          {copy.studio} ({totalCount})
         </button>
       </div>
 
       {filterOpen && (
-        <div className="filter-popover print-hide" role="dialog" aria-label="Filter and search boards">
+        <div className="filter-popover print-hide" role="dialog" aria-label={copy.filterBoards}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong style={{ fontSize: 'var(--text-sm)' }}>Filter Boards</strong>
+            <strong style={{ fontSize: 'var(--text-sm)' }}>{copy.filterBoards}</strong>
             <button type="button" className="btn btn-light" onClick={onToggleFilter}>
-              Close
+              {copy.close}
             </button>
           </div>
 
@@ -170,7 +197,7 @@ export function FloatingStudioRail({
               aria-pressed={filter === 'all'}
               onClick={() => onChangeFilter('all')}
             >
-              All ({totalCount})
+              {copy.all} ({totalCount})
             </button>
             {sections.map((sec) => (
               <button
@@ -187,22 +214,22 @@ export function FloatingStudioRail({
 
           <div className="studio-field">
             <label htmlFor="popover-search" className="studio-label">
-              Search title, client, or role
+              {copy.searchLabel}
             </label>
             <input
               id="popover-search"
               type="search"
               className="bh-input"
-              placeholder="e.g. illustration, 3D, campaign"
+              placeholder={copy.searchPlaceholder}
               value={search}
               onChange={(e) => onChangeSearch(e.target.value)}
             />
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-            <span>{visibleCount} / {totalCount} visible</span>
+            <span>{visibleCount} / {totalCount} {copy.visibleSuffix}</span>
             <button type="button" className="btn btn-light" onClick={() => onOpenStudio('export')}>
-              Export JSON
+              {copy.exportJson}
             </button>
           </div>
         </div>

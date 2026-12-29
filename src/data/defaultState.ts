@@ -25,7 +25,7 @@ const baseProjects: PortfolioState['projects'] = [
       'Live multi-cam switching, streaming control, and studio playback across Evio Multimedia Batch #4 (vMix & Stream Operator), Flow Media (Camera Person), Ace One Radio (Playback Operator), Native Radio (vMix Operator), and STMM On Air TV/Radio documentation.',
     contributionHeading: 'Signal Flow & Live Control',
     contributionText:
-      'Switch between camera feeds below or select production chapters. Attach YouTube Unlisted URLs in + Studio when ready for direct playback.',
+      'Interactive multi-cam switcher and production chapter index across live broadcast setups at Evio Multimedia Batch #4, Flow Media, Ace One Radio, and Native Radio.',
     paletteHexes: ['#0E1118', '#C8352D', '#0F6B46', '#78D6FF', '#F6CE46'],
     techStack: ['vMix', 'OBS Studio', 'Multi-Cam', 'Playback', '1080p60', 'SRT / RTMP'],
     chapters: [
@@ -74,7 +74,7 @@ const baseProjects: PortfolioState['projects'] = [
       'Narrative and documentary camera work across three productions: "Sebab Akibat" (Director of Photography), "How\'s It Going to End" (Assistant Camera), and "Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor).',
     contributionHeading: 'Cinematography & Online Edit',
     contributionText:
-      'Framed narrative coverage, managed camera support on set, and completed documentary online editing. Add YouTube Unlisted links or poster stills from Drive in + Studio.',
+      'Narrative framing, on-set camera assistance, and documentary online editing across student and independent film productions in Yogyakarta.',
     paletteHexes: ['#FCEBDD', '#C23D0A', '#212A2F', '#EED1B7'],
     deliverableUrl: 'https://instagram.com/izzulft',
     slotImages: {},
@@ -194,10 +194,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Dhanis Production & GitHub Open Builds',
     role: 'Web Developer & Creative Technologist',
     summary:
-      'Built Dhanis Pro (live sound, lighting & event equipment rental website plus internal operations portal with JavaScript and PostgreSQL on Vercel), Unit Studio M4hakal web build, and this React 19 + GSAP + Three.js portfolio.',
-    contributionHeading: 'Production Stack & Verification',
+      'Built Dhanis Pro for a Yogyakarta sound, lighting, and staging vendor serving 1,000+ DIY & Central Java events: real-time equipment catalog, Dhanis AI automated package advisor, and an internal operations portal using JavaScript, PostgreSQL, and Vercel, alongside Unit Studio M4hakal and this React 19 + GSAP + Three.js portfolio.',
+    contributionHeading: 'Production Stack, Dhanis AI & Ops Portal',
     contributionText:
-      'Inspect Preview, Wireframe, and Grid modes on the right, or open the live Dhanis Production app and GitHub source directly below.',
+      'Switch between Preview, Wireframe, and Grid modes on the right, or open the live Dhanis Production app (catalog + Dhanis AI) and GitHub source directly below.',
     paletteHexes: ['#111622', '#5248D8', '#78D6FF', '#C8D3E6'],
     techStack: ['JavaScript', 'PostgreSQL', 'React 19', 'TypeScript', 'GSAP', 'Three.js', 'Vercel'],
     deliverableUrl: 'https://dhanisproduction.vercel.app',

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import type { ProfileInfo, ToolkitKeycap } from '../data/types';
+import type { UiCopy } from '../i18n/translations';
 import { ContactIcon } from './BehanceIcons';
 import { LanyardBadge } from './LanyardBadge';
 
 interface BehanceProfileBoardProps {
   profile: ProfileInfo;
   isCleanView: boolean;
+  copy: UiCopy['profile'];
 }
 
 const CLAY_TILTS = ['-5deg', '6deg', '11deg', '-4deg', '4deg', '7deg'];
@@ -47,7 +49,7 @@ function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
   return <strong>{tool.code}</strong>;
 }
 
-export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoardProps) {
+export function BehanceProfileBoard({ profile, isCleanView, copy }: BehanceProfileBoardProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolkitKeycap | null>(null);
 
@@ -78,7 +80,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
         <div className="bh-profile-top">
           <div className="stack-grid" style={{ gap: 16 }}>
             <h2 id="profile-heading" className="bh-ed-h2">
-              Behind the Visuals
+              {copy.behindVisuals}
             </h2>
 
             {profile.bio.map((line) => (
@@ -89,7 +91,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
 
             <div className="stack-grid" style={{ gap: 6, marginTop: 14 }}>
               <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem)', marginBottom: 4 }}>
-                Let&apos;s Connect
+                {copy.letsConnect}
               </h3>
 
               <div className="bh-bare-connect">
@@ -113,8 +115,8 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
                       <button
                         type="button"
                         className="bh-bare-copy-icon print-hide"
-                        aria-label={copiedEmail ? 'Email address copied' : 'Copy email address'}
-                        title={copiedEmail ? 'Copied' : 'Copy email'}
+                        aria-label={copiedEmail ? copy.copied : copy.copyEmail}
+                        title={copiedEmail ? copy.copied : copy.copyEmail}
                         onClick={() => handleCopy(contact.value)}
                       >
                         {copiedEmail ? (
@@ -133,7 +135,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
                 ))}
               </div>
               <p className="sr-only" aria-live="polite">
-                {copiedEmail ? 'Email address copied to clipboard.' : ''}
+                {copiedEmail ? copy.copiedAnnouncement : ''}
               </p>
             </div>
           </div>
@@ -147,7 +149,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
           <div className="stack-grid" style={{ gap: 30 }}>
             <div>
               <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem)', marginBottom: 16 }}>
-                Creative Education
+                {copy.education}
               </h3>
               <ul className="bh-tl-list">
                 {profile.education.map((edu) => {
@@ -170,7 +172,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
 
             <div>
               <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem)', marginBottom: 16 }}>
-                Creative Toolkit
+                {copy.toolkit}
               </h3>
               <div className="bh-toolkit-grid">
                 {profile.toolkit.map((tool, idx) => (
@@ -200,7 +202,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
                 ))}
               </div>
               <p className="bh-toolkit-readout" aria-live="polite">
-                {activeTool ? activeTool.name : 'Hover or select a tool to inspect'}
+                {activeTool ? activeTool.name : copy.toolkitHint}
               </p>
             </div>
           </div>
@@ -208,7 +210,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
           <div className="stack-grid" style={{ gap: 30 }}>
             <div>
               <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem)', marginBottom: 16 }}>
-                Career Overview
+                {copy.career}
               </h3>
               <ul className="bh-tl-list">
                 {profile.career.map((item) => {
@@ -231,7 +233,7 @@ export function BehanceProfileBoard({ profile, isCleanView }: BehanceProfileBoar
 
             <div>
               <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem)', marginBottom: 16 }}>
-                Capabilities
+                {copy.capabilities}
               </h3>
               <div className="bh-caps-split">
                 <ul className="bh-bare-caps-col">

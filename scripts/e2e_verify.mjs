@@ -189,9 +189,41 @@ try {
   }
   console.log('CHECK 9 PASS: Responsive zero-overflow sweep (768x1024, 390x844, 320x568)');
 
+  // CHECK 10: Bilingual EN/ID toggle & print media sanity
+  await page.setViewportSize({ width: 1360, height: 1000 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(150);
+  const langBtn = page.locator('.rail-desktop .rail-btn--lang');
+  await langBtn.click();
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'id', 'Expected html[lang="id"] after toggle');
+  assert.ok(page.url().includes('lang=id'), `Expected lang=id in URL, got ${page.url()}`);
+  assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Di Balik Visual');
+  assert.equal((await page.locator('#clients-heading').textContent())?.trim(), 'Klien & Pengalaman Proyek');
+  const p04aIdText = await page.locator('#proj-04a').textContent();
+  assert.ok(p04aIdText?.includes('Dhanis AI'), 'Expected Dhanis AI copy on #proj-04a in ID mode');
+  await langBtn.click();
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'en', 'Expected html[lang="en"] after toggle back');
+  assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Behind the Visuals');
+
+  await page.emulateMedia({ media: 'print' });
+  await page.waitForTimeout(120);
+  const printStats = await page.evaluate(() => {
+    const sections = Array.from(document.querySelectorAll('#works .bh-section-block'));
+    const hiddenCv = sections.filter((el) => getComputedStyle(el).contentVisibility === 'auto').length;
+    const boards = Array.from(document.querySelectorAll('article.bh-board'));
+    const zeroOpacity = boards.filter((el) => Number(getComputedStyle(el).opacity) < 0.99).length;
+    return { sectionCount: sections.length, hiddenCv, boardCount: boards.length, zeroOpacity };
+  });
+  await page.emulateMedia({ media: 'screen' });
+  assert.equal(printStats.hiddenCv, 0, `${printStats.hiddenCv} section blocks stuck at content-visibility: auto in print mode`);
+  assert.equal(printStats.zeroOpacity, 0, `${printStats.zeroOpacity} boards below opacity 1 in print mode`);
+  console.log(`CHECK 10 PASS: EN/ID toggle + print deck sanity (${printStats.sectionCount} sections, ${printStats.boardCount} boards visible)`);
+
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
-  console.log('E2E VERIFICATION COMPLETE: 9/9 CHECKS PASSED, 0 console/page errors');
+  console.log('E2E VERIFICATION COMPLETE: 10/10 CHECKS PASSED, 0 console/page errors');
 } finally {
   await browser.close();
 }

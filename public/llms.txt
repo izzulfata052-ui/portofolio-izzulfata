@@ -11,7 +11,7 @@
 
 ## Live Projects & Contact
 
-- [Dhanis Production](https://dhanisproduction.vercel.app): Event equipment rental website and internal operations portal.
+- [Dhanis Production](https://dhanisproduction.vercel.app): Event equipment rental website (1,000+ DIY & Central Java events), real-time catalog, Dhanis AI automated package advisor, and internal operations portal.
 - [Dhanis Production GitHub](https://github.com/izzulfata052-ui/dhanisproduction): Source repository.
 - [Email](mailto:izzulfata052@gmail.com): izzulfata052@gmail.com
 - [WhatsApp](https://wa.me/6288233790806): +62 882-3379-0806

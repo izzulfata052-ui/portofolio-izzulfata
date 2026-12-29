@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { ProfileInfo } from '../data/types';
+import type { UiCopy } from '../i18n/translations';
 import { ContactIcon, SmileyIcon } from './BehanceIcons';
 
 const ThreeHeroAccent = lazy(() => import('./three/ThreeHeroAccent'));
@@ -8,6 +9,7 @@ interface BehanceClosingBoardProps {
   profile: ProfileInfo;
   isCleanView: boolean;
   motionPaused: boolean;
+  copy: UiCopy['closing'];
 }
 
 const WORDMARK_CLASSES = [
@@ -23,7 +25,7 @@ const WORDMARK_CLASSES = [
   'wm-client--mono'
 ];
 
-export function BehanceClosingBoard({ profile, isCleanView, motionPaused }: BehanceClosingBoardProps) {
+export function BehanceClosingBoard({ profile, isCleanView, motionPaused, copy }: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
   const secondLeft =
     profile.contacts.find((c) => c.id === 'whatsapp') ||
@@ -52,7 +54,7 @@ export function BehanceClosingBoard({ profile, isCleanView, motionPaused }: Beha
     <section id="contact" className="bh-closing" aria-labelledby="clients-heading">
       <div className="bh-clients-wrap">
         <h2 id="clients-heading" className="bh-clients-h2">
-          Clients &amp; Project Experience
+          {copy.clientsHeading}
         </h2>
 
         <div className="bh-clients-card matted-card">
@@ -71,10 +73,10 @@ export function BehanceClosingBoard({ profile, isCleanView, motionPaused }: Beha
       </div>
 
       <div className="bh-thankyou-stage">
-        <span className="bh-typewriter">Let&apos;s collaborate !</span>
+        <span className="bh-typewriter">{copy.collaborate}</span>
 
         <div className="bh-ty-row">
-          <h2 className="bh-ty-h2">Thank You</h2>
+          <h2 className="bh-ty-h2">{copy.thankYou}</h2>
           <span className="bh-smiley-link" style={{ width: 60, height: 60 }} aria-hidden="true">
             <SmileyIcon size={58} />
           </span>
@@ -182,10 +184,10 @@ export function BehanceClosingBoard({ profile, isCleanView, motionPaused }: Beha
             {profile.displayName} ({profile.year}) &bull; {profile.location}
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href="#top">Top</a>
-            <a href="#behind-the-visuals">Profile</a>
-            <a href="#works">Works</a>
-            <a href="?view=clean">Clean View</a>
+            <a href="#top">{copy.top}</a>
+            <a href="#behind-the-visuals">{copy.profile}</a>
+            <a href="#works">{copy.works}</a>
+            <a href="?view=clean">{copy.cleanView}</a>
           </div>
         </footer>
       )}

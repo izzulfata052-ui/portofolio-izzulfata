@@ -56,7 +56,7 @@ function BillboardTrussSvg() {
 }
 
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
     <article id={project.id} className="bh-board bh-board--navy theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
@@ -78,8 +78,8 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="b02a-title">{project.title}</h3>
           <p className="b02a-sub">{project.subtitle}</p>
           <div className="bh-kv-lines bh-kv-lines--end">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)', maxWidth: '38ch' }}>{project.summary}</p>
         </div>
@@ -93,7 +93,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="bh-qr-row">
             <QrCodeSvg seed={21} size={44} />
             <div>
-              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>Final Artwork</div>
+              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
               <a
                 href={safeDeliverableUrl || '#'}
                 target={safeDeliverableUrl ? '_blank' : undefined}
@@ -101,7 +101,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
                 className="bh-qr-link"
                 style={{ color: 'var(--theme-navy-accent)' }}
               >
-                {safeDeliverableUrl || 'Set link in Edit Board'}
+                {safeDeliverableUrl || copy.setLink}
               </a>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   return (
     <article id={project.id} className="bh-board bh-board--mint matted-card" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
@@ -145,8 +145,8 @@ export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="b02b-title">{project.title}</h3>
           <p className="b02b-sub">{project.subtitle}</p>
           <div className="bh-kv-lines bh-kv-lines--end">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm" style={{ color: 'var(--theme-mint-sec)' }}>{project.summary}</p>
         </div>
@@ -174,7 +174,7 @@ export function MintProductBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
     <article id={project.id} className="bh-board bh-board--crimson theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
@@ -184,8 +184,8 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="b02c-copy-pad">
             <h3 id={`${project.id}-h`} className="b02c-title">{project.title}</h3>
             <div className="bh-kv-lines">
-              <div><strong>Client:</strong> {project.clientLabel}</div>
-              <div><strong>Role:</strong> {project.role}</div>
+              <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+              <div><strong>{copy.role}</strong> {project.role}</div>
             </div>
             <p className="bh-copy-sm" style={{ color: '#FFF5F5' }}>{project.summary}</p>
           </div>
@@ -218,7 +218,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
           <div className="bh-qr-row bh-qr-row--end">
             <div style={{ textAlign: 'right' }}>
-              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>Final Artwork</div>
+              <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
               <a
                 href={safeDeliverableUrl || '#'}
                 target={safeDeliverableUrl ? '_blank' : undefined}
@@ -226,7 +226,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                 className="bh-qr-link"
                 style={{ color: 'var(--theme-gold-ink)' }}
               >
-                {safeDeliverableUrl || 'Set link in Edit Board'}
+                {safeDeliverableUrl || copy.setLink}
               </a>
             </div>
             <QrCodeSvg seed={37} size={44} />
@@ -243,7 +243,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
     <article id={project.id} className="bh-board bh-board--cream matted-card" aria-labelledby={`${project.id}-h`}>
@@ -266,8 +266,8 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="b02d-title">{project.title}</h3>
           <p className="b02d-sub">{project.subtitle}</p>
           <div className="bh-kv-lines bh-kv-lines--end">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm" style={{ color: 'var(--ink-primary)' }}>{project.summary}</p>
         </div>
@@ -283,7 +283,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="bh-qr-row">
               <QrCodeSvg seed={51} size={44} />
               <div>
-                <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>Final Artwork</div>
+                <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || '#'}
                   target={safeDeliverableUrl ? '_blank' : undefined}
@@ -291,7 +291,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                   className="bh-qr-link"
                   style={{ color: '#FFFFFF' }}
                 >
-                  {safeDeliverableUrl || 'Set link in Edit Board'}
+                  {safeDeliverableUrl || copy.setLink}
                 </a>
               </div>
             </div>
@@ -310,7 +310,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function SkyStoryboardBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   return (
     <article id={project.id} className="bh-board bh-board--sky matted-card" aria-labelledby={`${project.id}-h`}>
       {renderEditBar()}
@@ -331,8 +331,8 @@ export function SkyStoryboardBoard({ ctx }: { ctx: BoardRenderContext }) {
           <p className="b02e-sub">{project.subtitle}</p>
           <div className="b02e-glass">
             <div className="bh-kv-lines">
-              <div><strong>Client:</strong> {project.clientLabel}</div>
-              <div><strong>Role:</strong> {project.role}</div>
+              <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+              <div><strong>{copy.role}</strong> {project.role}</div>
             </div>
             <p className="bh-copy-sm" style={{ color: 'var(--theme-sky-ink)' }}>{project.summary}</p>
           </div>
@@ -366,7 +366,7 @@ export function SkyStoryboardBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, isCleanView, motionPaused, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, isCleanView, motionPaused, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const [watchFinish, setWatchFinish] = useState<WatchFinish>('titanium');
   const [watchResetNonce, setWatchResetNonce] = useState(0);
   const [trioCinemaMode, setTrioCinemaMode] = useState(false);
@@ -405,7 +405,7 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
           <span className="b03a-guide-top" aria-hidden="true" />
           <span className="b03a-guide-bot" aria-hidden="true" />
           {!isCleanView && !project.coverImageUrl && !slot('hero') && (
-            <div className="b03a-finish-bar print-hide" role="group" aria-label="3D watch finish selector">
+            <div className="b03a-finish-bar print-hide" role="group" aria-label={copy.watchFinishAria}>
               {(['titanium', 'obsidian', 'alpine'] as WatchFinish[]).map((fin) => (
                 <button
                   key={fin}
@@ -423,7 +423,7 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
                 className="b03a-finish-btn"
                 onClick={() => setWatchResetNonce((n) => n + 1)}
               >
-                Reset
+                {copy.resetWatch}
               </button>
             </div>
           )}
@@ -458,7 +458,7 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
                     <polygon points="8 5 19 12 8 19 8 5" />
                   </svg>
                 </span>
-                <strong className="b03a-vid-label">Inspect 3D Turntable &bull; Move Pointer to Orbit</strong>
+                <strong className="b03a-vid-label">{copy.inspectTurntable}</strong>
               </button>
             ) : (
               <button
@@ -466,7 +466,7 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
                 className="b03a-exit-cinema print-hide"
                 onClick={() => setTrioCinemaMode(false)}
               >
-                Exit 3D Preview
+                {copy.exit3d}
               </button>
             )}
           </div>

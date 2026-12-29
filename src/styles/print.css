@@ -1,7 +1,23 @@
+@page {
+  size: A4 portrait;
+  margin: 9mm 10mm;
+}
+
 @media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
   body {
     background: #FFFFFF !important;
-    color: #000000 !important;
+    color: #212A2F !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .behance-board {
@@ -10,15 +26,18 @@
     background: #FFFFFF !important;
     background-image: none !important;
     padding: 0 !important;
+    gap: 0 !important;
+    overflow: visible !important;
   }
 
+  /* Hide interactive UI controls & live-only accent canvases */
   .chapter-nav,
   .rail-desktop,
   .rail-mobile-fab,
   .filter-popover,
   .slot-upload-btn,
   .bh-board-editbar,
-  .bh-bare-copy,
+  .bh-bare-copy-icon,
   .drawer-backdrop,
   .modal-backdrop,
   .three-watch-hint,
@@ -27,45 +46,399 @@
   .b03a-exit-cinema,
   .bwb-mode-bar,
   .bh-toolkit-readout,
+  .three-accent-canvas,
+  .skip-link,
   .print-hide {
     display: none !important;
   }
 
-  .matted-card,
+  /* Prevent blank/faded sections from content-visibility or scroll reveals */
+  .bh-section-block {
+    content-visibility: visible !important;
+    contain: none !important;
+    contain-intrinsic-size: auto !important;
+    display: block !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .bh-board,
+  .bh-divider,
+  .bh-div-reveal-r,
+  .bh-div-reveal-l,
+  .bh-profile-board,
+  .bh-clients-card,
   .bh-hero-stage,
   .bh-closing-window,
+  .bh-name-pill-morph,
+  .bh-typewriter,
+  .bh-float-pill,
+  .bh-hero-parallax img,
+  .bh-closing-parallax img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+
+  /* Page 1: Cover */
+  .bh-hero {
+    min-height: auto !important;
+    padding: 28px 0 12px !important;
+    gap: 20px !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    overflow: hidden !important;
+  }
+
+  .bh-hero-stage {
+    box-shadow: none !important;
+    border: 1px solid #DFE4EA !important;
+    max-height: 500px !important;
+    padding: 16px !important;
+    overflow: hidden !important;
+  }
+
+  .bh-hero-parallax {
+    max-width: 390px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Page 2: Complete Profile on one crisp A4 page (no lanyard leak) */
+  .bh-profile-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    overflow: hidden !important;
+  }
+
+  .bh-profile-board {
+    box-shadow: none !important;
+    border: 1px solid #D5DCE4 !important;
+    padding: 18px 22px !important;
+    gap: 14px !important;
+    overflow: hidden !important;
+  }
+
+  .bh-profile-top {
+    grid-template-columns: 1.32fr 0.68fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  .bh-profile-board .bh-ed-h2 {
+    font-size: 1.28rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .bh-profile-board .bh-ed-copy {
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .bh-profile-board .stack-grid {
+    gap: 10px !important;
+  }
+
+  .bh-bare-connect {
+    gap: 6px 12px !important;
+  }
+
+  .bh-bare-link {
+    font-size: 0.82rem !important;
+  }
+
+  .bh-lanyard-stage {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    max-height: 270px !important;
+    min-height: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+
+  .bh-lanyard-stage > * {
+    transform: scale(0.76) !important;
+    transform-origin: top center !important;
+    margin-top: -12px !important;
+  }
+
+  .bh-profile-bottom {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px 20px !important;
+    padding-top: 12px !important;
+    margin-top: 0 !important;
+  }
+
+  .bh-profile-bottom .stack-grid {
+    gap: 16px !important;
+  }
+
+  .bh-tl-list {
+    gap: 8px !important;
+  }
+
+  .bh-tl-org {
+    font-size: 0.85rem !important;
+  }
+
+  .bh-tl-role,
+  .bh-tl-dates {
+    font-size: 0.74rem !important;
+  }
+
+  .bh-toolkit-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .bh-keycap-3d {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-width: 0 !important;
+    border-radius: 10px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .bh-keycap-3d svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .bh-caps-split {
+    gap: 8px !important;
+  }
+
+  .bh-bare-caps-col {
+    font-size: 0.78rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Section dividers stay intact with their first board */
+  .bh-divider {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 6px 0 8px !important;
+    gap: 14px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .bh-div-word {
+    font-size: 2rem !important;
+  }
+
+  .bh-stack-pill {
+    font-size: 0.7rem !important;
+    padding: 5px 10px !important;
+  }
+
+  .retro-lcd-svg {
+    width: 90px !important;
+    height: 98px !important;
+  }
+
+  /* Each board renders intact on its page, keeping real light/dark surfaces */
+  .matted-card,
   .bh-clients-card {
     box-shadow: none !important;
-    border: 1px solid #CCCCCC !important;
-    break-inside: avoid;
-    margin-bottom: 16px;
+    border: 1px solid #CBD3DC !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 14px !important;
+  }
+
+  article.bh-board {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+    margin: 0 0 14px !important;
+    box-shadow: none !important;
+  }
+
+  /* Force separate pages after boards so divider+board pairs fill cleanly */
+  #proj-01a,
+  #proj-01b,
+  #proj-02a,
+  #proj-02b,
+  #proj-03a {
+    break-after: page !important;
+    page-break-after: always !important;
   }
 
   .theme-dark,
   .bh-board--navy,
   .bh-board--crimson,
   .bh-board--broadcast,
-  .bh-board--web3d,
-  .b02c-left,
-  .b02c-bottom,
-  .b02d-bottom {
-    background: #FFFFFF !important;
-    color: #000000 !important;
+  .bh-board--web3d {
+    border-color: #1E2738 !important;
   }
 
-  .theme-dark *,
-  .bh-board--navy *,
-  .bh-board--crimson *,
-  .bh-board--broadcast *,
-  .bh-board--web3d *,
-  .b02c-left *,
-  .b02c-bottom *,
-  .b02d-bottom * {
-    color: #000000 !important;
+  /* 01A Broadcast: tighten to fit cleanly under divider 01 */
+  .bh-board--broadcast .bbr-header {
+    padding: 20px 22px 12px !important;
+    gap: 14px !important;
+  }
+
+  .bh-board--broadcast .bbr-title {
+    font-size: 1.75rem !important;
+  }
+
+  .bh-board--broadcast .bbr-player-wrap {
+    max-height: 290px !important;
+    overflow: hidden !important;
+  }
+
+  .bh-board--broadcast .bbr-chapters {
+    padding: 0 22px 10px !important;
+    gap: 6px !important;
+  }
+
+  .bh-board--broadcast .bbr-frames {
+    padding: 0 22px 10px !important;
+    gap: 8px !important;
+  }
+
+  .bh-board--broadcast .bbr-footer {
+    padding: 8px 22px 16px !important;
+  }
+
+  /* 02A Midnight CGI: neutralize translateY(-50%) so overlaid title sits cleanly inside bleed */
+  .bh-board--navy .b02a-hero-slot {
+    min-height: 295px !important;
+    max-height: 315px !important;
+  }
+
+  .bh-board--navy .b02a-hero-meta-overlay {
+    top: 18px !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 52% !important;
+    padding: 0 22px !important;
+    gap: 6px !important;
+  }
+
+  .bh-board--navy .b02a-title {
+    font-size: 1.85rem !important;
+  }
+
+  .bh-board--navy .b02a-hero-meta-overlay .bh-copy-sm {
+    font-size: 0.78rem !important;
+    line-height: 1.42 !important;
+  }
+
+  .bh-board--navy .b02a-mid {
+    padding: 12px 22px 8px !important;
+    gap: 12px !important;
+  }
+
+  .bh-board--navy .b02a-bottom {
+    padding: 0 22px 14px !important;
+    gap: 8px !important;
+  }
+
+  /* 02B 3D Watch Studio: fit hero watch unclipped + trio + blueprints + tray on 1 page */
+  .bh-board--ice .b03a-top {
+    padding: 14px 22px 8px !important;
+    gap: 12px !important;
+    align-items: center !important;
+  }
+
+  .bh-board--ice .b03a-render-wrap {
+    max-width: 195px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+  }
+
+  .bh-board--ice .b03a-video-breakout {
+    max-height: 220px !important;
+    overflow: hidden !important;
+    margin: 0 22px !important;
+  }
+
+  .bh-board--ice .b03a-bottom {
+    padding: 10px 22px 14px !important;
+    gap: 8px !important;
+  }
+
+  .bh-board--ice .b03a-tray {
+    padding: 6px !important;
+    max-height: 110px !important;
+    overflow: hidden !important;
+  }
+
+  /* 03A Photography: keep native 4/3 and 3/4 ratios so all SVG labels stay unclipped on 1 page */
+  .bh-board--photo .bph-top {
+    padding: 14px 22px 10px !important;
+    gap: 14px !important;
+  }
+
+  .bh-board--photo .bph-grid {
+    padding: 0 22px 14px !important;
+    gap: 10px !important;
+    max-width: 94% !important;
+    margin: 0 auto !important;
+  }
+
+  /* 04A Web & 3D Lab: crisp browser + mobile inside A4 width */
+  .bwb-top {
+    grid-template-columns: 0.9fr 1.1fr !important;
+    gap: 18px !important;
+    padding: 22px !important;
+    align-items: center !important;
+  }
+
+  .bwb-stage {
+    padding-bottom: 8px !important;
+  }
+
+  .bwb-mobile {
+    width: 28% !important;
+    max-width: 112px !important;
+    margin: -88px 4px 0 auto !important;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  /* Closing Page */
+  .bh-closing {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-top: 12px !important;
+    gap: 20px !important;
+  }
+
+  .bh-clients-card {
+    padding: 20px !important;
   }
 
   .bh-closing-composition {
-    padding-top: 0 !important;
+    padding-top: 10px !important;
+  }
+
+  .bh-closing-window {
+    max-height: 320px !important;
+    box-shadow: none !important;
+    border: 1px solid #DFE4EA !important;
+  }
+
+  .bh-closing-parallax {
+    max-width: 340px !important;
+    margin: 0 auto !important;
   }
 
   .bh-closing-cutout {

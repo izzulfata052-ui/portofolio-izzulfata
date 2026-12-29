@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PortfolioProject } from '../data/types';
+import type { UiCopy } from '../i18n/translations';
 import {
   Art01ABanner,
   Art01AMockup,
@@ -42,6 +43,7 @@ interface CaseStudyBoardProps {
   showEditControls: boolean;
   isCleanView: boolean;
   motionPaused: boolean;
+  copy: UiCopy['boards'];
   onEditProject: (projectId: string) => void;
   onUpdateSlotImage: (projectId: string, slotKey: string, url?: string) => void;
 }
@@ -63,6 +65,7 @@ export function CaseStudyBoard({
   showEditControls,
   isCleanView,
   motionPaused,
+  copy,
   onEditProject,
   onUpdateSlotImage
 }: CaseStudyBoardProps) {
@@ -102,7 +105,7 @@ export function CaseStudyBoard({
           className={dark ? 'btn btn-ghost-dark' : 'btn btn-light'}
           onClick={() => onEditProject(project.id)}
         >
-          Edit Board
+          {copy.editBoard}
         </button>
       </div>
     ) : null;
@@ -112,6 +115,7 @@ export function CaseStudyBoard({
     showEditControls,
     isCleanView,
     motionPaused,
+    copy,
     slot,
     upload,
     openZoom,
@@ -172,8 +176,8 @@ export function CaseStudyBoard({
                   <p className="b01a-sub">{project.subtitle}</p>
                 </div>
                 <div className="bh-kv-lines b01a-client-gap">
-                  <div><strong>Client:</strong> {project.clientLabel}</div>
-                  <div><strong>Role:</strong> {project.role}</div>
+                  <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+                  <div><strong>{copy.role}</strong> {project.role}</div>
                 </div>
                 <p className="bh-copy-sm">{project.summary}</p>
                 {project.paletteHexes.length > 0 && (
@@ -245,8 +249,8 @@ export function CaseStudyBoard({
               <div className="b01b-meta">
                 <h3 id={`${project.id}-h`} className="bh-sans-title">{project.title}</h3>
                 <div className="bh-kv-lines">
-                  <div><strong>Client:</strong> {project.clientLabel}</div>
-                  <div><strong>Role:</strong> {project.role}</div>
+                  <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+                  <div><strong>{copy.role}</strong> {project.role}</div>
                 </div>
                 <p className="bh-copy-sm">{project.summary}</p>
               </div>
@@ -293,8 +297,8 @@ export function CaseStudyBoard({
                   <p className="b01c-sub">{project.subtitle}</p>
                 </div>
                 <div className="bh-kv-lines">
-                  <div><strong>Client:</strong> {project.clientLabel}</div>
-                  <div><strong>Role:</strong> {project.role}</div>
+                  <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+                  <div><strong>{copy.role}</strong> {project.role}</div>
                 </div>
                 <p className="bh-copy-sm">{project.summary}</p>
               </div>
@@ -396,7 +400,7 @@ export function CaseStudyBoard({
                 {zoomed.label}
               </h4>
               <button ref={closeRef} type="button" className="btn btn-light" onClick={() => setZoomed(null)}>
-                Close
+                {copy.close}
               </button>
             </div>
             <img
@@ -414,6 +418,7 @@ export function CaseStudyBoard({
           slot={slot}
           closeRef={closeRef}
           onChangeIndex={setPhotoLightboxIdx}
+          copy={copy}
           onClose={() => setPhotoLightboxIdx(null)}
         />
       )}

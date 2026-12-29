@@ -7,8 +7,16 @@ import { CaseStudyBoard } from './components/CaseStudyBoard';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { FloatingStudioRail } from './components/FloatingStudioRail';
 import { TemplateStudioDrawer, type StudioTab } from './components/TemplateStudioDrawer';
+import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId } from './data/types';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
+import {
+  localizePortfolioState,
+  persistLocale,
+  readInitialLocale,
+  UI_COPY,
+  type Locale
+} from './i18n/translations';
 import { usePortfolioStore } from './state/usePortfolioStore';
 
 function readInitialFocus(): FilterId {
@@ -34,7 +42,52 @@ export function App() {
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
   const [navVisible, setNavVisible] = useState(false);
+  const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const isCleanView = readCleanView();
+  const copy = UI_COPY[locale];
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    persistLocale(locale);
+  }, [locale]);
+
+  const handleToggleLocale = () => {
+    const next: Locale = locale === 'en' ? 'id' : 'en';
+    setLocale(next);
+    const url = new URL(window.location.href);
+    if (next === 'en') {
+      url.searchParams.delete('lang');
+    } else {
+      url.searchParams.set('lang', next);
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const handleExportPdf = async () => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img')) as HTMLImageElement[];
+    imgs.forEach((img) => {
+      img.loading = 'eager';
+    });
+    const waitAll = Promise.all(
+      imgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        if (typeof img.decode === 'function') {
+          return img.decode().catch(() => undefined);
+        }
+        return new Promise<void>((resolve) => {
+          img.addEventListener('load', () => resolve(), { once: true });
+          img.addEventListener('error', () => resolve(), { once: true });
+        });
+      })
+    );
+    await Promise.race([waitAll, new Promise<void>((resolve) => window.setTimeout(resolve, 1200))]);
+    window.print();
+  };
+
+  const displayState = useMemo(
+    () => localizePortfolioState(store.state, defaultPortfolioState, locale),
+    [store.state, locale]
+  );
 
   useEffect(() => {
     if (!filterOpen) return;
@@ -65,7 +118,7 @@ export function App() {
 
   const visibleProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return store.state.projects.filter((project) => {
+    return displayState.projects.filter((project) => {
       const matchSection = filter === 'all' || project.section === filter;
       if (!matchSection) return false;
       if (!q) return true;
@@ -81,20 +134,20 @@ export function App() {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [store.state.projects, filter, search]);
+  }, [displayState.projects, filter, search]);
 
   const groupedSections = useMemo(() => {
-    return store.state.sections
+    return displayState.sections
       .map((sec) => ({
         section: sec,
         items: visibleProjects.filter((p) => p.section === sec.code)
       }))
       .filter((g) => g.items.length > 0);
-  }, [store.state.sections, visibleProjects]);
+  }, [displayState.sections, visibleProjects]);
 
   const hasActiveFilter = filter !== 'all' || search.trim().length > 0;
 
-  usePortfolioMotion(rootRef, motionPaused, `${filter}|${search}|${visibleProjects.length}`, {
+  usePortfolioMotion(rootRef, motionPaused, `${filter}|${search}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId,
     onNavVisible: setNavVisible
   });
@@ -102,7 +155,7 @@ export function App() {
   return (
     <div id="top" ref={rootRef} className={motionPaused ? 'motion-paused' : ''}>
       <a href="#main-content" className="skip-link">
-        Skip to main content
+        {copy.skipToContent}
       </a>
 
       <FloatingChapterNav
@@ -110,6 +163,7 @@ export function App() {
         sections={groupedSections.map((g) => g.section)}
         activeId={activeSectionId}
         visible={navVisible}
+        copy={copy.nav}
       />
 
       <FloatingStudioRail
@@ -120,29 +174,32 @@ export function App() {
         filter={filter}
         hasActiveFilter={hasActiveFilter}
         search={search}
-        sections={store.state.sections}
-        totalCount={store.state.projects.length}
+        sections={displayState.sections}
+        totalCount={displayState.projects.length}
         visibleCount={visibleProjects.length}
+        copy={copy.rail}
         onToggleFilter={() => setFilterOpen((o) => !o)}
         onChangeFilter={handleFilterChange}
         onChangeSearch={setSearch}
         onToggleEditMode={() => setInlineEditMode((m) => !m)}
         onToggleMotion={() => setMotionPaused((p) => !p)}
+        onToggleLocale={handleToggleLocale}
+        onPrintPdf={handleExportPdf}
         onOpenStudio={(tab) => openStudio(tab)}
       />
 
       <div className="behance-board">
         <main id="main-content">
-          <BehanceHero profile={store.state.profile} motionPaused={motionPaused} />
+          <BehanceHero profile={displayState.profile} motionPaused={motionPaused} />
 
-          <BehanceProfileBoard profile={store.state.profile} isCleanView={isCleanView} />
+          <BehanceProfileBoard profile={displayState.profile} isCleanView={isCleanView} copy={copy.profile} />
 
           <section id="works" aria-label="Portfolio project boards">
             {groupedSections.length === 0 ? (
               <div className="empty-state" role="status">
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>No matching boards</h2>
+                <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>{copy.boards.noMatchTitle}</h2>
                 <p style={{ color: 'var(--ink-secondary)', maxWidth: '46ch' }}>
-                  Try a different search keyword or reset the filter to view all {store.state.projects.length} boards.
+                  {copy.boards.noMatchBody(displayState.projects.length)}
                 </p>
                 <button
                   type="button"
@@ -152,7 +209,7 @@ export function App() {
                     handleFilterChange('all');
                   }}
                 >
-                  Show All Boards
+                  {copy.boards.showAllBoards}
                 </button>
               </div>
             ) : (
@@ -166,6 +223,7 @@ export function App() {
                       showEditControls={!isCleanView && inlineEditMode}
                       isCleanView={isCleanView}
                       motionPaused={motionPaused}
+                      copy={copy.boards}
                       onEditProject={(id) => openStudio('projects', id)}
                       onUpdateSlotImage={store.updateProjectSlotImage}
                     />
@@ -176,9 +234,10 @@ export function App() {
           </section>
 
           <BehanceClosingBoard
-            profile={store.state.profile}
+            profile={displayState.profile}
             isCleanView={isCleanView}
             motionPaused={motionPaused}
+            copy={copy.closing}
           />
         </main>
       </div>

@@ -1,10 +1,12 @@
 import type { PortfolioSectionMeta } from '../data/types';
+import type { UiCopy } from '../i18n/translations';
 
 interface FloatingChapterNavProps {
   isCleanView: boolean;
   sections: PortfolioSectionMeta[];
   activeId: string;
   visible: boolean;
+  copy: UiCopy['nav'];
   onNavigate?: (hash: string) => void;
 }
 
@@ -13,6 +15,7 @@ export function FloatingChapterNav({
   sections,
   activeId,
   visible,
+  copy,
   onNavigate
 }: FloatingChapterNavProps) {
   if (isCleanView) return null;
@@ -26,13 +29,13 @@ export function FloatingChapterNav({
   return (
     <nav
       className={`chapter-nav print-hide ${visible ? 'is-visible' : ''}`}
-      aria-label="Portfolio sections"
+      aria-label={copy.ariaLabel}
     >
       <div className="chapter-nav-inner">
         <a
           href="#top"
           className="chapter-nav-link chapter-nav-mono"
-          aria-label="Back to top"
+          aria-label={copy.backToTop}
           aria-current={activeId === 'top' ? 'location' : undefined}
           onClick={(e) => handleClick(e, '#top')}
         >
@@ -45,7 +48,7 @@ export function FloatingChapterNav({
           aria-current={activeId === 'behind-the-visuals' ? 'location' : undefined}
           onClick={(e) => handleClick(e, '#behind-the-visuals')}
         >
-          Profile
+          {copy.profile}
         </a>
 
         {sections.map((sec) => {
@@ -74,7 +77,7 @@ export function FloatingChapterNav({
           aria-current={activeId === 'contact' ? 'location' : undefined}
           onClick={(e) => handleClick(e, '#contact')}
         >
-          Contact
+          {copy.contact}
         </a>
       </div>
       <span className="chapter-nav-progress" aria-hidden="true" />

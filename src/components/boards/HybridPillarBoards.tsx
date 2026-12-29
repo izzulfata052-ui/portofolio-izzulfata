@@ -1,5 +1,6 @@
 import { useRef, useState, type RefObject } from 'react';
 import type { PortfolioProject } from '../../data/types';
+import type { UiCopy } from '../../i18n/translations';
 import {
   ArtBroadcastFrame,
   ArtPhotoFrame,
@@ -17,6 +18,7 @@ export interface BoardRenderContext {
   showEditControls: boolean;
   isCleanView: boolean;
   motionPaused: boolean;
+  copy: UiCopy['boards'];
   slot: (key: string) => string | undefined;
   upload: (key: string) => (url: string) => void;
   openZoom: (src: string, label: string) => void;
@@ -39,7 +41,7 @@ function parseTimecodeSeconds(tc: string): number {
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, motionPaused, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, motionPaused, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [wipeKey, setWipeKey] = useState(0);
@@ -77,8 +79,8 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="bbr-title">{project.title}</h3>
           <p className="bbr-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm" style={{ color: '#C4CEE0' }}>{project.summary}</p>
         </div>
@@ -193,7 +195,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
         {safeDeliverableUrl && (
           <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-            View Channel / Reel
+            {copy.viewChannel}
           </a>
         )}
       </div>
@@ -208,7 +210,7 @@ export function PhotoEditorialBoard({
   ctx: BoardRenderContext;
   onOpenLightbox: (idx: number) => void;
 }) {
-  const { project, showEditControls, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const exif = project.exifMeta || ['35mm', 'f/1.8', '1/250s', 'ISO 400'];
 
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
@@ -255,8 +257,8 @@ export function PhotoEditorialBoard({
           <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
           <p className="b01a-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm">{project.summary}</p>
         </div>
@@ -284,12 +286,12 @@ export function PhotoEditorialBoard({
 }
 
 export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, showEditControls, isCleanView, slot, upload, openZoom, renderEditBar } = ctx;
+  const { project, showEditControls, isCleanView, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const [webStageMode, setWebStageMode] = useState<WebStageMode>('preview');
   const modeOptions: Array<{ id: WebStageMode; label: string }> = [
-    { id: 'preview', label: 'Preview' },
-    { id: 'wireframe', label: 'Wireframe' },
-    { id: 'grid', label: 'Grid' }
+    { id: 'preview', label: copy.preview },
+    { id: 'wireframe', label: copy.wireframe },
+    { id: 'grid', label: copy.grid }
   ];
   const safeDemoUrl = sanitizeHref(project.deliverableUrl);
   const safeRepoUrl = sanitizeHref(project.repoUrl);
@@ -303,8 +305,8 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
           <p className="bwb-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>Client:</strong> {project.clientLabel}</div>
-            <div><strong>Role:</strong> {project.role}</div>
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm" style={{ color: '#C8D3E6' }}>{project.summary}</p>
           <div className="bwb-stack">
@@ -315,12 +317,12 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="bwb-actions">
             {safeDemoUrl && (
               <a href={safeDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cobalt">
-                Live Demo
+                {copy.liveDemo}
               </a>
             )}
             {safeRepoUrl && (
               <a href={safeRepoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-                GitHub Repo
+                {copy.githubRepo}
               </a>
             )}
           </div>
@@ -328,7 +330,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
 
         <div className="bwb-stage" data-depth-stage="web3d">
           {!isCleanView && (
-            <div className="bwb-mode-bar print-hide" role="group" aria-label="Interactive viewport layer mode">
+            <div className="bwb-mode-bar print-hide" role="group" aria-label={copy.viewportModeAria}>
               {modeOptions.map((opt) => (
                 <button
                   key={opt.id}
@@ -383,6 +385,7 @@ export function PhotoGalleryLightbox({
   slot,
   closeRef,
   onChangeIndex,
+  copy,
   onClose
 }: {
   project: PortfolioProject;
@@ -390,6 +393,7 @@ export function PhotoGalleryLightbox({
   slot: (key: string) => string | undefined;
   closeRef: RefObject<HTMLButtonElement | null>;
   onChangeIndex: (next: number) => void;
+  copy: UiCopy['boards'];
   onClose: () => void;
 }) {
   const current = PHOTO_FRAMES[index];
@@ -417,7 +421,7 @@ export function PhotoGalleryLightbox({
             </div>
           </div>
           <button ref={closeRef} type="button" className="btn btn-light" onClick={onClose}>
-            Close
+            {copy.close}
           </button>
         </div>
         <div className="lightbox-media">
@@ -449,17 +453,17 @@ export function PhotoGalleryLightbox({
             className="btn btn-light"
             onClick={() => onChangeIndex((index - 1 + PHOTO_FRAMES.length) % PHOTO_FRAMES.length)}
           >
-            Prev Frame
+            {copy.prevFrame}
           </button>
           <span className="mono-tag" style={{ color: 'var(--ink-secondary)' }}>
-            Arrow keys / Esc
+            {copy.arrowEscHint}
           </span>
           <button
             type="button"
             className="btn btn-dark"
             onClick={() => onChangeIndex((index + 1) % PHOTO_FRAMES.length)}
           >
-            Next Frame
+            {copy.nextFrame}
           </button>
         </div>
       </div>
