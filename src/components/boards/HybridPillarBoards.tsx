@@ -106,7 +106,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: '#C4CEE0' }}>{project.summary}</p>
+          <p className="bh-copy-sm" style={{ color: 'var(--ink-on-dark-sec)' }}>{project.summary}</p>
         </div>
 
         <div className="bbr-player-wrap">
@@ -345,7 +345,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: '#C8D3E6' }}>{project.summary}</p>
+          <p className="bh-copy-sm" style={{ color: 'var(--ink-on-dark-sec)' }}>{project.summary}</p>
           <div className="bwb-stack">
             {(project.techStack || ['React 19', 'TypeScript', 'GSAP', 'Three.js']).map((item) => (
               <span key={item} className="bwb-chip">{item}</span>
@@ -445,23 +445,23 @@ export function PhotoGalleryLightbox({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="photo-lb-title">
+      <div className="lightbox-box lightbox-box--cinema" role="dialog" aria-modal="true" aria-labelledby="photo-lb-title">
         <div className="lightbox-head">
           <div>
-            <h4 id="photo-lb-title" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
+            <h4 id="photo-lb-title" className="lightbox-title">
               {current.label} ({index + 1} / {PHOTO_FRAMES.length})
             </h4>
             <div className="lightbox-exif">
               {exif.map((tag) => (
-                <span key={tag} className="bph-exif-pill">{tag}</span>
+                <span key={tag} className="bph-exif-pill bph-exif-pill--dark">{tag}</span>
               ))}
             </div>
           </div>
-          <button ref={closeRef} type="button" className="btn btn-light" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn-ghost-dark" onClick={onClose}>
             {copy.close}
           </button>
         </div>
-        <div className="lightbox-media">
+        <div className="lightbox-media lightbox-media--cinema">
           {src ? (
             <img
               src={src}
@@ -487,17 +487,17 @@ export function PhotoGalleryLightbox({
         <div className="lightbox-nav">
           <button
             type="button"
-            className="btn btn-light"
+            className="btn btn-ghost-dark"
             onClick={() => onChangeIndex((index - 1 + PHOTO_FRAMES.length) % PHOTO_FRAMES.length)}
           >
             {copy.prevFrame}
           </button>
-          <span className="mono-tag" style={{ color: 'var(--ink-secondary)' }}>
+          <span className="mono-tag" style={{ color: 'var(--ink-on-dark-sec)' }}>
             {copy.arrowEscHint}
           </span>
           <button
             type="button"
-            className="btn btn-dark"
+            className="btn btn-cobalt"
             onClick={() => onChangeIndex((index + 1) % PHOTO_FRAMES.length)}
           >
             {copy.nextFrame}

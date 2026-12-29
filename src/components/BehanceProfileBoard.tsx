@@ -11,7 +11,7 @@ interface BehanceProfileBoardProps {
   onOpenCv: () => void;
 }
 
-const CLAY_TILTS = ['-5deg', '6deg', '11deg', '-4deg', '4deg', '7deg'];
+const KEY_ACCENTS = ['#E03A3E', '#E5A93B', '#56C2F0', '#E03A3E', '#E5A93B', '#56C2F0'];
 
 function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
   if (tool.id === 'd3') {
@@ -194,9 +194,7 @@ export function BehanceProfileBoard({ profile, isCleanView, copy, onOpenCv }: Be
                     type="button"
                     className={`bh-keycap-3d ${activeTool?.id === tool.id ? 'is-active' : ''}`}
                     style={{
-                      background: tool.bg,
-                      color: tool.fg,
-                      ['--clay-rot' as string]: CLAY_TILTS[idx % CLAY_TILTS.length]
+                      ['--key-led' as string]: KEY_ACCENTS[idx % KEY_ACCENTS.length]
                     }}
                     title={tool.name}
                     aria-label={tool.id === 'd3' || tool.id === 'br' || tool.id === 'dev' ? tool.name : `${tool.code} ${tool.name}`}

@@ -60,6 +60,54 @@ function tintHex(hex: string, mixWhite = 0.62): string {
   return `rgb(${nr}, ${ng}, ${nb})`;
 }
 
+function getBoardCarouselFrames(project: PortfolioProject): Array<{ src: string; label: string }> {
+  const orderedLabels: Array<[string, string]> = [
+    ['hero', 'Hero Frame'],
+    ['frame1', 'Flow Media Camera Feed'],
+    ['frame2', 'Ace One Playback Feed'],
+    ['frame3', 'Evio Multimedia vMix Live'],
+    ['reelVertical', 'Vertical Reel (9:16)'],
+    ['keyPack', 'Production Frame'],
+    ['sceneMain', 'Main Sequence Frame'],
+    ['mockup', 'Coverage Feature'],
+    ['bannerTop', 'Stage Banner Top'],
+    ['bannerBottom', 'Stage Banner Bottom'],
+    ['sketchA', 'Production Frame A'],
+    ['sketchB', 'Production Frame B'],
+    ['sketchC', 'Production Frame C'],
+    ['strip1', 'Sequence Strip 01'],
+    ['strip2', 'Sequence Strip 02'],
+    ['strip3', 'Sequence Strip 03'],
+    ['still1', 'Still 01'],
+    ['still2', 'Still 02'],
+    ['still3', 'Still 03'],
+    ['desktopMock', 'Desktop View (16:10)'],
+    ['mobileMock', 'Mobile View (9:18)']
+  ];
+
+  const seen = new Set<string>();
+  const frames: Array<{ src: string; label: string }> = [];
+  const push = (src: string | undefined, label: string) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    frames.push({ src, label });
+  };
+
+  if (project.coverImageUrl) {
+    push(project.coverImageUrl, `${project.title} Cover`);
+  }
+
+  for (const [key, fallbackLabel] of orderedLabels) {
+    push(project.slotImages?.[key], fallbackLabel);
+  }
+
+  for (const [key, val] of Object.entries(project.slotImages || {})) {
+    push(val, key);
+  }
+
+  return frames;
+}
+
 export function CaseStudyBoard({
   project,
   showEditControls,
@@ -69,30 +117,52 @@ export function CaseStudyBoard({
   onEditProject,
   onUpdateSlotImage
 }: CaseStudyBoardProps) {
-  const [zoomed, setZoomed] = useState<{ src: string; label: string } | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    frames: Array<{ src: string; label: string }>;
+    index: number;
+  } | null>(null);
   const [photoLightboxIdx, setPhotoLightboxIdx] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!zoomed && photoLightboxIdx === null) return;
+    if (!lightboxState && photoLightboxIdx === null) return;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setZoomed(null);
+        setLightboxState(null);
         setPhotoLightboxIdx(null);
       } else if (photoLightboxIdx !== null && e.key === 'ArrowRight') {
         setPhotoLightboxIdx((idx) => (idx === null ? 0 : (idx + 1) % PHOTO_FRAMES.length));
       } else if (photoLightboxIdx !== null && e.key === 'ArrowLeft') {
         setPhotoLightboxIdx((idx) => (idx === null ? 0 : (idx - 1 + PHOTO_FRAMES.length) % PHOTO_FRAMES.length));
+      } else if (lightboxState && lightboxState.frames.length > 1 && e.key === 'ArrowRight') {
+        setLightboxState((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.frames.length } : null
+        );
+      } else if (lightboxState && lightboxState.frames.length > 1 && e.key === 'ArrowLeft') {
+        setLightboxState((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.frames.length) % prev.frames.length }
+            : null
+        );
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [zoomed, photoLightboxIdx]);
+  }, [lightboxState, photoLightboxIdx]);
 
   const slot = (key: string) => project.slotImages?.[key];
   const upload = (key: string) => (url: string) => onUpdateSlotImage(project.id, key, url);
-  const openZoom = (src: string, label: string) => setZoomed({ src, label });
+  const openZoom = (src: string, label: string) => {
+    const frames = getBoardCarouselFrames(project);
+    const foundIdx = frames.findIndex((f) => f.src === src);
+    if (foundIdx >= 0) {
+      const nextFrames = frames.map((f, i) => (i === foundIdx ? { ...f, label } : f));
+      setLightboxState({ frames: nextFrames, index: foundIdx });
+    } else {
+      setLightboxState({ frames: [{ src, label }], index: 0 });
+    }
+  };
 
   const renderEditBar = (dark = false) =>
     showEditControls ? (
@@ -386,31 +456,78 @@ export function CaseStudyBoard({
   return (
     <>
       {renderBoard()}
-      {zoomed && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setZoomed(null);
-          }}
-        >
-          <div className="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-              <h4 id="zoom-title" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
-                {zoomed.label}
-              </h4>
-              <button ref={closeRef} type="button" className="btn btn-light" onClick={() => setZoomed(null)}>
-                {copy.close}
-              </button>
+      {lightboxState && (() => {
+        const active = lightboxState.frames[lightboxState.index] ?? lightboxState.frames[0];
+        const total = lightboxState.frames.length;
+        const exif = project.exifMeta || [];
+        return (
+          <div
+            className="modal-backdrop"
+            role="presentation"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxState(null);
+            }}
+          >
+            <div className="lightbox-box lightbox-box--cinema" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+              <div className="lightbox-head">
+                <div>
+                  <h4 id="zoom-title" className="lightbox-title">
+                    {active.label} {total > 1 ? `(${lightboxState.index + 1} / ${total})` : ''}
+                  </h4>
+                  {exif.length > 0 && (
+                    <div className="lightbox-exif">
+                      {exif.map((tag) => (
+                        <span key={tag} className="bph-exif-pill bph-exif-pill--dark">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button ref={closeRef} type="button" className="btn btn-ghost-dark" onClick={() => setLightboxState(null)}>
+                  {copy.close}
+                </button>
+              </div>
+              <div className="lightbox-media lightbox-media--cinema">
+                <img
+                  src={active.src}
+                  alt={active.label}
+                  style={{ width: '100%', height: 'auto', maxHeight: '66dvh', objectFit: 'contain', borderRadius: 10 }}
+                />
+              </div>
+              {total > 1 && (
+                <div className="lightbox-nav">
+                  <button
+                    type="button"
+                    className="btn btn-ghost-dark"
+                    onClick={() =>
+                      setLightboxState((prev) =>
+                        prev
+                          ? { ...prev, index: (prev.index - 1 + prev.frames.length) % prev.frames.length }
+                          : null
+                      )
+                    }
+                  >
+                    {copy.prevFrame}
+                  </button>
+                  <span className="mono-tag" style={{ color: 'var(--ink-on-dark-sec)' }}>
+                    {copy.arrowEscHint}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-cobalt"
+                    onClick={() =>
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.frames.length } : null
+                      )
+                    }
+                  >
+                    {copy.nextFrame}
+                  </button>
+                </div>
+              )}
             </div>
-            <img
-              src={zoomed.src}
-              alt={zoomed.label}
-              style={{ width: '100%', height: 'auto', maxHeight: '72dvh', objectFit: 'contain', borderRadius: 12, background: '#F4F4F6' }}
-            />
           </div>
-        </div>
-      )}
+        );
+      })()}
       {photoLightboxIdx !== null && (
         <PhotoGalleryLightbox
           project={project}

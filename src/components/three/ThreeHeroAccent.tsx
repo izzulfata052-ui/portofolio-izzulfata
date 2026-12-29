@@ -39,74 +39,83 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMappingExposure = 1.1;
       host.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, 2, 0.1, 30);
-      camera.position.set(0, 0, 8.2);
+      camera.position.set(0, 0, 8.6);
 
       pmrem = new THREE.PMREMGenerator(renderer);
       const roomEnv = new RoomEnvironment();
       envRT = pmrem.fromScene(roomEnv, 0.05);
       scene.environment = envRT.texture;
-      scene.environmentIntensity = 0.9;
+      scene.environmentIntensity = 0.72;
       roomEnv.dispose();
 
-      const key = new THREE.DirectionalLight(0xffffff, 1.45);
-      key.position.set(5, 6, 6);
+      const key = new THREE.DirectionalLight(0xffe9c2, 1.8);
+      key.position.set(5, 6, 5);
       scene.add(key);
 
-      const fill = new THREE.DirectionalLight(0xdfe8ff, 0.9);
-      fill.position.set(-5, -3, 4);
-      scene.add(fill);
+      const rim = new THREE.DirectionalLight(0xe03a3e, 1.15);
+      rim.position.set(-5, -2, 3);
+      scene.add(rim);
 
       const cluster = new THREE.Group();
       scene.add(cluster);
 
-      // 1. Frosted soft mint-teal sphere
-      const mintGeo = new THREE.SphereGeometry(variant === 'hero' ? 0.56 : 0.44, 32, 32);
-      const mintMat = new THREE.MeshStandardMaterial({
-        color: 0x7ad8c5,
-        roughness: 0.65,
-        metalness: 0.02
+      // 1. Dark anodized obsidian aperture ring
+      const ringGeo = new THREE.TorusGeometry(variant === 'hero' ? 0.92 : 0.72, 0.14, 24, 64);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0x262d3d,
+        roughness: 0.24,
+        metalness: 0.85
       });
-      const mintSphere = new THREE.Mesh(mintGeo, mintMat);
-      mintSphere.position.set(variant === 'hero' ? -4.15 : -5.3, variant === 'hero' ? 1.1 : 0.25, variant === 'hero' ? -1.2 : -1.4);
-      cluster.add(mintSphere);
+      const apertureRing = new THREE.Mesh(ringGeo, ringMat);
+      apertureRing.position.set(
+        variant === 'hero' ? -4.8 : 4.8,
+        variant === 'hero' ? 1.15 : 1.05,
+        variant === 'hero' ? -1.8 : -2.2
+      );
+      apertureRing.rotation.set(0.55, 0.45, 0.15);
+      cluster.add(apertureRing);
 
-      // 2. Slowly tumbling lime-green faceted octahedron prism
-      const prismGeo = new THREE.OctahedronGeometry(variant === 'hero' ? 0.52 : 0.4, 0);
+      // 2. Warm tungsten amber optical prism
+      const prismGeo = new THREE.OctahedronGeometry(variant === 'hero' ? 0.48 : 0.34, 0);
       const prismMat = new THREE.MeshPhysicalMaterial({
-        color: 0x8cd93e,
-        roughness: 0.28,
-        metalness: 0.05,
-        clearcoat: 0.72,
-        clearcoatRoughness: 0.18
+        color: 0xe5a93b,
+        roughness: 0.18,
+        metalness: 0.22,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.12
       });
-      const limePrism = new THREE.Mesh(prismGeo, prismMat);
-      limePrism.position.set(variant === 'hero' ? -3.65 : 5.3, variant === 'hero' ? -1.15 : -0.35, variant === 'hero' ? -1.6 : -1.5);
-      cluster.add(limePrism);
+      const amberPrism = new THREE.Mesh(prismGeo, prismMat);
+      amberPrism.position.set(
+        variant === 'hero' ? 4.95 : 2.35,
+        variant === 'hero' ? 1.05 : 1.45,
+        variant === 'hero' ? -1.7 : -2.4
+      );
+      cluster.add(amberPrism);
 
-      // 3. Translucent iridescent frosted-glass tile (single-pass r188 optical iridescence, zero transmission double render)
-      const tileGeo = new THREE.BoxGeometry(variant === 'hero' ? 1.0 : 0.85, variant === 'hero' ? 1.0 : 0.85, 0.16);
-      const tileMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe8f0ff,
-        roughness: 0.14,
-        metalness: 0.12,
-        iridescence: 0.9,
-        iridescenceIOR: 1.35,
-        iridescenceThicknessMinimum: 140,
-        iridescenceThicknessMaximum: 420,
-        clearcoat: 1,
-        clearcoatRoughness: 0.08,
-        transparent: true,
-        opacity: 0.76
+      // 3. Tally crimson anodized studio cube
+      const cubeGeo = new THREE.BoxGeometry(
+        variant === 'hero' ? 0.62 : 0.42,
+        variant === 'hero' ? 0.62 : 0.42,
+        variant === 'hero' ? 0.62 : 0.42
+      );
+      const cubeMat = new THREE.MeshStandardMaterial({
+        color: 0xe03a3e,
+        roughness: 0.28,
+        metalness: 0.45
       });
-      const glassTile = new THREE.Mesh(tileGeo, tileMat);
-      glassTile.position.set(variant === 'hero' ? 4.35 : 4.4, variant === 'hero' ? -0.95 : 0.72, variant === 'hero' ? -1.8 : -1.9);
-      glassTile.rotation.set(0.32, -0.44, 0.22);
-      cluster.add(glassTile);
+      const crimsonCube = new THREE.Mesh(cubeGeo, cubeMat);
+      crimsonCube.position.set(
+        variant === 'hero' ? 4.6 : 5.35,
+        variant === 'hero' ? -1.35 : -1.15,
+        variant === 'hero' ? -2.0 : -2.2
+      );
+      crimsonCube.rotation.set(0.4, 0.65, 0.2);
+      cluster.add(crimsonCube);
 
       const resize = () => {
         if (!renderer || !host) return;
@@ -139,25 +148,28 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
       renderer.domElement.addEventListener('webglcontextlost', onContextLost);
 
       const startMs = performance.now();
-      const baseMintY = mintSphere.position.y;
-      const basePrismY = limePrism.position.y;
-      const baseTileY = glassTile.position.y;
+      const baseRingY = apertureRing.position.y;
+      const basePrismY = amberPrism.position.y;
+      const baseCubeY = crimsonCube.position.y;
 
       const renderFrame = (t: number, force = false) => {
         if (disposed || !renderer) return;
         const canAnimate = !pausedRef.current && !reduced;
         if (canAnimate || force) {
-          cluster.rotation.y += (ptrX * 0.28 - cluster.rotation.y) * 0.04;
-          cluster.rotation.x += (ptrY * 0.16 - cluster.rotation.x) * 0.04;
+          cluster.rotation.y += (ptrX * 0.24 - cluster.rotation.y) * 0.04;
+          cluster.rotation.x += (ptrY * 0.14 - cluster.rotation.x) * 0.04;
 
-          mintSphere.position.y = baseMintY + Math.sin(t * 1.1) * 0.22;
-          limePrism.position.y = basePrismY + Math.sin(t * 0.9 + 1.4) * 0.2;
-          limePrism.rotation.x = 0.4 + t * 0.35;
-          limePrism.rotation.y = 0.6 + t * 0.48;
+          apertureRing.position.y = baseRingY + Math.sin(t * 0.8) * 0.16;
+          apertureRing.rotation.z = 0.15 + t * 0.18;
+          apertureRing.rotation.x = 0.55 + Math.sin(t * 0.55) * 0.14;
 
-          glassTile.position.y = baseTileY + Math.sin(t * 0.85 + 2.6) * 0.16;
-          glassTile.rotation.z = 0.22 + Math.sin(t * 0.7) * 0.14;
-          glassTile.rotation.y = -0.44 + Math.cos(t * 0.55) * 0.2;
+          amberPrism.position.y = basePrismY + Math.sin(t * 0.95 + 1.4) * 0.18;
+          amberPrism.rotation.x = 0.4 + t * 0.3;
+          amberPrism.rotation.y = 0.6 + t * 0.42;
+
+          crimsonCube.position.y = baseCubeY + Math.sin(t * 0.72 + 2.6) * 0.14;
+          crimsonCube.rotation.y = 0.65 + t * 0.24;
+          crimsonCube.rotation.z = 0.2 + Math.cos(t * 0.6) * 0.15;
 
           renderer.render(scene, camera);
         }
@@ -248,5 +260,5 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
 
   if (failed) return null;
 
-  return <div ref={hostRef} className="three-accent-layer" aria-hidden="true" />;
+  return <div ref={hostRef} className="three-accent-layer three-accent-canvas" aria-hidden="true" />;
 }

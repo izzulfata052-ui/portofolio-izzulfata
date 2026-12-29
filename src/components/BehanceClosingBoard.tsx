@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
-import { ContactIcon, SmileyIcon } from './BehanceIcons';
+import { ContactIcon, QrCodeSvg } from './BehanceIcons';
 
 const ThreeHeroAccent = lazy(() => import('./three/ThreeHeroAccent'));
 
@@ -34,16 +34,12 @@ export function BehanceClosingBoard({
   onUnlockStudio
 }: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
-  const secondLeft =
-    profile.contacts.find((c) => c.id === 'whatsapp') ||
-    profile.contacts.find((c) => c.id === 'behance');
+  const waContact = profile.contacts.find((c) => c.id === 'whatsapp');
   const instagramContact = profile.contacts.find((c) => c.id === 'instagram');
-  const secondRight =
-    profile.contacts.find((c) => c.id === 'github') ||
-    profile.contacts.find((c) => c.id === 'linkedin');
-
-  const leftPills = [emailContact, secondLeft].filter(Boolean);
-  const rightPills = [instagramContact, secondRight].filter(Boolean);
+  const githubContact = profile.contacts.find((c) => c.id === 'github');
+  const directContacts = [emailContact, waContact, instagramContact, githubContact].filter(
+    (c): c is ProfileInfo['contacts'][number] => Boolean(c)
+  );
 
   const renderClientSlot = (item: ProfileInfo['collaborators'][number], idx: number) => (
     <div key={item.id} className="bh-client-wordmark">
@@ -79,111 +75,54 @@ export function BehanceClosingBoard({
         </div>
       </div>
 
-      <div className="bh-thankyou-stage">
-        <span className="bh-typewriter">{copy.collaborate}</span>
-
-        <div className="bh-ty-row">
-          <h2 className="bh-ty-h2">{copy.thankYou}</h2>
-          <span className="bh-smiley-link" style={{ width: 60, height: 60 }} aria-hidden="true">
-            <SmileyIcon size={58} />
-          </span>
+      <article className="bh-closing-slate theme-dark matted-card">
+        <div className="bh-slate-clap" aria-hidden="true">
+          <div className="bh-slate-stripes" />
         </div>
 
-        <div className="bh-closing-composition">
-          <div className="bh-flank-col bh-flank-col--left">
-            {leftPills.map((c, idx) =>
-              c ? (
-                <a
-                  key={c.id}
-                  href={c.href}
-                  target={c.external ? '_blank' : undefined}
-                  rel={c.external ? 'noopener noreferrer' : undefined}
-                  className={`bh-float-pill bh-pill-blur--l${idx}`}
-                  data-magnetic="true"
-                >
-                  <ContactIcon id={c.id} size={18} />
-                  <span>{c.value}</span>
-                </a>
-              ) : null
-            )}
+        <Suspense fallback={null}>
+          <ThreeHeroAccent variant="closing" paused={motionPaused} />
+        </Suspense>
+
+        <div className="bh-slate-body">
+          <div className="bh-slate-meta-row">
+            <span className="bh-slate-tag">{copy.slateTag}</span>
+            <span className="bh-slate-role">{profile.roleLine}</span>
           </div>
 
-          <div className="bh-flank-col bh-flank-col--right">
-            {rightPills.map((c, idx) =>
-              c ? (
-                <a
-                  key={c.id}
-                  href={c.href}
-                  target={c.external ? '_blank' : undefined}
-                  rel={c.external ? 'noopener noreferrer' : undefined}
-                  className={`bh-float-pill bh-pill-blur--r${idx}`}
-                  data-magnetic="true"
-                >
-                  <ContactIcon id={c.id} size={18} />
-                  <span>{c.value}</span>
-                </a>
-              ) : null
-            )}
-          </div>
+          <div className="bh-slate-grid">
+            <div className="bh-slate-main">
+              <span className="bh-typewriter">{copy.collaborate}</span>
+              <h2 className="bh-ty-h2">{copy.thankYou}</h2>
+              <p className="bh-slate-note">{copy.availabilityNote}</p>
 
-          <div className="bh-closing-window">
-            <Suspense fallback={null}>
-              <ThreeHeroAccent variant="closing" paused={motionPaused} />
-            </Suspense>
-            <div className="bh-closing-parallax">
-              <img
-                src="/assets/art/layers/closing-layer-0.webp"
-                alt="Stylized grainy risograph peace sign hand holding a digital stylus"
-                width={753}
-                height={671}
-                loading="lazy"
-                decoding="async"
-                className="bh-px-base bh-px-close-0"
-              />
-              <img
-                src="/assets/art/layers/closing-layer-1.webp"
-                alt=""
-                aria-hidden="true"
-                width={753}
-                height={671}
-                loading="lazy"
-                decoding="async"
-                className="bh-px-abs bh-px-close-1"
-              />
-              <img
-                src="/assets/art/layers/closing-layer-2.webp"
-                alt=""
-                aria-hidden="true"
-                width={753}
-                height={671}
-                loading="lazy"
-                decoding="async"
-                className="bh-px-abs bh-px-close-2"
-              />
-              <img
-                src="/assets/art/layers/closing-layer-3.webp"
-                alt=""
-                aria-hidden="true"
-                width={753}
-                height={671}
-                loading="lazy"
-                decoding="async"
-                className="bh-px-abs bh-px-close-3"
-              />
-              <img
-                src="/assets/art/layers/closing-layer-4.webp"
-                alt=""
-                aria-hidden="true"
-                width={753}
-                height={671}
-                loading="lazy"
-                decoding="async"
-                className="bh-px-abs bh-px-close-4"
-              />
+              <div className="bh-slate-pills">
+                {directContacts.map((c) => (
+                  <a
+                    key={c.id}
+                    href={c.href}
+                    target={c.external ? '_blank' : undefined}
+                    rel={c.external ? 'noopener noreferrer' : undefined}
+                    className="bh-float-pill"
+                    data-magnetic="true"
+                  >
+                    <ContactIcon id={c.id} size={18} />
+                    <span>{c.value}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="bh-slate-qr-card">
+              <div className="bh-slate-qr-frame">
+                <QrCodeSvg value="https://wa.me/6288233790806" size={92} label={copy.scanQr} />
+              </div>
+              <span className="bh-slate-qr-caption">{copy.scanQr}</span>
+              <span className="bh-slate-qr-num">088233790806</span>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
       {!isCleanView && (
         <footer className="bh-footer print-hide">

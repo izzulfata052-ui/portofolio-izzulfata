@@ -221,16 +221,16 @@ export function Art02AStill({ n }: { n: 1 | 2 | 3 }) {
 
 export function Art02ABadgeStrip() {
   const items = [
-    { label: 'AFTER EFFECTS', accent: '#78D6FF' },
-    { label: 'PREMIERE PRO', accent: '#C8B6FF' },
-    { label: 'EFFECTCRAFT', accent: '#FF6B9E' },
-    { label: '1080p25 / 60', accent: '#F6CE46' },
-    { label: '16:9 MASTER', accent: '#78D6FF' }
+    { label: 'AFTER EFFECTS', accent: '#E5A93B' },
+    { label: 'PREMIERE PRO', accent: '#E03A3E' },
+    { label: 'EFFECTCRAFT', accent: '#56C2F0' },
+    { label: '1080p25 / 60', accent: '#E5A93B' },
+    { label: '16:9 MASTER', accent: '#EAE4D7' }
   ];
   return (
     <svg viewBox="0 0 920 88" preserveAspectRatio="xMidYMid meet" className="art-svg" aria-hidden="true">
-      <rect x="6" y="8" width="908" height="72" rx="14" fill="#17143A" stroke="#2D2B63" strokeWidth="1.5" />
-      <line x1="28" y1="68" x2="892" y2="68" stroke="#2F336B" strokeWidth="1.5" />
+      <rect x="6" y="8" width="908" height="72" rx="12" fill="#141822" stroke="#2A3244" strokeWidth="1.5" />
+      <line x1="28" y1="68" x2="892" y2="68" stroke="#2A3244" strokeWidth="1.5" />
       {Array.from({ length: 28 }).map((_, i) => (
         <line
           key={i}
@@ -238,7 +238,7 @@ export function Art02ABadgeStrip() {
           y1={i % 4 === 0 ? 61 : 64}
           x2={28 + i * 32}
           y2={68}
-          stroke={i % 4 === 0 ? '#78D6FF' : '#404585'}
+          stroke={i % 4 === 0 ? '#E5A93B' : '#3C465C'}
           strokeWidth="1.5"
         />
       ))}

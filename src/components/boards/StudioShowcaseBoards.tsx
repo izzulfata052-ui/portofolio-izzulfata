@@ -35,23 +35,10 @@ const ThreeWatchTrio = lazy(() =>
 
 function BillboardTrussSvg() {
   return (
-    <svg className="b02c-truss" viewBox="0 0 600 44" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <rect x="0" y="0" width="600" height="6" fill="#181C21" />
-      <rect x="0" y="34" width="600" height="4" fill="#181C21" />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const x = i * 50;
-        return (
-          <g key={x} stroke="#181C21" strokeWidth="2.4">
-            <line x1={x} y1="4" x2={x} y2="36" />
-            <line x1={x} y1="4" x2={x + 50} y2="36" />
-            <line x1={x + 50} y1="4" x2={x} y2="36" />
-          </g>
-        );
-      })}
-      <rect x="82" y="34" width="12" height="10" fill="#181C21" />
-      <rect x="304" y="34" width="12" height="10" fill="#181C21" />
-      <rect x="498" y="34" width="12" height="10" fill="#181C21" />
-    </svg>
+    <div className="b02c-reel-strip" aria-hidden="true">
+      <span className="b02c-reel-dot" />
+      <span>9:16 VERTICAL MASTER // 1080&times;1920 // COLOR GRADED</span>
+    </div>
   );
 }
 
@@ -83,7 +70,6 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
           <p className="bh-copy-sm" style={{ color: 'var(--theme-navy-sec)', maxWidth: '38ch' }}>{project.summary}</p>
         </div>
-        <div className="b02a-checker-accent" aria-hidden="true" />
       </div>
 
       <div className="b02a-mid">
@@ -187,7 +173,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
               <div><strong>{copy.client}</strong> {project.clientLabel}</div>
               <div><strong>{copy.role}</strong> {project.role}</div>
             </div>
-            <p className="bh-copy-sm" style={{ color: '#FFF5F5' }}>{project.summary}</p>
+            <p className="bh-copy-sm" style={{ color: '#D0D6E2' }}>{project.summary}</p>
           </div>
           <BillboardTrussSvg />
         </div>
@@ -214,7 +200,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
             <h4 style={{ color: 'var(--theme-gold-ink)', fontSize: '1.25rem', fontWeight: 800 }}>
               {project.contributionHeading}
             </h4>
-            <p className="bh-copy-sm" style={{ color: '#FFF5F5' }}>{project.contributionText}</p>
+            <p className="bh-copy-sm" style={{ color: '#D0D6E2' }}>{project.contributionText}</p>
           </div>
           <div className="bh-qr-row bh-qr-row--end">
             <div style={{ textAlign: 'right' }}>
@@ -246,8 +232,8 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, showEditControls, copy, slot, upload, openZoom, renderEditBar } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
-    <article id={project.id} className="bh-board bh-board--cream matted-card" aria-labelledby={`${project.id}-h`}>
-      {renderEditBar()}
+    <article id={project.id} className="bh-board bh-board--cream theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+      {renderEditBar(true)}
       <div className="b02d-top">
         <div className="b02d-hero-flush">
           <SlotVisual
@@ -269,27 +255,27 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
-          <p className="bh-copy-sm" style={{ color: 'var(--ink-primary)' }}>{project.summary}</p>
+          <p className="bh-copy-sm" style={{ color: '#C5CDD9' }}>{project.summary}</p>
         </div>
       </div>
 
       <div className="b02d-bottom theme-dark">
         <div className="b02d-mid">
           <div className="stack-grid" style={{ gap: 12 }}>
-            <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+            <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#F3F0EA' }}>
               {project.contributionHeading}
             </h4>
-            <p className="bh-copy-sm" style={{ color: '#FFF4EE' }}>{project.contributionText}</p>
+            <p className="bh-copy-sm" style={{ color: '#C5CDD9' }}>{project.contributionText}</p>
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: '#FFFFFF', fontWeight: 700 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag" style={{ color: '#F3F0EA', fontWeight: 700 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || '#'}
                   target={safeDeliverableUrl ? '_blank' : undefined}
                   rel={safeDeliverableUrl ? 'noopener noreferrer' : undefined}
                   className="bh-qr-link"
-                  style={{ color: '#FFFFFF' }}
+                  style={{ color: '#E5A93B' }}
                 >
                   {safeDeliverableUrl || copy.setLink}
                 </a>
@@ -373,8 +359,8 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
   const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
 
   return (
-    <article id={project.id} className="bh-board bh-board--ice matted-card" aria-labelledby={`${project.id}-h`}>
-      {renderEditBar()}
+    <article id={project.id} className="bh-board bh-board--ice theme-dark matted-card" aria-labelledby={`${project.id}-h`}>
+      {renderEditBar(true)}
       <div className="b03a-top">
         <div className="b03a-meta">
           <h3 id={`${project.id}-h`} className="b03a-title">{project.title}</h3>
@@ -388,14 +374,19 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
             label="3D Product Render"
             ratio="1.08 / 1"
             fallbackArt={
-              <Suspense fallback={<Art03AHeroWatch />}>
-                <ThreeWatchHero
-                  paused={motionPaused}
-                  showHint={!isCleanView}
-                  finish={watchFinish}
-                  resetNonce={watchResetNonce}
-                />
-              </Suspense>
+              <>
+                <Suspense fallback={<Art03AHeroWatch />}>
+                  <ThreeWatchHero
+                    paused={motionPaused}
+                    showHint={!isCleanView}
+                    finish={watchFinish}
+                    resetNonce={watchResetNonce}
+                  />
+                </Suspense>
+                <div className="print-only-art" aria-hidden="true">
+                  <Art03AHeroWatch />
+                </div>
+              </>
             }
             frameless
             editMode={showEditControls}
@@ -447,6 +438,9 @@ export function Ice3DVideoBoard({ ctx }: { ctx: BoardRenderContext }) {
             <Suspense fallback={<Art03AVideoThumb />}>
               <ThreeWatchTrio paused={motionPaused} interactive={trioCinemaMode} />
             </Suspense>
+            <div className="print-only-art" aria-hidden="true">
+              <Art03AVideoThumb />
+            </div>
             {!trioCinemaMode ? (
               <button
                 type="button"

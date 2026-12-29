@@ -18,7 +18,7 @@ import {
   validateImageUpload
 } from '../utils/security';
 
-const STORAGE_KEY = 'izzul_fata_portfolio_2026_v11';
+const STORAGE_KEY = 'izzul_fata_portfolio_2026_v12';
 
 const DEFAULT_EXIF_PLACEHOLDER = '35mm|f/1.8|1/250s|ISO 400';
 

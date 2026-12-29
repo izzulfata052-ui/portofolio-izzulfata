@@ -121,8 +121,10 @@ export function App() {
   };
 
   const handlePrintCv = () => {
+    document.documentElement.classList.add('print-cv-only');
     document.body.classList.add('print-cv-only');
     const cleanup = () => {
+      document.documentElement.classList.remove('print-cv-only');
       document.body.classList.remove('print-cv-only');
     };
     window.addEventListener('afterprint', cleanup, { once: true });
@@ -188,6 +190,7 @@ export function App() {
         sections={groupedSections.map((g) => g.section)}
         activeId={activeSectionId}
         visible={navVisible}
+        motionPaused={motionPaused}
         copy={copy.nav}
       />
 
@@ -217,7 +220,13 @@ export function App() {
 
       <div className="behance-board">
         <main id="main-content">
-          <BehanceHero profile={displayState.profile} motionPaused={motionPaused} />
+          <BehanceHero
+            profile={displayState.profile}
+            motionPaused={motionPaused}
+            copy={copy.hero}
+            isCleanView={isCleanView}
+            onOpenCv={() => setCvOpen(true)}
+          />
 
           <BehanceProfileBoard
             profile={displayState.profile}

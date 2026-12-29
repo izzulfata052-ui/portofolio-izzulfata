@@ -41,7 +41,7 @@ KNOWN_BOARDS: dict[str, tuple[str, str]] = {
     "proj-01b": ("01", "crimson-campaign"),
     "proj-01c": ("01", "cream-orange"),
     "proj-02a": ("02", "midnight-cgi"),
-    "proj-02b": ("02", "ice-3d-video"),
+    "proj-04b": ("04", "ice-3d-video"),
     "proj-02c": ("02", "spark-pipeline"),
     "proj-03a": ("03", "photo-editorial"),
     "proj-03b": ("03", "key-visual"),

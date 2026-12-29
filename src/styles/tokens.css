@@ -1,75 +1,92 @@
 :root {
-  /* Behance 244739993 Pure Reference Template Tokens (WCAG AA Verified >= 4.5:1) */
-  --outer-backdrop: #F9F9F9;
-  --outer-hairline: #E7E7E7;
-  --board-bg: #F6F6F6;
-  --board-dot: #DCDCDC;
+  /* Obsidian Broadcast x A24 Editorial Design Tokens (v12, WCAG AA/AAA Verified) */
+  --outer-backdrop: #07080B;
+  --outer-hairline: rgba(243, 240, 234, 0.11);
+  --board-bg: #0B0D12;
+  --board-dot: rgba(243, 240, 234, 0.06);
 
-  --bezel-white: #FFFFFF;
-  --profile-surface: #F4F4F6;
+  /* Primary Obsidian Surfaces */
+  --surface-panel: #11141C;
+  --surface-panel-2: #171C26;
+  --surface-elevated: #1D2331;
 
-  --hero-sky: #D2E2FB;
-  --closing-sky: #D2E2FE;
+  /* Intentional Archival Warm-Paper Contrast Surfaces (Profile, 03A, 03B) */
+  --surface-paper: #F3EFE6;
+  --surface-paper-2: #EAE4D7;
+  --bezel-white: rgba(243, 240, 234, 0.14);
+  --profile-surface: #F3EFE6;
 
-  --ink-primary: #212A2F;
-  --ink-secondary: #4A5562;
-  --border-soft: #E0E3E8;
-  --border-strong: #C2C8D1;
+  --hero-sky: #11141C;
+  --closing-sky: #11141C;
 
-  --lanyard-cobalt: #544DDA;
-  --badge-coral: #C8352D;
-  --star-gold: #EBC538;
+  /* Typography Ink Pairs */
+  --ink-on-dark: #F3F0EA;
+  --ink-on-dark-sec: #A8B0BF;
+  --ink-primary: #13161D;
+  --ink-secondary: #48505E;
 
-  /* Flat-Front Retro LCD Monitor Colors */
-  --lcd-cyan: #38D1F0;
-  --lcd-coral: #F05846;
-  --lcd-yellow: #F5D849;
-  --lcd-screen: #DFDACB;
+  /* Borders */
+  --border-dark: rgba(243, 240, 234, 0.13);
+  --border-dark-strong: rgba(243, 240, 234, 0.26);
+  --border-soft: #D5CEBE;
+  --border-strong: #B8AF9C;
+
+  /* Broadcast Tally & Tungsten Accent Palette */
+  --accent-crimson: #E03A3E;
+  --accent-crimson-deep: #C82E33;
+  --accent-crimson-text: #FF787B;
+  --accent-amber: #E5A93B;
+  --accent-cyan: #56C2F0;
+
+  /* Legacy alias mappings kept for compatibility with child components */
+  --lanyard-cobalt: #C82E33;
+  --badge-coral: #C82E33;
+  --star-gold: #E5A93B;
+
+  /* Field Monitor OLED Accents */
+  --lcd-cyan: #56C2F0;
+  --lcd-coral: #E03A3E;
+  --lcd-yellow: #E5A93B;
+  --lcd-screen: #07090D;
 
   /* Functional State Tokens */
-  --state-ok: #0E7A4B;
-  --state-err: #C8352D;
+  --state-ok: #147A4B;
+  --state-err: #E03A3E;
 
-  /* Board 02-A: Midnight Navy CGI */
-  --theme-navy-bg: #100E2B;
-  --theme-navy-panel: #1A1742;
-  --theme-navy-ink: #FFFFFF;
-  --theme-navy-sec: #C4C8E8;
-  --theme-navy-accent: #78D6FF;
+  /* Unified Obsidian Board Palette Roles */
+  --theme-navy-bg: #10131B;
+  --theme-navy-panel: #171C26;
+  --theme-navy-ink: #F3F0EA;
+  --theme-navy-sec: #A8B0BF;
+  --theme-navy-accent: #E5A93B;
 
-  /* Board 02-B: Cool Neutral + Mint Aqua Product */
-  --theme-neutral-top: #E8EAEE;
-  --theme-mint-bg: #B8F2EC;
-  --theme-magenta: #B52357;
-  --theme-mint-sec: #34424D;
+  --theme-neutral-top: #151923;
+  --theme-mint-bg: #10141D;
+  --theme-magenta: #E03A3E;
+  --theme-mint-sec: #A8B0BF;
 
-  /* Board 02-C: Billboard Crimson + Sky */
-  --theme-crimson-top: #C4242B;
-  --theme-sky-right: #59C3F7;
-  --theme-crimson-deep: #9E1F26;
-  --theme-gold-ink: #F6CE46;
+  --theme-crimson-top: #12141B;
+  --theme-sky-right: #1A1F2B;
+  --theme-crimson-deep: #171217;
+  --theme-gold-ink: #E5A93B;
 
-  /* Board 02-D: Warm Cream + Burnt Orange */
-  --theme-cream-bg: #F5DFCC;
-  --theme-terracotta: #9F310A;
-  --theme-orange-band: #C23D0A;
+  --theme-cream-bg: #13161E;
+  --theme-terracotta: #E5A93B;
+  --theme-orange-band: #0D1016;
 
-  /* Board 02-E: Sky Blue Explainer */
-  --theme-sky-top: #BAE9FC;
-  --theme-sky-bot: #A8E1F8;
-  --theme-sky-ink: #1A2B3C;
+  --theme-sky-top: #121620;
+  --theme-sky-bot: #0D1017;
+  --theme-sky-ink: #F3F0EA;
 
-  /* Board 03-A: Ice Blue 3D */
-  --theme-ice-bg: #DFE8EA;
-  --theme-ice-ink: #1A242B;
-  --theme-ice-sec: #3B4A54;
+  --theme-ice-bg: #11151E;
+  --theme-ice-ink: #F3F0EA;
+  --theme-ice-sec: #A8B0BF;
 
-  /* Board 03-B: Studio Cool Gray */
-  --theme-gray-band: #E4E9EC;
-  --theme-gray-sec: #44515C;
+  --theme-gray-band: #171C26;
+  --theme-gray-sec: #A8B0BF;
 
   /* Typography */
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
@@ -82,27 +99,28 @@
   --text-h3: clamp(1.35rem, 1.15rem + 0.75vw, 2rem);
   --text-h2: clamp(1.65rem, 1.32rem + 1.2vw, 2.4rem);
 
-  /* Behance 1280px Artboard Proportions */
+  /* Architectural Artboard Proportions */
   --board-max: 1280px;
-  --board-pad: clamp(16px, 5vw, 84px);
-  --bezel-w: 6px;
-  --card-radius: 22px;
-  --inner-radius: 16px;
-  --btn-radius: 11px;
+  --board-pad: clamp(14px, 4.2vw, 64px);
+  --bezel-w: 1px;
+  --card-radius: 16px;
+  --inner-radius: 12px;
+  --btn-radius: 10px;
   --pill-radius: 999px;
 
-  /* Soft Behance Elevation */
-  --shadow-board: 0 22px 54px -22px rgba(33, 42, 47, 0.16), 0 3px 12px rgba(33, 42, 47, 0.05);
-  --shadow-pill: 0 12px 28px -12px rgba(33, 42, 47, 0.22), 0 2px 5px rgba(33, 42, 47, 0.06);
-  --shadow-keycap: 0 12px 22px -10px rgba(33, 42, 47, 0.38);
+  /* Single Elevation System */
+  --shadow-board: 0 28px 64px -32px rgba(0, 0, 0, 0.78);
+  --shadow-pill: 0 12px 30px -14px rgba(0, 0, 0, 0.72);
+  --shadow-keycap: 0 10px 20px -10px rgba(0, 0, 0, 0.55);
 
-  --focus-ring: #544DDA;
-  --focus-ring-dark: #8EA8FF;
+  --focus-ring: #E5A93B;
+  --focus-ring-dark: #E5A93B;
+  --focus-ring-light: #B8292D;
 }
 
 @media (min-width: 720px) {
   :root {
-    --bezel-w: 12px;
-    --card-radius: 36px;
+    --bezel-w: 1px;
+    --card-radius: 20px;
   }
 }

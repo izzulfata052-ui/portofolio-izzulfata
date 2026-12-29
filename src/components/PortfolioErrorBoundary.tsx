@@ -9,7 +9,7 @@ interface State {
   message: string;
 }
 
-const STORAGE_KEY = 'izzul_fata_portfolio_2026_v11';
+const STORAGE_KEY = 'izzul_fata_portfolio_2026_v12';
 
 export class PortfolioErrorBoundary extends Component<Props, State> {
   state: State = {
@@ -53,10 +53,8 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
           display: 'grid',
           placeItems: 'center',
           padding: '24px',
-          backgroundColor: '#F7F8FA',
-          backgroundImage: 'radial-gradient(#D4D8DF 1.6px, transparent 1.6px)',
-          backgroundSize: '32px 32px',
-          color: '#212A2F',
+          backgroundColor: '#07080B',
+          color: '#F3F0EA',
           fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
         }}
       >
@@ -64,10 +62,11 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
           role="alert"
           style={{
             width: 'min(100%, 520px)',
-            background: '#FFFFFF',
-            borderRadius: '24px',
+            background: '#11141C',
+            border: '1px solid rgba(243, 240, 234, 0.16)',
+            borderRadius: '18px',
             padding: '32px',
-            boxShadow: '0 22px 54px -22px rgba(33, 42, 47, 0.16), 0 3px 12px rgba(33, 42, 47, 0.05)',
+            boxShadow: '0 28px 64px -32px rgba(0, 0, 0, 0.8)',
             display: 'grid',
             gap: '16px'
           }}
@@ -75,7 +74,7 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
           <h1 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.03em' }}>
             Portfolio view could not load
           </h1>
-          <p style={{ margin: 0, color: '#4A5562', lineHeight: 1.55, fontSize: '0.96rem' }}>
+          <p style={{ margin: 0, color: '#A8B0BF', lineHeight: 1.55, fontSize: '0.96rem' }}>
             A rendering error stopped the page from displaying. Reload to retry, or reset saved
             Studio edits if browser storage data is out of date.
           </p>
@@ -85,8 +84,8 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
                 margin: 0,
                 padding: '10px 12px',
                 borderRadius: '10px',
-                background: '#F4F4F6',
-                color: '#212A2F',
+                background: '#171C26',
+                color: '#E5A93B',
                 fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
                 fontSize: '0.78rem',
                 overflowWrap: 'anywhere'
@@ -102,9 +101,9 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
               style={{
                 minHeight: '44px',
                 padding: '0 18px',
-                borderRadius: '11px',
+                borderRadius: '10px',
                 border: 0,
-                background: '#544DDA',
+                background: '#C82E33',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 cursor: 'pointer'
@@ -118,10 +117,10 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
               style={{
                 minHeight: '44px',
                 padding: '0 18px',
-                borderRadius: '11px',
-                border: '1px solid #C2C8D1',
-                background: '#FFFFFF',
-                color: '#212A2F',
+                borderRadius: '10px',
+                border: '1px solid rgba(243, 240, 234, 0.25)',
+                background: '#171C26',
+                color: '#F3F0EA',
                 fontWeight: 700,
                 cursor: 'pointer'
               }}

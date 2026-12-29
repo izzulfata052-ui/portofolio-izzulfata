@@ -104,26 +104,6 @@ const baseProjects: PortfolioState['projects'] = [
     createdAt: '2026-01-04'
   },
   {
-    id: 'proj-02b',
-    code: '02B',
-    section: '02',
-    layout: 'ice-3d-video',
-    title: '3D Product Study',
-    subtitle: 'Interactive WebGL & Motion Visualization',
-    clientLabel: 'Personal Exploration',
-    role: '3D Generalist & Motion Designer',
-    summary:
-      'Interactive Three.js product scene with brushed-titanium physical anisotropy, woven strap sheen, live ticking OLED dial, finish switcher, and studio rim lighting.',
-    contributionHeading: 'Real-time 3D visualization built with Three.js r188',
-    contributionText: '',
-    paletteHexes: ['#DFE8EA', '#1A242B', '#E57A35', '#7B9AA2'],
-    videoEmbedUrl: undefined,
-    slotImages: {},
-    galleryImages: [],
-    isTemplateSlot: false,
-    createdAt: '2026-01-05'
-  },
-  {
     id: 'proj-03a',
     code: '03A',
     section: '03',
@@ -186,6 +166,26 @@ const baseProjects: PortfolioState['projects'] = [
     galleryImages: [],
     isTemplateSlot: false,
     createdAt: '2026-01-09'
+  },
+  {
+    id: 'proj-04b',
+    code: '04B',
+    section: '04',
+    layout: 'ice-3d-video',
+    title: 'Interactive 3D WebGL Lab',
+    subtitle: 'REAL-TIME PBR MATERIALS, THREE.JS R188 & TURNTABLE',
+    clientLabel: 'Personal R&D Studio',
+    role: 'Creative Developer & 3D Generalist',
+    summary:
+      'Interactive Three.js r188 product study with brushed-titanium anisotropy, woven strap sheen, live ticking OLED dial, anodized finish switcher, and studio rim lighting inside the WebGL lab.',
+    contributionHeading: 'Real-time 3D visualization built with Three.js r188',
+    contributionText: '',
+    paletteHexes: ['#12161F', '#E5A93B', '#E03A3E', '#56C2F0'],
+    videoEmbedUrl: undefined,
+    slotImages: {},
+    galleryImages: [],
+    isTemplateSlot: false,
+    createdAt: '2026-01-10'
   }
 ];
 
@@ -343,10 +343,10 @@ export const defaultPortfolioState: PortfolioState = {
     {
       code: '02',
       headingLine1: 'Motion Graphics',
-      headingLine2: '& 3D Lab',
-      pillItems: ['Kinetic Titles', '3D Visualization'],
+      headingLine2: '& Broadcast ILM',
+      pillItems: ['After Effects', 'Kinetic Titles', '1080p25 Master'],
       pillPosition: 'inline-right',
-      subRoleNote: 'Interactive Three.js WebGL & GSAP Motion Pipelines',
+      subRoleNote: 'Public Service Motion & Kinetic Explainer Pipelines',
       accent: 'coral',
       lcdSide: 'left'
     },
@@ -361,11 +361,11 @@ export const defaultPortfolioState: PortfolioState = {
     },
     {
       code: '04',
-      headingLine1: 'Web Dev &',
-      headingLine2: 'Interactive UI',
-      pillItems: ['React & TypeScript', 'GSAP & Three.js'],
+      headingLine1: 'Creative Web &',
+      headingLine2: 'Interactive 3D Lab',
+      pillItems: ['React & TypeScript', 'Three.js WebGL', 'GSAP Motion'],
       pillPosition: 'inline-right',
-      subRoleNote: 'Responsive Production Websites & Creative Tools',
+      subRoleNote: 'Production Web Platforms & Real-Time 3D Visualization',
       accent: 'violet',
       lcdSide: 'left'
     }

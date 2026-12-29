@@ -31,7 +31,7 @@ const chromePaths = [
 ];
 const executablePath = chromePaths.find((p) => fs.existsSync(p));
 
-// 1. Raw HTML AI-crawler check (no JS execution)
+// CHECK 1: Raw HTML AI-crawler check (no JS execution)
 const rawHtml = await (await fetch(BASE_URL)).text();
 assert.ok(rawHtml.includes('application/ld+json'), 'Missing JSON-LD structured data in raw HTML');
 assert.ok(rawHtml.includes('"@type": "Person"'), 'Missing Person schema in raw HTML');
@@ -90,7 +90,7 @@ try {
     );
   });
 
-  // Verify WebGL canvases, images, and 8 boards (02C removed)
+  // CHECK 2: Desktop render (8 boards, 02B/02C removed, 04B inside section 04, 4 WebGL, 100% imgs)
   const mediaStats = await page.evaluate(() => {
     const canvases = Array.from(document.querySelectorAll('canvas')).map((c) => ({
       w: c.width,
@@ -101,19 +101,38 @@ try {
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const boards = document.querySelectorAll('article.bh-board').length;
     const has02c = Boolean(document.querySelector('#proj-02c'));
-    return { canvases, totalImgs: imgs.length, broken, overflow, boards, has02c };
+    const has02b = Boolean(document.querySelector('#proj-02b'));
+    const has04bInSec04 = Boolean(document.querySelector('#section-04')?.closest('.bh-section-block')?.querySelector('#proj-04b'));
+    return { canvases, totalImgs: imgs.length, broken, overflow, boards, has02c, has02b, has04bInSec04 };
   });
   assert.equal(mediaStats.boards, 8, `Expected 8 boards, got ${mediaStats.boards}`);
   assert.equal(mediaStats.has02c, false, 'Removed board #proj-02c should not exist');
+  assert.equal(mediaStats.has02b, false, 'Relocated board #proj-02b should not exist');
+  assert.equal(mediaStats.has04bInSec04, true, '#proj-04b should live inside section 04');
   assert.equal(mediaStats.canvases.length, 4, `Expected 4 WebGL canvases, got ${mediaStats.canvases.length}`);
   assert.ok(mediaStats.canvases.every((c) => c.w > 0 && c.h > 0), 'One or more WebGL canvases have 0 size');
   assert.deepEqual(mediaStats.broken, [], `Broken images: ${mediaStats.broken.join(', ')}`);
   assert.equal(mediaStats.overflow, false, 'Horizontal overflow detected at 1360x1000');
   const dhanisHref = await page.locator('#proj-04a a.btn-cobalt').getAttribute('href');
   assert.equal(dhanisHref, 'https://dhanisproduction.vercel.app', `Unexpected 04A demo URL: ${dhanisHref}`);
-  console.log(`CHECK 2 PASS: Desktop render (${mediaStats.boards} boards, 02C removed, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs)`);
+  console.log(`CHECK 2 PASS: Desktop render (${mediaStats.boards} boards, 04B in Pillar 04, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs)`);
 
-  // Broadcast Showreel (#proj-01a) live PGM monitor switching
+  // CHECK 3: Hero 4-frame live production contact switcher + SMPTE timecode
+  const smpteText = await page.locator('.hero-tc-readout').textContent();
+  assert.match(smpteText?.trim() || '', /^01:\d{2}:\d{2}:\d{2}$/, `Unexpected SMPTE format: ${smpteText}`);
+  const expectedHeroSrcs = ['onair-control', 'red-studio', 'stage-mahakal', 'dhanis-desktop'];
+  const thumbs = page.locator('.bh-hero-thumb');
+  assert.equal(await thumbs.count(), 4, 'Expected 4 hero contact thumbs');
+  for (let i = 0; i < 4; i++) {
+    await thumbs.nth(i).click();
+    assert.equal(await thumbs.nth(i).getAttribute('aria-pressed'), 'true');
+    const src = await page.locator('.bh-pgm-img').getAttribute('src');
+    assert.ok(src?.includes(expectedHeroSrcs[i]), `Hero thumb ${i} expected ${expectedHeroSrcs[i]}, got ${src}`);
+  }
+  await thumbs.first().click();
+  console.log(`CHECK 3 PASS: Hero 4-frame switcher & SMPTE timecode (${smpteText?.trim()})`);
+
+  // CHECK 4: Broadcast Showreel (#proj-01a) live PGM monitor switching
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
   const chBtn = page.locator('#proj-01a .bbr-ch-btn', { hasText: '01:30' });
   await chBtn.click();
@@ -123,33 +142,9 @@ try {
   await page.locator('#proj-01a .bbr-feed-btn').first().click();
   const pgmAfterFeed = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
   assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected PGM to switch to flow-camera, got ${pgmAfterFeed}`);
-  console.log('CHECK 3 PASS: Broadcast showreel live PGM switcher (chapters + feed cards)');
+  console.log('CHECK 4 PASS: Broadcast showreel live PGM switcher (chapters + feed cards)');
 
-  // 3D Watch Studio (#proj-02b) finish switcher + turntable preview
-  await page.locator('#proj-02b').scrollIntoViewIfNeeded();
-  for (const name of ['Obsidian', 'Alpine']) {
-    const btn = page.locator('#proj-02b .b03a-finish-btn', { hasText: name });
-    await btn.click();
-    assert.equal(await btn.getAttribute('aria-pressed'), 'true');
-  }
-  await page.locator('#proj-02b .b03a-finish-btn', { hasText: 'Reset' }).click();
-  await page.locator('#proj-02b .b03a-play-trigger').click();
-  await page.locator('#proj-02b .b03a-exit-cinema').click();
-  console.log('CHECK 4 PASS: 3D Watch Studio finish switcher & turntable toggle');
-
-  // Photography Lightbox (#proj-03a)
-  await page.locator('#proj-03a').scrollIntoViewIfNeeded();
-  await page.locator('#proj-03a .bph-frame-btn').first().click();
-  await page.waitForSelector('.lightbox-box[role="dialog"]');
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(120);
-  const lbTitle = await page.locator('#photo-lb-title').textContent();
-  assert.ok(lbTitle?.includes('2 / 4'), `Expected lightbox to advance to 2 / 4, got ${lbTitle}`);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.lightbox-box[role="dialog"]').count(), 0);
-  console.log('CHECK 5 PASS: Photography lightbox keyboard ArrowRight & Escape');
-
-  // Web & 3D Lab (#proj-04a) ingested screenshots & mode switcher
+  // CHECK 5: Web & 3D Lab (#proj-04a Dhanis Pro + #proj-04b Watch Studio)
   await page.locator('#proj-04a').scrollIntoViewIfNeeded();
   const desktopMockSrc = await page.locator('#proj-04a .bwb-browser img').getAttribute('src');
   const mobileMockSrc = await page.locator('#proj-04a .bwb-mobile img').getAttribute('src');
@@ -164,20 +159,57 @@ try {
     await mBtn.click();
     assert.equal(await mBtn.getAttribute('aria-pressed'), 'true');
   }
-  console.log('CHECK 6 PASS: Web & 3D Lab Dhanis Pro screenshots + layer mode switcher');
 
-  // Filter popover (01 -> drops boards to 3, Reset -> restores 8)
+  await page.locator('#proj-04b').scrollIntoViewIfNeeded();
+  for (const name of ['Obsidian', 'Alpine']) {
+    const btn = page.locator('#proj-04b .b03a-finish-btn', { hasText: name });
+    await btn.click();
+    assert.equal(await btn.getAttribute('aria-pressed'), 'true');
+  }
+  await page.locator('#proj-04b .b03a-finish-btn', { hasText: 'Reset' }).click();
+  await page.locator('#proj-04b .b03a-play-trigger').click();
+  await page.locator('#proj-04b .b03a-exit-cinema').click();
+  console.log('CHECK 5 PASS: 04A Dhanis Pro switcher + 04B 3D WebGL Lab finish/turntable');
+
+  // CHECK 6: Universal Cinema Lightbox carousel on 03A AND 01C
+  await page.locator('#proj-03a').scrollIntoViewIfNeeded();
+  await page.locator('#proj-03a .bph-frame-btn').first().click();
+  await page.waitForSelector('.lightbox-box[role="dialog"]');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(120);
+  const lbTitle3a = await page.locator('#photo-lb-title').textContent();
+  assert.ok(lbTitle3a?.includes('2 / 4'), `Expected 03A lightbox to advance to 2 / 4, got ${lbTitle3a}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.lightbox-box[role="dialog"]').count(), 0);
+
+  await page.locator('#proj-01c').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01c .slot-img-btn').first().click();
+  await page.waitForSelector('.lightbox-box[role="dialog"]');
+  const lbTitle1cInit = await page.locator('#zoom-title').textContent();
+  assert.ok(lbTitle1cInit?.includes('1 / 5'), `Expected 01C carousel to open at 1 / 5, got ${lbTitle1cInit}`);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(120);
+  const lbTitle1cNext = await page.locator('#zoom-title').textContent();
+  assert.ok(lbTitle1cNext?.includes('2 / 5'), `Expected 01C carousel to advance to 2 / 5, got ${lbTitle1cNext}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.lightbox-box[role="dialog"]').count(), 0);
+  console.log('CHECK 6 PASS: Universal Cinema Lightbox carousel verified on 03A & 01C');
+
+  // CHECK 7: Filter popover (01 -> 3, 02 -> 1, 04 -> 2, All -> 8)
   await page.locator('.rail-desktop .rail-btn[aria-label*="Filter"], .rail-desktop .rail-btn[aria-label*="filter"]').first().click();
   await page.waitForSelector('.filter-popover');
   await page.locator('.filter-popover button', { hasText: '01' }).first().click();
-  const filteredCount = await page.locator('article.bh-board').count();
-  assert.equal(filteredCount, 3, `Expected 3 boards in section 01, got ${filteredCount}`);
+  assert.equal(await page.locator('article.bh-board').count(), 3, 'Expected 3 boards in section 01');
+  await page.locator('.filter-popover button', { hasText: '02' }).first().click();
+  assert.equal(await page.locator('article.bh-board').count(), 1, 'Expected 1 board in section 02');
+  await page.locator('.filter-popover button', { hasText: '04' }).first().click();
+  assert.equal(await page.locator('article.bh-board').count(), 2, 'Expected 2 boards in section 04');
   await page.locator('.filter-popover button', { hasText: /All/i }).first().click();
   assert.equal(await page.locator('article.bh-board').count(), 8);
   await page.keyboard.press('Escape');
-  console.log('CHECK 7 PASS: Filter popover & reset (8 boards)');
+  console.log('CHECK 7 PASS: Filter popover verified (01:3, 02:1, 04:2, All:8)');
 
-  // Public rail hides + Studio & Edit until footer Studio Mode unlocked
+  // CHECK 8: Public rail hides + Studio & Edit until footer Studio Mode unlocked
   assert.equal(await page.locator('.rail-desktop .rail-btn--primary').count(), 0, '+ Studio should be hidden on public URL');
   await page.locator('.bh-footer-studio-btn').click();
   await page.waitForSelector('.drawer-panel');
@@ -189,7 +221,7 @@ try {
   assert.equal(await page.locator('.rail-desktop .rail-btn--primary').count(), 1, '+ Studio should show after unlock');
   console.log('CHECK 8 PASS: Public rail clean, footer Studio Mode unlocks ?studio=1 drawer');
 
-  // Multi-viewport responsive overflow sweep
+  // CHECK 9: Multi-viewport responsive overflow sweep
   for (const vp of [
     { width: 768, height: 1024 },
     { width: 390, height: 844 },
@@ -202,7 +234,7 @@ try {
   }
   console.log('CHECK 9 PASS: Responsive zero-overflow sweep (768x1024, 390x844, 320x568)');
 
-  // Bilingual EN/ID toggle & print media sanity (8 boards)
+  // CHECK 10: Bilingual EN/ID toggle & print media sanity
   await page.setViewportSize({ width: 1360, height: 1000 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(150);
@@ -215,6 +247,7 @@ try {
   assert.ok((await page.locator('.bh-avail-pill').textContent())?.includes('Magang/KP'), 'Expected ID availability text');
   assert.equal((await page.locator('#clients-heading').textContent())?.trim(), 'Klien & Pengalaman Proyek');
   assert.ok((await page.locator('#proj-04a').textContent())?.includes('Dhanis AI'));
+  assert.ok((await page.locator('#proj-04b').textContent())?.includes('Lab 3D WebGL Interaktif'));
   await langBtn.click();
   await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'en', 'Expected html[lang="en"] after toggle back');
@@ -249,9 +282,11 @@ try {
   assert.equal(await page.locator('.cv-sheet').count(), 0);
   console.log(`CHECK 11 PASS: Real scannable QR codes (${qrModules.join('/')} modules) + 1-page CV modal`);
 
+  // CHECK 12: Zero console/page errors
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
-  console.log('E2E VERIFICATION COMPLETE: 11/11 CHECKS PASSED, 0 console/page errors');
+  console.log('CHECK 12 PASS: 0 console errors & 0 page errors');
+  console.log('E2E VERIFICATION COMPLETE: 12/12 CHECKS PASSED');
 } finally {
   await browser.close();
 }

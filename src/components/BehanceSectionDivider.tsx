@@ -14,7 +14,7 @@ const DIGIT_BITMAPS: Record<string, string[]> = {
   '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010']
 };
 
-function PixelDigit({ char, offsetX }: { char: string; offsetX: number }) {
+function PixelDigit({ char, offsetX, color }: { char: string; offsetX: number; color: string }) {
   const rows = DIGIT_BITMAPS[char] || DIGIT_BITMAPS['0'];
   const rects: ReactElement[] = [];
   rows.forEach((row, r) => {
@@ -23,11 +23,12 @@ function PixelDigit({ char, offsetX }: { char: string; offsetX: number }) {
         rects.push(
           <rect
             key={`${char}-${r}-${c}`}
-            x={offsetX + c * 10.5}
-            y={r * 10.5}
-            width="10.7"
-            height="10.7"
-            fill="#1C2227"
+            x={offsetX + c * 10}
+            y={r * 10}
+            width="8.6"
+            height="8.6"
+            rx="1.5"
+            fill={color}
           />
         );
       }
@@ -36,79 +37,113 @@ function PixelDigit({ char, offsetX }: { char: string; offsetX: number }) {
   return <>{rects}</>;
 }
 
-function RetroLcdMonitor({ code, accent }: { code: string; accent: 'cyan' | 'coral' | 'yellow' | 'violet' }) {
-  const gradMap = {
-    cyan: { top: '#5CE3FC', mid: '#38D1F0', bot: '#20B3D5', edge: '#158FA9' },
-    coral: { top: '#FC7665', mid: '#F05846', bot: '#D94130', edge: '#AE2C1E' },
-    yellow: { top: '#FDE86B', mid: '#F5D849', bot: '#E4BD2B', edge: '#BC9717' },
-    violet: { top: '#8D86FF', mid: '#6C63F0', bot: '#5248D8', edge: '#3C33B0' }
-  };
-  const g = gradMap[accent];
-  const gradId = `lcdShell-${code}`;
+const MONITOR_SPECS: Record<
+  string,
+  { color: string; spec: string; tallyLabel: string }
+> = {
+  '01': { color: '#E03A3E', spec: 'CH 01 // 1080p60', tallyLabel: 'PGM' },
+  '02': { color: '#E5A93B', spec: 'CH 02 // 25FPS', tallyLabel: 'MTN' },
+  '03': { color: '#EAE4D7', spec: 'CH 03 // 35MM', tallyLabel: 'STG' },
+  '04': { color: '#56C2F0', spec: 'CH 04 // WEBGL', tallyLabel: 'LAB' }
+};
+
+function BroadcastFieldMonitor({ code }: { code: string }) {
+  const info = MONITOR_SPECS[code] ?? MONITOR_SPECS['01'];
   const d1 = code[0] ?? '0';
   const d2 = code[1] ?? '1';
 
   return (
-    <div className="retro-lcd-wrap" aria-label={`Section ${code}`}>
+    <div className="retro-lcd-wrap field-monitor-wrap" aria-label={`Section ${code}`}>
       <svg
-        width="192"
-        height="208"
-        viewBox="0 0 192 208"
+        width="206"
+        height="168"
+        viewBox="0 0 206 168"
         fill="none"
-        className={`retro-lcd-svg retro-lcd--${accent}`}
+        className="retro-lcd-svg field-monitor-svg"
         role="img"
-        aria-label={`Retro LCD monitor showing ${code}`}
+        aria-label={`Broadcast field monitor showing ${code}`}
       >
         <defs>
-          <linearGradient id={gradId} x1="0" y1="8" x2="0" y2="198" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={g.top} />
-            <stop offset="48%" stopColor={g.mid} />
-            <stop offset="100%" stopColor={g.bot} />
-          </linearGradient>
-          <linearGradient id={`lcdBezel-${code}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2C343D" />
-            <stop offset="100%" stopColor="#12161B" />
-          </linearGradient>
-          <linearGradient id={`lcdSheen-${code}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
-            <stop offset="42%" stopColor="#FFFFFF" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0.06" />
+          <linearGradient id={`fmShell-${code}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1A202D" />
+            <stop offset="100%" stopColor="#0E1118" />
           </linearGradient>
         </defs>
 
-        {/* Left edge toggle switch bump */}
-        <rect x="4" y="48" width="14" height="44" rx="6" fill={g.edge} />
-        <rect x="6" y="54" width="6" height="32" rx="3" fill={g.top} opacity="0.52" />
+        {/* Machined dark anodized aluminum chassis */}
+        <rect
+          x="6"
+          y="8"
+          width="194"
+          height="152"
+          rx="14"
+          fill={`url(#fmShell-${code})`}
+          stroke="#2E3648"
+          strokeWidth="2"
+        />
 
-        {/* Molded outer housing */}
-        <rect x="12" y="8" width="170" height="190" rx="32" fill={`url(#${gradId})`} />
-        <rect x="12" y="8" width="170" height="190" rx="32" stroke={g.edge} strokeWidth="3" />
-        <path d="M44 15H150" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.6" />
-        <rect x="22" y="19" width="150" height="14" rx="7" fill="#FFFFFF" opacity="0.16" />
+        {/* Corner hex screws */}
+        {[
+          [18, 20],
+          [188, 20],
+          [18, 148],
+          [188, 148]
+        ].map(([cx, cy]) => (
+          <g key={`${cx}-${cy}`}>
+            <circle cx={cx} cy={cy} r="3.4" fill="#0B0E14" stroke="#3B455C" strokeWidth="1" />
+            <line x1={cx - 1.8} y1={cy} x2={cx + 1.8} y2={cy} stroke="#505C78" strokeWidth="1" />
+          </g>
+        ))}
 
-        {/* Inner dark screen bezel */}
-        <rect x="26" y="25" width="142" height="126" rx="16" fill={`url(#lcdBezel-${code})`} />
-        {/* Sand-beige textured LCD panel */}
-        <rect x="32" y="31" width="130" height="114" rx="11" fill="#D6D1BF" />
-        <rect x="32" y="31" width="130" height="114" rx="11" fill={`url(#lcdSheen-${code})`} />
-        <rect x="32" y="31" width="130" height="8" rx="4" fill="#1C2227" opacity="0.14" />
+        {/* Top tally LED strip */}
+        <rect x="68" y="16" width="70" height="5" rx="2.5" fill={info.color} />
 
-        {/* Chunky dark-charcoal 8-bit bitmap digits */}
-        <g className="retro-lcd-digits-g" transform="translate(39, 51)">
-          <PixelDigit char={d1} offsetX={0} />
-          <PixelDigit char={d2} offsetX={62} />
+        {/* Recessed OLED panel */}
+        <rect
+          x="22"
+          y="30"
+          width="162"
+          height="94"
+          rx="7"
+          fill="#07090D"
+          stroke="#262F42"
+          strokeWidth="1.5"
+        />
+
+        {/* Subtle viewfinder corner hairlines */}
+        <path d="M30 44V38H36M170 38H176V44M30 110V116H36M170 116H176V110" stroke="#3D465A" strokeWidth="1.2" />
+
+        {/* OLED bitmap channel digits */}
+        <g transform="translate(50, 42)">
+          <PixelDigit char={d1} offsetX={0} color={info.color} />
+          <PixelDigit char={d2} offsetX={58} color={info.color} />
         </g>
 
-        {/* Larger left matte-black knob */}
-        <circle cx="52" cy="175" r="14.5" fill="#171C21" />
-        <circle cx="52" cy="175" r="11.2" fill="none" stroke="#FFFFFF" strokeOpacity="0.16" strokeWidth="1.6" />
-        <circle cx="47.5" cy="170.5" r="3.5" fill="#FFFFFF" opacity="0.28" />
-
-        {/* Two smaller right matte-black buttons */}
-        <circle cx="124" cy="175" r="10.2" fill="#171C21" />
-        <circle cx="121" cy="172" r="2.5" fill="#FFFFFF" opacity="0.26" />
-        <circle cx="150" cy="175" r="10.2" fill="#171C21" />
-        <circle cx="147" cy="172" r="2.5" fill="#FFFFFF" opacity="0.26" />
+        {/* Bottom engraved technical strip & rotary control */}
+        <circle cx="32" cy="140" r="4" fill={info.color} />
+        <text
+          x="44"
+          y="144"
+          fill="#A8B0BF"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fontWeight="600"
+          letterSpacing="0.8"
+        >
+          {info.spec}
+        </text>
+        <text
+          x="174"
+          y="144"
+          textAnchor="end"
+          fill={info.color}
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9"
+          fontWeight="700"
+          letterSpacing="0.8"
+        >
+          {info.tallyLabel}
+        </text>
       </svg>
     </div>
   );
@@ -141,7 +176,7 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
             </div>
           </div>
         </div>
-        <RetroLcdMonitor code={section.code} accent={section.accent} />
+        <BroadcastFieldMonitor code={section.code} />
       </div>
     );
   }
@@ -149,7 +184,7 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
   if (section.code === '02' || section.code === '04') {
     return (
       <div ref={ref} id={`section-${section.code}`} className={`bh-divider bh-divider--${section.code} ${stateCls}`}>
-        <RetroLcdMonitor code={section.code} accent={section.accent} />
+        <BroadcastFieldMonitor code={section.code} />
         <div className="bh-div-mask">
           <div className="bh-div02-content bh-div-reveal-l">
             <h2 className="bh-div-word">{section.headingLine1}</h2>
@@ -191,7 +226,7 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
           </div>
         </div>
       </div>
-      <RetroLcdMonitor code={section.code} accent={section.accent} />
+      <BroadcastFieldMonitor code={section.code} />
     </div>
   );
 }

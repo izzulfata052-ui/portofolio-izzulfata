@@ -1,4 +1,5 @@
 import type { PortfolioSectionMeta } from '../data/types';
+import { useSmpteTimecode } from '../hooks/useSmpteTimecode';
 import type { UiCopy } from '../i18n/translations';
 
 interface FloatingChapterNavProps {
@@ -6,6 +7,7 @@ interface FloatingChapterNavProps {
   sections: PortfolioSectionMeta[];
   activeId: string;
   visible: boolean;
+  motionPaused: boolean;
   copy: UiCopy['nav'];
   onNavigate?: (hash: string) => void;
 }
@@ -15,9 +17,12 @@ export function FloatingChapterNav({
   sections,
   activeId,
   visible,
+  motionPaused,
   copy,
   onNavigate
 }: FloatingChapterNavProps) {
+  const timecode = useSmpteTimecode(motionPaused);
+
   if (isCleanView) return null;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
@@ -25,6 +30,19 @@ export function FloatingChapterNav({
     e.preventDefault();
     onNavigate(hash);
   };
+
+  let chapterTag = copy.coverLabel;
+  if (activeId === 'behind-the-visuals') {
+    chapterTag = copy.profileTelemetry;
+  } else if (activeId === 'contact') {
+    chapterTag = copy.endSlateTelemetry;
+  } else if (activeId.startsWith('section-')) {
+    const code = activeId.replace('section-', '');
+    const found = sections.find((s) => s.code === code);
+    if (found) {
+      chapterTag = `CH ${code} // ${found.headingLine1.replace(/\s*&\s*$/, '').toUpperCase()}`;
+    }
+  }
 
   return (
     <nav
@@ -41,6 +59,12 @@ export function FloatingChapterNav({
         >
           IF
         </a>
+
+        <span className="chapter-nav-telemetry" aria-hidden="true">
+          <span className={`hero-rec-dot ${motionPaused ? 'is-hold' : ''}`} />
+          <span className="chapter-nav-tc">{timecode}</span>
+          <span className="chapter-nav-ch">{chapterTag}</span>
+        </span>
 
         <a
           href="#behind-the-visuals"

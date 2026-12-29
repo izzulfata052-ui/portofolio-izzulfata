@@ -7,6 +7,8 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  background: var(--outer-backdrop);
+  color-scheme: dark;
 }
 
 html:not(.lenis) {
@@ -16,10 +18,10 @@ html:not(.lenis) {
 section[id],
 article[id],
 div[id^='section-'] {
-  scroll-margin-top: 32px;
+  scroll-margin-top: 76px;
 }
 
-/* Global pause switch (R-39) & OS reduced-motion support */
+/* Global pause switch & OS reduced-motion support */
 .motion-paused *,
 .motion-paused *::before,
 .motion-paused *::after {
@@ -63,8 +65,8 @@ div[id^='section-'] {
 }
 
 ::selection {
-  background: var(--hero-sky);
-  color: var(--ink-primary);
+  background: var(--accent-crimson);
+  color: #FFFFFF;
 }
 
 body {
@@ -72,9 +74,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.58;
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   background: var(--outer-backdrop);
-  caret-color: var(--lanyard-cobalt);
+  caret-color: var(--accent-amber);
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
 }
@@ -89,13 +91,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9CFD8;
+  background: #293040;
   border-radius: 999px;
   border: 2px solid var(--outer-backdrop);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9EA6B2;
+  background: #3E485E;
 }
 
 h1,
@@ -103,7 +105,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.028em;
   margin: 0;
 }
@@ -150,6 +152,13 @@ textarea {
   outline-offset: 3px;
 }
 
+.bh-profile-board :focus-visible,
+.bh-board--photo :focus-visible,
+.bh-board--kv :focus-visible,
+.cv-sheet :focus-visible {
+  outline-color: var(--focus-ring-light);
+}
+
 .theme-dark :focus-visible {
   outline-color: var(--focus-ring-dark);
 }
@@ -159,12 +168,12 @@ textarea {
   top: -120px;
   left: 16px;
   z-index: 250;
-  background: var(--ink-primary);
-  color: #FFFFFF;
+  background: var(--accent-amber);
+  color: var(--ink-primary);
   padding: 12px 18px;
   border-radius: var(--btn-radius);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--text-sm);
 }
 
@@ -188,7 +197,7 @@ textarea {
   max-width: var(--board-max);
   margin: 0 auto;
   padding: 32px var(--board-pad);
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   display: grid;
   gap: 14px;
 }
@@ -199,14 +208,12 @@ textarea {
   gap: 6px;
 }
 
-/* Pure Zero-Clutter Behance Dot-Grid Artboard */
+/* Matte Obsidian Broadcast Artboard Canvas */
 .behance-board {
   width: 100%;
   max-width: var(--board-max);
   margin: 0 auto;
-  background-color: #F7F8FA;
-  background-image: radial-gradient(#D4D8DF 1.6px, transparent 1.6px);
-  background-size: 32px 32px;
+  background-color: var(--board-bg);
   padding-inline: var(--board-pad);
   min-height: 100dvh;
   overflow-x: clip;
@@ -225,14 +232,20 @@ textarea {
 }
 
 .matted-card {
-  border: var(--bezel-w) solid var(--bezel-white);
+  border: 1px solid var(--border-dark);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-board);
   min-width: 0;
 }
 
+.bh-profile-board.matted-card,
+.bh-board--photo.matted-card,
+.bh-board--kv.matted-card {
+  border-color: var(--border-soft);
+}
+
 .mono-tag {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }

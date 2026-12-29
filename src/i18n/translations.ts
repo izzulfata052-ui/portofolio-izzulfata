@@ -4,13 +4,37 @@ export type Locale = 'en' | 'id';
 
 const LANG_STORAGE_KEY = 'izzul_fata_lang';
 
+export interface HeroFrameCopy {
+  id: 'broadcast' | 'cinema' | 'stage' | 'web';
+  code: string;
+  tag: string;
+  title: string;
+  caption: string;
+  src: string;
+  href: string;
+  alt: string;
+}
+
 export interface UiCopy {
   skipToContent: string;
+  hero: {
+    primaryCta: string;
+    cvCta: string;
+    inspectCase: string;
+    switcherAria: string;
+    recLabel: string;
+    holdLabel: string;
+    availabilityShort: string;
+    frames: HeroFrameCopy[];
+  };
   nav: {
     profile: string;
     contact: string;
     backToTop: string;
     ariaLabel: string;
+    coverLabel: string;
+    profileTelemetry: string;
+    endSlateTelemetry: string;
   };
   rail: {
     ariaLabel: string;
@@ -71,6 +95,9 @@ export interface UiCopy {
     clientsHeading: string;
     collaborate: string;
     thankYou: string;
+    slateTag: string;
+    availabilityNote: string;
+    scanQr: string;
     top: string;
     profile: string;
     works: string;
@@ -107,11 +134,65 @@ export interface UiCopy {
 export const UI_COPY: Record<Locale, UiCopy> = {
   en: {
     skipToContent: 'Skip to main content',
+    hero: {
+      primaryCta: 'View Selected Works',
+      cvCta: '1-Page CV',
+      inspectCase: 'Inspect Board',
+      switcherAria: 'Hero production contact sheet',
+      recLabel: 'REC',
+      holdLabel: 'HOLD',
+      availabilityShort: 'Open for Broadcast KP & Freelance 2026',
+      frames: [
+        {
+          id: 'broadcast',
+          code: '01',
+          tag: 'BROADCAST',
+          title: 'Live Control Room & vMix Ops',
+          caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
+          src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+          href: '#proj-01a',
+          alt: 'Live broadcast control room and multi-view switching monitors during STMM ON AIR production'
+        },
+        {
+          id: 'cinema',
+          code: '02',
+          tag: 'CINEMA',
+          title: 'Crimson Studio Narrative Set',
+          caption: "How's It Going to End / 35mm / f/2.5 / ISO 3200",
+          src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
+          href: '#proj-01c',
+          alt: 'Crimson-lit cinema studio narrative film set during production'
+        },
+        {
+          id: 'stage',
+          code: '03',
+          tag: 'STAGE',
+          title: 'Bukanofficial: M4HAKAL Live',
+          caption: 'Concert Archive / Sony ILCE-6300 / 35mm f/2.2',
+          src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
+          href: '#proj-03a',
+          alt: 'M4HAKAL live concert stage lighting captured by Bukanofficial'
+        },
+        {
+          id: 'web',
+          code: '04',
+          tag: 'WEB',
+          title: 'Dhanis Pro & Dhanis AI Portal',
+          caption: '1,000+ Events / JavaScript / PostgreSQL / Vercel',
+          src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+          href: '#proj-04a',
+          alt: 'Dhanis Production web application desktop preview showing catalog and Dhanis AI'
+        }
+      ]
+    },
     nav: {
       profile: 'Profile',
       contact: 'Contact',
       backToTop: 'Back to top',
-      ariaLabel: 'Portfolio sections'
+      ariaLabel: 'Portfolio sections',
+      coverLabel: 'MASTER COVER',
+      profileTelemetry: 'PROFILE',
+      endSlateTelemetry: 'END SLATE'
     },
     rail: {
       ariaLabel: 'Portfolio template controls',
@@ -171,8 +252,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     closing: {
       clientsHeading: 'Clients & Project Experience',
-      collaborate: "Let's collaborate !",
+      collaborate: 'Ready for the next production.',
       thankYou: 'Thank You',
+      slateTag: 'SLATE 08 // TAKE 2026 // YOGYAKARTA, ID',
+      availabilityNote:
+        'Available for Broadcast Internships (KP), Live Production Crew, Photography & Web Builds',
+      scanQr: 'Scan for WhatsApp',
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
@@ -208,11 +293,65 @@ export const UI_COPY: Record<Locale, UiCopy> = {
   },
   id: {
     skipToContent: 'Lewati ke konten utama',
+    hero: {
+      primaryCta: 'Lihat Karya Pilihan',
+      cvCta: 'CV 1 Halaman',
+      inspectCase: 'Buka Board',
+      switcherAria: 'Pilihan karya utama',
+      recLabel: 'REC',
+      holdLabel: 'JEDA',
+      availabilityShort: 'Terbuka untuk KP Broadcast & Freelance 2026',
+      frames: [
+        {
+          id: 'broadcast',
+          code: '01',
+          tag: 'BROADCAST',
+          title: 'Ruang Kontrol Live & Operasi vMix',
+          caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
+          src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+          href: '#proj-01a',
+          alt: 'Ruang kontrol siaran langsung dan monitor multi-view saat produksi STMM ON AIR'
+        },
+        {
+          id: 'cinema',
+          code: '02',
+          tag: 'CINEMA',
+          title: 'Set Studio Merah Film Naratif',
+          caption: "How's It Going to End / 35mm / f/2.5 / ISO 3200",
+          src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
+          href: '#proj-01c',
+          alt: 'Suasana syuting film pendek dengan pencahayaan merah di studio'
+        },
+        {
+          id: 'stage',
+          code: '03',
+          tag: 'STAGE',
+          title: 'Bukanofficial: Panggung M4HAKAL',
+          caption: 'Arsip Konser / Sony ILCE-6300 / 35mm f/2.2',
+          src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
+          href: '#proj-03a',
+          alt: 'Foto konser M4HAKAL dengan pencahayaan panggung dramatis oleh Bukanofficial'
+        },
+        {
+          id: 'web',
+          code: '04',
+          tag: 'WEB',
+          title: 'Portal Dhanis Pro & Dhanis AI',
+          caption: '1.000+ Acara / JavaScript / PostgreSQL / Vercel',
+          src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+          href: '#proj-04a',
+          alt: 'Pratinjau desktop aplikasi web Dhanis Production dengan katalog dan Dhanis AI'
+        }
+      ]
+    },
     nav: {
       profile: 'Profil',
       contact: 'Kontak',
       backToTop: 'Kembali ke atas',
-      ariaLabel: 'Bagian portofolio'
+      ariaLabel: 'Bagian portofolio',
+      coverLabel: 'SAMPUL UTAMA',
+      profileTelemetry: 'PROFIL',
+      endSlateTelemetry: 'PENUTUP'
     },
     rail: {
       ariaLabel: 'Kontrol template portofolio',
@@ -272,8 +411,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     closing: {
       clientsHeading: 'Klien & Pengalaman Proyek',
-      collaborate: 'Mari berkolaborasi !',
+      collaborate: 'Siap untuk produksi berikutnya.',
       thankYou: 'Terima Kasih',
+      slateTag: 'SLATE 08 // TAKE 2026 // YOGYAKARTA, ID',
+      availabilityNote:
+        'Terbuka untuk Magang/KP Broadcast, Kru Produksi Live, Fotografi & Pengembangan Web',
+      scanQr: 'Pindai WhatsApp',
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
@@ -409,9 +552,9 @@ const ID_SECTIONS: Record<string, Partial<PortfolioSectionMeta>> = {
   },
   '02': {
     headingLine1: 'Motion Graphics',
-    headingLine2: '& Lab 3D',
-    pillItems: ['Tipografi Kinetik', 'Visualisasi 3D'],
-    subRoleNote: 'Alur Kerja Three.js WebGL & Motion GSAP Interaktif'
+    headingLine2: '& ILM Broadcast',
+    pillItems: ['After Effects', 'Tipografi Kinetik', 'Master 1080p25'],
+    subRoleNote: 'Alur Kerja Motion Layanan Masyarakat & Explainer Kinetik'
   },
   '03': {
     headingLine1: 'Fotografi &',
@@ -419,10 +562,10 @@ const ID_SECTIONS: Record<string, Partial<PortfolioSectionMeta>> = {
     pillItems: ['Panggung & Event', 'Foto Editorial']
   },
   '04': {
-    headingLine1: 'Web Dev &',
-    headingLine2: 'UI Interaktif',
-    pillItems: ['React & TypeScript', 'GSAP & Three.js'],
-    subRoleNote: 'Website Produksi Responsif & Perangkat Kreatif'
+    headingLine1: 'Web Kreatif &',
+    headingLine2: 'Lab 3D Interaktif',
+    pillItems: ['React & TypeScript', 'Three.js WebGL', 'Motion GSAP'],
+    subRoleNote: 'Platform Web Produksi & Visualisasi 3D Real-Time'
   }
 };
 
@@ -471,13 +614,13 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Merancang aset visual, kurva keyframe, timing sheet, dan render master akhir menggunakan After Effects, Premiere Pro, dan EffectCraft.'
   },
-  'proj-02b': {
-    title: 'Studi Produk 3D',
-    subtitle: 'Visualisasi WebGL & Motion Interaktif',
-    clientLabel: 'Eksplorasi Pribadi',
-    role: '3D Generalist & Motion Designer',
+  'proj-04b': {
+    title: 'Lab 3D WebGL Interaktif',
+    subtitle: 'MATERIAL PBR REAL-TIME, THREE.JS R188 & TURNTABLE',
+    clientLabel: 'Studio R&D Pribadi',
+    role: 'Creative Developer & 3D Generalist',
     summary:
-      'Adegan produk Three.js interaktif dengan material titanium brushed anisotropik, tekstur tali anyaman, jarum OLED aktif, pengganti finishing, dan pencahayaan studio.',
+      'Studi produk Three.js r188 interaktif dengan material titanium brushed anisotropik, tekstur tali anyaman, jarum OLED aktif, pengganti finishing anodized, dan pencahayaan studio.',
     contributionHeading: 'Visualisasi 3D real-time dibangun dengan Three.js r188'
   },
   'proj-03a': {

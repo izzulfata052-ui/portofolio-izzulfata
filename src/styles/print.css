@@ -1,6 +1,6 @@
 @page {
   size: A4 portrait;
-  margin: 9mm 10mm;
+  margin: 8mm 9mm;
 }
 
 @media print {
@@ -13,8 +13,8 @@
 
   html,
   body {
-    background: #FFFFFF !important;
-    color: #212A2F !important;
+    background: #0B0D12 !important;
+    color: #F3F0EA !important;
     width: auto !important;
     height: auto !important;
     overflow: visible !important;
@@ -23,14 +23,13 @@
   .behance-board {
     max-width: 100% !important;
     border: 0 !important;
-    background: #FFFFFF !important;
-    background-image: none !important;
+    background: #0B0D12 !important;
     padding: 0 !important;
     gap: 0 !important;
     overflow: visible !important;
   }
 
-  /* Hide interactive UI controls & live-only accent canvases */
+  /* Hide interactive UI controls & ambient WebGL accent layers */
   .chapter-nav,
   .rail-desktop,
   .rail-mobile-fab,
@@ -47,6 +46,9 @@
   .bwb-mode-bar,
   .bh-toolkit-readout,
   .three-accent-canvas,
+  .hero-telemetry-bar,
+  .bh-pgm-link,
+  .bh-hero-cta-row,
   .skip-link,
   .print-hide {
     display: none !important;
@@ -71,12 +73,8 @@
   .bh-profile-board,
   .bh-clients-card,
   .bh-hero-stage,
-  .bh-closing-window,
-  .bh-name-pill-morph,
-  .bh-typewriter,
-  .bh-float-pill,
-  .bh-hero-parallax img,
-  .bh-closing-parallax img {
+  .bh-closing-slate,
+  .bh-float-pill {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
@@ -85,30 +83,40 @@
     animation: none !important;
   }
 
-  /* Page 1: Cover */
+  /* Page 1: Broadcast x Cinema Cover */
   .bh-hero {
     min-height: auto !important;
-    padding: 28px 0 12px !important;
-    gap: 20px !important;
+    padding: 20px 0 12px !important;
+    gap: 16px !important;
     break-after: page !important;
     page-break-after: always !important;
     overflow: hidden !important;
   }
 
+  .bh-morph-h1 {
+    font-size: 3.4rem !important;
+  }
+
   .bh-hero-stage {
     box-shadow: none !important;
-    border: 1px solid #DFE4EA !important;
-    max-height: 500px !important;
-    padding: 16px !important;
-    overflow: hidden !important;
+    border: 1px solid #2A3244 !important;
+    padding: 12px !important;
   }
 
-  .bh-hero-parallax {
-    max-width: 390px !important;
-    margin: 0 auto !important;
+  .bh-pgm-viewport {
+    max-height: 410px !important;
   }
 
-  /* Page 2: Complete Profile on one crisp A4 page (no lanyard leak) */
+  .bh-hero-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .bh-hero-thumb-label {
+    font-size: 0.65rem !important;
+  }
+
+  /* Page 2: Warm Archival Paper Profile on 1 exact A4 page */
   .bh-profile-wrap {
     padding: 0 !important;
     margin: 0 !important;
@@ -121,9 +129,9 @@
 
   .bh-profile-board {
     box-shadow: none !important;
-    border: 1px solid #D5DCE4 !important;
-    padding: 18px 22px !important;
-    gap: 14px !important;
+    border: 1px solid #D5CEBE !important;
+    padding: 20px 22px !important;
+    gap: 16px !important;
     overflow: hidden !important;
   }
 
@@ -134,7 +142,7 @@
   }
 
   .bh-profile-board .bh-ed-h2 {
-    font-size: 1.28rem !important;
+    font-size: 1.3rem !important;
     margin-bottom: 6px !important;
   }
 
@@ -159,7 +167,7 @@
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
-    max-height: 270px !important;
+    max-height: 265px !important;
     min-height: 0 !important;
     display: flex !important;
     justify-content: center !important;
@@ -172,47 +180,55 @@
     margin-top: -12px !important;
   }
 
-  .bh-profile-bottom {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 16px 20px !important;
-    padding-top: 12px !important;
+  .ly-swing {
     margin-top: 0 !important;
   }
 
+  .bh-profile-bottom {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px 20px !important;
+    padding-top: 10px !important;
+  }
+
   .bh-profile-bottom .stack-grid {
-    gap: 16px !important;
+    gap: 14px !important;
   }
 
   .bh-tl-list {
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .bh-tl-org {
-    font-size: 0.85rem !important;
+    font-size: 0.84rem !important;
   }
 
   .bh-tl-role,
   .bh-tl-dates {
-    font-size: 0.74rem !important;
+    font-size: 0.72rem !important;
   }
 
   .bh-toolkit-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     gap: 6px !important;
+    max-width: none !important;
   }
 
   .bh-keycap-3d {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 1 / 1 !important;
-    min-width: 0 !important;
-    border-radius: 10px !important;
-    font-size: 0.82rem !important;
+    min-height: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .bh-keycap-3d strong {
+    font-size: 0.86rem !important;
   }
 
   .bh-keycap-3d svg {
-    width: 24px !important;
-    height: 24px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .bh-caps-split {
@@ -220,11 +236,11 @@
   }
 
   .bh-bare-caps-col {
-    font-size: 0.78rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.76rem !important;
+    line-height: 1.48 !important;
   }
 
-  /* Section dividers stay intact with their first board */
+  /* Broadcast Field Monitor Dividers stay intact with their first board */
   .bh-divider {
     flex-direction: row !important;
     justify-content: space-between !important;
@@ -238,87 +254,97 @@
   }
 
   .bh-div-word {
-    font-size: 2rem !important;
+    font-size: 1.9rem !important;
   }
 
   .bh-stack-pill {
-    font-size: 0.7rem !important;
-    padding: 5px 10px !important;
+    font-size: 0.68rem !important;
+    padding: 6px 12px !important;
   }
 
-  .retro-lcd-svg {
-    width: 90px !important;
-    height: 98px !important;
+  .field-monitor-svg {
+    width: 132px !important;
+    height: auto !important;
   }
 
-  /* Each board renders intact on its page, keeping real light/dark surfaces */
+  /* Exact 11-page deck structure */
   .matted-card,
   .bh-clients-card {
     box-shadow: none !important;
-    border: 1px solid #CBD3DC !important;
     break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    margin-bottom: 14px !important;
+    margin-bottom: 12px !important;
   }
 
   article.bh-board {
     break-inside: avoid-page !important;
     page-break-inside: avoid !important;
-    margin: 0 0 14px !important;
+    margin: 0 0 12px !important;
     box-shadow: none !important;
   }
 
-  /* Force separate pages after boards so divider+board pairs fill cleanly */
+  /* Force separate pages after boards so divider+board pairs fill cleanly (11 pages total) */
   #proj-01a,
   #proj-01b,
   #proj-02a,
-  #proj-02b,
-  #proj-03a {
+  #proj-03a,
+  #proj-04a {
     break-after: page !important;
     page-break-after: always !important;
   }
 
-  .theme-dark,
-  .bh-board--navy,
-  .bh-board--crimson,
-  .bh-board--broadcast,
-  .bh-board--web3d {
-    border-color: #1E2738 !important;
-  }
-
-  /* 01A Broadcast: tighten to fit cleanly under divider 01 */
+  /* 01A Broadcast: fits cleanly under Divider 01 (Page 3) */
   .bh-board--broadcast .bbr-header {
-    padding: 20px 22px 12px !important;
+    padding: 18px 20px 10px !important;
     gap: 14px !important;
   }
 
   .bh-board--broadcast .bbr-title {
-    font-size: 1.75rem !important;
+    font-size: 1.65rem !important;
   }
 
   .bh-board--broadcast .bbr-player-wrap {
-    max-height: 290px !important;
+    max-height: 270px !important;
     overflow: hidden !important;
   }
 
   .bh-board--broadcast .bbr-chapters {
-    padding: 0 22px 10px !important;
+    padding: 0 20px 10px !important;
     gap: 6px !important;
   }
 
   .bh-board--broadcast .bbr-frames {
-    padding: 0 22px 10px !important;
+    padding: 0 20px 10px !important;
     gap: 8px !important;
   }
 
   .bh-board--broadcast .bbr-footer {
-    padding: 8px 22px 16px !important;
+    padding: 8px 20px 14px !important;
   }
 
-  /* 02A Midnight CGI: neutralize translateY(-50%) so overlaid title sits cleanly inside bleed */
+  /* 01B Podcast Screening Room (Page 4) */
+  .bh-board--crimson .b02c-copy-pad {
+    padding: 18px 20px 12px !important;
+  }
+
+  .bh-board--crimson .b02c-bottom {
+    padding: 18px 20px !important;
+    gap: 16px !important;
+  }
+
+  /* 01C Cinema Monograph (Page 5) */
+  .bh-board--cream .b02d-meta {
+    padding: 18px 20px !important;
+  }
+
+  .bh-board--cream .b02d-mid {
+    padding: 16px 20px 0 !important;
+  }
+
+  /* 02A Motion Suite (Page 6) */
   .bh-board--navy .b02a-hero-slot {
-    min-height: 295px !important;
-    max-height: 315px !important;
+    min-height: 280px !important;
+    max-height: 300px !important;
   }
 
   .bh-board--navy .b02a-hero-meta-overlay {
@@ -326,7 +352,7 @@
     bottom: auto !important;
     transform: none !important;
     width: 52% !important;
-    padding: 0 22px !important;
+    padding: 0 20px !important;
     gap: 6px !important;
   }
 
@@ -336,67 +362,48 @@
 
   .bh-board--navy .b02a-hero-meta-overlay .bh-copy-sm {
     font-size: 0.78rem !important;
-    line-height: 1.42 !important;
+    line-height: 1.4 !important;
   }
 
   .bh-board--navy .b02a-mid {
-    padding: 12px 22px 8px !important;
+    padding: 12px 20px 8px !important;
     gap: 12px !important;
   }
 
   .bh-board--navy .b02a-bottom {
-    padding: 0 22px 14px !important;
+    padding: 0 20px 14px !important;
     gap: 8px !important;
   }
 
-  /* 02B 3D Watch Studio: fit hero watch unclipped + trio + blueprints + tray on 1 page */
-  .bh-board--ice .b03a-top {
-    padding: 14px 22px 8px !important;
-    gap: 12px !important;
-    align-items: center !important;
-  }
-
-  .bh-board--ice .b03a-render-wrap {
-    max-width: 195px !important;
-    margin: 0 auto !important;
-    overflow: visible !important;
-  }
-
-  .bh-board--ice .b03a-video-breakout {
-    max-height: 220px !important;
-    overflow: hidden !important;
-    margin: 0 22px !important;
-  }
-
-  .bh-board--ice .b03a-bottom {
-    padding: 10px 22px 14px !important;
-    gap: 8px !important;
-  }
-
-  .bh-board--ice .b03a-tray {
-    padding: 6px !important;
-    max-height: 110px !important;
-    overflow: hidden !important;
-  }
-
-  /* 03A Photography: keep native 4/3 and 3/4 ratios so all SVG labels stay unclipped on 1 page */
+  /* 03A Bukanofficial Warm Paper (Page 7) */
   .bh-board--photo .bph-top {
-    padding: 14px 22px 10px !important;
+    padding: 14px 20px 10px !important;
     gap: 14px !important;
   }
 
   .bh-board--photo .bph-grid {
-    padding: 0 22px 14px !important;
+    padding: 0 20px 14px !important;
     gap: 10px !important;
     max-width: 94% !important;
     margin: 0 auto !important;
   }
 
-  /* 04A Web & 3D Lab: crisp browser + mobile inside A4 width */
+  /* 03B Event Coverage Warm Paper (Page 8) */
+  .bh-board--kv .b01a-top {
+    padding: 16px 20px 12px !important;
+    gap: 16px !important;
+  }
+
+  .bh-board--kv .b01a-mosaic {
+    padding: 0 20px 16px !important;
+    gap: 10px !important;
+  }
+
+  /* 04A Web Engineering Deck (Page 9) */
   .bwb-top {
     grid-template-columns: 0.9fr 1.1fr !important;
     gap: 18px !important;
-    padding: 22px !important;
+    padding: 20px !important;
     align-items: center !important;
   }
 
@@ -410,11 +417,57 @@
     margin: -88px 4px 0 auto !important;
   }
 
+  .three-watch-canvas-wrap,
+  .three-trio-canvas-wrap {
+    display: none !important;
+  }
+
+  .print-only-art {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* 04B Interactive 3D WebGL Lab (Page 10) */
+  .bh-board--ice .b03a-top {
+    padding: 14px 22px 10px !important;
+    gap: 12px !important;
+    align-items: center !important;
+  }
+
+  .bh-board--ice .b03a-render-wrap {
+    max-width: 205px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+  }
+
+  .bh-board--ice .b03a-video-breakout {
+    aspect-ratio: auto !important;
+    height: 225px !important;
+    max-height: 225px !important;
+    width: calc(100% - 44px) !important;
+    margin: 0 22px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+
+  .bh-board--ice .b03a-bottom {
+    padding: 12px 22px 14px !important;
+    gap: 10px !important;
+  }
+
+  .bh-board--ice .b03a-tray {
+    padding: 8px !important;
+    max-height: 118px !important;
+    overflow: hidden !important;
+  }
+
   img {
     max-width: 100% !important;
   }
 
-  /* Closing Page */
+  /* Page 11: Clients Credit Roll + Cinema End Slate Closing */
   .bh-closing {
     break-before: page !important;
     page-break-before: always !important;
@@ -423,29 +476,27 @@
   }
 
   .bh-clients-card {
-    padding: 20px !important;
+    padding: 20px 24px !important;
+    max-width: 100% !important;
   }
 
-  .bh-closing-composition {
-    padding-top: 10px !important;
+  .bh-slate-body {
+    padding: 24px 26px !important;
   }
 
-  .bh-closing-window {
-    max-height: 320px !important;
-    box-shadow: none !important;
-    border: 1px solid #DFE4EA !important;
+  .bh-ty-h2 {
+    font-size: 3.4rem !important;
   }
 
-  .bh-closing-parallax {
-    max-width: 340px !important;
-    margin: 0 auto !important;
+  /* 1-Page CV standalone print mode (body.print-cv-only) stays pure white ATS */
+  html.print-cv-only,
+  html:has(body.print-cv-only),
+  body.print-cv-only {
+    background: #FFFFFF !important;
+    color: #13161D !important;
+    color-scheme: light !important;
   }
 
-  .bh-closing-cutout {
-    margin-top: 0 !important;
-  }
-
-  /* 1-Page CV standalone print mode (body.print-cv-only) */
   body.print-cv-only .behance-board,
   body.print-cv-only .cv-modal-toolbar,
   body.print-cv-only .drawer-backdrop {
@@ -472,7 +523,9 @@
     box-shadow: none !important;
     border: 0 !important;
     border-radius: 0 !important;
-    padding: 6mm 6mm !important;
+    padding: 4mm 4mm !important;
+    min-height: 276mm !important;
+    align-content: start !important;
     gap: 12px !important;
     break-inside: avoid !important;
   }
