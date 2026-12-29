@@ -2,13 +2,27 @@
   "profiles": [
     "gsap-three"
   ],
-  "pinned": [],
+  "pinned": [
+    "ui-ux-pro-max",
+    "build-awwwards-quality-sites",
+    "editorial-portfolio-chapters",
+    "shader-art-coding"
+  ],
   "excluded": [
     "ai-sdk",
     "cdn-caching",
     "env-vars",
     "routing-middleware",
     "vercel-cli",
-    "vercel-storage"
+    "vercel-storage",
+    "bang-motion",
+    "video-skill-advisor",
+    "deployments-cicd",
+    "commit-archaeologist",
+    "dependency-doctor",
+    "scope-creep-detector",
+    "using-git-worktrees",
+    "motion-graphics",
+    "awesome-design-md"
   ]
 }

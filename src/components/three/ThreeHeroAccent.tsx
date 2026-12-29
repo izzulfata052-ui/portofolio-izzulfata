@@ -7,6 +7,103 @@ interface ThreeHeroAccentProps {
   paused: boolean;
 }
 
+const OPTICAL_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+// Domain-warped darkroom tungsten & tally-crimson optical glow with hash12 35mm grain
+// (avoids sine hashes and guards smoothstep ramp direction per shader-art-coding rules).
+const OPTICAL_FRAGMENT_SHADER = /* glsl */ `
+  precision mediump float;
+
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform vec2 uResolution;
+  uniform float uVariant;
+
+  varying vec2 vUv;
+
+  float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  float valueNoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+      v += amp * valueNoise(p);
+      p = rot * p * 2.03 + vec2(1.7, 9.2);
+      amp *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    float aspect = uResolution.x / max(uResolution.y, 1.0);
+    vec2 centered = (vUv - 0.5) * vec2(aspect, 1.0);
+    vec2 mouseShift = uMouse * vec2(0.32, 0.22);
+
+    float t = uTime * 0.16;
+    vec2 warp = vec2(
+      fbm(centered * 1.45 + vec2(t, uVariant * 3.1)),
+      fbm(centered * 1.45 + vec2(-t * 0.8, 4.3))
+    );
+    vec2 warpedUv = centered + (warp - 0.5) * 0.34 - mouseShift * 0.35;
+
+    // Anamorphic tungsten amber beam & tally crimson side leak
+    vec2 amberCenter = mix(vec2(0.55 * aspect * 0.42, 0.18), vec2(0.45 * aspect * 0.38, -0.10), uVariant) + mouseShift * 0.45;
+    vec2 crimsonCenter = mix(vec2(-0.55 * aspect * 0.44, -0.14), vec2(-0.36 * aspect * 0.36, 0.22), uVariant) - mouseShift * 0.3;
+
+    vec2 dAmber = (warpedUv - amberCenter) * vec2(0.72, 1.35);
+    vec2 dCrimson = (warpedUv - crimsonCenter) * vec2(0.78, 1.28);
+
+    float amberGlow = exp(-dot(dAmber, dAmber) * 2.8);
+    float crimsonGlow = exp(-dot(dCrimson, dCrimson) * 3.2);
+
+    // Subtle horizontal anamorphic lens flare streak
+    float streakY = abs(warpedUv.y - amberCenter.y * 0.4);
+    float anamorphic = (1.0 - smoothstep(0.0, 0.14, streakY)) * exp(-abs(warpedUv.x) * 1.1) * 0.32;
+
+    // Subtle radial optical vignette keeping corners pure darkroom obsidian
+    float vig = 1.0 - smoothstep(0.35, 1.35, length(centered * vec2(0.82, 1.0)));
+
+    vec3 amberCol = vec3(0.898, 0.663, 0.231);
+    vec3 crimsonCol = vec3(0.878, 0.227, 0.243);
+    vec3 coolRim = vec3(0.22, 0.34, 0.48);
+
+    vec3 col = amberCol * (amberGlow * 0.72 + anamorphic)
+             + crimsonCol * (crimsonGlow * 0.68)
+             + coolRim * (warp.x * 0.12 * vig);
+
+    // 35mm optical film grain using integer-cell hash12
+    float grainFrame = floor(uTime * 12.0);
+    float grain = (hash12(gl_FragCoord.xy + grainFrame * vec2(17.13, 31.71)) - 0.5) * 0.045;
+
+    float baseAlpha = clamp((amberGlow * 0.20 + crimsonGlow * 0.18 + anamorphic * 0.10) * vig + grain * 0.55, 0.0, 0.24);
+    col = max(col + vec3(grain), vec3(0.0));
+
+    gl_FragColor = vec4(col, baseAlpha);
+  }
+`;
+
 export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(paused);
@@ -63,6 +160,26 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
 
       const cluster = new THREE.Group();
       scene.add(cluster);
+
+      // 0. Custom GLSL optical darkroom shader backdrop (zero extra WebGL context)
+      const backdropGeo = new THREE.PlaneGeometry(1, 1);
+      const backdropUniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uResolution: { value: new THREE.Vector2(1, 1) },
+        uVariant: { value: variant === 'hero' ? 0.0 : 1.0 }
+      };
+      const backdropMat = new THREE.ShaderMaterial({
+        vertexShader: OPTICAL_VERTEX_SHADER,
+        fragmentShader: OPTICAL_FRAGMENT_SHADER,
+        uniforms: backdropUniforms,
+        transparent: true,
+        depthWrite: false
+      });
+      const backdropPlane = new THREE.Mesh(backdropGeo, backdropMat);
+      backdropPlane.position.set(0, 0, -5.5);
+      backdropPlane.renderOrder = -1;
+      scene.add(backdropPlane);
 
       // 1. Dark anodized obsidian aperture ring
       const ringGeo = new THREE.TorusGeometry(variant === 'hero' ? 0.92 : 0.72, 0.14, 24, 64);
@@ -126,6 +243,10 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
         renderer.domElement.style.height = '100%';
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        const dist = camera.position.z - backdropPlane.position.z;
+        const planeH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * dist;
+        backdropPlane.scale.set(planeH * camera.aspect, planeH, 1);
+        backdropUniforms.uResolution.value.set(w, h);
         renderer.render(scene, camera);
       };
       resize();
@@ -156,6 +277,10 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
         if (disposed || !renderer) return;
         const canAnimate = !pausedRef.current && !reduced;
         if (canAnimate || force) {
+          backdropUniforms.uTime.value = t;
+          backdropUniforms.uMouse.value.x += (ptrX - backdropUniforms.uMouse.value.x) * 0.05;
+          backdropUniforms.uMouse.value.y += (-ptrY - backdropUniforms.uMouse.value.y) * 0.05;
+
           cluster.rotation.y += (ptrX * 0.24 - cluster.rotation.y) * 0.04;
           cluster.rotation.x += (ptrY * 0.14 - cluster.rotation.x) * 0.04;
 
@@ -260,5 +385,12 @@ export default function ThreeHeroAccent({ variant, paused }: ThreeHeroAccentProp
 
   if (failed) return null;
 
-  return <div ref={hostRef} className="three-accent-layer three-accent-canvas" aria-hidden="true" />;
+  return (
+    <div
+      ref={hostRef}
+      className="three-accent-layer three-accent-canvas"
+      data-shader="optical-glsl"
+      aria-hidden="true"
+    />
+  );
 }

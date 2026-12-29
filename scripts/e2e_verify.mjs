@@ -319,11 +319,47 @@ try {
   assert.ok(heroBottom <= 910, `Hero actions pushed below fold at 1360x900: bottom=${Math.round(heroBottom)}px`);
   console.log(`CHECK 13 PASS: Hero fits cleanly above the fold at 1360x900 (bottom=${Math.round(heroBottom)}px)`);
 
-  // CHECK 14: Zero console/page errors
+  // CHECK 14: Editorial Works Index (#index) renders 8 rows, updates preview monitor on hover/focus, and hides in print
+  await page.locator('#index').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  const indexRows = page.locator('#index .bwi-row');
+  assert.equal(await indexRows.count(), 8, `Expected 8 editorial index rows, got ${await indexRows.count()}`);
+  await indexRows.nth(4).hover(); // proj-03a
+  await page.waitForTimeout(150);
+  const preview3aSrc = await page.locator('#index .bwi-monitor-img').getAttribute('src');
+  const preview3aLoaded = await page.locator('#index .bwi-monitor-img').evaluate((img) => img.complete && img.naturalWidth > 0);
+  assert.ok(preview3aSrc?.includes('proj-03a'), `Expected preview monitor to switch to proj-03a, got ${preview3aSrc}`);
+  assert.equal(preview3aLoaded, true, 'Preview monitor image failed to load for proj-03a');
+  const badge3a = await page.locator('#index .bwi-monitor-code').textContent();
+  assert.ok(badge3a?.includes('03A') && badge3a?.includes('35MM RAW'), `Unexpected monitor code badge: ${badge3a}`);
+  await indexRows.nth(7).focus(); // proj-04b watch lab preview
+  await page.waitForTimeout(250);
+  const preview4bSrc = await page.locator('#index .bwi-monitor-img').getAttribute('src');
+  const preview4bLoaded = await page.locator('#index .bwi-monitor-img').evaluate((img) => img.complete && img.naturalWidth > 0);
+  assert.ok(preview4bSrc?.includes('proj-04b'), `Expected preview monitor to switch to proj-04b, got ${preview4bSrc}`);
+  assert.equal(preview4bLoaded, true, 'Preview monitor image failed to load for proj-04b');
+  await page.emulateMedia({ media: 'print' });
+  await page.waitForTimeout(100);
+  const indexPrintDisplay = await page.locator('#index').evaluate((el) => getComputedStyle(el).display);
+  await page.emulateMedia({ media: 'screen' });
+  assert.equal(indexPrintDisplay, 'none', `Expected #index hidden in print mode, got ${indexPrintDisplay}`);
+  console.log('CHECK 14 PASS: Editorial Works Index (8 rows, hover/focus monitor sync, 04B preview, print-hidden)');
+
+  // CHECK 15: Custom GLSL optical shader backdrop mounted inside Hero & Closing
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(150);
+  const shaderCanvases = await page.locator('[data-shader="optical-glsl"] canvas').evaluateAll((els) =>
+    els.map((c) => ({ w: c.width, h: c.height }))
+  );
+  assert.equal(shaderCanvases.length, 2, `Expected 2 optical-glsl shader canvases, got ${shaderCanvases.length}`);
+  assert.ok(shaderCanvases.every((c) => c.w > 0 && c.h > 0), 'One or more optical-glsl shader canvases have 0 size');
+  console.log(`CHECK 15 PASS: Custom GLSL optical shader active on Hero & Closing (${shaderCanvases.length} shader canvases, 4 total WebGL)`);
+
+  // CHECK 16: Zero console/page errors
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 14 PASS: 0 console errors & 0 page errors');
-  console.log('E2E VERIFICATION COMPLETE: 14/14 CHECKS PASSED');
+  console.log('CHECK 16 PASS: 0 console errors & 0 page errors');
+  console.log('E2E VERIFICATION COMPLETE: 16/16 CHECKS PASSED');
 } finally {
   await browser.close();
 }

@@ -5,6 +5,8 @@ import { BehanceProfileBoard } from './components/BehanceProfileBoard';
 import { BehanceSectionDivider } from './components/BehanceSectionDivider';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
 import { CvModal } from './components/CvModal';
+import { DirectorCursor } from './components/DirectorCursor';
+import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { FloatingStudioRail } from './components/FloatingStudioRail';
 import { TemplateStudioDrawer, type StudioTab } from './components/TemplateStudioDrawer';
@@ -174,6 +176,19 @@ export function App() {
 
   const hasActiveFilter = filter !== 'all' || search.trim().length > 0;
 
+  const handleSelectIndexProject = (projectId: string) => {
+    const isVisible = visibleProjects.some((p) => p.id === projectId);
+    if (!isVisible && hasActiveFilter) {
+      setSearch('');
+      handleFilterChange('all');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById(projectId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+  };
+
   usePortfolioMotion(rootRef, motionPaused, `${filter}|${search}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId,
     onNavVisible: setNavVisible
@@ -233,6 +248,12 @@ export function App() {
             isCleanView={isCleanView}
             copy={copy.profile}
             onOpenCv={() => setCvOpen(true)}
+          />
+
+          <EditorialWorksIndex
+            projects={displayState.projects}
+            copy={copy.index}
+            onSelectProject={handleSelectIndexProject}
           />
 
           <section id="works" aria-label="Portfolio project boards">
@@ -312,6 +333,8 @@ export function App() {
         onGenerateTsExport={store.generateTsExport}
         onResetToDefault={store.resetToDefault}
       />
+
+      <DirectorCursor disabled={motionPaused || isCleanView} />
     </div>
   );
 }

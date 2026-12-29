@@ -135,6 +135,15 @@ export interface UiCopy {
     selectReelAria: string;
     multiviewAria: string;
   };
+  index: {
+    eyebrow: string;
+    heading: string;
+    sub: string;
+    monitorLabel: string;
+    jumpLabel: string;
+    countLabel: string;
+    formatBadges: Record<string, string>;
+  };
 }
 
 export const UI_COPY: Record<Locale, UiCopy> = {
@@ -301,6 +310,24 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       closePlayer: 'Show Poster',
       selectReelAria: 'Select video reel',
       multiviewAria: 'Broadcast multiviewer mode'
+    },
+    index: {
+      eyebrow: 'PRODUCTION INDEX // 01A - 04B',
+      heading: 'Selected Works Directory',
+      sub: '8 verified productions across broadcast, cinema, photography, and web. Hover or focus any line to preview; select to jump directly to the board.',
+      monitorLabel: 'PREVIEW MONITOR',
+      jumpLabel: 'Jump to board',
+      countLabel: '08 BOARDS',
+      formatBadges: {
+        'proj-01a': 'QUAD MV',
+        'proj-01b': '9:16 REELS',
+        'proj-01c': 'CINEMA / DOC',
+        'proj-02a': '16:9 ILM',
+        'proj-03a': '35MM RAW',
+        'proj-03b': 'EVENT ARCHIVE',
+        'proj-04a': 'LIVE WEB APP',
+        'proj-04b': 'THREE.JS R188'
+      }
     }
   },
   id: {
@@ -466,6 +493,24 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       closePlayer: 'Tutup Video',
       selectReelAria: 'Pilih reel video',
       multiviewAria: 'Mode multiviewer siaran'
+    },
+    index: {
+      eyebrow: 'INDEKS PRODUKSI // 01A - 04B',
+      heading: 'Direktori Karya Pilihan',
+      sub: '8 produksi terverifikasi di bidang siaran langsung, film, fotografi, dan web. Arahkan kursor atau fokus pada baris untuk pratinjau; klik untuk langsung melompat ke board.',
+      monitorLabel: 'MONITOR PRATINJAU',
+      jumpLabel: 'Buka board',
+      countLabel: '08 BOARD',
+      formatBadges: {
+        'proj-01a': 'QUAD MV',
+        'proj-01b': '9:16 REELS',
+        'proj-01c': 'SINEMA / DOK',
+        'proj-02a': '16:9 ILM',
+        'proj-03a': '35MM RAW',
+        'proj-03b': 'ARSIP ACARA',
+        'proj-04a': 'APLIKASI WEB',
+        'proj-04b': 'THREE.JS R188'
+      }
     }
   }
 };
