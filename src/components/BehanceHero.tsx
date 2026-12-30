@@ -56,8 +56,16 @@ export function BehanceHero({
   return (
     <section className="bh-hero" aria-label="Portfolio cover">
       <div className="ed-container bh-hero-inner">
+        <div className="bh-folio-bar">
+          <span>Yogyakarta, ID &middot; STMM MMTC</span>
+          <span>Folio 01 / 08</span>
+        </div>
+
         <div className="bh-hero-wordmark-row">
-          <h1 className="bh-morph-h1">{profile.displayName}</h1>
+          <div className="bh-hero-name-col">
+            <h1 className="bh-morph-h1">{profile.displayName}</h1>
+            <p className="bh-hero-role">{profile.roleLine}</p>
+          </div>
           <div className="bh-hero-year-col">
             <div className="bh-odometer" aria-label={`Year ${profile.year}`}>
               <span>202</span>

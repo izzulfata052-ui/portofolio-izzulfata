@@ -15,6 +15,10 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
       id={`section-${section.code}`}
       className={`bh-divider bh-divider--${section.code} ${stateCls}`}
     >
+      <div className="bh-div-folio" aria-hidden="true">
+        <span>{section.code} / 04</span>
+      </div>
+
       <div className="bh-div-left">
         <span className="bh-div-num" aria-hidden="true">
           {section.code}
@@ -27,7 +31,7 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
 
       <div className="bh-div-right">
         <p className="bh-div-disciplines">
-          {section.pillItems.join(' \u00b7 ')}
+          {section.pillItems.join(' \\ ')}
         </p>
         {section.subRoleNote && (
           <p className="bh-div-note">{section.subRoleNote}</p>

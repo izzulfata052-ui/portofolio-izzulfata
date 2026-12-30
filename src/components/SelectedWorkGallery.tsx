@@ -96,12 +96,17 @@ export function SelectedWorkGallery({
           })}
         </div>
 
-        <div className="sw-grid">
-          {filtered.map((project) => {
+        <div className={filter === 'all' ? 'sw-grid sw-grid--editorial' : 'sw-grid sw-grid--filtered'}>
+          {filtered.map((project, idx) => {
             const src = resolveCover(project);
             const fmt = indexCopy.formatBadges[project.id] ?? project.section;
+            const folioCode = `${String(idx + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
+            const isFeatureSplit = filter === 'all' && project.code === '04B';
             return (
-              <article key={project.id} className="sw-item">
+              <article
+                key={project.id}
+                className={`sw-item sw-item--${project.code.toLowerCase()}${isFeatureSplit ? ' sw-item--split' : ''}`}
+              >
                 <a
                   href={`#${project.id}`}
                   className="sw-media-link"
@@ -121,8 +126,8 @@ export function SelectedWorkGallery({
 
                 <div className="sw-meta">
                   <div className="sw-meta-top">
-                    <span className="sw-num">({project.code})</span>
-                    <span className="sw-fmt">{fmt}</span>
+                    <span className="sw-num">{folioCode}</span>
+                    <span className="sw-fmt">{project.code} \ {fmt}</span>
                   </div>
                   <h3 className="sw-title">
                     <a
@@ -133,6 +138,9 @@ export function SelectedWorkGallery({
                     </a>
                   </h3>
                   <p className="sw-client">{project.clientLabel}</p>
+                  {isFeatureSplit && (
+                    <p className="sw-role-note">{project.role}</p>
+                  )}
                   <div className="sw-actions">
                     <a
                       href={`#${project.id}`}

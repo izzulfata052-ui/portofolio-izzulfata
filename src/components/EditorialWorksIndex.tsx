@@ -68,7 +68,7 @@ export function EditorialWorksIndex({
   return (
     <section
       id="index"
-      className="bh-works-index print-hide"
+      className="bh-works-index theme-dark print-hide"
       aria-labelledby="works-index-heading"
     >
       <div className="ed-container">

@@ -66,7 +66,11 @@ try {
   await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 30000 });
   await page.waitForSelector('h1.bh-morph-h1');
 
-  // Scroll through every section so content-visibility & lazy images mount
+  // Scroll through Selected Work rows, Index & every chapter so content-visibility & lazy images mount
+  await page.locator('#selected-work').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await page.locator('#selected-work .sw-item').last().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
   const sectionCount = await page.locator('.bh-section-block').count();
   assert.equal(sectionCount, 4, `Expected 4 section blocks, got ${sectionCount}`);
   for (let i = 0; i < sectionCount; i++) {

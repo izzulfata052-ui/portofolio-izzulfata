@@ -60,8 +60,9 @@
   .print-only-art { display: block !important; width: 100% !important; height: 100% !important; }
   .stage-rig-canvas-wrap { display: none !important; }
 
-  /* Prevent blank/faded sections from content-visibility */
-  .bh-section-block {
+  /* Prevent blank/faded sections from content-visibility & normalize darkroom to paper for print */
+  .bh-section-block,
+  .bh-section-block--darkroom {
     content-visibility: visible !important;
     contain: none !important;
     contain-intrinsic-size: auto !important;
@@ -71,6 +72,39 @@
     break-before: page !important;
     page-break-before: always !important;
     padding: 8px 0 !important;
+  }
+  .bh-section-block--darkroom .bh-divider {
+    border-top-color: #111110 !important;
+  }
+  .bh-section-block--darkroom .bh-div-folio,
+  .bh-section-block--darkroom .bh-div-num,
+  .bh-section-block--darkroom .bh-div-disciplines,
+  .bh-section-block--darkroom .bh-div-note,
+  .bh-section-block--darkroom .b01a-sub,
+  .bh-section-block--darkroom .bh-copy-sm {
+    color: #59554E !important;
+  }
+  .bh-section-block--darkroom .bh-div-word,
+  .bh-section-block--darkroom .bh-serif-title,
+  .bh-section-block--darkroom .bh-serif-sub,
+  .bh-section-block--darkroom .bph-exif-head,
+  .bh-section-block--darkroom .bph-exif-line,
+  .bh-section-block--darkroom .bh-kv-lines {
+    color: #111110 !important;
+  }
+  .bh-section-block--darkroom .bh-board--photo,
+  .bh-section-block--darkroom .bh-board--kv {
+    background: #F5F2EB !important;
+    color: #111110 !important;
+    border-top-color: rgba(17, 17, 16, 0.14) !important;
+  }
+  .bh-section-block--darkroom .bph-exif-wrap {
+    border-top-color: #111110 !important;
+  }
+  .bh-section-block--darkroom .bph-frame-btn,
+  .bh-section-block--darkroom .slot-visual {
+    background: #EAE5DA !important;
+    border-color: rgba(17, 17, 16, 0.14) !important;
   }
 
   .bh-board,
@@ -88,12 +122,13 @@
 
   /* Page 1: Sillage Warm Archival Paper Cover */
   .bh-hero {
-    padding: 16px 0 12px !important;
+    padding: 14px 0 12px !important;
     break-after: page !important;
     page-break-after: always !important;
   }
-  .bh-morph-h1 { font-size: 4.1rem !important; }
-  .bh-pgm-img { max-height: 440px !important; }
+  .bh-morph-h1 { font-size: 4rem !important; }
+  .bh-hero-role { font-size: 0.95rem !important; }
+  .bh-pgm-img { max-height: 410px !important; }
   .bh-plate-chrome {
     position: absolute !important;
     left: 14px !important;

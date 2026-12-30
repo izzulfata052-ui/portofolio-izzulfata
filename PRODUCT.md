@@ -1,18 +1,26 @@
 # PRODUCT.md
 
 ## Product Truth
-- **Owner & Brand:** Izzul Fata (`Bukanofficial` photography brand), Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present; SMA Negeri 1 Wedung, 2024), based in Yogyakarta, Indonesia.
-- **Public Contact:** `izzulfata052@gmail.com`, WhatsApp `088233790806` (`https://wa.me/6288233790806`), Instagram `@izzulft`, GitHub `izzulfata052-ui`.
-- **Primary Audience:** Event and broadcast producers, production houses, creative studios, hiring managers, and freelance photo/video/web clients.
-- **Surface Mode:** `Experience` (8 authentic portfolio boards lead from the first viewport; editing controls stay hidden from public visitors unless opened via `?studio=1` or footer `Studio Mode`, and disappear in `?view=clean`).
+- **Owner & Brand:** Izzul Fata (`Izzulfata Ahsan As Sidqy` on CV; `Bukanofficial` photography sub-brand), Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present; SMA Negeri 1 Wedung, Grad. 2024), based in Yogyakarta, Indonesia.
+- **Positioning:** Hybrid Creative Technologist (`Broadcast, Film, Photo & Web`). Primary hiring target: KP / Internship at National TV, Production House, or Broadcast House.
+- **Public Contact (4 Core Channels):** `izzulfata052@gmail.com`, WhatsApp `088233790806` (`https://wa.me/6288233790806`), Instagram `@izzulft`, GitHub `izzulfata052-ui`.
+- **Language & Defaults:** Default `EN` with instant `ID` toggle (`?lang=id`), zero editing controls in public UI, and clean printable output via `?view=clean` and `Ctrl+P`.
 
-## Core Architecture (4 Pillars, 8 Boards)
-1. **01 Broadcast & Video Production (`01A`, `01B`, `01C`):** Evio Multimedia Batch #4 (vMix & Stream), Flow Media (Camera), Ace One Radio (Playback), Native Radio (vMix), Podcast Ningkost Eps 1 & Shorts (Editor/Colorist/Shorts Editor), Kenapa Wrap Lagi (DOP), Sebab Akibat (DOP), How's It Going to End (Assistant Camera), and Dokumenter Garis Tangan Pengrajin (Camera & Online Editor).
-2. **02 Motion Graphics & 3D Lab (`02A`, `02B`):** ILM Balik Botolnya & Algoritma Scroll (Motion Designer/Animator) and interactive Three.js r188 3D Product Study.
-3. **03 Photography & Visual Direction (`03A`, `03B`):** Bukanofficial archive (M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew) plus STMM On Air, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026, and posters.
-4. **04 Web Dev & Interactive UI (`04A`):** Dhanis Production (`https://dhanisproduction.vercel.app`), Unit Studio M4hakal, and this React 19 + TypeScript + GSAP + Lenis + Three.js portfolio.
+## Core Architecture (4 Chapters, 8 Authentic Boards)
+1. **01 Broadcast & Video Production (`01A`, `01B`, `01C`):**
+   - `01A`: Evio Multimedia Batch #4 (vMix & Stream Operator), Flow Media (Camera Person), Ace One Radio (Playback Operator), Native Radio (vMix Operator), and STMM On Air TV/Radio documentation with interactive `PGM` / `QUAD MV` monitor switching.
+   - `01B`: Podcast Ningkost Eps 1 "Gacoan" (Editor, Colorist, Shorts Editor) with 3 playable 9:16 vertical Shorts MP4 reels plus vertical fiction "Kenapa Wrap Lagi" (DOP).
+   - `01C`: "Sebab Akibat" (DOP), "How's It Going to End" (Assistant Camera), and "Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor).
+2. **02 Motion Graphics & Broadcast ILM (`02A`):**
+   - "ILM Balik Botolnya" and "Algoritma Scroll" (Motion Designer & Animator) with 2 playable 16:9 MP4 reels.
+3. **03 Photography & Visual Direction (`03A`, `03B`):**
+   - `03A`: Bukanofficial stage, concert & editorial archive (M4HAKAL, The Lucy, The Gardens, Showklik, Numinous Crew) shot on Sony `ILCE-6300` with 35mm contact-sheet viewer.
+   - `03B`: STMM On Air, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026, and visual posters.
+4. **04 Creative Web & 3D Stage Rig (`04A`, `04B`):**
+   - `04A`: Dhanis Production (`https://dhanisproduction.vercel.app`), Solo Full-Stack / Lead Builder, 1,000+ DIY & Central Java events, Dhanis AI, PostgreSQL, and internal ops portal.
+   - `04B`: Interactive Three.js r188 3D Broadcast & Concert Stage Rig with `CAM 1-4` switcher and lighting cues.
 
-## Delivery Modes & Content Policy
-- **Dual-Track Output:** Live interactive web experience plus clean printable deck via `?view=clean` and `Ctrl+P`.
-- **Incremental Drop-In Pipeline:** Local `my-assets/` folder processed by `npm run ingest` (`scripts/auto_ingest.py`) plus in-browser `+ Studio` Auto-Match media uploader (`src/utils/autoMatch.ts`).
-- **Honest Content Policy:** No fabricated client logos, fake metrics, or invented credentials. All education, career, partner, and project roles match Izzul Fata's verified records.
+## Master Showreel & Delivery Modes
+- **Master Showreel 2026 (`v18`):** `public/media/reels/master-showreel-2026.mp4` (`32.0s`, `1280x720`, `30fps`, H.264 + AAC 48 kHz Stereo, `120.00 BPM` beat-locked at `t0 = 2.070s`, `-16.4 LUFS / -2.2 dBTP`, verified CC-BY-4.0 / CC0 provenance in `SHOWREEL_CREDITS.txt`).
+- **Dual-Track Output:** Interactive web monograph plus exact **11-page A4 PDF deck** (`portfolio-deck-2026-v19.pdf`) and exact **1-page pure-white 3-Track ATS CV** (`cv-izzul-fata-2026-v19.pdf`: KP / Hybrid / Web).
+- **Honest Content Policy:** No fabricated metrics, client logos, testimonials, removed drafts, or hidden CMS editors.

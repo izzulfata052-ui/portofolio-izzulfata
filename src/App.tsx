@@ -222,7 +222,7 @@ export function App() {
             {groupedSections.map(({ section, items }) => (
               <div
                 key={section.code}
-                className={`bh-section-block ${section.code === '03' ? 'bh-section-block--paper paper-band' : ''}`}
+                className={`bh-section-block ${section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
               >
                 <div className="ed-container">
                   <BehanceSectionDivider section={section} />

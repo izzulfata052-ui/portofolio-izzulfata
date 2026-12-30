@@ -192,7 +192,7 @@ export function CaseStudyBoard({
                 <div className="board-action-row print-hide">
                   <button
                     type="button"
-                    className="btn btn-dark"
+                    className="btn btn-paper-ink"
                     onClick={() => {
                       playRelayClick(soundEnabled);
                       onOpenDossier(project);

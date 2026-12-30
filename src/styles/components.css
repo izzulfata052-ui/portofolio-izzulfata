@@ -315,11 +315,27 @@
 .bh-hero {
   background: var(--surface-paper);
   color: var(--ink-primary);
-  padding: clamp(16px, 2vw, 24px) 0 clamp(28px, 4vw, 44px);
+  padding: clamp(14px, 1.8vw, 20px) 0 clamp(28px, 4vw, 44px);
 }
 .bh-hero-inner {
   display: grid;
-  gap: clamp(10px, 1.5vw, 16px);
+  gap: clamp(9px, 1.3vw, 14px);
+}
+
+.bh-folio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
 }
 
 .bh-hero-wordmark-row {
@@ -329,15 +345,28 @@
   justify-content: space-between;
   gap: 8px 24px;
 }
+.bh-hero-name-col {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
 .bh-morph-h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 9.4vw, 7.2rem);
+  font-size: clamp(2.8rem, 8.6vw, 6.4rem);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   color: var(--ink-primary);
+}
+.bh-hero-role {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.18rem);
+  line-height: 1.25;
+  color: var(--ink-secondary);
 }
 
 .bh-hero-year-col {
@@ -481,7 +510,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  max-height: clamp(200px, 52vh, 495px);
+  max-height: clamp(200px, 49vh, 460px);
   object-fit: cover;
   display: block;
 }
@@ -489,7 +518,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  max-height: clamp(200px, 52vh, 495px);
+  max-height: clamp(200px, 49vh, 460px);
   object-fit: contain;
   background: #080807;
   display: block;
@@ -696,7 +725,45 @@
   .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .sw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
+  .sw-grid--filtered { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
+  .sw-grid--editorial { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 22px; }
+  .sw-grid--editorial .sw-item--01a { grid-column: span 7; }
+  .sw-grid--editorial .sw-item--01a .sw-media { aspect-ratio: 16 / 10; }
+  .sw-grid--editorial .sw-item--01b { grid-column: span 5; }
+  .sw-grid--editorial .sw-item--01b .sw-media { aspect-ratio: 4 / 3; }
+  .sw-grid--editorial .sw-item--01c,
+  .sw-grid--editorial .sw-item--02a,
+  .sw-grid--editorial .sw-item--03a { grid-column: span 4; }
+  .sw-grid--editorial .sw-item--01c .sw-media,
+  .sw-grid--editorial .sw-item--02a .sw-media,
+  .sw-grid--editorial .sw-item--03a .sw-media { aspect-ratio: 4 / 3; }
+  .sw-grid--editorial .sw-item--03b { grid-column: span 5; }
+  .sw-grid--editorial .sw-item--03b .sw-media { aspect-ratio: 4 / 3; }
+  .sw-grid--editorial .sw-item--04a { grid-column: span 7; }
+  .sw-grid--editorial .sw-item--04a .sw-media { aspect-ratio: 16 / 10; }
+  .sw-grid--editorial .sw-item--split {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-ink);
+  }
+  .sw-grid--editorial .sw-item--split .sw-media-link { grid-column: span 7; }
+  .sw-grid--editorial .sw-item--split .sw-media { aspect-ratio: 16 / 9; }
+  .sw-grid--editorial .sw-item--split .sw-meta { grid-column: span 5; gap: 8px; }
+  .sw-grid--editorial .sw-item--split .sw-title { font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.68rem); }
+}
+
+.sw-role-note {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  max-width: 44ch;
 }
 
 .sw-item {
@@ -713,6 +780,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface-paper-2);
+  border: 1px solid var(--border-soft);
 }
 .sw-img {
   width: 100%;
@@ -785,7 +853,7 @@
 .sw-dossier-btn:hover { opacity: 0.72; }
 
 /* ==========================================================
-   4. Piercy&Co Tabular Project Index (Hover-Dim + Borderless Sticky Preview)
+   4. Nofringga Obsidian Table of Content & Tabular Project Index
    ========================================================== */
 .bh-works-index {
   scroll-margin-top: 56px;
@@ -793,6 +861,49 @@
   color: var(--ink-primary);
   padding: clamp(44px, 6vw, 76px) 0;
   border-top: 1px solid var(--border-ink);
+}
+.bh-works-index.theme-dark {
+  background: #111110;
+  color: var(--ink-on-dark);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+.bh-works-index.theme-dark .bwi-heading,
+.bh-works-index.theme-dark .bwi-title,
+.bh-works-index.theme-dark .bwi-monitor-role {
+  color: var(--ink-on-dark);
+}
+.bh-works-index.theme-dark .bwi-count-inline,
+.bh-works-index.theme-dark .bwi-sub,
+.bh-works-index.theme-dark .bwi-col-head,
+.bh-works-index.theme-dark .bwi-code,
+.bh-works-index.theme-dark .bwi-client,
+.bh-works-index.theme-dark .bwi-format,
+.bh-works-index.theme-dark .bwi-monitor-code {
+  color: var(--ink-on-dark-sec);
+}
+.bh-works-index.theme-dark .bwi-col-head {
+  border-bottom-color: var(--border-dark-strong);
+}
+.bh-works-index.theme-dark .bwi-item {
+  border-bottom-color: var(--border-dark);
+}
+.bh-works-index.theme-dark .bwi-row {
+  color: var(--ink-on-dark);
+}
+.bh-works-index.theme-dark .bwi-item.is-active .bwi-code,
+.bh-works-index.theme-dark .bwi-spec-btn {
+  color: var(--accent-crimson-text);
+}
+.bh-works-index.theme-dark .bwi-spec-btn:hover {
+  color: #FFFFFF;
+}
+.bh-works-index.theme-dark .bwi-monitor-frame {
+  background: #1A1A18;
+  border: 1px solid var(--border-dark);
+}
+.bh-works-index.theme-dark .bwi-monitor-bar {
+  border-top-color: var(--border-dark);
 }
 .bwi-header {
   display: flex;
@@ -857,7 +968,7 @@
 .bwi-col-action { text-align: right; }
 @media (min-width: 720px) {
   .bwi-col-head {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) 108px 62px;
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.78fr) 108px 54px;
   }
   .bwi-col-client,
   .bwi-col-format { display: block; }
@@ -890,7 +1001,7 @@
 }
 @media (min-width: 720px) {
   .bwi-row {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) 108px;
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.78fr) 108px;
     padding: 15px 4px;
   }
 }
@@ -937,7 +1048,7 @@
   .bwi-format { display: block; }
 }
 .bwi-spec-btn {
-  flex: 0 0 62px;
+  flex: 0 0 54px;
   min-height: 44px;
   padding: 0 4px;
   border: 0;
@@ -1204,13 +1315,25 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 1200px;
 }
+.bh-section-block--darkroom {
+  background: #0F0F0E;
+  color: var(--ink-on-dark);
+}
 .bh-divider {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px 32px;
-  padding: 22px 0 clamp(24px, 3.4vw, 38px);
+  gap: 10px 32px;
+  padding: 20px 0 clamp(24px, 3.4vw, 38px);
   border-top: 1px solid var(--border-ink);
   margin-bottom: clamp(18px, 3vw, 32px);
+}
+.bh-div-folio {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
 }
 @media (min-width: 820px) {
   .bh-divider {
@@ -1226,6 +1349,7 @@
 }
 .bh-div-num {
   font-family: var(--font-serif);
+  font-style: italic;
   font-size: clamp(2.4rem, 1.7rem + 2.4vw, 4rem);
   font-weight: 400;
   line-height: 0.9;
@@ -1254,6 +1378,18 @@
   color: var(--ink-secondary);
 }
 .bh-div-note { font-size: 0.82rem; color: var(--ink-secondary); }
+.bh-section-block--darkroom .bh-divider {
+  border-top-color: var(--border-dark-strong);
+}
+.bh-section-block--darkroom .bh-div-folio,
+.bh-section-block--darkroom .bh-div-num,
+.bh-section-block--darkroom .bh-div-disciplines,
+.bh-section-block--darkroom .bh-div-note {
+  color: var(--ink-on-dark-sec);
+}
+.bh-section-block--darkroom .bh-div-word {
+  color: var(--ink-on-dark);
+}
 
 /* ==========================================================
    7. Client Wordmark Ledger (#F5F2EB), Obsidian Finale Slate (#111110) & Quiet Footer
