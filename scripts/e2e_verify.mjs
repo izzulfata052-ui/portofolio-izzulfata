@@ -545,6 +545,17 @@ try {
   }
   await page.locator('.arc-close-btn').click();
 
+  // Archive Grid | Index view switcher check
+  await page.locator('[data-arc-view="index"]').click();
+  await page.waitForSelector('[data-arc-index-layout="true"]');
+  assert.equal(await page.locator('.arc-idx-row').count(), 28, 'Expected 28 rows in /archive Index view');
+  await page.locator('.arc-idx-row').nth(2).hover();
+  await page.waitForTimeout(100);
+  const idxCounter = await page.locator('.arc-idx-counter').textContent();
+  assert.ok(idxCounter?.includes('03 / 28'), `Expected 03 / 28 in archive index preview, got ${idxCounter}`);
+  await page.locator('[data-arc-view="grid"]').click();
+  await page.waitForSelector('.arc-photo-grid');
+
   // Archive Cinema Lightbox open + ArrowRight + Escape
   await page.locator('.arc-photo-card').first().click();
   await page.waitForSelector('#arc-lb-title');
@@ -821,7 +832,21 @@ try {
   assert.deepEqual(consoleErrors, [], `Console errors after Check 21: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 21: ${pageErrors.join(' | ')}`);
   console.log('CHECK 21 PASS: 5 /production/:slug pages (54/54 assets, 0 broken/unsized imgs, 9 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
-  console.log('E2E VERIFICATION COMPLETE: 21/21 CHECKS PASSED');
+
+  // CHECK 22: v27 Creative Upgrades (Role Scope single-open accordion, Halftone SVG Wordmark, 2 WebGL canvases)
+  await page.locator('.bh-scope-wrap').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('.bh-scope-item').count(), 4, 'Expected 4 role scope accordion rows');
+  assert.equal(await page.locator('.bh-scope-trigger[aria-expanded="true"]').count(), 1, 'Expected exactly 1 open role scope row');
+  await page.locator('[data-scope-toggle="camera"]').click();
+  assert.equal(await page.locator('.bh-scope-trigger[aria-expanded="true"]').count(), 1, 'Expected single-open accordion behavior');
+  assert.equal(await page.locator('[data-scope-toggle="camera"]').getAttribute('aria-expanded'), 'true');
+  await page.locator('[data-scope-toggle="broadcast"]').click();
+  assert.equal(await page.locator('.bh-halftone-svg').count(), 1, 'Expected SVG halftone IZZUL FATA wordmark');
+  assert.equal(await page.locator('canvas').count(), 2, 'Expected exact 2 WebGL canvases with SVG halftone wordmark');
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 22: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 22: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 22 PASS: v27 Role Scope accordion, SVG halftone wordmark (2 WebGL), and /archive Index switcher verified');
+  console.log('E2E VERIFICATION COMPLETE: 22/22 CHECKS PASSED');
 } finally {
   await browser.close();
 }

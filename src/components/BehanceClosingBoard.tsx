@@ -1,11 +1,100 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import type { ArchiveCategoryId } from '../data/archiveCatalog';
+import type { ProductionSlug } from '../data/productionPages';
 import type { ProfileInfo } from '../data/types';
-import type { UiCopy } from '../i18n/translations';
+import type { Locale, UiCopy } from '../i18n/translations';
+import { playRelayClick } from '../utils/studioSound';
 import { ContactIcon, QrCodeSvg } from './BehanceIcons';
 
 const ThreeHeroAccent = lazy(() => import('./three/ThreeHeroAccent'));
 
+interface RoleScopeItem {
+  id: string;
+  code: string;
+  titleEn: string;
+  titleId: string;
+  metaEn: string;
+  metaId: string;
+  bodyEn: string;
+  bodyId: string;
+  gear: string[];
+  linkLabelEn: string;
+  linkLabelId: string;
+  target:
+    | { kind: 'production'; slug: ProductionSlug }
+    | { kind: 'archive'; cat: ArchiveCategoryId }
+    | { kind: 'studies' };
+}
+
+const ROLE_SCOPES: RoleScopeItem[] = [
+  {
+    id: 'broadcast',
+    code: '01',
+    titleEn: 'Broadcast & Live Streaming',
+    titleId: 'Broadcast & Siaran Langsung',
+    metaEn: 'vMix / Playback / Comms',
+    metaId: 'vMix / Playback / Intercom',
+    bodyEn:
+      'Live multi-camera switching, quad multiview monitoring, bumper/VT playback cueing, and RTMP/SRT stream checks for campus broadcasts, radio, and stage events.',
+    bodyId:
+      'Operasi switching multi-kamera live, pemantauan quad multiview, cueing bumper/VT playback, serta verifikasi stream RTMP/SRT untuk siaran studio, radio, dan acara panggung.',
+    gear: ['vMix Switcher', 'Playback Laptop', 'Hollyland Comms', 'Audio Console'],
+    linkLabelEn: 'Open Evio Multimedia BTS',
+    linkLabelId: 'Buka BTS Evio Multimedia',
+    target: { kind: 'production', slug: 'evio-multimedia' }
+  },
+  {
+    id: 'camera',
+    code: '02',
+    titleEn: 'Film & Camera Department',
+    titleId: 'Departemen Film & Kamera',
+    metaEn: 'Pedestal / AC / Slate',
+    metaId: 'Pedestal / AC / Slate',
+    bodyEn:
+      'Studio pedestal camera operation for variety broadcasts alongside assistant-camera rigging, wireless transmitter mounting, focus support, and Roll/Take slating on short films.',
+    bodyId:
+      'Pengoperasian kamera pedestal studio untuk program siaran langsung serta tugas asisten kamera meliputi perakitan rig, pemancar video nirkabel, fokus, dan pencatatan slate film pendek.',
+    gear: ['Grass Valley Pedestal', 'Cinema Rig', 'Wireless TX', 'Clapperboard'],
+    linkLabelEn: "Open How's It Going to End",
+    linkLabelId: "Buka How's It Going to End",
+    target: { kind: 'production', slug: 'hows-it-going-to-end' }
+  },
+  {
+    id: 'photo',
+    code: '03',
+    titleEn: 'Stage, Sports & Editorial Stills',
+    titleId: 'Foto Panggung, Olahraga & Editorial',
+    metaEn: 'Sony ILCE-6300 / Bukanofficial',
+    metaId: 'Sony ILCE-6300 / Bukanofficial',
+    bodyEn:
+      'Concert lighting documentation, live music sets, indoor sports action, backstage load-ins, and editorial stills delivered clean with natural color grading.',
+    bodyId:
+      'Dokumentasi pencahayaan konser, panggung musik live, aksi olahraga indoor, persiapan backstage, dan foto editorial dengan warna natural yang siap pakai.',
+    gear: ['Sony ILCE-6300', 'Concert Stills', 'Sports Action', 'Lightroom Grade'],
+    linkLabelEn: 'Browse Stage Archive',
+    linkLabelId: 'Lihat Arsip Panggung',
+    target: { kind: 'archive', cat: 'stage' }
+  },
+  {
+    id: 'web',
+    code: '04',
+    titleEn: 'Creative Web & 3D Production Tools',
+    titleId: 'Web Kreatif & Perangkat 3D',
+    metaEn: 'React / TypeScript / Three.js',
+    metaId: 'React / TypeScript / Three.js',
+    bodyEn:
+      'Interactive production house websites, broadcast-inspired dashboards, and lightweight Three.js stage pre-visualization built cleanly for fast desktop and mobile loading.',
+    bodyId:
+      'Pembuatan situs web production house interaktif, tampilan katalog ala ruang kontrol, dan pra-visualisasi panggung 3D Three.js ringan yang cepat dibuka di desktop maupun ponsel.',
+    gear: ['React + Vite', 'TypeScript', 'Three.js', 'GSAP Motion'],
+    linkLabelEn: 'Read 4 Production Studies',
+    linkLabelId: 'Baca 4 Studi Produksi',
+    target: { kind: 'studies' }
+  }
+];
+
 interface BehanceClosingBoardProps {
+  locale: Locale;
   profile: ProfileInfo;
   motionPaused: boolean;
   soundEnabled: boolean;
@@ -15,7 +104,8 @@ interface BehanceClosingBoardProps {
   onToggleMotion: () => void;
   onToggleSound: () => void;
   onOpenStudies: () => void;
-  onOpenArchive: () => void;
+  onOpenArchive: (cat?: ArchiveCategoryId) => void;
+  onOpenProduction: (slug: ProductionSlug) => void;
 }
 
 const WORDMARK_CLASSES = [
@@ -32,6 +122,7 @@ const WORDMARK_CLASSES = [
 ];
 
 export function BehanceClosingBoard({
+  locale,
   profile,
   motionPaused,
   soundEnabled,
@@ -41,8 +132,10 @@ export function BehanceClosingBoard({
   onToggleMotion,
   onToggleSound,
   onOpenStudies,
-  onOpenArchive
+  onOpenArchive,
+  onOpenProduction
 }: BehanceClosingBoardProps) {
+  const [openScopeId, setOpenScopeId] = useState<string>('broadcast');
   const emailContact = profile.contacts.find((c) => c.id === 'email');
   const waContact = profile.contacts.find((c) => c.id === 'whatsapp');
   const instagramContact = profile.contacts.find((c) => c.id === 'instagram');
@@ -71,6 +164,97 @@ export function BehanceClosingBoard({
                 )}
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="bh-scope-wrap" aria-labelledby="bh-scope-heading">
+          <div className="bh-scope-head">
+            <h2 id="bh-scope-heading" className="bh-scope-h2">
+              {locale === 'id' ? 'Cakupan Peran & Layanan' : 'Production Role Scope'}
+            </h2>
+            <p className="bh-scope-sub">
+              {locale === 'id'
+                ? 'Pilih salah satu bidang untuk melihat tugas lapangan, perangkat kerja, dan tautan dokumentasi terkait.'
+                : 'Select any discipline to review field responsibilities, gear, and direct documentation links.'}
+            </p>
+          </div>
+
+          <div className="bh-scope-list">
+            {ROLE_SCOPES.map((scope) => {
+              const isOpen = openScopeId === scope.id;
+              const targetHref =
+                scope.target.kind === 'production'
+                  ? `/production/${scope.target.slug}`
+                  : scope.target.kind === 'archive'
+                    ? `/archive?cat=${scope.target.cat}`
+                    : '/studies';
+              return (
+                <div key={scope.id} className={`bh-scope-item ${isOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`scope-panel-${scope.id}`}
+                    data-scope-toggle={scope.id}
+                    className="bh-scope-trigger"
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setOpenScopeId(scope.id);
+                    }}
+                  >
+                    <span className="bh-scope-left">
+                      <span className="bh-scope-code">{scope.code}</span>
+                      <span className="bh-scope-title">
+                        {locale === 'id' ? scope.titleId : scope.titleEn}
+                      </span>
+                    </span>
+                    <span className="bh-scope-right">
+                      <span className="bh-scope-meta">
+                        {locale === 'id' ? scope.metaId : scope.metaEn}
+                      </span>
+                      <span className="bh-scope-sign" aria-hidden="true">
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </span>
+                  </button>
+
+                  <div
+                    id={`scope-panel-${scope.id}`}
+                    hidden={!isOpen}
+                    className="bh-scope-panel"
+                  >
+                    <p className="bh-scope-body">
+                      {locale === 'id' ? scope.bodyId : scope.bodyEn}
+                    </p>
+                    <div className="bh-scope-foot">
+                      <ul className="bh-scope-gear">
+                        {scope.gear.map((g) => (
+                          <li key={g}>{g}</li>
+                        ))}
+                      </ul>
+                      <a
+                        href={targetHref}
+                        className="bh-scope-link"
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                            e.preventDefault();
+                            playRelayClick(soundEnabled);
+                            if (scope.target.kind === 'production') {
+                              onOpenProduction(scope.target.slug);
+                            } else if (scope.target.kind === 'archive') {
+                              onOpenArchive(scope.target.cat);
+                            } else {
+                              onOpenStudies();
+                            }
+                          }
+                        }}
+                      >
+                        {locale === 'id' ? scope.linkLabelId : scope.linkLabelEn} &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -178,6 +362,50 @@ export function BehanceClosingBoard({
             <a href="#top">{copy.top}</a>
           </div>
         </footer>
+      </div>
+
+      <div className="bh-halftone-band print-hide" aria-hidden="true">
+        <div className="ed-container bh-halftone-meta">
+          <span>IZZUL FATA &middot; MATEKSTOSI STMM MMTC</span>
+          <span>YOGYAKARTA &middot; 2026</span>
+        </div>
+        <svg
+          className="bh-halftone-svg"
+          viewBox="0 0 1200 185"
+          preserveAspectRatio="xMidYMax slice"
+          focusable="false"
+        >
+          <defs>
+            <pattern
+              id="if-halftone-dots"
+              width="8"
+              height="8"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="4" cy="4" r="2.6" fill="currentColor" />
+            </pattern>
+            <mask id="if-halftone-mask">
+              <text
+                x="600"
+                y="174"
+                textAnchor="middle"
+                fontFamily="Bricolage Grotesque, sans-serif"
+                fontWeight="800"
+                fontSize="204"
+                letterSpacing="-8"
+                fill="#FFFFFF"
+              >
+                IZZUL FATA
+              </text>
+            </mask>
+          </defs>
+          <rect
+            width="1200"
+            height="185"
+            fill="url(#if-halftone-dots)"
+            mask="url(#if-halftone-mask)"
+          />
+        </svg>
       </div>
     </section>
   );

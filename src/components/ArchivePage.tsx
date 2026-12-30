@@ -47,6 +47,8 @@ export function ArchivePage({
   const copy = ARCHIVE_COPY[locale];
   const [category, setCategory] = useState<ArchiveCategoryId>(readInitialCategory);
   const [mediaFilter, setMediaFilter] = useState<ArchiveMediaFilter>('all');
+  const [plateView, setPlateView] = useState<'grid' | 'index'>('grid');
+  const [indexActiveIdx, setIndexActiveIdx] = useState<number>(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -105,6 +107,7 @@ export function ArchivePage({
   const handleSelectCategory = (next: ArchiveCategoryId) => {
     playRelayClick(soundEnabled);
     setCategory(next);
+    setIndexActiveIdx(0);
     setPlayingId(null);
     setLightboxIdx(null);
 
@@ -387,53 +390,148 @@ export function ArchivePage({
         <section className="arc-photos" aria-labelledby="arc-photos-heading">
           <div className="ed-container">
             <div className="arc-sec-head arc-sec-head--paper">
-              <h2 id="arc-photos-heading" className="arc-sec-h2 arc-sec-h2--paper">
-                {copy.platesHeading}{' '}
-                <span className="arc-count-tag arc-count-tag--paper">
-                  ({filteredPhotos.length})
-                </span>
-              </h2>
-              <p className="arc-sec-sub arc-sec-sub--paper">{copy.platesSub}</p>
+              <div>
+                <h2 id="arc-photos-heading" className="arc-sec-h2 arc-sec-h2--paper">
+                  {copy.platesHeading}{' '}
+                  <span className="arc-count-tag arc-count-tag--paper">
+                    ({filteredPhotos.length})
+                  </span>
+                </h2>
+                <p className="arc-sec-sub arc-sec-sub--paper">{copy.platesSub}</p>
+              </div>
+              <div
+                className="arc-view-toggle"
+                role="group"
+                aria-label={locale === 'id' ? 'Mode tampilan foto' : 'Photo layout mode'}
+              >
+                <button
+                  type="button"
+                  data-arc-view="grid"
+                  aria-pressed={plateView === 'grid'}
+                  className={`arc-view-btn ${plateView === 'grid' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setPlateView('grid');
+                  }}
+                >
+                  Grid
+                </button>
+                <button
+                  type="button"
+                  data-arc-view="index"
+                  aria-pressed={plateView === 'index'}
+                  className={`arc-view-btn ${plateView === 'index' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setPlateView('index');
+                    setIndexActiveIdx(0);
+                  }}
+                >
+                  Index
+                </button>
+              </div>
             </div>
 
-            <div className="arc-photo-grid">
-              {filteredPhotos.map((item, idx) => {
-                const loc = getLocalized(item);
+            {plateView === 'grid' ? (
+              <div className="arc-photo-grid">
+                {filteredPhotos.map((item, idx) => {
+                  const loc = getLocalized(item);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-arc-item="photo"
+                      className="arc-photo-card"
+                      onClick={(e) => {
+                        lastPhotoTriggerRef.current = e.currentTarget;
+                        playRelayClick(soundEnabled);
+                        setLightboxIdx(idx);
+                      }}
+                    >
+                      <span className="arc-photo-media">
+                        <img
+                          src={item.src}
+                          alt={loc.alt}
+                          width={640}
+                          height={480}
+                          loading="lazy"
+                          style={{
+                            objectFit: item.fit ?? 'cover',
+                            objectPosition: item.objectPosition ?? 'center center'
+                          }}
+                        />
+                        <span className="arc-photo-badge">{item.code} &middot; {loc.tag}</span>
+                      </span>
+                      <span className="arc-photo-copy">
+                        <strong>{loc.title}</strong>
+                        <span className="arc-photo-credit">{loc.project}</span>
+                        <span className="arc-photo-cap">{loc.caption}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              (() => {
+                const safeIdx = Math.min(indexActiveIdx, Math.max(0, filteredPhotos.length - 1));
+                const previewItem = filteredPhotos[safeIdx] ?? filteredPhotos[0];
+                const previewLoc = getLocalized(previewItem);
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    data-arc-item="photo"
-                    className="arc-photo-card"
-                    onClick={(e) => {
-                      lastPhotoTriggerRef.current = e.currentTarget;
-                      playRelayClick(soundEnabled);
-                      setLightboxIdx(idx);
-                    }}
-                  >
-                    <span className="arc-photo-media">
-                      <img
-                        src={item.src}
-                        alt={loc.alt}
-                        width={640}
-                        height={480}
-                        loading="lazy"
-                        style={{
-                          objectFit: item.fit ?? 'cover',
-                          objectPosition: item.objectPosition ?? 'center center'
-                        }}
-                      />
-                      <span className="arc-photo-badge">{item.code} &middot; {loc.tag}</span>
-                    </span>
-                    <span className="arc-photo-copy">
-                      <strong>{loc.title}</strong>
-                      <span className="arc-photo-credit">{loc.project}</span>
-                      <span className="arc-photo-cap">{loc.caption}</span>
-                    </span>
-                  </button>
+                  <div className="arc-idx-layout" data-arc-index-layout="true">
+                    <ol className="arc-idx-list">
+                      {filteredPhotos.map((item, idx) => {
+                        const loc = getLocalized(item);
+                        const isActive = idx === safeIdx;
+                        return (
+                          <li key={item.id} className={isActive ? 'is-active' : ''}>
+                            <button
+                              type="button"
+                              data-arc-item="photo"
+                              className={`arc-idx-row ${isActive ? 'is-active' : ''}`}
+                              onMouseEnter={() => setIndexActiveIdx(idx)}
+                              onFocus={() => setIndexActiveIdx(idx)}
+                              onClick={(e) => {
+                                lastPhotoTriggerRef.current = e.currentTarget;
+                                playRelayClick(soundEnabled);
+                                setLightboxIdx(idx);
+                              }}
+                            >
+                              <span className="arc-idx-code">{item.code}</span>
+                              <span className="arc-idx-title">{loc.title}</span>
+                              <span className="arc-idx-project">{loc.project}</span>
+                              <span className="arc-idx-year">{item.year}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                    <aside className="arc-idx-preview" aria-label={previewLoc.title}>
+                      <div className="arc-idx-frame">
+                        <img
+                          key={previewItem.id}
+                          src={previewItem.src}
+                          alt={previewLoc.alt}
+                          width={640}
+                          height={400}
+                          loading="eager"
+                          style={{
+                            objectFit: previewItem.fit ?? 'cover',
+                            objectPosition: previewItem.objectPosition ?? 'center center'
+                          }}
+                        />
+                      </div>
+                      <div className="arc-idx-meta">
+                        <span className="arc-idx-counter">
+                          {previewItem.code} &middot; {String(safeIdx + 1).padStart(2, '0')} / {String(filteredPhotos.length).padStart(2, '0')}
+                        </span>
+                        <strong>{previewLoc.title}</strong>
+                        <p>{previewLoc.caption}</p>
+                      </div>
+                    </aside>
+                  </div>
                 );
-              })}
-            </div>
+              })()
+            )}
           </div>
         </section>
       )}

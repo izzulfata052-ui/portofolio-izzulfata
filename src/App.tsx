@@ -454,6 +454,7 @@ export function App() {
             </section>
 
             <BehanceClosingBoard
+              locale={locale}
               profile={displayState.profile}
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
@@ -463,7 +464,8 @@ export function App() {
               onToggleMotion={() => setMotionPaused((p) => !p)}
               onToggleSound={handleToggleSound}
               onOpenStudies={() => handleNavigateRoute('studies')}
-              onOpenArchive={() => handleNavigateRoute('archive')}
+              onOpenArchive={(cat?: ArchiveCategoryId) => handleNavigateRoute('archive', undefined, cat)}
+              onOpenProduction={handleNavigateProduction}
             />
           </main>
         </div>
