@@ -65,7 +65,7 @@ export function SelectedWorkGallery({
   return (
     <section
       id="selected-work"
-      className="sw-section print-hide"
+      className="sw-section sw-section--darkroom theme-dark print-hide"
       aria-labelledby="selected-work-heading"
     >
       <div className="ed-container">

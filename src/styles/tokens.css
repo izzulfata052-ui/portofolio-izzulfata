@@ -1,44 +1,47 @@
 :root {
-  /* Sillage x Piercy&Co Editorial Monograph Tokens (v17, Light-First Archival Stone Paper) */
-  --outer-backdrop: #F5F2EB;
-  --outer-hairline: rgba(17, 17, 16, 0.12);
-  --board-bg: #F5F2EB;
+  /* v21 Cinema Darkroom Premiere x Editorial Paper Monograph Tokens */
+  --outer-backdrop: #0B0A09;
+  --outer-hairline: rgba(244, 240, 232, 0.12);
+  --board-bg: #0B0A09;
   --board-dot: transparent;
 
-  /* Light-First Warm Archival Stone Paper Surfaces */
+  /* Warm Archival Stone Paper Surfaces (Spotlight, Index, Profile, Chapters 02 & 04) */
   --surface-paper: #F5F2EB;
   --surface-paper-2: #EAE5DA;
   --bezel-white: transparent;
   --profile-surface: #F3EFE6;
 
-  /* Recessed Screening Room & Top Bar Obsidian Surfaces (Video / Broadcast / 3D Only) */
-  --screening-bg: #111110;
-  --surface-panel: #171715;
+  /* Cinema Darkroom & Obsidian Surfaces (Hero, Exhibition, Chapters 01 & 03, Screening) */
+  --darkroom-bg: #0B0A09;
+  --darkroom-panel: #131210;
+  --screening-bg: #0D0C0B;
+  --surface-panel: #171614;
   --surface-panel-2: #21201D;
   --surface-elevated: #2A2723;
-  --masthead-bg: #0E0E0D;
+  --masthead-bg: rgba(11, 10, 9, 0.86);
 
-  --hero-sky: #F5F2EB;
-  --closing-sky: #111110;
+  --hero-sky: #0B0A09;
+  --closing-sky: #0B0A09;
 
   /* Typography Ink Pairs (WCAG AA >= 4.5:1) */
   --ink-primary: #111110;
   --ink-secondary: #59554E;
-  --ink-on-dark: #F4F1EA;
+  --ink-on-dark: #F4F0E8;
   --ink-on-dark-sec: #A8A39A;
 
   /* Hairlines & Editorial Rules */
   --border-soft: rgba(17, 17, 16, 0.14);
   --border-strong: rgba(17, 17, 16, 0.32);
   --border-ink: #111110;
-  --border-dark: rgba(244, 241, 234, 0.15);
-  --border-dark-strong: rgba(244, 241, 234, 0.3);
+  --border-dark: rgba(244, 240, 232, 0.14);
+  --border-dark-strong: rgba(244, 240, 232, 0.28);
 
   /* Broadcast Tally & Studio Brass Accents (used strictly as functional cues) */
-  --accent-crimson: #B83222;
+  --accent-crimson: #C83E2B;
   --accent-crimson-deep: #962719;
   --accent-crimson-text: #E97868;
-  --accent-amber: #B0863D;
+  --accent-brass: #C89B54;
+  --accent-amber: #C89B54;
   --accent-steel: #5893B3;
   --accent-cyan: #C9C3B8;
 

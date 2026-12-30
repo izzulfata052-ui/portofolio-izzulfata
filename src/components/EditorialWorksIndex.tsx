@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import type { FilterId, PortfolioProject } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
@@ -46,6 +47,27 @@ export function EditorialWorksIndex({
   onOpenDossier
 }: EditorialWorksIndexProps) {
   const [activeId, setActiveId] = useState<string>(() => projects[0]?.id ?? 'proj-01a');
+  const [hoveringList, setHoveringList] = useState(false);
+  const floatRef = useRef<HTMLDivElement | null>(null);
+  const qXRef = useRef<gsap.QuickToFunc | null>(null);
+  const qYRef = useRef<gsap.QuickToFunc | null>(null);
+
+  useEffect(() => {
+    const el = floatRef.current;
+    if (!el) return;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduced) return;
+    qXRef.current = gsap.quickTo(el, 'x', { duration: 0.34, ease: 'power3.out' });
+    qYRef.current = gsap.quickTo(el, 'y', { duration: 0.34, ease: 'power3.out' });
+    const hideOnScroll = () => setHoveringList(false);
+    window.addEventListener('scroll', hideOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', hideOnScroll);
+      qXRef.current = null;
+      qYRef.current = null;
+    };
+  }, []);
 
   const filteredProjects = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.section === filter)),
@@ -65,10 +87,18 @@ export function EditorialWorksIndex({
   const activePreviewSrc = resolvePreviewImage(activeProject);
   const activeFormat = copy.formatBadges[activeProject.id] ?? activeProject.section;
 
+  const handleListPointerMove = (e: React.PointerEvent<HTMLOListElement>) => {
+    if (!qXRef.current || !qYRef.current) return;
+    const offsetX = Math.min(e.clientX + 26, window.innerWidth - 304);
+    const offsetY = Math.max(72, Math.min(e.clientY - 88, window.innerHeight - 200));
+    qXRef.current(offsetX);
+    qYRef.current(offsetY);
+  };
+
   return (
     <section
       id="index"
-      className="bh-works-index theme-dark print-hide"
+      className="bh-works-index bh-works-index--paper print-hide"
       aria-labelledby="works-index-heading"
     >
       <div className="ed-container">
@@ -91,7 +121,12 @@ export function EditorialWorksIndex({
               <span className="bwi-col-action">{copy.colAction}</span>
             </div>
 
-            <ol className="bwi-list">
+            <ol
+              className="bwi-list"
+              onPointerEnter={() => setHoveringList(true)}
+              onPointerLeave={() => setHoveringList(false)}
+              onPointerMove={handleListPointerMove}
+            >
               {filteredProjects.map((project) => {
                 const isActive = project.id === activeProject.id;
                 const formatBadge = copy.formatBadges[project.id] ?? project.section;
@@ -151,6 +186,15 @@ export function EditorialWorksIndex({
             </div>
           </aside>
         </div>
+      </div>
+
+      <div
+        ref={floatRef}
+        className={`bwi-float-preview ${hoveringList ? 'is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        <img src={activePreviewSrc} alt="" className="bwi-float-img" />
+        <span className="bwi-float-cap">{activeProject.code} \ {activeFormat}</span>
       </div>
     </section>
   );

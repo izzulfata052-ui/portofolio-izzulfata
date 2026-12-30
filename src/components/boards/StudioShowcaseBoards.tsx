@@ -64,7 +64,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                   target="_blank"
@@ -225,7 +225,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="board-action-row print-hide">
               <button
                 type="button"
-                className="btn btn-dark"
+                className="btn btn-paper-ink"
                 onClick={() => {
                   playRelayClick(soundEnabled);
                   onOpenDossier(project);
@@ -342,7 +342,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="bh-qr-row">
             <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
             <div>
-              <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+              <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
               <a
                 href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                 target="_blank"
@@ -391,7 +391,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="board-action-row print-hide">
             <button
               type="button"
-              className="btn btn-dark"
+              className="btn btn-paper-ink"
               onClick={() => {
                 playRelayClick(soundEnabled);
                 onOpenDossier(project);
@@ -411,7 +411,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                   target="_blank"

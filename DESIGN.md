@@ -1,31 +1,29 @@
-# DESIGN.md: Izzul Fata Editorial Monograph, Darkroom Gallery & KP Kit (v20)
+# DESIGN.md: Izzul Fata Cinema Darkroom Premiere x Editorial Paper Monograph (v21)
 
 See [PRODUCT.md](PRODUCT.md) for verified profile truth, routes, showreel specs, dual PDF pack, and honest-content rules.
 
-## Direction & Selected References
-Locks the `v19` Behance Pro synthesis (Nofringga . x Tegar Septiady x Muh. Yasin) with `21st.dev` Halden display discipline and Sillage x Piercy&Co editorial rules, now extended cleanly onto `/kit`:
-- **Nofringga . (`Portfolio 2025 - Graphic Designer`):** Alternating crisp paper spreads against `#111110` Obsidian Table of Content, localized top folio margin rule, italic serif section numerals, and single-backslash (`vMix \ Stream \ Camera`) metadata syntax.
-- **Tegar Septiady (`Portfolio`):** True `#0F0F0E` Gallery Darkroom surface for concert and event photography (`03A` & `03B`) with folio counters (`01 / 08` .. `08 / 08`) and zero boxed clutter.
-- **Muh. Yasin (`Creative Portfolio 2026_Muh Yasin`):** Production-pipeline storytelling and tactile 3D mechanical keycaps inside the preserved `v14` Profile card.
-- **Halden (`21st.dev`) x Sillage x Piercy&Co:** Split `#0E0E0D` `46px` masthead, bold condensed grotesque headings, hairline rules, and borderless hover-dim project index.
+## Direction & Live References (21st.dev x Behance)
+Complete UI/UX overhaul synthesizing verified `21st.dev` templates/components with Behance Pro (`portofolio`) leaders:
+- **21st.dev `Emma Parker - Photographer Portfolio Template` (`id 1410`):** Full-bleed `#0B0A09` cinema darkroom premiere hero, graded directional vignette scrim, monumental warm ivory `IZZUL FATA` wordmark, bottom-left Exposure & Camera Telemetry Meter (`-2..+2` + live EXIF), and bottom-right italic tagline + CTAs.
+- **21st.dev `Interactive Video Portfolio Scroller` (`id 24368`) x Behance `Nofringga .` (`2K`):** 50/50 split **Discipline Spotlight** (`#F5F2EB` Paper left with vertical rotated folio margin + 4 large italic `DM Serif Display` tabs | `#0E0E0D` Obsidian right viewport).
+- **Behance `Tegar Septiady` (`6.6K`) x 21st.dev `Condition Grid` (`id 25300`):** Full-bleed `#0B0A09` darkroom 12-column zero-orphan **Selected Work Exhibition** (`01A` 7 + `01B` 5; `01C`/`02A`/`03A` 4 each; `03B` 5 + `04A` 7; `04B` 12 horizontal split).
+- **21st.dev `Project Showcase` (`id 9607`):** Warm `#F5F2EB` paper **Project Index** with oversized display rows, hover-dim focus, and a GSAP `quickTo` floating cursor-following preview card paired with the sticky accessible monitor.
+- **Behance `Muh. Yasin` (`4.8K`):** Preserved `v14` archival paper Profile card (`#F3EFE6`, `16px` radius, lanyard Crew Pass, 3D mechanical keycaps, crimson timeline) and rounded pure-white 1-page 3-Track ATS CV modal.
 
 ## Alternating Surface Rhythm (`/`)
-1. **Hero + Asymmetric Selected Work (`#F5F2EB` Paper):** Localized folio bar, monumental `IZZUL FATA` + italic serif role line + `2026` odometer & SMPTE readout, compact mobile showreel label (`Showreel 0:32` `< 480px`), `16:9` plate with `01 02 03 04` frame ruler, and **12-column zero-orphan grid** (`01A` 7 + `01B` 5; `01C`/`02A`/`03A` 4 each; `03B` 5 + `04A` 7; `04B` 12 horizontal split).
-2. **Table of Content / Project Index (`#111110` Obsidian):** Hover-dim ledger (`1.52fr / 0.78fr`), `#E97868` Spec triggers, and sticky `16:10` preview monitor.
-3. **Profile Card (`#F3EFE6`, Preserved `v14`):** Rounded `16px` archival paper card with Production Crew Pass lanyard, availability pill, tactile broadcast switcher keycaps, and crimson-dotted timeline.
-4. **Chapters `01` & `02` (`#F5F2EB` Paper + Recessed `#111110` Bays):** Broadcast `PGM`/`QUAD MV`, compact interactive 5-stage **Broadcast Signal Flow** SVG schematic (`01A`, hidden in print), Ningkost playable 9:16 Reels, Short Films, and playable 16:9 ILM Reels.
-5. **Chapter `03` Bukanofficial Photography (`#0F0F0E` Gallery Darkroom):** Concert/editorial frames (`03A`) and event posters (`03B`) with `btn-paper-ink` Dossier controls.
-6. **Chapter `04` Dhanis Web & 3D Stage Rig (`#F5F2EB` Paper):** Full-stack web showcase (`04A`) and live Three.js r188 3D Broadcast & Concert Stage Rig (`04B`).
-7. **Clients Ledger + `Thank You.` Finale (`#111110` Obsidian + GLSL 35mm Grain) + Quiet Footer (incl. `KP Kit` link).**
+1. **Masthead:** `52px` translucent `#0B0A09` blur header (`backdrop-filter: blur(12px)`) with thin vermilion scroll progress line.
+2. **Cinema Premiere Hero (`#0B0A09`):** Full-bleed plate/showreel `0:32`, odometer `2026`, SMPTE, EV meter, `01-04` switcher, and CTAs.
+3. **50/50 Split Discipline Spotlight (`#F5F2EB` | `#0E0E0D`):** Hidden in `@media print`.
+4. **Selected Work Exhibition (`#0B0A09`):** 12-col asymmetric grid; hidden in `@media print`.
+5. **Project Index (`#F5F2EB`):** Floating cursor preview + sticky monitor; hidden in `@media print`.
+6. **Profile Card (`#F3EFE6`, Preserved `v14`):** Crew Pass lanyard & broadcast keycaps.
+7. **Chapters (`#works`):** `01` Broadcast & Film (`#0B0A09` Darkroom) -> `02` Motion & ILM (`#F5F2EB` Paper) -> `03` Bukanofficial Photo (`#0B0A09` Darkroom) -> `04` Creative Web & 3D Stage Rig (`#F5F2EB` Paper).
+8. **Clients Ledger & Obsidian GLSL `Thank You.` Finale.**
 
-## Dedicated KP & Production Kit Route (`/kit`)
-Lazy-loaded `KpKitPage.tsx` alternating the exact same monograph surfaces:
-1. **Paper Dossier Header (`#F5F2EB`):** Folio bar, back-to-monograph button, bold condensed `h1`, italic serif subtitle, and 4-column hairline Quick Facts ledger.
-2. **Obsidian Screening Room & Downloads (`#111110`):** `1.28fr / 0.72fr` split pairing unmuted-capable Master Showreel 2026 player with 1-click PDF downloads (`izzul-fata-cv-2026-kp.pdf` + `izzul-fata-portfolio-deck-2026-email.pdf`).
-3. **Paper Signal Flow & Role Readiness Matrix (`#F5F2EB`):** Full interactive 5-stage SVG schematic (`BroadcastSignalFlow.tsx`) + hairline-ruled 4-track table (`National TV KP`, `PH & Film`, `Bukanofficial`, `Web & 3D`).
-4. **Obsidian Direct Inquiry Brief (`#111110`):** 4-tab inquiry selector building sanitized pre-filled `wa.me` & `mailto:` drafts, copy-email trigger, and scannable WhatsApp QR.
+## Synced `/kit` KP & Production Kit Rhythm
+1. Cinema Darkroom Dossier Header (`#0B0A09`) -> 2. Warm Paper Quick Facts & 1-Click PDF Pack (`#F5F2EB`) -> 3. Obsidian Screening Room & Full Signal Flow (`#0B0A09`) -> 4. Warm Paper Role Readiness Matrix (`#F5F2EB`) -> 5. Obsidian Direct Inquiry Brief & Footer (`#0B0A09`).
 
 ## Typography, Tokens & Print
-- **Type:** `Bricolage Grotesque`, `DM Serif Display`, `Plus Jakarta Sans`, and `IBM Plex Mono` strictly for folio numbers, EXIF, protocols, and SMPTE timecodes.
-- **Accent:** Single cinema vermilion (`#B83222` / `#962719` on paper, `#E97868` on obsidian); functional bus lines inside Signal Flow SVG (`#C83E2B` PGM, `#B0863D` Audio Cue, `#5893B3` IP/NDI/SRT). Zero `//` cyber-slash chrome, zero bounce easing.
-- **Print & Compression:** `@media print` hides `.bbr-signal-wrap` and normalizes Chapter `03` back to `#F5F2EB` paper for exact **11-page A4 PDF** (`scripts/build_pdf_pack.py` compresses email edition via PyMuPDF `150 DPI` JPEG q82 to `< 8 MB`).
+- **Palette:** `#0B0A09` Cinema Darkroom ground, `#131210` darkroom bay, `#F5F2EB` Warm Archival Paper, `#F4F0E8` warm ivory ink, `#A8A39A` muted dark-mode ink, `#C83E2B` / `#E97868` vermilion cue, `#C89B54` brass telemetry accent.
+- **Type:** `Bricolage Grotesque`, `DM Serif Display` (italic roles/spotlight/finale), `Plus Jakarta Sans`, `IBM Plex Mono` strictly for EV ticks, EXIF, folio numbers, protocols, and SMPTE.
+- **Print Safety:** `@media print` hides `.ds-section`, `.bwi-float-preview`, and `.bbr-signal-wrap` and resets the Hero plus Darkroom Chapters `01` & `03` back to `#F5F2EB` paper for an exact **11-page A4 deck** (`< 8 MB` email edition).

@@ -312,7 +312,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="board-action-row print-hide">
           <button
             type="button"
-            className="btn btn-dark"
+            className="btn btn-paper-ink"
             onClick={() => {
               playRelayClick(soundEnabled);
               onOpenDossier(project);
@@ -321,7 +321,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             {copy.dossierBtn}
           </button>
           {safeDeliverableUrl && (
-            <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+            <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
               {copy.viewChannel}
             </a>
           )}

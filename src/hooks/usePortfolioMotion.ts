@@ -143,14 +143,14 @@ export function usePortfolioMotion(
     const ctx = gsap.context(() => {
       // 2. Hero opening motion (opacity stays 1 so LCP never stalls)
       gsap.fromTo(
-        '.bh-hero-wordmark-row',
-        { y: 18 },
-        { y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform' }
+        '.bh-cinema-stage',
+        { y: 16 },
+        { y: 0, duration: 0.68, ease: 'power3.out', clearProps: 'transform' }
       );
       gsap.fromTo(
-        '.bh-hero-plate',
-        { y: 20, scale: 0.99 },
-        { y: 0, scale: 1, duration: 0.78, ease: 'power3.out', delay: 0.05, clearProps: 'transform' }
+        '.bh-cinema-hud',
+        { y: 14 },
+        { y: 0, duration: 0.72, ease: 'power3.out', delay: 0.06, clearProps: 'transform' }
       );
 
       // 3. Interactive Production Crew Pass subtle pointer spring tilt
@@ -361,7 +361,23 @@ export function usePortfolioMotion(
         });
       }
 
-      // 7. End Slate gentle reveal
+      // 7. Selected Work subtle card scroll reveal & End Slate reveal
+      const swItems = gsap.utils.toArray<HTMLElement>('.sw-grid--editorial .sw-item');
+      if (swItems.length > 0) {
+        gsap.fromTo(
+          swItems,
+          { y: 18 },
+          {
+            y: 0,
+            duration: 0.62,
+            stagger: 0.05,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: '.sw-grid--editorial', start: 'top 90%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
       const slateEl = root.querySelector('.bh-closing-slate') as HTMLElement | null;
       if (slateEl) {
         gsap.fromTo(

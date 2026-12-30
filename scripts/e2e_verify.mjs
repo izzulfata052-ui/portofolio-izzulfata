@@ -43,9 +43,9 @@ assert.ok(rawHtml.includes('STMM MMTC'), 'Missing STMM MMTC in raw HTML');
 assert.ok(rawHtml.includes('Matekstosi'), 'Missing Matekstosi in raw HTML');
 assert.ok(rawHtml.includes('Bukanofficial'), 'Missing Bukanofficial in raw HTML');
 assert.ok(rawHtml.includes('dhanisproduction.vercel.app'), 'Missing Dhanis Production URL in raw HTML');
-assert.ok(rawHtml.includes('#F5F2EB'), 'Missing light archival stone paper theme-color in raw HTML');
+assert.ok(rawHtml.includes('#0B0A09'), 'Missing Cinema Darkroom theme-color #0B0A09 in raw HTML');
 assert.ok(!/unit[\s-]studio[\s-]m4hakal/i.test(rawHtml), 'Removed project Unit Studio M4hakal leaked into raw HTML');
-console.log('CHECK 1 PASS: Raw HTML AI-crawler fallback, JSON-LD & #F5F2EB theme-color verified');
+console.log('CHECK 1 PASS: Raw HTML AI-crawler fallback, JSON-LD & #0B0A09 theme-color verified');
 
 const browser = await pw.chromium.launch({
   headless: true,
@@ -139,7 +139,7 @@ try {
       hasStudioMode
     };
   });
-  assert.equal(mediaStats.bodyBg, 'rgb(245, 242, 235)', `Expected #F5F2EB body bg, got ${mediaStats.bodyBg}`);
+  assert.equal(mediaStats.bodyBg, 'rgb(11, 10, 9)', `Expected #0B0A09 cinema darkroom body bg, got ${mediaStats.bodyBg}`);
   assert.equal(mediaStats.hasToolbarNoise, false, 'Top bar must not contain boxed Sound/Filter/PDF/Pause tools');
   assert.equal(mediaStats.boards, 8, `Expected 8 boards, got ${mediaStats.boards}`);
   assert.equal(mediaStats.has04bInSec04, true, '#proj-04b Three.js Broadcast Stage Rig should live inside section 04');
@@ -151,7 +151,7 @@ try {
   assert.equal(mediaStats.overflow, false, 'Horizontal overflow detected at 1360x1000');
   const dhanisHref = await page.locator('#proj-04a a.btn-cobalt').getAttribute('href');
   assert.equal(dhanisHref, 'https://dhanisproduction.vercel.app', `Unexpected 04A demo URL: ${dhanisHref}`);
-  console.log(`CHECK 2 PASS: #F5F2EB stone-paper ground, clean Sillage masthead, ${mediaStats.boards} boards, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
+  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, translucent masthead, ${mediaStats.boards} boards, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
   // CHECK 3: Hero numbered frame ruler (01-04) + Master Showreel MP4 + SMPTE timecode
   const smpteText = await page.locator('.hero-tc-readout').textContent();
@@ -413,8 +413,15 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
   console.log('CHECK 16 PASS: 0 console errors & 0 page errors on Monograph');
 
-  // CHECK 17: Interactive Signal Flow on 01A + Dedicated /kit KP & Production Kit page + PDF Pack
+  // CHECK 17: Discipline Spotlight (#disciplines) + Signal Flow on 01A + Dedicated /kit KP Kit + PDF Pack
   await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('#disciplines').scrollIntoViewIfNeeded();
+  const dsTabs = page.locator('#disciplines .ds-btn');
+  assert.equal(await dsTabs.count(), 4, 'Expected 4 discipline tabs in Spotlight');
+  await dsTabs.nth(2).click();
+  assert.equal(await dsTabs.nth(2).getAttribute('aria-selected'), 'true');
+  assert.ok((await page.locator('#disciplines .ds-img').getAttribute('src'))?.includes('stage-mahakal'));
+
   await page.locator('#proj-01a .bbr-signal-wrap').scrollIntoViewIfNeeded();
   const sfTabsHome = page.locator('#proj-01a .sf-tab');
   assert.equal(await sfTabsHome.count(), 5, 'Expected 5 signal flow stage tabs in 01A');

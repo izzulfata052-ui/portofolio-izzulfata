@@ -6,6 +6,7 @@ import { BehanceSectionDivider } from './components/BehanceSectionDivider';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
 import { CaseStudyDetailDrawer } from './components/CaseStudyDetailDrawer';
 import { CvModal } from './components/CvModal';
+import { DisciplineSpotlight } from './components/DisciplineSpotlight';
 import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
@@ -264,6 +265,13 @@ export function App() {
               copy={copy.hero}
               isCleanView={isCleanView}
               onOpenCv={() => setCvOpen(true)}
+              onOpenKpKit={() => navigateTo('kit')}
+            />
+
+            <DisciplineSpotlight
+              soundEnabled={soundEnabled}
+              copy={copy.spotlight}
+              onFilterDiscipline={handleFilterChange}
             />
 
             <SelectedWorkGallery
@@ -298,7 +306,7 @@ export function App() {
               {groupedSections.map(({ section, items }) => (
                 <div
                   key={section.code}
-                  className={`bh-section-block ${section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
+                  className={`bh-section-block ${section.code === '01' || section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
                 >
                   <div className="ed-container">
                     <BehanceSectionDivider section={section} />

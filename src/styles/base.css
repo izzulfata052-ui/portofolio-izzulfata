@@ -8,7 +8,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   background: var(--outer-backdrop);
-  color-scheme: light;
+  color-scheme: dark light;
 }
 
 html:not(.lenis) {
@@ -61,8 +61,8 @@ div[id^='section-'] {
 }
 
 ::selection {
-  background: var(--ink-primary);
-  color: var(--surface-paper);
+  background: var(--accent-crimson-deep);
+  color: #FFFFFF;
 }
 
 body {
@@ -70,9 +70,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.58;
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   background: var(--outer-backdrop);
-  caret-color: var(--accent-crimson-deep);
+  caret-color: var(--accent-crimson);
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
 }
@@ -83,17 +83,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--outer-backdrop);
+  background: #0B0A09;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #BDB6A7;
+  background: #3A3631;
   border-radius: 0;
-  border: 2px solid var(--outer-backdrop);
+  border: 2px solid #0B0A09;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E8779;
+  background: #5C564E;
 }
 
 h1,
@@ -200,11 +200,11 @@ textarea {
   gap: 6px;
 }
 
-/* Warm Archival Stone Paper Monograph Canvas */
+/* Cinema Darkroom Premiere x Warm Archival Paper Monograph Canvas (v21) */
 .behance-board {
   width: 100%;
   background-color: var(--board-bg);
-  color: var(--ink-primary);
+  color: var(--ink-on-dark);
   min-height: 100dvh;
   overflow-x: clip;
 }

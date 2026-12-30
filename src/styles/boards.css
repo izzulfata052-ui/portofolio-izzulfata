@@ -479,30 +479,105 @@
 .b01a-breakdown-head { display: grid; gap: 4px; }
 .b01a-ab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
-/* Section 03 True Gallery Darkroom (Tegar Septiady #0F0F0E) */
+/* Chapters 01 & 03 True Gallery Darkroom (v21 #0B0A09) */
+.bh-section-block--darkroom .bh-board--broadcast,
+.bh-section-block--darkroom .bh-board--crimson,
+.bh-section-block--darkroom .bh-board--cream,
 .bh-section-block--darkroom .bh-board--photo,
 .bh-section-block--darkroom .bh-board--kv {
-  background: #0F0F0E;
+  background: var(--darkroom-bg);
   color: var(--ink-on-dark);
   border-top-color: var(--border-dark);
 }
 .bh-section-block--darkroom .bh-serif-title,
 .bh-section-block--darkroom .bh-serif-sub,
+.bh-section-block--darkroom .bbr-title,
+.bh-section-block--darkroom .b02c-title,
+.bh-section-block--darkroom .b02c-h4,
+.bh-section-block--darkroom .b02d-title,
+.bh-section-block--darkroom .b02d-h4,
 .bh-section-block--darkroom .bph-exif-head,
 .bh-section-block--darkroom .bph-exif-line,
-.bh-section-block--darkroom .bh-kv-lines {
+.bh-section-block--darkroom .bh-kv-lines,
+.bh-section-block--darkroom .bh-qr-caption,
+.bh-section-block--darkroom .bh-qr-link {
   color: var(--ink-on-dark);
 }
+.bh-section-block--darkroom .bbr-sub,
+.bh-section-block--darkroom .bbr-spec-readout,
+.bh-section-block--darkroom .bbr-stack-line,
+.bh-section-block--darkroom .b02c-sub,
+.bh-section-block--darkroom .b02d-sub,
 .bh-section-block--darkroom .b01a-sub,
 .bh-section-block--darkroom .bh-copy-sm {
   color: var(--ink-on-dark-sec);
 }
+.bh-section-block--darkroom .bbr-spec-live {
+  color: var(--accent-crimson-text);
+}
+.bh-section-block--darkroom .bbr-spec-bar,
 .bh-section-block--darkroom .bph-exif-wrap {
-  border-top-color: var(--border-dark-strong);
+  border-color: var(--border-dark-strong);
+}
+.bh-section-block--darkroom .b02c-top,
+.bh-section-block--darkroom .b02d-top,
+.bh-section-block--darkroom .bbr-footer {
+  border-color: var(--border-dark);
+}
+.bh-section-block--darkroom .bbr-mv-switch {
+  border-color: var(--border-dark-strong);
+}
+.bh-section-block--darkroom .bbr-mv-btn {
+  color: var(--ink-on-dark-sec);
+}
+.bh-section-block--darkroom .bbr-mv-btn + .bbr-mv-btn {
+  border-left-color: var(--border-dark-strong);
+}
+.bh-section-block--darkroom .bbr-mv-btn:hover {
+  color: #FFFFFF;
+  background: rgba(244, 240, 232, 0.08);
+}
+.bh-section-block--darkroom .bbr-mv-btn.is-active,
+.bh-section-block--darkroom .bbr-ch-btn.is-active,
+.bh-section-block--darkroom .reel-pill-btn.is-active {
+  background: var(--ink-on-dark);
+  border-color: var(--ink-on-dark);
+  color: #0B0A09;
+}
+.bh-section-block--darkroom .bbr-ch-btn,
+.bh-section-block--darkroom .reel-pill-btn,
+.bh-section-block--darkroom .reel-close-btn {
+  border-color: var(--border-dark-strong);
+  color: var(--ink-on-dark-sec);
+}
+.bh-section-block--darkroom .bbr-ch-btn:hover,
+.bh-section-block--darkroom .reel-pill-btn:hover,
+.bh-section-block--darkroom .reel-close-btn:hover {
+  color: #FFFFFF;
+  border-color: var(--ink-on-dark);
+  background: rgba(244, 240, 232, 0.08);
+}
+.bh-section-block--darkroom .bbr-player-wrap,
+.bh-section-block--darkroom .b02c-reel-player,
+.bh-section-block--darkroom .bbr-feed-cell {
+  border-color: var(--border-dark-strong);
+}
+.bh-section-block--darkroom .bbr-feed-cell.is-active {
+  border-color: var(--accent-crimson);
 }
 .bh-section-block--darkroom .bph-frame-btn {
-  background: #171715;
-  border: 1px solid rgba(244, 241, 234, 0.08);
+  background: #171614;
+  border: 1px solid var(--border-dark);
+}
+.bh-section-block--darkroom .slot-visual--light,
+.bh-section-block--darkroom .slot-visual--tint,
+.bh-section-block--darkroom .slot-visual--dark {
+  background: #151412;
+  border-color: var(--border-dark);
+}
+.bh-qr-caption {
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 /* 04A Web Engineering Showcase */

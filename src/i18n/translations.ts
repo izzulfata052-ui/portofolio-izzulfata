@@ -10,9 +10,32 @@ export interface HeroFrameCopy {
   tag: string;
   title: string;
   caption: string;
+  exif: string;
+  evStep: number;
   src: string;
   href: string;
   alt: string;
+}
+
+export interface SpotlightItemCopy {
+  code: string;
+  sectionCode: '01' | '02' | '03' | '04';
+  title: string;
+  formatTag: string;
+  credits: string;
+  summary: string;
+  src: string;
+  alt: string;
+  href: string;
+}
+
+export interface DisciplineSpotlightCopy {
+  railLabel: string;
+  heading: string;
+  tablistAria: string;
+  exploreCta: string;
+  filterCta: string;
+  items: SpotlightItemCopy[];
 }
 
 export interface CvTrackCopy {
@@ -57,6 +80,8 @@ export interface UiCopy {
     folioLeft: string;
     folioRight: string;
     disciplineTag: string;
+    tagline: string;
+    kpKitCta: string;
     statement: string;
     seeWork: string;
     primaryCta: string;
@@ -234,6 +259,7 @@ export interface UiCopy {
     formatBadges: Record<string, string>;
   };
   signalFlow: SignalFlowCopy;
+  spotlight: DisciplineSpotlightCopy;
 }
 
 export const UI_COPY: Record<Locale, UiCopy> = {
@@ -243,6 +269,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
       folioRight: 'Folio 01 / 08',
       disciplineTag: 'Broadcast + Production Technologist',
+      tagline: 'Every Frame, Engineered.',
+      kpKitCta: 'KP Kit',
       statement:
         'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
       seeWork: 'See the Work',
@@ -264,6 +292,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'LIVE PGM',
           title: 'Live Control Room & vMix Ops',
           caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
+          exif: '1080p60 \u00b7 vMix PGM \u00b7 NDI / SDI',
+          evStep: 0,
           src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
           href: '#proj-01a',
           alt: 'Live broadcast control room and multi-view switching monitors during STMM ON AIR production'
@@ -274,6 +304,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'CINEMA',
           title: 'Crimson Studio Narrative Set',
           caption: "How's It Going to End / 35mm / f/2.5 / ISO 3200",
+          exif: '35mm \u00b7 f/2.5 \u00b7 ISO 3200 \u00b7 Studio',
+          evStep: -1,
           src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
           href: '#proj-01c',
           alt: 'Crimson-lit cinema studio narrative film set during production'
@@ -284,6 +316,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'STAGE',
           title: 'Bukanofficial: M4HAKAL Live',
           caption: 'Concert Archive / Sony ILCE-6300 / 35mm f/2.2',
+          exif: '35mm \u00b7 f/2.2 \u00b7 1/320s \u00b7 ISO 1600',
+          evStep: 1,
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
           href: '#proj-03a',
           alt: 'M4HAKAL live concert stage lighting captured by Bukanofficial'
@@ -294,6 +328,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'WEB+3D',
           title: 'Dhanis Pro & 3D Stage Rig',
           caption: '1,000+ Events / PostgreSQL / Dhanis AI / Three.js',
+          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Three.js r188',
+          evStep: 2,
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
           alt: 'Dhanis Production web application desktop preview showing catalog and Dhanis AI'
@@ -603,6 +639,59 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           responsibility: 'Monitor stream health end-to-end while capturing clean local 1080p60 program masters for archive and recap edits.'
         }
       ]
+    },
+    spotlight: {
+      railLabel: 'EST. 2026 \u00b7 YOGYAKARTA, ID \u00b7 STMM MMTC',
+      heading: 'Four Disciplines, One Pipeline',
+      tablistAria: 'Select creative discipline to preview',
+      exploreCta: 'Explore Chapter',
+      filterCta: 'Filter Work',
+      items: [
+        {
+          code: '01',
+          sectionCode: '01',
+          title: 'Broadcast & Film',
+          formatTag: '01A-01C \\ LIVE PGM & CINEMA',
+          credits: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Ace One \u00b7 Native Radio',
+          summary: 'Multi-cam vMix switching, streaming control, playback cueing, narrative short films, and documentary online editing.',
+          src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+          alt: 'Live broadcast control room multi-view monitoring during STMM ON AIR production',
+          href: '#section-01'
+        },
+        {
+          code: '02',
+          sectionCode: '02',
+          title: 'Motion & ILM',
+          formatTag: '02A \\ 1080P25 & 16:9 EXPLAINER',
+          credits: 'STMM MMTC Motion Studio \u00b7 After Effects & Premiere Pro',
+          summary: 'Kinetic typography, public-service motion packaging, subtitle timing, and broadcast-ready video explainers.',
+          src: '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
+          alt: 'Algoritma Scroll kinetic explainer motion graphics preview frame',
+          href: '#section-02'
+        },
+        {
+          code: '03',
+          sectionCode: '03',
+          title: 'Bukanofficial Photo',
+          formatTag: '03A-03B \\ SONY ILCE-6300 ARCHIVE',
+          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 The Gardens \u00b7 Showklik \u00b7 Numinous Crew',
+          summary: 'Stage lighting concerts, backstage coverage, editorial portraits, and event posters graded in Lightroom and Photoshop.',
+          src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
+          alt: 'M4HAKAL concert stage lighting photography captured by Bukanofficial',
+          href: '#section-03'
+        },
+        {
+          code: '04',
+          sectionCode: '04',
+          title: 'Web & 3D Stage Rig',
+          formatTag: '04A-04B \\ FULL-STACK & THREE.JS',
+          credits: 'Dhanis Production (1,000+ Events) \u00b7 PostgreSQL \u00b7 Three.js r188',
+          summary: 'Production web apps with Dhanis AI plus an interactive real-time multi-camera broadcast stage rig in WebGL.',
+          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
+          alt: 'Interactive Three.js r188 3D broadcast and concert stage rig lighting preview',
+          href: '#section-04'
+        }
+      ]
     }
   },
   id: {
@@ -611,6 +700,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
       folioRight: 'Folio 01 / 08',
       disciplineTag: 'Teknologi Broadcast + Produksi',
+      tagline: 'Setiap Frame, Terukur.',
+      kpKitCta: 'Paket KP',
       statement:
         'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
       seeWork: 'Lihat Karya',
@@ -632,6 +723,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'LIVE PGM',
           title: 'Ruang Kontrol Live & Operasi vMix',
           caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
+          exif: '1080p60 \u00b7 vMix PGM \u00b7 NDI / SDI',
+          evStep: 0,
           src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
           href: '#proj-01a',
           alt: 'Ruang kontrol siaran langsung dan monitor multi-view saat produksi STMM ON AIR'
@@ -642,6 +735,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'CINEMA',
           title: 'Set Studio Merah Film Naratif',
           caption: "How's It Going to End / 35mm / f/2.5 / ISO 3200",
+          exif: '35mm \u00b7 f/2.5 \u00b7 ISO 3200 \u00b7 Studio',
+          evStep: -1,
           src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
           href: '#proj-01c',
           alt: 'Suasana syuting film pendek dengan pencahayaan merah di studio'
@@ -652,6 +747,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'STAGE',
           title: 'Bukanofficial: Panggung M4HAKAL',
           caption: 'Arsip Konser / Sony ILCE-6300 / 35mm f/2.2',
+          exif: '35mm \u00b7 f/2.2 \u00b7 1/320s \u00b7 ISO 1600',
+          evStep: 1,
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
           href: '#proj-03a',
           alt: 'Foto konser M4HAKAL dengan pencahayaan panggung dramatis oleh Bukanofficial'
@@ -662,6 +759,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           tag: 'WEB+3D',
           title: 'Dhanis Pro & 3D Stage Rig',
           caption: '1.000+ Acara / PostgreSQL / Dhanis AI / Three.js',
+          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Three.js r188',
+          evStep: 2,
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
           alt: 'Pratinjau desktop aplikasi web Dhanis Production dengan katalog dan Dhanis AI'
@@ -969,6 +1068,59 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           stations: 'Evio Multimedia Batch #4 \u00b7 Native Radio',
           protocol: 'SRT / RTMP \u00b7 OBS Studio \u00b7 Master Program 1080p60',
           responsibility: 'Memantau kesehatan stream dari awal hingga selesai sekaligus merekam master 1080p60 untuk arsip dan rekap.'
+        }
+      ]
+    },
+    spotlight: {
+      railLabel: 'EST. 2026 \u00b7 YOGYAKARTA, ID \u00b7 STMM MMTC',
+      heading: 'Empat Disiplin, Satu Alur Produksi',
+      tablistAria: 'Pilih disiplin kreatif untuk pratinjau',
+      exploreCta: 'Buka Bab',
+      filterCta: 'Filter Karya',
+      items: [
+        {
+          code: '01',
+          sectionCode: '01',
+          title: 'Broadcast & Film',
+          formatTag: '01A-01C \\ LIVE PGM & SINEMA',
+          credits: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Ace One \u00b7 Native Radio',
+          summary: 'Switching vMix multi-kamera, kendali streaming, playback cueing, film pendek naratif, dan editing dokumenter online.',
+          src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+          alt: 'Ruang kontrol siaran langsung dan monitor multi-view saat produksi STMM ON AIR',
+          href: '#section-01'
+        },
+        {
+          code: '02',
+          sectionCode: '02',
+          title: 'Motion & ILM',
+          formatTag: '02A \\ 1080P25 & EXPLAINER 16:9',
+          credits: 'STMM MMTC Motion Studio \u00b7 After Effects & Premiere Pro',
+          summary: 'Tipografi kinetik, packaging layanan masyarakat, sinkronisasi subtitle, dan explainer siap siar.',
+          src: '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
+          alt: 'Pratinjau motion graphics explainer Algoritma Scroll',
+          href: '#section-02'
+        },
+        {
+          code: '03',
+          sectionCode: '03',
+          title: 'Foto Bukanofficial',
+          formatTag: '03A-03B \\ ARSIP SONY ILCE-6300',
+          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 The Gardens \u00b7 Showklik \u00b7 Numinous Crew',
+          summary: 'Fotografi konser, dokumentasi backstage, potret editorial, dan poster acara dengan grading Lightroom dan Photoshop.',
+          src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
+          alt: 'Foto konser M4HAKAL dengan pencahayaan panggung oleh Bukanofficial',
+          href: '#section-03'
+        },
+        {
+          code: '04',
+          sectionCode: '04',
+          title: 'Web & 3D Stage Rig',
+          formatTag: '04A-04B \\ FULL-STACK & THREE.JS',
+          credits: 'Dhanis Production (1.000+ Acara) \u00b7 PostgreSQL \u00b7 Three.js r188',
+          summary: 'Aplikasi web produksi dengan Dhanis AI serta simulator panggung broadcast 3D interaktif berbasis WebGL.',
+          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
+          alt: 'Pratinjau rig panggung siaran dan konser 3D interaktif Three.js r188',
+          href: '#section-04'
         }
       ]
     }

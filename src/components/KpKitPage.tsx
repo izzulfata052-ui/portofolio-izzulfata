@@ -67,10 +67,10 @@ export default function KpKitPage({
 
   return (
     <main id="main-content" className="kp-page">
-      {/* Band 1: Archival Stone Paper Dossier Header */}
-      <section className="kp-band kp-band--paper kp-hero" aria-labelledby="kp-title">
+      {/* Band 1: Cinema Darkroom Dossier Header (#0B0A09) */}
+      <section className="kp-band kp-band--obsidian theme-dark kp-hero" aria-labelledby="kp-title">
         <div className="ed-container kp-hero-inner">
-          <div className="bh-folio-bar">
+          <div className="bh-folio-bar bh-folio-bar--dark">
             <span>{copy.folioLeft}</span>
             <span>{copy.folioRight}</span>
           </div>
@@ -78,7 +78,7 @@ export default function KpKitPage({
           <div className="kp-hero-top">
             <button
               type="button"
-              className="kp-back-link"
+              className="kp-back-link kp-back-link--dark"
               onClick={() => {
                 playRelayClick(soundEnabled);
                 onBackToMonograph();
@@ -86,12 +86,17 @@ export default function KpKitPage({
             >
               &larr; {copy.backLink}
             </button>
-            <h1 id="kp-title" className="kp-h1">
+            <h1 id="kp-title" className="kp-h1 kp-h1--dark">
               {copy.title}
             </h1>
-            <p className="kp-subtitle">{copy.subtitle}</p>
+            <p className="kp-subtitle kp-subtitle--dark">{copy.subtitle}</p>
           </div>
+        </div>
+      </section>
 
+      {/* Band 2: Warm Archival Paper Quick Facts & 1-Click Recruiter Downloads (#F5F2EB) */}
+      <section className="kp-band kp-band--paper" aria-labelledby="kp-dl-h">
+        <div className="ed-container kp-pack-wrap">
           <dl className="kp-facts" aria-label={copy.factsAria}>
             {copy.facts.map((fact) => (
               <div key={fact.label} className="kp-fact-cell">
@@ -100,12 +105,87 @@ export default function KpKitPage({
               </div>
             ))}
           </dl>
+
+          <div className="kp-downloads-paper">
+            <div className="kp-band-head">
+              <h2 id="kp-dl-h" className="kp-h2">
+                {copy.downloadsHeading}
+              </h2>
+              <p className="kp-lead">{copy.downloadsSub}</p>
+            </div>
+
+            <div className="kp-downloads-ledger kp-downloads-ledger--paper">
+              <div className="kp-dl-row kp-dl-row--paper">
+                <div className="kp-dl-info kp-dl-info--paper">
+                  <strong>{copy.dlCvTitle}</strong>
+                  <span>{copy.dlCvMeta}</span>
+                </div>
+                <div className="kp-dl-actions">
+                  <a
+                    href="/downloads/izzul-fata-cv-2026-kp.pdf"
+                    download="izzul-fata-cv-2026-kp.pdf"
+                    className="btn btn-dark kp-dl-btn"
+                  >
+                    {copy.dlCvBtn}
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-light kp-dl-btn"
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      onOpenCv();
+                    }}
+                  >
+                    {copy.dlCvInteractiveBtn}
+                  </button>
+                </div>
+              </div>
+
+              <div className="kp-dl-row kp-dl-row--paper">
+                <div className="kp-dl-info kp-dl-info--paper">
+                  <strong>{copy.dlDeckTitle}</strong>
+                  <span>{copy.dlDeckMeta}</span>
+                </div>
+                <div className="kp-dl-actions">
+                  <a
+                    href="/downloads/izzul-fata-portfolio-deck-2026-email.pdf"
+                    download="izzul-fata-portfolio-deck-2026-email.pdf"
+                    className="btn btn-dark kp-dl-btn"
+                  >
+                    {copy.dlDeckBtn}
+                  </a>
+                </div>
+              </div>
+
+              <div className="kp-dl-row kp-dl-row--paper">
+                <div className="kp-dl-info kp-dl-info--paper">
+                  <strong>{copy.dlPrintTitle}</strong>
+                  <span>{copy.dlPrintMeta}</span>
+                </div>
+                <div className="kp-dl-actions">
+                  <a href="/?view=clean" className="btn btn-light kp-dl-btn">
+                    {copy.dlPrintCleanLink}
+                  </a>
+                  <button
+                    type="button"
+                    className="kp-inline-link kp-inline-link--paper"
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      onPrintDeck();
+                    }}
+                  >
+                    {copy.dlPrintBtn}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Band 2: Obsidian Screening Room & 1-Click Recruiter Downloads */}
+      {/* Band 3: Obsidian Screening Room & Interactive Signal Flow (#0B0A09) */}
       <section className="kp-band kp-band--obsidian theme-dark" aria-labelledby="kp-screen-h">
-        <div className="ed-container kp-screening-grid">
+        <div className="ed-container kp-roles-wrap">
           <div className="kp-screen-col">
             <div className="kp-band-head">
               <h2 id="kp-screen-h" className="kp-h2 kp-h2--dark">
@@ -169,124 +249,49 @@ export default function KpKitPage({
             </div>
           </div>
 
-          <div className="kp-downloads-col">
-            <div className="kp-band-head">
-              <h2 className="kp-h2 kp-h2--dark">{copy.downloadsHeading}</h2>
-              <p className="kp-lead kp-lead--dark">{copy.downloadsSub}</p>
-            </div>
-
-            <div className="kp-downloads-ledger">
-              <div className="kp-dl-row">
-                <div className="kp-dl-info">
-                  <strong>{copy.dlCvTitle}</strong>
-                  <span>{copy.dlCvMeta}</span>
-                </div>
-                <div className="kp-dl-actions">
-                  <a
-                    href="/downloads/izzul-fata-cv-2026-kp.pdf"
-                    download="izzul-fata-cv-2026-kp.pdf"
-                    className="btn btn-paper-ink kp-dl-btn"
-                  >
-                    {copy.dlCvBtn}
-                  </a>
-                  <button
-                    type="button"
-                    className="btn btn-ghost-dark kp-dl-btn"
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      onOpenCv();
-                    }}
-                  >
-                    {copy.dlCvInteractiveBtn}
-                  </button>
-                </div>
-              </div>
-
-              <div className="kp-dl-row">
-                <div className="kp-dl-info">
-                  <strong>{copy.dlDeckTitle}</strong>
-                  <span>{copy.dlDeckMeta}</span>
-                </div>
-                <div className="kp-dl-actions">
-                  <a
-                    href="/downloads/izzul-fata-portfolio-deck-2026-email.pdf"
-                    download="izzul-fata-portfolio-deck-2026-email.pdf"
-                    className="btn btn-paper-ink kp-dl-btn"
-                  >
-                    {copy.dlDeckBtn}
-                  </a>
-                </div>
-              </div>
-
-              <div className="kp-dl-row">
-                <div className="kp-dl-info">
-                  <strong>{copy.dlPrintTitle}</strong>
-                  <span>{copy.dlPrintMeta}</span>
-                </div>
-                <div className="kp-dl-actions">
-                  <a href="/?view=clean" className="btn btn-ghost-dark kp-dl-btn">
-                    {copy.dlPrintCleanLink}
-                  </a>
-                  <button
-                    type="button"
-                    className="kp-inline-link"
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      onPrintDeck();
-                    }}
-                  >
-                    {copy.dlPrintBtn}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 3: Paper Signal Flow Schematic & Role Readiness Matrix */}
-      <section className="kp-band kp-band--paper" aria-labelledby="kp-roles-h">
-        <div className="ed-container kp-roles-wrap">
           <BroadcastSignalFlow mode="full" soundEnabled={soundEnabled} copy={signalCopy} />
+        </div>
+      </section>
 
-          <div className="kp-roles-section">
-            <div className="kp-band-head">
-              <h2 id="kp-roles-h" className="kp-h2">
-                {copy.rolesHeading}
-              </h2>
-              <p className="kp-lead">{copy.rolesSub}</p>
-            </div>
+      {/* Band 4: Warm Archival Paper Role Readiness Matrix (#F5F2EB) */}
+      <section className="kp-band kp-band--paper" aria-labelledby="kp-roles-h">
+        <div className="ed-container kp-roles-section">
+          <div className="kp-band-head">
+            <h2 id="kp-roles-h" className="kp-h2">
+              {copy.rolesHeading}
+            </h2>
+            <p className="kp-lead">{copy.rolesSub}</p>
+          </div>
 
-            <div className="kp-roles-table-wrap">
-              <table className="kp-roles-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{copy.colTrack}</th>
-                    <th scope="col">{copy.colRoles}</th>
-                    <th scope="col">{copy.colProjects}</th>
-                    <th scope="col">{copy.colTools}</th>
+          <div className="kp-roles-table-wrap">
+            <table className="kp-roles-table">
+              <thead>
+                <tr>
+                  <th scope="col">{copy.colTrack}</th>
+                  <th scope="col">{copy.colRoles}</th>
+                  <th scope="col">{copy.colProjects}</th>
+                  <th scope="col">{copy.colTools}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {copy.roles.map((row) => (
+                  <tr key={row.code}>
+                    <th scope="row" className="kp-role-track">
+                      <span className="kp-role-code">{row.code}</span>
+                      <span>{row.track}</span>
+                    </th>
+                    <td>{row.roles}</td>
+                    <td>{row.projects}</td>
+                    <td className="kp-role-tools">{row.tools}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {copy.roles.map((row) => (
-                    <tr key={row.code}>
-                      <th scope="row" className="kp-role-track">
-                        <span className="kp-role-code">{row.code}</span>
-                        <span>{row.track}</span>
-                      </th>
-                      <td>{row.roles}</td>
-                      <td>{row.projects}</td>
-                      <td className="kp-role-tools">{row.tools}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* Band 4: Obsidian Direct KP & Booking Inquiry Brief */}
+      {/* Band 5: Obsidian Direct KP & Booking Inquiry Brief (#0B0A09) */}
       <section className="kp-band kp-band--obsidian theme-dark" aria-labelledby="kp-inquiry-h">
         <div className="ed-container kp-inquiry-grid">
           <div className="kp-inquiry-main">

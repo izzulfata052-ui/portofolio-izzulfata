@@ -37,8 +37,10 @@
   /* Hide interactive UI controls, masthead, Selected Work grid, Index & shader canvas (exact 11 pages) */
   .studio-header,
   .nk-drawer,
+  .ds-section,
   .sw-section,
   .bh-works-index,
+  .bwi-float-preview,
   .bh-bare-copy-icon,
   .dossier-backdrop,
   .modal-backdrop,
@@ -81,26 +83,58 @@
   .bh-section-block--darkroom .bh-div-num,
   .bh-section-block--darkroom .bh-div-disciplines,
   .bh-section-block--darkroom .bh-div-note,
+  .bh-section-block--darkroom .bbr-sub,
+  .bh-section-block--darkroom .bbr-spec-readout,
+  .bh-section-block--darkroom .bbr-stack-line,
+  .bh-section-block--darkroom .b02c-sub,
+  .bh-section-block--darkroom .b02d-sub,
   .bh-section-block--darkroom .b01a-sub,
   .bh-section-block--darkroom .bh-copy-sm {
     color: #59554E !important;
   }
+  .bh-section-block--darkroom .bbr-spec-live {
+    color: #962719 !important;
+  }
   .bh-section-block--darkroom .bh-div-word,
   .bh-section-block--darkroom .bh-serif-title,
   .bh-section-block--darkroom .bh-serif-sub,
+  .bh-section-block--darkroom .bbr-title,
+  .bh-section-block--darkroom .b02c-title,
+  .bh-section-block--darkroom .b02c-h4,
+  .bh-section-block--darkroom .b02d-title,
+  .bh-section-block--darkroom .b02d-h4,
   .bh-section-block--darkroom .bph-exif-head,
   .bh-section-block--darkroom .bph-exif-line,
-  .bh-section-block--darkroom .bh-kv-lines {
+  .bh-section-block--darkroom .bh-kv-lines,
+  .bh-section-block--darkroom .bh-qr-caption,
+  .bh-section-block--darkroom .bh-qr-link {
     color: #111110 !important;
   }
+  .bh-section-block--darkroom .bh-board--broadcast,
+  .bh-section-block--darkroom .bh-board--crimson,
+  .bh-section-block--darkroom .bh-board--cream,
   .bh-section-block--darkroom .bh-board--photo,
   .bh-section-block--darkroom .bh-board--kv {
     background: #F5F2EB !important;
     color: #111110 !important;
     border-top-color: rgba(17, 17, 16, 0.14) !important;
   }
-  .bh-section-block--darkroom .bph-exif-wrap {
-    border-top-color: #111110 !important;
+  .bh-section-block--darkroom .bbr-spec-bar,
+  .bh-section-block--darkroom .bph-exif-wrap,
+  .bh-section-block--darkroom .b02c-top,
+  .bh-section-block--darkroom .b02d-top,
+  .bh-section-block--darkroom .bbr-footer {
+    border-color: rgba(17, 17, 16, 0.24) !important;
+  }
+  .bh-section-block--darkroom .bbr-ch-btn,
+  .bh-section-block--darkroom .reel-pill-btn {
+    border-color: rgba(17, 17, 16, 0.32) !important;
+    color: #59554E !important;
+  }
+  .bh-section-block--darkroom .bbr-ch-btn.is-active,
+  .bh-section-block--darkroom .reel-pill-btn.is-active {
+    background: #111110 !important;
+    color: #F5F2EB !important;
   }
   .bh-section-block--darkroom .bph-frame-btn,
   .bh-section-block--darkroom .slot-visual {
@@ -121,22 +155,68 @@
     animation: none !important;
   }
 
-  /* Page 1: Sillage Warm Archival Paper Cover */
+  /* Page 1: Warm Archival Paper Cover (normalized from v21 Cinema Darkroom Hero) */
+  .bh-hero,
+  .bh-hero.bh-hero--cinema,
+  .bh-hero-plate,
+  .bh-pgm-viewport.bh-cinema-viewport {
+    background: #F5F2EB !important;
+    color: #111110 !important;
+    min-height: 0 !important;
+  }
   .bh-hero {
     padding: 14px 0 12px !important;
     break-after: page !important;
     page-break-after: always !important;
   }
+  .bh-cinema-scrim { display: none !important; }
+  .bh-cinema-viewport {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    gap: 14px !important;
+  }
+  .bh-cinema-viewport .bh-pgm-img {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 410px !important;
+  }
+  .bh-cinema-overlay {
+    padding: 0 !important;
+    gap: 12px !important;
+  }
+  .bh-cinema-top {
+    border-bottom-color: rgba(17, 17, 16, 0.2) !important;
+    padding-bottom: 8px !important;
+  }
+  .bh-cinema-folio,
+  .bh-hero-role,
+  .bh-statement-copy,
+  .bh-hud-exif {
+    color: #59554E !important;
+  }
+  .bh-morph-h1,
+  .bh-odometer,
+  .bh-hud-tagline {
+    color: #111110 !important;
+  }
   .bh-morph-h1 { font-size: 4rem !important; }
   .bh-hero-role { font-size: 0.95rem !important; }
-  .bh-pgm-img { max-height: 410px !important; }
-  .bh-plate-chrome {
-    position: absolute !important;
-    left: 14px !important;
-    bottom: 14px !important;
-    background: transparent !important;
-    padding: 0 !important;
+  .bh-cinema-hud {
+    border-top-color: #111110 !important;
+    padding-top: 12px !important;
+    grid-template-columns: 1fr 1fr !important;
   }
+  .bh-sillage-tag {
+    background: #EAE5DA !important;
+    border-color: rgba(17, 17, 16, 0.2) !important;
+  }
+  .bh-tag-text strong { color: #111110 !important; }
+  .bh-tag-sub { color: #59554E !important; }
+  .bh-tag-num { color: #962719 !important; }
+  .bh-ev-meter { display: none !important; }
 
   /* Page 2: Warm Archival Paper Profile Card + Lanyard (1 exact A4 page, preserved v14) */
   .bh-profile-wrap {
