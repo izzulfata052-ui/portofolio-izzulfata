@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ProfileInfo } from '../data/types';
 import { useSmpteTimecode } from '../hooks/useSmpteTimecode';
 import type { UiCopy } from '../i18n/translations';
@@ -24,7 +24,19 @@ export function BehanceHero({
   const [activeIndex, setActiveIndex] = useState(0);
   const [switchNonce, setSwitchNonce] = useState(0);
   const [playingReel, setPlayingReel] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const timecode = useSmpteTimecode(motionPaused);
+
+  useEffect(() => {
+    if (!playingReel) return;
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = false;
+    vid.play().catch(() => {
+      vid.muted = true;
+      vid.play().catch(() => undefined);
+    });
+  }, [playingReel]);
 
   const frames = copy.frames;
   const activeFrame = frames[activeIndex] ?? frames[0];
@@ -94,11 +106,10 @@ export function BehanceHero({
             {playingReel ? (
               <>
                 <video
+                  ref={videoRef}
                   src="/media/reels/master-showreel-2026.mp4"
                   poster={activeFrame.src}
                   controls
-                  autoPlay
-                  muted
                   loop
                   playsInline
                   preload="metadata"

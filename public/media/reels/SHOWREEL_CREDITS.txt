@@ -1,0 +1,69 @@
+MASTER SHOWREEL 2026 (v18) — CREDITS, LICENSES & AUDIO QA
+==========================================================
+
+MUSIC (CC-BY-4.0 — Cleared for Web Portfolio, YouTube, Social & Broadcast KP):
+  "Voltaic" by Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voltaic.mp3
+  Measured BPM: 120.0 | Bar 1 Downbeat Offset t0: 2.070s | Reel Duration: 32.00s (16 bars)
+
+SOUND EFFECTS (Bundled CC0 1.0 Public Domain):
+  - riser: riser/fs-685256-riser-sound-effect-short-wav.ogg (https://freesound.org/people/syntheffects/sounds/685256/) [CC0 1.0]
+  - impact_punch: impact/kenney-impact-impactpunch-heavy-000.ogg (https://kenney.nl/assets/impact-sounds) [CC0 1.0]
+  - dramatic_hit: impact/fs-222517-dramatic-hit.ogg (https://freesound.org/people/qubodup/sounds/222517/) [CC0 1.0]
+  - whoosh_chop: whoosh/fs-127197-fast-simple-chop-5-aif.ogg (https://freesound.org/people/dave.des/sounds/127197/) [CC0 1.0]
+  - swoosh_v2: transition/fs-786514-swoosh-v2.ogg (https://freesound.org/people/migoreng1/sounds/786514/) [CC0 1.0]
+  - whoosh_soft: transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg (https://freesound.org/people/Sadiquecat/sounds/816262/) [CC0 1.0]
+  - click: click/kenney-interface-click-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
+  - toggle: click/kenney-interface-toggle-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
+  - tick: click/kenney-interface-tick-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
+  - glitch: glitch/kenney-interface-glitch-002.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
+
+EXTERNAL YOUTUBE EDITING & PACING REFERENCES:
+  1. Buff Motion — Showeel 2025 | https://www.youtube.com/watch?v=gQldOO6KiU8
+  2. Elliott Sauvage — 2026 DIRECTOR'S SHOWREEL | https://www.youtube.com/watch?v=PiPiv2ik9bU
+  3. Bohdan Martovskyi — Motion Design Showreel 2025 | https://www.youtube.com/watch?v=hszNZTElIzE
+
+MEASURED FINAL MP4 LOUDNESS (EBU R128 on exported AAC MP4):
+  File size: 7.04 MB
+  Stereo: -16.4 LUFS integrated | True Peak: -2.2 dBFS
+  Mono:   -16.4 LUFS integrated | True Peak: -2.2 dBFS
+
+CUT-TO-BEAT ALIGNMENT REPORT (ms from nearest <120Hz kick peak):
+  Bar  0.00 ( 0.00s) |   +0.0 ms | 01 Opening Slate
+  Bar  1.50 ( 3.00s) | -220.0 ms | 02 Broadcast L-Bar Drop
+  Bar  2.25 ( 4.50s) | +490.0 ms | 03 Cam Cluster Cuts
+  Bar  3.25 ( 6.50s) | -100.0 ms | 04 QUAD MV Switcher
+  Bar  4.50 ( 9.00s) |  -20.0 ms | 05 Film 2.39:1 Hold
+  Bar  5.50 (11.00s) | -220.0 ms | 06 Film Cuts + Poster
+  Bar  7.00 (14.00s) |  -20.0 ms | 07 Motion Intertitle
+  Bar  7.25 (14.50s) | +500.0 ms | 08 ILM Real Video
+  Bar  8.00 (16.00s) |  +10.0 ms | 09 Algoritma Scroll Video
+  Bar  8.75 (17.50s) | -350.0 ms | 10 3-Panel 9:16 Triptych
+  Bar 10.00 (20.00s) |  -40.0 ms | 11 Bukanofficial Photo Flash
+  Bar 12.25 (24.50s) | -110.0 ms | 12 Dhanis Web Showcase
+  Bar 13.25 (26.50s) | -490.0 ms | 13 Live 3D Stage Rig Climax
+  Bar 14.75 (29.50s) | +500.0 ms | 14 Proof Wall
+  Bar 15.25 (30.50s) | -100.0 ms | 15 End Slate Lock
+
+5 RECOMMENDED TIMESTAMPS FOR HUMAN HEADPHONE CHECK:
+  - 0:03.0  Broadcast L-Bar Drop (riser end + impact punch on kick)
+  - 0:06.5  Live 2x2 QUAD MV (4 sequential switcher clicks)
+  - 0:17.5  3-Panel 9:16 Vertical Reels Triptych entry whoosh
+  - 0:26.5  Climax: Live 3D Stage Rig reveal (riser + dramatic hit)
+  - 0:30.5  Minimalist End Slate resolve + music tail fade
+
+FFPROBE:
+codec_name=h264
+codec_type=video
+width=1280
+height=720
+r_frame_rate=30/1
+codec_name=aac
+codec_type=audio
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+duration=32.000000
+size=7382542

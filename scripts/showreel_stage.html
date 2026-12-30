@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Showreel Stage v18</title>
+  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/500.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/700.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/800.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/dm-serif-display/400.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/dm-serif-display/400-italic.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/500.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/600.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/700.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/500.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/600.css" />
+  <script src="/node_modules/gsap/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --paper: #F5F2EB;
+      --paper-2: #E8E2D5;
+      --ink: #111110;
+      --ink-sec: #59554E;
+      --crimson: #B83222;
+      --crimson-deep: #962719;
+      --pvw: #2E7D54;
+      --amber: #C69C53;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: none;
+      overflow: hidden;
+    }
+    .scene.is-active { display: block; }
+    .full-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255,255,255,0.65) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* ---------- 1. Opening Director Slate (Sauvage + Martovskyi + Buff) ---------- */
+    #seg_01_slate { background: var(--ink); }
+    .slate-bg {
+      position: absolute;
+      inset: -24px;
+      width: 1328px;
+      height: 768px;
+      object-fit: cover;
+      filter: blur(16px) brightness(0.32) saturate(0.8);
+    }
+    .slate-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(17,17,16,0.35) 0%, rgba(17,17,16,0.88) 100%);
+    }
+    .slate-frame {
+      position: absolute;
+      inset: 34px;
+      border: 1px solid rgba(245,242,235,0.16);
+    }
+    .xhair {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: rgba(245,242,235,0.75);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 18px;
+      text-align: center;
+    }
+    .xh-tl { top: 24px; left: 24px; }
+    .xh-tr { top: 24px; right: 24px; }
+    .xh-bl { bottom: 24px; left: 24px; }
+    .xh-br { bottom: 24px; right: 24px; }
+    .meta-pt {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,242,235,0.78);
+    }
+    .m-tl { top: 52px; left: 56px; }
+    .m-tc { top: 52px; left: 50%; transform: translateX(-50%); }
+    .m-tr { top: 52px; right: 56px; }
+    .m-bl { bottom: 52px; left: 56px; }
+    .m-bc { bottom: 52px; left: 50%; transform: translateX(-50%); }
+    .m-br { bottom: 52px; right: 56px; }
+    .slate-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .slate-title-mask {
+      overflow: hidden;
+      padding: 4px 12px;
+    }
+    .slate-title {
+      font-family: var(--font-display);
+      font-size: 132px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+    .slate-rule {
+      width: 640px;
+      height: 1px;
+      background: rgba(245,242,235,0.45);
+      transform-origin: center center;
+    }
+    .slate-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: var(--paper);
+    }
+    .slate-tally {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--crimson);
+      border-radius: 999px;
+    }
+    .slate-year {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      color: var(--paper);
+    }
+
+    /* ---------- 2. Buff L-Bar Live Broadcast Hero ---------- */
+    #seg_02_broadcast_hero { background: var(--ink); }
+    .lbar-left {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 14px;
+      background: var(--crimson);
+      z-index: 12;
+      transform-origin: top center;
+    }
+    .lbar-card {
+      position: absolute;
+      left: 42px;
+      bottom: 42px;
+      z-index: 14;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .lbar-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--crimson-deep);
+    }
+    .lbar-text h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .lbar-text p {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-sec);
+    }
+    .vu-stack {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 44px;
+      padding-left: 16px;
+      border-left: 1px solid rgba(17,17,16,0.2);
+    }
+    .vu-col {
+      width: 6px;
+      height: 42px;
+      background: var(--crimson-deep);
+      transform-origin: bottom center;
+    }
+    .vu-col:nth-child(2n) { background: var(--ink); }
+    .vu-col:nth-child(3) { background: var(--pvw); }
+
+    /* ---------- 3. Camera Cluster Cuts ---------- */
+    .cam-cut-item { position: absolute; inset: 0; display: none; }
+    .cam-cut-item.is-on { display: block; }
+    .corner-tag {
+      position: absolute;
+      left: 36px;
+      top: 32px;
+      z-index: 16;
+      background: rgba(17,17,16,0.92);
+      color: var(--paper);
+      border: 1px solid rgba(245,242,235,0.28);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .corner-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--crimson);
+      border-radius: 999px;
+    }
+    .corner-num { color: var(--amber); }
+
+    /* ---------- 4. Live 2x2 QUAD Multiviewer ---------- */
+    #seg_04_quad_mv { background: #0A0A09; }
+    .quad-grid {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      transform-origin: center center;
+    }
+    .quad-cell {
+      position: relative;
+      overflow: hidden;
+      background: #161614;
+      border: 3px solid rgba(245,242,235,0.16);
+    }
+    .quad-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .quad-cell.is-pgm { border-color: var(--crimson); }
+    .quad-cell.is-pvw { border-color: var(--pvw); }
+    .quad-umd {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10,10,9,0.9);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .quad-badge {
+      padding: 2px 6px;
+      background: #2C2A27;
+      color: var(--paper);
+    }
+    .quad-cell.is-pgm .quad-badge { background: var(--crimson); color: #FFF; }
+    .quad-cell.is-pvw .quad-badge { background: var(--pvw); color: #FFF; }
+    .quad-vu {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      height: 46px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .quad-vu span {
+      width: 4px;
+      height: 46px;
+      background: linear-gradient(180deg, #C83E2B 0%, #C69C53 40%, #2E7D54 100%);
+      transform-origin: bottom center;
+    }
+
+    /* ---------- 5. Sauvage 2.39:1 Letterboxed Film Hold ---------- */
+    #seg_05_film_hold { background: #070706; }
+    .scope-window {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 92px;
+      height: 536px; /* ~2.39:1 */
+      overflow: hidden;
+    }
+
+    /* ---------- 6. Film Contrast Cuts & Poster ---------- */
+    #seg_06_film_cuts { background: #0B0B0A; }
+    .poster-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      background: #100F0E;
+      padding: 36px 80px;
+    }
+    .poster-frame {
+      height: 600px;
+      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(245,242,235,0.28);
+      background: #181715;
+      overflow: hidden;
+    }
+    .poster-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-meta { display: grid; gap: 12px; max-width: 440px; }
+    .poster-meta .p-kicker {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+    .poster-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      font-weight: 400;
+      line-height: 0.96;
+      color: var(--paper);
+    }
+    .poster-meta p {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(245,242,235,0.76);
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- 7. Buff Full-Bleed Kinetic Intertitle ---------- */
+    #seg_07_motion_card {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .inter-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 72px;
+      gap: 18px;
+    }
+    .inter-rule {
+      width: 100%;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: left center;
+    }
+    .inter-head {
+      font-family: var(--font-display);
+      font-size: 118px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.042em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .inter-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--ink-sec);
+    }
+
+    /* ---------- 11. Bukanofficial Stage & Concert Contact Flash ---------- */
+    #seg_11_photo { background: var(--paper); color: var(--ink); }
+    .ph-shot { position: absolute; inset: 0; display: none; }
+    .ph-shot.is-on { display: block; }
+    .ph-diptych {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      padding: 46px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .ph-dip-card {
+      height: 580px;
+      overflow: hidden;
+      background: var(--paper-2);
+      border: 1px solid var(--ink);
+    }
+    .ph-dip-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ph-stamp {
+      position: absolute;
+      right: 36px;
+      bottom: 28px;
+      z-index: 20;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+    }
+    .ph-stamp.dark {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: rgba(245,242,235,0.4);
+    }
+
+    /* ---------- 12. Dhanis Production Web Showcase (Buff UI Framing) ---------- */
+    #seg_12_dhanis {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .dh-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 46px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dh-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 12px;
+    }
+    .dh-head h2 {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .dh-head span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--crimson-deep);
+    }
+    .dh-stage {
+      position: relative;
+      height: 500px;
+      margin-top: 18px;
+    }
+    .dh-desktop {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 890px;
+      height: 492px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 28px 54px -26px rgba(17,17,16,0.42);
+    }
+    .dh-desktop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dh-mobile {
+      position: absolute;
+      right: 12px;
+      bottom: -8px;
+      width: 244px;
+      height: 490px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 32px 60px -20px rgba(17,17,16,0.48);
+    }
+    .dh-mobile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dh-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-sec);
+      padding-top: 10px;
+      border-top: 1px solid rgba(17,17,16,0.22);
+    }
+
+    /* ---------- 14. Martovskyi Proof Wall -> Buff Minimalist End Slate ---------- */
+    #seg_14_proof_and_outro {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .proof-layer {
+      position: absolute;
+      inset: 0;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      background: var(--paper);
+    }
+    .proof-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-sec);
+      text-transform: uppercase;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1.5px solid var(--ink);
+      border-left: 1.5px solid var(--ink);
+    }
+    .proof-cell {
+      height: 180px;
+      border-right: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .pw-bold { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+    .pw-serif { font-family: var(--font-serif); font-size: 26px; }
+    .pw-mono { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.05em; }
+    .pw-caps { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .pw-italic { font-family: var(--font-serif); font-style: italic; font-size: 26px; }
+
+    .outro-layer {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .outro-name {
+      font-family: var(--font-display);
+      font-size: 124px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .outro-role {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 30px;
+      color: var(--ink-sec);
+    }
+    .outro-rule {
+      width: 520px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+    .outro-contact {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- 1. Opening Director Slate -->
+    <div id="seg_01_slate" class="scene">
+      <img id="s1_bg" class="slate-bg" src="/public/media/ingested/proj-01a/01-01-hero-onair-control.webp" alt="" />
+      <div class="slate-veil"></div>
+      <div class="slate-frame"></div>
+      <span class="xhair xh-tl">+</span>
+      <span class="xhair xh-tr">+</span>
+      <span class="xhair xh-bl">+</span>
+      <span class="xhair xh-br">+</span>
+      <span class="meta-pt m-tl">YOGYAKARTA</span>
+      <span class="meta-pt m-tc">STMM MMTC</span>
+      <span class="meta-pt m-tr">BROADCAST</span>
+      <span class="meta-pt m-bl">FILM &middot; DOP</span>
+      <span class="meta-pt m-bc">MOTION</span>
+      <span class="meta-pt m-br">WEB &middot; 3D</span>
+      <div class="slate-center">
+        <div class="slate-title-mask">
+          <div id="s1_title" class="slate-title">IZZUL FATA</div>
+        </div>
+        <div id="s1_rule" class="slate-rule"></div>
+        <div id="s1_sub" class="slate-sub-row">
+          <span class="slate-tally"></span>
+          <span>SHOWREEL</span>
+          <span class="slate-year">[2026]</span>
+          <span id="s1_tc">01:00:00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Buff L-Bar Live Broadcast Hero -->
+    <div id="seg_02_broadcast_hero" class="scene">
+      <img id="s2_img" class="full-img" src="/public/media/ingested/proj-01a/01-01-hero-onair-control.webp" alt="" />
+      <div id="s2_lbar" class="lbar-left"></div>
+      <div id="s2_card" class="lbar-card">
+        <span class="lbar-num">01A</span>
+        <div class="lbar-text">
+          <h2>LIVE PGM &amp; VMIX OPS</h2>
+          <p>EVIO BATCH #4 &middot; STMM ON AIR &middot; 1080p60</p>
+        </div>
+        <div class="vu-stack">
+          <span id="s2_vu1" class="vu-col"></span>
+          <span id="s2_vu2" class="vu-col"></span>
+          <span id="s2_vu3" class="vu-col"></span>
+          <span id="s2_vu4" class="vu-col"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Camera Cluster Cuts -->
+    <div id="seg_03_cam_cuts" class="scene">
+      <div id="s3_a" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01a/02-02-frame1-flow-camera.webp" alt="" />
+        <div class="corner-tag"><span class="corner-dot"></span><span class="corner-num">CAM 01</span><span>FLOW MEDIA CAMERA</span></div>
+      </div>
+      <div id="s3_b" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01a/03-03-frame2-aceone-playback.webp" alt="" />
+        <div class="corner-tag"><span class="corner-dot"></span><span class="corner-num">CAM 02</span><span>ACE ONE PLAYBACK</span></div>
+      </div>
+      <div id="s3_c" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01a/04-04-frame3-evio-vmix.webp" alt="" />
+        <div class="corner-tag"><span class="corner-dot"></span><span class="corner-num">CAM 03</span><span>EVIO VMIX LIVE</span></div>
+      </div>
+    </div>
+
+    <!-- 4. Live 2x2 QUAD Multiviewer -->
+    <div id="seg_04_quad_mv" class="scene">
+      <div id="s4_grid" class="quad-grid">
+        <div id="q0" class="quad-cell">
+          <img src="/public/media/ingested/proj-01a/01-01-hero-onair-control.webp" alt="" />
+          <div class="quad-umd"><span class="quad-badge">CAM 1</span><span>ON AIR CTRL</span></div>
+          <div class="quad-vu"><span></span><span></span></div>
+        </div>
+        <div id="q1" class="quad-cell">
+          <img src="/public/media/ingested/proj-01a/02-02-frame1-flow-camera.webp" alt="" />
+          <div class="quad-umd"><span class="quad-badge">CAM 2</span><span>FLOW MEDIA</span></div>
+          <div class="quad-vu"><span></span><span></span></div>
+        </div>
+        <div id="q2" class="quad-cell">
+          <img src="/public/media/ingested/proj-01a/03-03-frame2-aceone-playback.webp" alt="" />
+          <div class="quad-umd"><span class="quad-badge">CAM 3</span><span>ACE ONE</span></div>
+          <div class="quad-vu"><span></span><span></span></div>
+        </div>
+        <div id="q3" class="quad-cell">
+          <img src="/public/media/ingested/proj-01a/04-04-frame3-evio-vmix.webp" alt="" />
+          <div class="quad-umd"><span class="quad-badge">CAM 4</span><span>EVIO VMIX</span></div>
+          <div class="quad-vu"><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Sauvage 2.39:1 Letterboxed Film Breathing Hold -->
+    <div id="seg_05_film_hold" class="scene">
+      <div class="scope-window">
+        <img id="s5_img" class="full-img" src="/public/media/ingested/proj-01c/01-01-hero-red-studio.webp" alt="" />
+      </div>
+    </div>
+
+    <!-- 6. Film Contrast Cuts & Poster -->
+    <div id="seg_06_film_cuts" class="scene">
+      <div id="s6_a" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01c/02-02-keypack-clapper.webp" alt="" />
+        <div class="corner-tag"><span class="corner-num">01C</span><span>CLAPPER &middot; PRODUCTION SLATE</span></div>
+      </div>
+      <div id="s6_b" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01c/03-03-strip1-monitor.webp" alt="" />
+        <div class="corner-tag"><span class="corner-num">01C</span><span>FIELD MONITOR &middot; DOP</span></div>
+      </div>
+      <div id="s6_c" class="cam-cut-item">
+        <img class="full-img" src="/public/media/ingested/proj-01c/04-04-strip2-rigging.webp" alt="" />
+        <div class="corner-tag"><span class="corner-num">01C</span><span>CAMERA RIGGING &amp; SUPPORT</span></div>
+      </div>
+      <div id="s6_d" class="cam-cut-item">
+        <div class="poster-wrap">
+          <div class="poster-frame">
+            <img id="s6_poster_img" src="/public/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp" alt="" />
+          </div>
+          <div class="poster-meta">
+            <span class="p-kicker">01C &middot; SHORT FILM &amp; DOC</span>
+            <h3>Sebab Akibat</h3>
+            <p>DOP: Izzul Fata &middot; STMM MMTC Yogyakarta</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Buff Full-Bleed Kinetic Intertitle -->
+    <div id="seg_07_motion_card" class="scene">
+      <div class="inter-inner">
+        <div id="s7_r1" class="inter-rule"></div>
+        <div id="s7_h" class="inter-head">MOTION &amp; REELS</div>
+        <div id="s7_r2" class="inter-rule"></div>
+        <div class="inter-foot">
+          <span>02A &middot; 16:9 ILM &amp; EXPLAINER</span>
+          <span>01B &middot; 9:16 VERTICAL SERIES</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Bukanofficial Stage & Concert Contact Flash -->
+    <div id="seg_11_photo" class="scene">
+      <div id="p0" class="ph-shot">
+        <img class="full-img" src="/public/media/ingested/proj-03a/01-01-stage-mahakal.webp" alt="" />
+        <div class="ph-stamp dark">03A &middot; M4HAKAL &middot; SONY a6300</div>
+      </div>
+      <div id="p1" class="ph-shot">
+        <div class="ph-diptych">
+          <div class="ph-dip-card"><img src="/public/media/ingested/proj-03a/02-02-portrait-numinous.webp" alt="" /></div>
+          <div class="ph-dip-card"><img src="/public/media/ingested/proj-03a/03-03-doc-thelucy.webp" alt="" /></div>
+        </div>
+        <div class="ph-stamp">03A &middot; NUMINOUS &amp; THE LUCY</div>
+      </div>
+      <div id="p2" class="ph-shot">
+        <img class="full-img" src="/public/media/ingested/proj-03b/01-01-hero-upnext.webp" alt="" />
+        <div class="ph-stamp dark">03B &middot; UPNEXT &middot; EVENT ARCHIVE</div>
+      </div>
+      <div id="p3" class="ph-shot">
+        <img class="full-img" src="/public/media/ingested/proj-03b/04-04-b-inaugurasi-crowd.webp" alt="" />
+        <div class="ph-stamp">03B &middot; INAUGURASI 2026</div>
+      </div>
+      <div id="p4" class="ph-shot">
+        <img class="full-img" src="/public/media/ingested/proj-03b/06-06-banner-mahakal-beam.webp" alt="" />
+        <div class="ph-stamp dark">BUKANOFFICIAL &middot; 35MM</div>
+      </div>
+    </div>
+
+    <!-- 12. Dhanis Production Web Showcase -->
+    <div id="seg_12_dhanis" class="scene">
+      <div class="dh-wrap">
+        <div class="dh-head">
+          <h2>Dhanis Production</h2>
+          <span>04A &middot; FULL-STACK WEB</span>
+        </div>
+        <div class="dh-stage">
+          <div id="dh_desk" class="dh-desktop">
+            <img src="/public/media/ingested/proj-04a/01-01-dhanis-desktop.webp" alt="" />
+          </div>
+          <div id="dh_mob" class="dh-mobile">
+            <img src="/public/media/ingested/proj-04a/02-02-dhanis-mobile.webp" alt="" />
+          </div>
+        </div>
+        <div class="dh-foot">
+          <span>1,000+ DIY &amp; CENTRAL JAVA EVENTS</span>
+          <span>POSTGRESQL &middot; DHANIS AI &middot; VERCEL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Martovskyi Proof Wall -> Buff Minimalist End Slate -->
+    <div id="seg_14_proof_and_outro" class="scene">
+      <div id="s14_proof" class="proof-layer">
+        <span class="proof-label">Clients &amp; Project Experience &middot; 2024&ndash;2026</span>
+        <div class="proof-grid">
+          <div class="proof-cell pw-bold">EVIO<br/>MULTIMEDIA</div>
+          <div class="proof-cell pw-caps">DHANIS<br/>PRODUCTION</div>
+          <div class="proof-cell pw-serif">Flow Media</div>
+          <div class="proof-cell pw-mono">ACE ONE RADIO</div>
+          <div class="proof-cell pw-italic">Native Radio</div>
+          <div class="proof-cell pw-caps">NUMINOUS<br/>CREW</div>
+          <div class="proof-cell pw-bold">M4HAKAL</div>
+          <div class="proof-cell pw-serif">The Lucy</div>
+          <div class="proof-cell pw-caps">SHOWKLIK</div>
+          <div class="proof-cell pw-mono">NINGKOST<br/>PODCAST</div>
+        </div>
+      </div>
+      <div id="s14_outro" class="outro-layer">
+        <div id="o_name" class="outro-name">IZZUL FATA</div>
+        <div id="o_role" class="outro-role">Hybrid Creative Technologist &middot; Yogyakarta</div>
+        <div id="o_rule" class="outro-rule"></div>
+        <div id="o_contact" class="outro-contact">izzulfata052@gmail.com &nbsp;&middot;&nbsp; @izzulft &nbsp;&middot;&nbsp; 088233790806</div>
+      </div>
+    </div>
+
+    <div id="flash" class="flash-overlay"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <script>
+    const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+    const easeOut3 = (t) => 1 - Math.pow(1 - clamp(t), 3);
+    const easeOut4 = (t) => 1 - Math.pow(1 - clamp(t), 4);
+    const easeInOut2 = (t) => {
+      const x = clamp(t);
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    };
+
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const flashEl = document.getElementById('flash');
+
+    function activate(id) {
+      for (const s of scenes) {
+        s.classList.toggle('is-active', s.id === id);
+      }
+    }
+
+    function setFlash(val) {
+      flashEl.style.opacity = String(clamp(val, 0, 1));
+    }
+
+    window.__seekScene = function (segId, t, dur) {
+      activate(segId);
+      const p = clamp(t / Math.max(dur, 0.001));
+      setFlash(0);
+
+      if (segId === 'seg_01_slate') {
+        const bg = document.getElementById('s1_bg');
+        bg.style.transform = `scale(${1.06 + p * 0.08}) translateX(${-18 + p * 36}px)`;
+        const titleP = easeOut4(t / 0.55);
+        const titleEl = document.getElementById('s1_title');
+        titleEl.style.transform = `translateY(${(1 - titleP) * 108}%)`;
+        const ruleP = easeOut3((t - 0.18) / 0.45);
+        document.getElementById('s1_rule').style.transform = `scaleX(${ruleP})`;
+        const subP = easeOut3((t - 0.35) / 0.4);
+        const subEl = document.getElementById('s1_sub');
+        subEl.style.opacity = String(subP);
+        subEl.style.transform = `translateY(${(1 - subP) * 14}px)`;
+        const frames = Math.floor(t * 30);
+        const ss = String(Math.floor(frames / 30)).padStart(2, '0');
+        const ff = String(frames % 30).padStart(2, '0');
+        document.getElementById('s1_tc').textContent = `01:00:${ss}:${ff}`;
+        if (t > dur - 0.1) setFlash(((t - (dur - 0.1)) / 0.1) * 0.65);
+      } else if (segId === 'seg_02_broadcast_hero') {
+        const img = document.getElementById('s2_img');
+        img.style.transform = `scale(${1.02 + p * 0.07})`;
+        const barP = easeOut4(t / 0.32);
+        document.getElementById('s2_lbar').style.transform = `scaleY(${barP})`;
+        const cardP = easeOut4((t - 0.05) / 0.36);
+        const card = document.getElementById('s2_card');
+        card.style.transform = `translateX(${(1 - cardP) * -40}px)`;
+        card.style.opacity = String(cardP);
+        // Deterministic broadcast VU meter bounce (no Math.random)
+        ['s2_vu1', 's2_vu2', 's2_vu3', 's2_vu4'].forEach((id, i) => {
+          const val = 0.25 + 0.72 * Math.abs(Math.sin(t * (7.2 + i * 2.1) + i * 1.3));
+          document.getElementById(id).style.transform = `scaleY(${val.toFixed(3)})`;
+        });
+        if (t < 0.07) setFlash((1 - t / 0.07) * 0.55);
+      } else if (segId === 'seg_03_cam_cuts') {
+        const idx = Math.min(2, Math.floor(p * 3));
+        const localP = p * 3 - idx;
+        ['s3_a', 's3_b', 's3_c'].forEach((id, i) => {
+          const el = document.getElementById(id);
+          el.classList.toggle('is-on', i === idx);
+          if (i === idx) {
+            const img = el.querySelector('.full-img');
+            img.style.transform = `scale(${1.03 + localP * 0.09}) translateX(${(i - 1) * (localP * -16)}px)`;
+          }
+        });
+        if (localP < 0.08) setFlash((1 - localP / 0.08) * 0.45);
+      } else if (segId === 'seg_04_quad_mv') {
+        const step = Math.min(3, Math.floor(p * 4));
+        const pvw = (step + 1) % 4;
+        for (let i = 0; i < 4; i++) {
+          const cell = document.getElementById(`q${i}`);
+          const badge = cell.querySelector('.quad-badge');
+          cell.classList.toggle('is-pgm', i === step);
+          cell.classList.toggle('is-pvw', i === pvw);
+          badge.textContent = i === step ? 'PGM' : i === pvw ? 'PVW' : `CAM ${i + 1}`;
+          const bars = cell.querySelectorAll('.quad-vu span');
+          bars.forEach((b, bi) => {
+            const amp = i === step ? 0.95 : 0.58;
+            const v = 0.2 + amp * Math.abs(Math.sin(t * (9 + i * 2.3 + bi * 3.1) + i + bi));
+            b.style.transform = `scaleY(${clamp(v, 0.15, 1).toFixed(3)})`;
+          });
+        }
+        // Subtle punch-in zoom on final 20% of multiviewer
+        const zoomP = easeInOut2((p - 0.78) / 0.22);
+        document.getElementById('s4_grid').style.transform = `scale(${1 + zoomP * 0.06})`;
+        const localP = p * 4 - step;
+        if (localP < 0.06 && step > 0) setFlash((1 - localP / 0.06) * 0.22);
+      } else if (segId === 'seg_05_film_hold') {
+        document.getElementById('s5_img').style.transform = `scale(${1.02 + p * 0.08}) translateY(${-p * 8}px)`;
+      } else if (segId === 'seg_06_film_cuts') {
+        const idx = Math.min(3, Math.floor(p * 4));
+        const localP = p * 4 - idx;
+        ['s6_a', 's6_b', 's6_c', 's6_d'].forEach((id, i) => {
+          const el = document.getElementById(id);
+          el.classList.toggle('is-on', i === idx);
+          if (i === idx && i < 3) {
+            el.querySelector('.full-img').style.transform = `scale(${1.02 + localP * 0.08})`;
+          }
+          if (i === 3 && idx === 3) {
+            document.getElementById('s6_poster_img').style.transform = `scale(${1.0 + localP * 0.05})`;
+          }
+        });
+        if (localP < 0.07) setFlash((1 - localP / 0.07) * 0.25);
+      } else if (segId === 'seg_07_motion_card') {
+        const ep = easeOut4(t / Math.min(0.28, dur * 0.6));
+        document.getElementById('s7_h').style.transform = `scale(${0.92 + ep * 0.08}) translateY(${(1 - ep) * 18}px)`;
+        document.getElementById('s7_r1').style.transform = `scaleX(${ep})`;
+        document.getElementById('s7_r2').style.transform = `scaleX(${ep})`;
+      } else if (segId === 'seg_11_photo') {
+        // Cuts: [0, 1.0], [1.0, 2.0], [2.0, 2.85], [2.85, 3.70], [3.70, 4.50] normalized by dur/4.5
+        const cuts = [0, 0.222, 0.444, 0.633, 0.822, 1.001];
+        let idx = 0;
+        for (let i = 0; i < 5; i++) {
+          if (p >= cuts[i] && p < cuts[i + 1]) {
+            idx = i;
+            break;
+          }
+        }
+        const localP = clamp((p - cuts[idx]) / (cuts[idx + 1] - cuts[idx]));
+        for (let i = 0; i < 5; i++) {
+          const el = document.getElementById(`p${i}`);
+          el.classList.toggle('is-on', i === idx);
+          if (i === idx && i !== 1) {
+            const img = el.querySelector('.full-img');
+            img.style.transform = `scale(${1.01 + localP * 0.07}) translateX(${(i % 2 === 0 ? -1 : 1) * localP * 10}px)`;
+          } else if (i === idx && i === 1) {
+            const cards = el.querySelectorAll('.ph-dip-card');
+            cards[0].style.transform = `translateY(${(1 - easeOut3(localP * 3)) * 28}px)`;
+            cards[1].style.transform = `translateY(${(1 - easeOut3(localP * 3)) * -28}px)`;
+          }
+        }
+        if (localP < 0.09) setFlash((1 - localP / 0.09) * 0.4);
+      } else if (segId === 'seg_12_dhanis') {
+        const dp = easeOut4(t / 0.45);
+        const mp = easeOut4((t - 0.14) / 0.45);
+        document.getElementById('dh_desk').style.transform = `translateY(${(1 - dp) * 44 + p * -10}px)`;
+        document.getElementById('dh_mob').style.transform = `translateY(${(1 - mp) * 76 + p * -24}px)`;
+      } else if (segId === 'seg_14_proof_and_outro') {
+        const proofEnd = dur * 0.4; // 1.0s of 2.5s
+        const proofEl = document.getElementById('s14_proof');
+        const outroEl = document.getElementById('s14_outro');
+        if (t < proofEnd) {
+          proofEl.style.display = 'flex';
+          outroEl.style.display = 'none';
+          const cells = proofEl.querySelectorAll('.proof-cell');
+          cells.forEach((cell, i) => {
+            const reveal = easeOut3((t - i * 0.032) / 0.16);
+            cell.style.opacity = String(reveal);
+            cell.style.transform = `translateY(${(1 - reveal) * 14}px)`;
+          });
+        } else {
+          proofEl.style.display = 'none';
+          outroEl.style.display = 'flex';
+          const ot = t - proofEnd;
+          const np = easeOut4(ot / 0.36);
+          document.getElementById('o_name').style.transform = `translateY(${(1 - np) * 26}px)`;
+          document.getElementById('o_name').style.opacity = String(np);
+          const rp = easeOut3((ot - 0.1) / 0.34);
+          document.getElementById('o_role').style.opacity = String(rp);
+          document.getElementById('o_rule').style.transform = `scaleX(${rp})`;
+          const cp = easeOut3((ot - 0.18) / 0.34);
+          document.getElementById('o_contact').style.opacity = String(cp);
+          if (ot < 0.08) setFlash((1 - ot / 0.08) * 0.35);
+        }
+      }
+    };
+  </script>
+</body>
+</html>
