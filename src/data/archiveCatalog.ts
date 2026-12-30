@@ -952,29 +952,246 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     }
   },
   {
-    id: 'arc-k08-showklik-lighting-rig',
-    code: 'CR-08',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2025',
-    aspectLabel: '3:2 RIGGING',
-    src: '/media/archive/arc-k08-showklik-lighting-rig.webp',
-    objectPosition: 'center 25%',
-    en: {
-      title: 'Showklik 2025: Stage Lighting Rigging Crew',
-      tag: 'TECH CREW',
-      project: 'Showklik 2025 Technical Production',
-      role: 'Bukanofficial Backstage Doc',
-      caption: 'Candid load-in frame documenting a lighting technician rigging stage PAR fixtures and cables before showtime.',
-      alt: 'Backstage photo of a lighting crew technician setting up stage PAR fixtures on a truss bar at Showklik 2025'
-    },
-    idText: {
-      title: 'Showklik 2025: Kru Rigging Lampu Panggung',
-      tag: 'KRU TEKNIS',
-      project: 'Produksi Teknis Showklik 2025',
-      role: 'Dokumentasi Backstage Bukanofficial',
-      caption: 'Momen persiapan panggung saat teknisi tata cahaya memasang dan merapikan lampu PAR sebelum acara dimulai.',
-      alt: 'Foto backstage teknisi tata cahaya memasang lampu PAR di bar rigging panggung Showklik 2025'
+      id: 'arc-k08-showklik-lighting-rig',
+      code: 'CR-08',
+      category: 'crew',
+      mediaType: 'photo',
+      year: '2025',
+      aspectLabel: '3:2 RIGGING',
+      src: '/media/archive/arc-k08-showklik-lighting-rig.webp',
+      objectPosition: 'center 25%',
+      en: {
+        title: 'Showklik 2025: Stage Lighting Rigging Crew',
+        tag: 'TECH CREW',
+        project: 'Showklik 2025 Technical Production',
+        role: 'Bukanofficial Backstage Doc',
+        caption: 'Candid load-in frame documenting a lighting technician rigging stage PAR fixtures and cables before showtime.',
+        alt: 'Backstage photo of a lighting crew technician setting up stage PAR fixtures on a truss bar at Showklik 2025'
+      },
+      idText: {
+        title: 'Showklik 2025: Kru Rigging Lampu Panggung',
+        tag: 'KRU TEKNIS',
+        project: 'Produksi Teknis Showklik 2025',
+        role: 'Dokumentasi Backstage Bukanofficial',
+        caption: 'Momen persiapan panggung saat teknisi tata cahaya memasang dan merapikan lampu PAR sebelum acara dimulai.',
+        alt: 'Foto backstage teknisi tata cahaya memasang lampu PAR di bar rigging panggung Showklik 2025'
+      }
     }
+  ];
+
+export interface DriveFolderLink {
+  name: string;
+  url: string;
+  noteEn: string;
+  noteId: string;
+}
+
+export interface DriveFolderGroup {
+  id: string;
+  code: string;
+  titleEn: string;
+  titleId: string;
+  folders: DriveFolderLink[];
+}
+
+export const DRIVE_ROOT_URL =
+  'https://drive.google.com/drive/folders/1vfRgVaAbx3yuVJFyAvk-vZociPPaIHBC';
+
+export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
+  {
+    id: 'bts',
+    code: '00',
+    titleEn: 'Behind-the-Scenes Parent Folders',
+    titleId: 'Folder Induk Di Balik Layar',
+    folders: [
+      {
+        name: 'SAYA DIBALIK LAYAR (PRODUKSIAN)',
+        url: 'https://drive.google.com/drive/folders/14QnJwEvXc0KAvNVPglJkAGDkVcon-0lr',
+        noteEn: 'All 5 productions root folder',
+        noteId: 'Induk seluruh 5 produksi'
+      },
+      {
+        name: 'BTS / FOTO (5 Subfolders)',
+        url: 'https://drive.google.com/drive/folders/1Out1tbbPwm0LrniFiAdN0GIIuKoGMr9-',
+        noteEn: '45 production still assets',
+        noteId: '45 foto dokumentasi produksi'
+      },
+      {
+        name: 'BTS / VIDEO (3 Subfolders)',
+        url: 'https://drive.google.com/drive/folders/1tzNz6BO5ZKTjYcLCVKNEgqliw_aWWviD',
+        noteEn: '9 original BTS video clips',
+        noteId: '9 klip video asli BTS'
+      }
+    ]
+  },
+  {
+    id: 'broadcast',
+    code: '01',
+    titleEn: 'Broadcast & Radio',
+    titleId: 'Broadcast & Radio',
+    folders: [
+      {
+        name: 'ON AIR KELOMPOK 3',
+        url: 'https://drive.google.com/drive/folders/1OJlLIOhRHV7VLRgKjp4AbhJSILIWCbU_',
+        noteEn: 'Group 3 live broadcast set',
+        noteId: 'Dokumentasi siaran Kelompok 3'
+      },
+      {
+        name: 'ON AIR RADIO & TV',
+        url: 'https://drive.google.com/drive/folders/18zLt9er2wGFUkNgwTXR2R0qm3mWqH2-v',
+        noteEn: 'Joint radio and TV studio run',
+        noteId: 'Sesi studio radio dan TV'
+      },
+      {
+        name: 'ON AIR RADIO MATEKS X MAPRODSI (11/02/2026)',
+        url: 'https://drive.google.com/drive/folders/1kSufNcQr-pKWntVW64Bc6GNTNUc7dUUk',
+        noteEn: 'Joint broadcast documentation',
+        noteId: 'Dokumentasi siaran gabungan'
+      },
+      {
+        name: 'ON AIR RADIO SEMESTER 4',
+        url: 'https://drive.google.com/drive/folders/1I2Ty33RUENlTEfTvAIAX5RoUEMcUB3DI',
+        noteEn: 'Semester 4 studio folder',
+        noteId: 'Folder studio Semester 4'
+      },
+      {
+        name: 'ON AIR TV & RADIO',
+        url: 'https://drive.google.com/drive/folders/1IsHh0T2lXvJM9BYY1UYdmDs77nmo-6pv',
+        noteEn: 'Multi-cam broadcast captures',
+        noteId: 'Tangkapan broadcast multi-kamera'
+      },
+      {
+        name: 'ON AIR TV (6), (4) & RADIO (3)',
+        url: 'https://drive.google.com/drive/folders/13j3T4YPAIXpH1zUX4yMB6d3JGORL97et',
+        noteEn: 'Cross-team production run',
+        noteId: 'Sesi produksi lintas tim'
+      },
+      {
+        name: 'ON AIR RADIO',
+        url: 'https://drive.google.com/drive/folders/1GVf8aXpJeF4r5R9EC6koTfQPlR4CdxXs',
+        noteEn: 'Radio broadcast stills archive',
+        noteId: 'Arsip foto siaran radio'
+      }
+    ]
+  },
+  {
+    id: 'stage',
+    code: '02',
+    titleEn: 'Stage & Concert',
+    titleId: 'Panggung & Konser',
+    folders: [
+      {
+        name: 'THE GARDENS',
+        url: 'https://drive.google.com/drive/folders/19gP12JeSSyMQvuGJLVsQ4GkXRg18qfJt',
+        noteEn: 'Live music stage coverage',
+        noteId: 'Liputan panggung musik live'
+      },
+      {
+        name: 'THE LUCY',
+        url: 'https://drive.google.com/drive/folders/1cjhDwv9mJKMwvZvWvrcjJ5G9CGdGZ0xZ',
+        noteEn: 'Band concert set',
+        noteId: 'Set konser band'
+      },
+      {
+        name: 'THE LUCY AT 25AM',
+        url: 'https://drive.google.com/drive/folders/1qqe7pKf2z93qqpnBkbcoMiTTDnCcf3UG',
+        noteEn: 'Full event photo dump',
+        noteId: 'Folder foto acara lengkap'
+      },
+      {
+        name: 'The lucy at chroma 2026',
+        url: 'https://drive.google.com/drive/folders/1QQovZNAL2ETzBLkZMjv-dDRdYcJsJwWv',
+        noteEn: 'Chroma 2026 live gallery',
+        noteId: 'Galeri live Chroma 2026'
+      },
+      {
+        name: 'UPNext',
+        url: 'https://drive.google.com/drive/folders/1BCp5QjfCqPLiiJsUrv-yLYFGNHqsYT6j',
+        noteEn: 'Control and stage stills',
+        noteId: 'Foto panggung dan kontrol'
+      },
+      {
+        name: 'INAUGURASI 2026 / JPG',
+        url: 'https://drive.google.com/drive/folders/1dVSxHOvVCdA2UJ0b8xv6gj03CjuxNcol',
+        noteEn: 'Edited JPG selections',
+        noteId: 'Seleksi JPG siap pakai'
+      },
+      {
+        name: 'INAUGURASI 2026 / RAW',
+        url: 'https://drive.google.com/drive/folders/1X8Vu0pDEak-E9YUJfHmgtXsTXceQEby7',
+        noteEn: 'Original unedited RAW files',
+        noteId: 'Berkas RAW asli belum edit'
+      },
+      {
+        name: 'MAHAKAL AT LOTM 2026',
+        url: 'https://drive.google.com/drive/folders/18O9dtc4Ex93CtmdtatlXpYrJRBZDai-D',
+        noteEn: 'Stage lighting JPG originals',
+        noteId: 'JPG asli tata cahaya panggung'
+      }
+    ]
+  },
+  {
+    id: 'culture',
+    code: '03',
+    titleEn: 'Sports, Culture & Editorial',
+    titleId: 'Olahraga, Budaya & Editorial',
+    folders: [
+      {
+        name: 'Futsal 09102026',
+        url: 'https://drive.google.com/drive/folders/1yfBDhVlVhWfPK6n_k_-Ed15dNvwnahno',
+        noteEn: 'Full 50-frame match set',
+        noteId: 'Set lengkap 50 foto pertandingan'
+      },
+      {
+        name: 'APKRIND / FOTO',
+        url: 'https://drive.google.com/drive/folders/1wW9T5QrCKPzp8E5pEAIuyXUHtHpAGupP',
+        noteEn: 'Editorial still frames',
+        noteId: 'Foto dokumentasi editorial'
+      },
+      {
+        name: 'APKRIND / MP4',
+        url: 'https://drive.google.com/drive/folders/1WvDH8YK2bS-Fe4ViV6B8p1cASp578N33',
+        noteEn: 'Original MP4 footage folder',
+        noteId: 'Folder rekaman MP4 asli'
+      },
+      {
+        name: 'PROFILE SAYA',
+        url: 'https://drive.google.com/drive/folders/1VWGAtpYvhxuRENsTgIWrBOqF-vdQf1bv',
+        noteEn: 'Portraits and profile assets',
+        noteId: 'Foto potret dan profil'
+      }
+    ]
+  },
+  {
+    id: 'crew',
+    code: '04',
+    titleEn: 'Film, Podcast & Crew',
+    titleId: 'Film, Podcast & Kru',
+    folders: [
+      {
+        name: 'JUDUL FILM PENDEK (HORIZONTAL)',
+        url: 'https://drive.google.com/drive/folders/1n5VWa5xvB38jXsAhHp4b3E66_lyghu-T',
+        noteEn: 'Horizontal film assets',
+        noteId: 'Aset film pendek horizontal'
+      },
+      {
+        name: 'PETAK UMPET',
+        url: 'https://drive.google.com/drive/folders/108oXQ25LpDFS6Jm7vqBQNKVyEW51tM1R',
+        noteEn: 'Short film documentation',
+        noteId: 'Dokumentasi film pendek'
+      },
+      {
+        name: 'PHOTOSHOOT NUMINOUS CREW',
+        url: 'https://drive.google.com/drive/folders/1HQFt8Np8ODFh64tiyJs1tJ8CLlKA7-oY',
+        noteEn: 'Studio crew portrait session',
+        noteId: 'Sesi potret studio kru'
+      },
+      {
+        name: 'NAMA STASIUN',
+        url: 'https://drive.google.com/drive/folders/18OXBLzWGEq4HdjpQy-5PNCLoNaQVSrXe',
+        noteEn: 'Station identity folder',
+        noteId: 'Folder identitas stasiun'
+      }
+    ]
   }
 ];

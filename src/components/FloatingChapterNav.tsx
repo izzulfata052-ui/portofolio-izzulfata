@@ -4,7 +4,7 @@ import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
 interface FloatingChapterNavProps {
-  route: 'home' | 'studies' | 'archive';
+  route: 'home' | 'studies' | 'archive' | 'production';
   activeId: string;
   motionPaused: boolean;
   soundEnabled: boolean;

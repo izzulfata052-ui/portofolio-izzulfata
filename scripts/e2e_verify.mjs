@@ -84,6 +84,10 @@ try {
   }
   await page.locator('#proj-01b .b02c-stills').scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
+  await page.locator('#in-production').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.locator('#in-production .pia-pages-block').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(300);
 
@@ -573,10 +577,12 @@ try {
     assert.equal(ov, false, `Horizontal overflow on /archive at ${vp.width}x${vp.height}`);
   }
 
-  // Direct load /archive & return cleanly to /
+  // Direct load /archive & Drive link ledger check & return cleanly to /
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.goto(new URL('/archive', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
   await page.waitForSelector('h1.arc-h1');
+  assert.ok((await page.locator('[data-arc-drive-root="true"]').getAttribute('href'))?.includes('drive.google.com/drive/folders/1vfRgVaAbx3yuVJFyAvk-vZociPPaIHBC'));
+  assert.ok((await page.locator('.arc-drive-link').count()) >= 25, 'Expected >=25 verified Drive links in /archive');
   await page.locator('.arc-back-link').click();
   await page.waitForSelector('h1.bh-morph-h1');
   assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /archive');
@@ -685,7 +691,137 @@ try {
   assert.deepEqual(consoleErrors, [], `Console errors after Check 20: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 20: ${pageErrors.join(' | ')}`);
   console.log('CHECK 20 PASS: /studies route (4 spreads, 0 broken/unsized imgs, filters, video, lightbox, /archive?cat=broadcast link, 820px header 52px, EN/ID, return)');
-  console.log('E2E VERIFICATION COMPLETE: 20/20 CHECKS PASSED');
+
+  // CHECK 21: Five Dedicated Behind-the-Scenes Production Pages (/production/:slug, 54 total verified assets)
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('#in-production .pia-pages-block').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#in-production .pia-page-card').count(), 5, 'Expected 5 production page cards in #in-production');
+
+  // Click Ace One Radio -> 8 photos + 1 video (DSCF2389)
+  await page.locator('#in-production [data-pia-page="ace-one-radio"]').click();
+  await page.waitForSelector('h1.prd-h1');
+  assert.equal(new URL(page.url()).pathname, '/production/ace-one-radio');
+  await page.locator('[data-prd-video="ace-v01"] .reel-play-overlay').click();
+  await page.waitForSelector('video.arc-video-el');
+  const aceHead = await fetch(new URL('/media/reels/bts-aceone-playback-ops.mp4', BASE_URL).href, { method: 'HEAD' });
+  assert.equal(aceHead.status, 200, `Ace One video returned HTTP ${aceHead.status}`);
+  await page.locator('.arc-close-btn').click();
+  await page.locator('.arc-photo-card').first().click();
+  await page.waitForSelector('#prd-lb-title');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(120);
+  const aceLb = await page.locator('#prd-lb-title').textContent();
+  assert.ok(aceLb?.includes('2 / 8'), `Expected Ace One lightbox 2 / 8, got ${aceLb}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#prd-lb-title').count(), 0);
+
+  const prodMatrix = [
+    { slug: 'ace-one-radio', photos: 8, videos: 1, mp4s: ['/media/reels/bts-aceone-playback-ops.mp4'] },
+    {
+      slug: 'evio-multimedia',
+      photos: 10,
+      videos: 4,
+      mp4s: [
+        '/media/reels/bts-evio-01-switcher.mp4',
+        '/media/reels/bts-evio-02-multiview.mp4',
+        '/media/reels/bts-evio-03-workstation.mp4',
+        '/media/reels/bts-evio-04-stagehall.mp4'
+      ]
+    },
+    { slug: 'flow-media', photos: 8, videos: 0, mp4s: [] },
+    { slug: 'hows-it-going-to-end', photos: 14, videos: 0, mp4s: [] },
+    {
+      slug: 'native-radio',
+      photos: 5,
+      videos: 4,
+      mp4s: [
+        '/media/reels/bts-native-01-mixer-crew.mp4',
+        '/media/reels/bts-native-02-onair-monitor.mp4',
+        '/media/reels/arc-native-switcher-bts.mp4',
+        '/media/reels/bts-native-04-audio-bus.mp4'
+      ]
+    }
+  ];
+
+  for (const spec of prodMatrix) {
+    await page.locator(`[data-prd-switch="${spec.slug}"]`).click();
+    await page.waitForFunction(
+      ([s, p, v]) =>
+        window.location.pathname === `/production/${s}` &&
+        document.querySelectorAll('[data-prd-photo]').length === p &&
+        document.querySelectorAll('[data-prd-video]').length === v,
+      [spec.slug, spec.photos, spec.videos]
+    );
+    if (spec.videos === 0) {
+      assert.equal(await page.locator('.prd-videos').count(), 0, `${spec.slug} must omit video section when 0 videos`);
+      assert.equal(await page.locator('[data-prd-drive="video"]').count(), 0, `${spec.slug} must omit Drive video button when 0 videos`);
+    } else {
+      assert.ok((await page.locator('[data-prd-drive="video"]').getAttribute('href'))?.includes('drive.google.com/drive/folders/'), `${spec.slug} missing Drive video URL`);
+    }
+    assert.ok((await page.locator('[data-prd-drive="photo"]').getAttribute('href'))?.includes('drive.google.com/drive/folders/'), `${spec.slug} missing Drive photo URL`);
+    await page.evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('#main-content img'));
+      imgs.forEach((i) => { i.loading = 'eager'; });
+      await Promise.all(
+        imgs.map((i) =>
+          i.complete && i.naturalWidth > 0
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                i.addEventListener('load', resolve, { once: true });
+                i.addEventListener('error', resolve, { once: true });
+                setTimeout(resolve, 4000);
+              })
+        )
+      );
+    });
+    const audit = await page.evaluate(() => {
+      const imgs = Array.from(document.querySelectorAll('#main-content img'));
+      return {
+        broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+        unsized: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src'))
+      };
+    });
+    assert.deepEqual(audit.broken, [], `${spec.slug} broken imgs: ${audit.broken.join(', ')}`);
+    assert.deepEqual(audit.unsized, [], `${spec.slug} unsized imgs: ${audit.unsized.join(', ')}`);
+    for (const mp4 of spec.mp4s) {
+      const r = await fetch(new URL(mp4, BASE_URL).href, { method: 'HEAD' });
+      assert.equal(r.status, 200, `${mp4} returned HTTP ${r.status}`);
+    }
+  }
+
+  // EN/ID toggle on /production/evio-multimedia
+  await page.locator('[data-prd-switch="evio-multimedia"]').click();
+  await page.waitForFunction(() => window.location.pathname === '/production/evio-multimedia');
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+  assert.ok((await page.locator('#prd-videos-heading').textContent())?.includes('Video Di Balik Layar'));
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+
+  // Direct load /production/hows-it-going-to-end + multi-viewport zero-overflow sweep
+  await page.goto(new URL('/production/hows-it-going-to-end', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
+  await page.waitForSelector('h1.prd-h1');
+  for (const vp of [
+    { width: 1360, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 }
+  ]) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(120);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert.equal(ov, false, `Horizontal overflow on /production/hows-it-going-to-end at ${vp.width}x${vp.height}`);
+  }
+
+  // Return cleanly to /
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('.arc-back-link').click();
+  await page.waitForSelector('h1.bh-morph-h1');
+  assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /production');
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 21: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 21: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 21 PASS: 5 /production/:slug pages (54/54 assets, 0 broken/unsized imgs, 9 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+  console.log('E2E VERIFICATION COMPLETE: 21/21 CHECKS PASSED');
 } finally {
   await browser.close();
 }

@@ -12,6 +12,12 @@ import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { ProductionInActionSection } from './components/ProductionInActionSection';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
 import { ARCHIVE_COPY, type ArchiveCategoryId } from './data/archiveCatalog';
+import {
+  isProductionSlug,
+  PRODUCTION_PAGE_COPY,
+  PRODUCTION_PAGES,
+  type ProductionSlug
+} from './data/productionPages';
 import { STUDIES_COPY } from './data/productionStudies';
 import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId, PortfolioProject } from './data/types';
@@ -27,21 +33,33 @@ import { playRelayClick } from './utils/studioSound';
 
 const ArchivePage = lazy(() => import('./components/ArchivePage'));
 const StudiesPage = lazy(() => import('./components/StudiesPage'));
+const ProductionDetailPage = lazy(() => import('./components/ProductionDetailPage'));
 
-type AppRoute = 'home' | 'studies' | 'archive';
+type AppRouteState =
+  | { kind: 'home' }
+  | { kind: 'studies' }
+  | { kind: 'archive' }
+  | { kind: 'production'; slug: ProductionSlug };
 
-function readInitialRoute(): AppRoute {
+function readInitialRouteState(): AppRouteState {
   try {
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (pathname === '/studies') return 'studies';
-    if (pathname === '/archive') return 'archive';
-    const qPage = new URLSearchParams(window.location.search).get('page');
-    if (qPage === 'studies') return 'studies';
-    if (qPage === 'archive') return 'archive';
+    if (pathname.startsWith('/production/')) {
+      const slug = pathname.slice('/production/'.length);
+      if (isProductionSlug(slug)) return { kind: 'production', slug };
+    }
+    if (pathname === '/studies') return { kind: 'studies' };
+    if (pathname === '/archive') return { kind: 'archive' };
+    const sp = new URLSearchParams(window.location.search);
+    const qProd = sp.get('production');
+    if (isProductionSlug(qProd)) return { kind: 'production', slug: qProd };
+    const qPage = sp.get('page');
+    if (qPage === 'studies') return { kind: 'studies' };
+    if (qPage === 'archive') return { kind: 'archive' };
   } catch {
     // ignore URL errors
   }
-  return 'home';
+  return { kind: 'home' };
 }
 
 function readInitialFocus(): FilterId {
@@ -52,7 +70,8 @@ function readInitialFocus(): FilterId {
 
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [route, setRoute] = useState<AppRoute>(readInitialRoute);
+  const [routeState, setRouteState] = useState<AppRouteState>(readInitialRouteState);
+  const route = routeState.kind;
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
   const [motionPaused, setMotionPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -68,21 +87,30 @@ export function App() {
   }, [locale]);
 
   useEffect(() => {
+    if (routeState.kind === 'production') {
+      const prod = PRODUCTION_PAGES.find((p) => p.slug === routeState.slug);
+      const label = prod ? (locale === 'id' ? prod.idText.title : prod.en.title) : 'Production';
+      document.title =
+        locale === 'id'
+          ? `${label} (Di Balik Layar) | Izzul Fata 2026`
+          : `${label} (Behind the Scenes) | Izzul Fata 2026`;
+      return;
+    }
     document.title =
-      route === 'archive'
+      routeState.kind === 'archive'
         ? locale === 'id'
           ? 'Arsip Karya Lengkap | Izzul Fata 2026'
           : 'Full Works Archive | Izzul Fata 2026'
-        : route === 'studies'
+        : routeState.kind === 'studies'
           ? locale === 'id'
             ? 'Studi Produksi | Izzul Fata 2026'
             : 'Production Studies | Izzul Fata 2026'
           : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
-  }, [route, locale]);
+  }, [routeState, locale]);
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(readInitialRoute());
+      setRouteState(readInitialRouteState());
       setFilter(readInitialFocus());
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
@@ -90,9 +118,26 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleNavigateRoute = (next: AppRoute, hash?: string, cat?: string) => {
+  const handleNavigateProduction = (slug: ProductionSlug) => {
+    const targetUrl = new URL(window.location.href);
+    targetUrl.pathname = `/production/${slug}`;
+    targetUrl.searchParams.delete('page');
+    targetUrl.searchParams.delete('focus');
+    targetUrl.searchParams.delete('cat');
+    targetUrl.searchParams.delete('production');
+    targetUrl.hash = '';
+    if (locale === 'en') targetUrl.searchParams.delete('lang');
+    else targetUrl.searchParams.set('lang', locale);
+    window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
+    setRouteState({ kind: 'production', slug });
+    setDossierProjectId(null);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleNavigateRoute = (next: 'home' | 'studies' | 'archive', hash?: string, cat?: string) => {
     const targetUrl = new URL(window.location.href);
     targetUrl.searchParams.delete('page');
+    targetUrl.searchParams.delete('production');
     if (next === 'archive') {
       targetUrl.pathname = '/archive';
       targetUrl.searchParams.delete('focus');
@@ -102,7 +147,7 @@ export function App() {
       if (locale === 'en') targetUrl.searchParams.delete('lang');
       else targetUrl.searchParams.set('lang', locale);
       window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-      setRoute('archive');
+      setRouteState({ kind: 'archive' });
       setDossierProjectId(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
@@ -116,7 +161,7 @@ export function App() {
       if (locale === 'en') targetUrl.searchParams.delete('lang');
       else targetUrl.searchParams.set('lang', locale);
       window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-      setRoute('studies');
+      setRouteState({ kind: 'studies' });
       setDossierProjectId(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
@@ -128,7 +173,7 @@ export function App() {
     else targetUrl.searchParams.set('lang', locale);
     const cleanHash = hash && hash !== '#top' ? hash : '';
     window.history.pushState({}, '', targetUrl.pathname + targetUrl.search + cleanHash);
-    setRoute('home');
+    setRouteState({ kind: 'home' });
     if (cleanHash) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -246,7 +291,9 @@ export function App() {
     }
   };
 
-  usePortfolioMotion(rootRef, motionPaused, `${route}|${filter}|${visibleProjects.length}|${locale}`, {
+  const motionRouteKey =
+    routeState.kind === 'production' ? `prod-${routeState.slug}` : routeState.kind;
+  usePortfolioMotion(rootRef, motionPaused, `${motionRouteKey}|${filter}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId
   });
 
@@ -272,7 +319,27 @@ export function App() {
         onPrintPdf={handleExportPdf}
       />
 
-      {route === 'archive' ? (
+      {routeState.kind === 'production' ? (
+        <Suspense
+          fallback={
+            <div id="main-content" className="arc-loading theme-dark">
+              {PRODUCTION_PAGE_COPY[locale].loadingLabel}
+            </div>
+          }
+        >
+          <ProductionDetailPage
+            slug={routeState.slug}
+            locale={locale}
+            soundEnabled={soundEnabled}
+            boardCopy={copy.boards}
+            onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
+            onNavigateProduction={handleNavigateProduction}
+            onNavigateArchive={() => handleNavigateRoute('archive')}
+            onNavigateStudies={() => handleNavigateRoute('studies')}
+            onOpenCv={() => setCvOpen(true)}
+          />
+        </Suspense>
+      ) : routeState.kind === 'archive' ? (
         <Suspense
           fallback={
             <div id="main-content" className="arc-loading theme-dark">
@@ -286,10 +353,11 @@ export function App() {
             boardCopy={copy.boards}
             onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
             onNavigateStudies={() => handleNavigateRoute('studies')}
+            onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
           />
         </Suspense>
-      ) : route === 'studies' ? (
+      ) : routeState.kind === 'studies' ? (
         <Suspense
           fallback={
             <div id="main-content" className="arc-loading theme-dark">
@@ -303,6 +371,7 @@ export function App() {
             boardCopy={copy.boards}
             onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
             onNavigateArchive={(cat?: ArchiveCategoryId) => handleNavigateRoute('archive', undefined, cat)}
+            onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
           />
         </Suspense>
@@ -353,9 +422,11 @@ export function App() {
             />
 
             <ProductionInActionSection
+              locale={locale}
               soundEnabled={soundEnabled}
               copy={copy.inProduction}
               boardCopy={copy.boards}
+              onOpenProduction={handleNavigateProduction}
             />
 
             <section id="works" aria-label="Portfolio project boards">

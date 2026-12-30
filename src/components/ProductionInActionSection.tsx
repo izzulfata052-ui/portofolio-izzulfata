@@ -1,19 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { UiCopy } from '../i18n/translations';
+import {
+  PRODUCTION_PAGE_COPY,
+  PRODUCTION_PAGES,
+  type ProductionSlug
+} from '../data/productionPages';
+import type { Locale, UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
 interface ProductionInActionSectionProps {
+  locale: Locale;
   soundEnabled: boolean;
   copy: UiCopy['inProduction'];
   boardCopy: UiCopy['boards'];
+  onOpenProduction: (slug: ProductionSlug) => void;
 }
 
 export function ProductionInActionSection({
+  locale,
   soundEnabled,
   copy,
-  boardCopy
+  boardCopy,
+  onOpenProduction
 }: ProductionInActionSectionProps) {
+  const prodCopy = PRODUCTION_PAGE_COPY[locale];
   const [activeReelIdx, setActiveReelIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -182,6 +192,57 @@ export function ProductionInActionSection({
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+        <div className="pia-pages-block">
+          <div className="pia-pages-head">
+            <div className="pia-pages-title-group">
+              <span className="pia-kicker">{prodCopy.directoryKicker}</span>
+              <h3 className="pia-pages-heading">{prodCopy.directoryHeading}</h3>
+            </div>
+            <p className="pia-pages-sub">{prodCopy.directorySub}</p>
+          </div>
+
+          <div className="pia-pages-grid">
+            {PRODUCTION_PAGES.map((item) => {
+              const itemLoc = locale === 'id' ? item.idText : item.en;
+              const countsLabel =
+                item.videos.length > 0
+                  ? `${item.photos.length} ${prodCopy.photosUnit} \u00b7 ${item.videos.length} ${item.videos.length === 1 ? prodCopy.videoSingular : prodCopy.videosUnit}`
+                  : `${item.photos.length} ${prodCopy.photosUnit} \u00b7 ${prodCopy.photoOnlyLabel}`;
+              return (
+                <a
+                  key={item.slug}
+                  href={`/production/${item.slug}`}
+                  data-pia-page={item.slug}
+                  className="pia-page-card"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      playRelayClick(soundEnabled);
+                      onOpenProduction(item.slug);
+                    }
+                  }}
+                >
+                  <span className="pia-page-thumb">
+                    <img
+                      src={item.heroSrc}
+                      alt={itemLoc.title}
+                      width={item.heroWidth}
+                      height={item.heroHeight}
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="pia-page-top">
+                    <span className="pia-page-code">{item.code}</span>
+                    <span>{item.year}</span>
+                  </span>
+                  <strong className="pia-page-title">{itemLoc.title}</strong>
+                  <span className="pia-page-counts">{countsLabel}</span>
+                  <span className="pia-page-cta">{prodCopy.openPageLabel} &rarr;</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

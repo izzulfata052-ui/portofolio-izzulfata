@@ -7,6 +7,10 @@ import {
   type StudyFilterId,
   type StudyPlate
 } from '../data/productionStudies';
+import {
+  PRODUCTION_PAGES,
+  type ProductionSlug
+} from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
@@ -16,6 +20,7 @@ export interface StudiesPageProps {
   boardCopy: UiCopy['boards'];
   onNavigateHome: (hash?: string) => void;
   onNavigateArchive: (cat?: ArchiveCategoryId) => void;
+  onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
 }
 
@@ -25,6 +30,7 @@ export function StudiesPage({
   boardCopy,
   onNavigateHome,
   onNavigateArchive,
+  onNavigateProduction,
   onOpenCv
 }: StudiesPageProps) {
   const copy = STUDIES_COPY[locale];
@@ -412,6 +418,29 @@ export function StudiesPage({
             >
               {copy.closingCvCta}
             </button>
+          </div>
+          <div className="arc-bts-strip">
+            <span className="arc-bts-label">
+              {locale === 'id' ? 'Halaman Khusus Di Balik Layar' : 'Dedicated Behind-the-Scenes Pages'}
+            </span>
+            <div className="arc-bts-pills">
+              {PRODUCTION_PAGES.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/production/${p.slug}`}
+                  className="arc-bts-pill"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      playRelayClick(soundEnabled);
+                      onNavigateProduction(p.slug);
+                    }
+                  }}
+                >
+                  {p.code} {locale === 'id' ? p.idText.title : p.en.title}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <footer className="ed-container arc-footer">

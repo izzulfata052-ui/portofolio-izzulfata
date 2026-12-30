@@ -3,9 +3,15 @@ import { createPortal } from 'react-dom';
 import {
   ARCHIVE_COPY,
   ARCHIVE_ITEMS,
+  DRIVE_FOLDER_GROUPS,
+  DRIVE_ROOT_URL,
   type ArchiveCategoryId,
   type ArchiveMediaFilter
 } from '../data/archiveCatalog';
+import {
+  PRODUCTION_PAGES,
+  type ProductionSlug
+} from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
@@ -15,6 +21,7 @@ export interface ArchivePageProps {
   boardCopy: UiCopy['boards'];
   onNavigateHome: (hash?: string) => void;
   onNavigateStudies: () => void;
+  onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
 }
 
@@ -34,6 +41,7 @@ export function ArchivePage({
   boardCopy,
   onNavigateHome,
   onNavigateStudies,
+  onNavigateProduction,
   onOpenCv
 }: ArchivePageProps) {
   const copy = ARCHIVE_COPY[locale];
@@ -430,6 +438,124 @@ export function ArchivePage({
         </section>
       )}
 
+      <section className="arc-drive-section" aria-labelledby="arc-drive-heading">
+        <div className="ed-container">
+          <div className="arc-sec-head arc-sec-head--paper">
+            <div>
+              <h2 id="arc-drive-heading" className="arc-sec-h2 arc-sec-h2--paper">
+                {locale === 'id' ? 'Indeks Folder Google Drive Lengkap' : 'Direct Google Drive Source Folders'}
+              </h2>
+              <p className="arc-sec-sub arc-sec-sub--paper">
+                {locale === 'id'
+                  ? 'Halaman utama menampilkan kurasi terbaik untuk HRD dan klien. Seluruh berkas mentah, RAW, dan dokumentasi penuh tersedia langsung lewat tautan folder Drive terverifikasi berikut.'
+                  : 'The main Monograph keeps only the sharpest HRD and client highlights. Every raw dump, RAW photo set, and complete folder stays accessible directly via these verified Google Drive links.'}
+              </p>
+            </div>
+            <a
+              href={DRIVE_ROOT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-arc-drive-root="true"
+              className="btn btn-dark"
+            >
+              {locale === 'id' ? 'Buka Drive Induk PORTOFOLIO' : 'Open Root PORTOFOLIO Drive'} &#8599;
+            </a>
+          </div>
+
+          <div className="arc-drive-grid">
+            {DRIVE_FOLDER_GROUPS.map((group) => (
+              <div key={group.id} className="arc-drive-group">
+                <h3 className="arc-drive-group-h">
+                  <span className="arc-drive-code">{group.code}</span>{' '}
+                  {locale === 'id' ? group.titleId : group.titleEn}
+                </h3>
+                <ul className="arc-drive-list">
+                  {group.folders.map((folder) => (
+                    <li key={folder.url}>
+                      <a
+                        href={folder.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="arc-drive-link"
+                      >
+                        <span className="arc-drive-name">{folder.name}</span>
+                        <span className="arc-drive-note">
+                          {locale === 'id' ? folder.noteId : folder.noteEn} &#8599;
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="arc-drive-group arc-drive-group--summary">
+              <h3 className="arc-drive-group-h">
+                <span className="arc-drive-code">05</span>{' '}
+                {locale === 'id' ? 'Drive Induk & Pintasan' : 'Master Drive & Shortcuts'}
+              </h3>
+              <ul className="arc-drive-list">
+                <li>
+                  <a
+                    href={DRIVE_ROOT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="arc-drive-link"
+                  >
+                    <span className="arc-drive-name">PORTOFOLIO (ROOT DRIVE)</span>
+                    <span className="arc-drive-note">
+                      {locale === 'id' ? 'Seluruh folder sumber utama' : 'Complete source folder tree'} &#8599;
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/studies"
+                    className="arc-drive-link"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        playRelayClick(soundEnabled);
+                        onNavigateStudies();
+                      }
+                    }}
+                  >
+                    <span className="arc-drive-name">
+                      {locale === 'id' ? '04 Studi Produksi' : '04 Production Case Studies'}
+                    </span>
+                    <span className="arc-drive-note">
+                      {locale === 'id' ? 'Alur kerja & kredit lengkap' : 'Full workflow & production credits'} &rarr;
+                    </span>
+                  </a>
+                </li>
+                {PRODUCTION_PAGES.slice(0, 2).map((p) => (
+                  <li key={p.slug}>
+                    <a
+                      href={`/production/${p.slug}`}
+                      className="arc-drive-link"
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                          e.preventDefault();
+                          playRelayClick(soundEnabled);
+                          onNavigateProduction(p.slug);
+                        }
+                      }}
+                    >
+                      <span className="arc-drive-name">
+                        {p.code} {locale === 'id' ? p.idText.title : p.en.title}
+                      </span>
+                      <span className="arc-drive-note">
+                        {p.photos.length + p.videos.length}{' '}
+                        {locale === 'id' ? 'aset di balik layar' : 'behind-the-scenes assets'} &rarr;
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="arc-closing theme-dark" aria-labelledby="arc-closing-heading">
         <div className="ed-container arc-closing-inner">
           <div className="arc-closing-copy">
@@ -469,6 +595,29 @@ export function ArchivePage({
             >
               {copy.closingCvCta}
             </button>
+          </div>
+          <div className="arc-bts-strip">
+            <span className="arc-bts-label">
+              {locale === 'id' ? 'Halaman Khusus Di Balik Layar' : 'Dedicated Behind-the-Scenes Pages'}
+            </span>
+            <div className="arc-bts-pills">
+              {PRODUCTION_PAGES.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/production/${p.slug}`}
+                  className="arc-bts-pill"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      playRelayClick(soundEnabled);
+                      onNavigateProduction(p.slug);
+                    }
+                  }}
+                >
+                  {p.code} {locale === 'id' ? p.idText.title : p.en.title}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <footer className="ed-container arc-footer">
