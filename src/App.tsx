@@ -240,7 +240,6 @@ export function App() {
                       soundEnabled={soundEnabled}
                       copy={copy.boards}
                       stageRigCopy={copy.stageRig}
-                      signalFlowCopy={copy.signalFlow}
                       onOpenDossier={(proj) => setDossierProjectId(proj.id)}
                     />
                   ))}

@@ -450,7 +450,7 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
   console.log('CHECK 16 PASS: 0 console errors & 0 page errors on Monograph');
 
-  // CHECK 17: Discipline Spotlight (#disciplines) + Signal Flow on 01A + KP Kit & Clean View fully removed
+  // CHECK 17: Discipline Spotlight (#disciplines) + Signal Flow, KP Kit & Clean View fully removed
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.locator('#disciplines').scrollIntoViewIfNeeded();
   const dsTabs = page.locator('#disciplines .ds-btn');
@@ -459,13 +459,7 @@ try {
   assert.equal(await dsTabs.nth(2).getAttribute('aria-selected'), 'true');
   assert.ok((await page.locator('#disciplines .ds-img').getAttribute('src'))?.includes('stage-mahakal'));
 
-  await page.locator('#proj-01a .bbr-signal-wrap').scrollIntoViewIfNeeded();
-  const sfTabsHome = page.locator('#proj-01a .sf-tab');
-  assert.equal(await sfTabsHome.count(), 5, 'Expected 5 signal flow stage tabs in 01A');
-  await sfTabsHome.nth(4).click();
-  assert.equal(await sfTabsHome.nth(4).getAttribute('aria-selected'), 'true');
-  assert.ok((await page.locator('#proj-01a .sf-detail-title').textContent())?.includes('Live Encoding'));
-
+  assert.equal(await page.locator('.bbr-signal-wrap, .sf-bay').count(), 0, 'Removed BroadcastSignalFlow must not exist');
   assert.equal(await page.locator('a[href="/kit"], a[href*="page=kit"]').count(), 0, 'Removed /kit links must not exist');
   assert.equal(await page.locator('a[href*="view=clean"]').count(), 0, 'Removed Clean View links must not exist');
   const chromeText = await page.evaluate(() => [
@@ -476,7 +470,7 @@ try {
   assert.ok(!/kp kit|paket kp/i.test(chromeText), `Removed KP Kit label leaked into chrome: ${chromeText}`);
   assert.deepEqual(consoleErrors, [], `Console errors after Check 17: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 17 PASS: Spotlight 4 tabs, Signal Flow 01-05 & KP Kit / Clean View removal verified');
+  console.log('CHECK 17 PASS: Spotlight 4 tabs & Signal Flow / KP Kit / Clean View removal verified');
   console.log('E2E VERIFICATION COMPLETE: 18/18 CHECKS PASSED');
 } finally {
   await browser.close();

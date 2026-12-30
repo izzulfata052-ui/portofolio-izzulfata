@@ -212,10 +212,6 @@
 }
 .bbr-feed-tag.is-live { background: var(--accent-crimson-deep); color: #FFFFFF; }
 
-.bbr-signal-wrap {
-  margin-bottom: 18px;
-}
-
 .bbr-footer {
   display: flex;
   flex-wrap: wrap;

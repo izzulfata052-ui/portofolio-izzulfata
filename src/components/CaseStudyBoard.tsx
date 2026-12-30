@@ -25,7 +25,6 @@ interface CaseStudyBoardProps {
   soundEnabled: boolean;
   copy: UiCopy['boards'];
   stageRigCopy: UiCopy['stageRig'];
-  signalFlowCopy: UiCopy['signalFlow'];
   onOpenDossier: (project: PortfolioProject) => void;
 }
 
@@ -80,7 +79,6 @@ export function CaseStudyBoard({
   soundEnabled,
   copy,
   stageRigCopy,
-  signalFlowCopy,
   onOpenDossier
 }: CaseStudyBoardProps) {
   const [lightboxState, setLightboxState] = useState<{
@@ -135,7 +133,6 @@ export function CaseStudyBoard({
     soundEnabled,
     copy,
     stageRigCopy,
-    signalFlowCopy,
     slot,
     openZoom,
     onOpenDossier
