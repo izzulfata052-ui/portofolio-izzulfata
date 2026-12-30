@@ -11,7 +11,9 @@ interface BehanceClosingBoardProps {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['closing'];
+  kpKitLabel: string;
   soundAria: string;
+  onNavigateRoute: (next: 'home' | 'kit', hash?: string) => void;
   onPrintPdf: () => void;
   onToggleMotion: () => void;
   onToggleSound: () => void;
@@ -36,7 +38,9 @@ export function BehanceClosingBoard({
   motionPaused,
   soundEnabled,
   copy,
+  kpKitLabel,
   soundAria,
+  onNavigateRoute,
   onPrintPdf,
   onToggleMotion,
   onToggleSound
@@ -150,6 +154,15 @@ export function BehanceClosingBoard({
               >
                 {soundEnabled ? copy.soundOn : copy.soundOff}
               </button>
+              <a
+                href="/kit"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateRoute('kit');
+                }}
+              >
+                {kpKitLabel}
+              </a>
               <a href="?view=clean">{copy.cleanView}</a>
               <a href="#selected-work">{copy.works}</a>
               <a href="#behind-the-visuals">{copy.profile}</a>

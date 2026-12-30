@@ -57,8 +57,8 @@ export function BehanceHero({
     <section className="bh-hero" aria-label="Portfolio cover">
       <div className="ed-container bh-hero-inner">
         <div className="bh-folio-bar">
-          <span>Yogyakarta, ID &middot; STMM MMTC</span>
-          <span>Folio 01 / 08</span>
+          <span>{copy.folioLeft}</span>
+          <span>{copy.folioRight}</span>
         </div>
 
         <div className="bh-hero-wordmark-row">
@@ -96,7 +96,8 @@ export function BehanceHero({
               <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <polygon points="2 1 11 6 2 11 2 1" />
               </svg>
-              <span>{playingReel ? copy.pauseReel : copy.playReel}</span>
+              <span className="bh-reel-lbl-full">{playingReel ? copy.pauseReel : copy.playReel}</span>
+              <span className="bh-reel-lbl-short">{playingReel ? copy.pauseReel : copy.playReelShort}</span>
             </button>
             <a href="#selected-work" className="bh-stmt-link">
               {copy.seeWork}

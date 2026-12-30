@@ -3,6 +3,7 @@ import type { PortfolioProject } from '../../data/types';
 import type { UiCopy } from '../../i18n/translations';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
+import { BroadcastSignalFlow } from '../BroadcastSignalFlow';
 import { SlotVisual } from '../SlotVisual';
 
 export interface BoardRenderContext {
@@ -12,6 +13,7 @@ export interface BoardRenderContext {
   soundEnabled: boolean;
   copy: UiCopy['boards'];
   stageRigCopy: UiCopy['stageRig'];
+  signalFlowCopy: UiCopy['signalFlow'];
   slot: (key: string) => string | undefined;
   openZoom: (src: string, label: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
@@ -64,7 +66,7 @@ function WebLayerDiagram({ mode, mobile = false }: { mode: WebStageMode; mobile?
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, isCleanView, motionPaused, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, isCleanView, motionPaused, soundEnabled, copy, signalFlowCopy, slot, openZoom, onOpenDossier } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
@@ -297,6 +299,10 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             </div>
           );
         })}
+      </div>
+
+      <div className="bbr-signal-wrap print-hide">
+        <BroadcastSignalFlow mode="compact" soundEnabled={soundEnabled} copy={signalFlowCopy} />
       </div>
 
       <div className="bbr-footer">

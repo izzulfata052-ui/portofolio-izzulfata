@@ -25,9 +25,37 @@ export interface CvTrackCopy {
   capabilities: string[];
 }
 
+export interface SignalStageCopy {
+  code: string;
+  shortLabel: string;
+  svgLine1: string;
+  svgLine2: string;
+  bus: 'pgm' | 'audio' | 'ip';
+  title: string;
+  stations: string;
+  protocol: string;
+  responsibility: string;
+}
+
+export interface SignalFlowCopy {
+  heading: string;
+  sub: string;
+  svgAria: string;
+  tablistAria: string;
+  legendPgm: string;
+  legendAudio: string;
+  legendIp: string;
+  stationsLabel: string;
+  protocolLabel: string;
+  dutyLabel: string;
+  stages: SignalStageCopy[];
+}
+
 export interface UiCopy {
   skipToContent: string;
   hero: {
+    folioLeft: string;
+    folioRight: string;
     disciplineTag: string;
     statement: string;
     seeWork: string;
@@ -35,6 +63,7 @@ export interface UiCopy {
     cvCta: string;
     inspectCase: string;
     playReel: string;
+    playReelShort: string;
     pauseReel: string;
     soundOn: string;
     soundOff: string;
@@ -47,6 +76,7 @@ export interface UiCopy {
     workLabel: string;
     indexLabel: string;
     profile: string;
+    kpKitLabel: string;
     contact: string;
     menuOpen: string;
     menuClose: string;
@@ -203,12 +233,15 @@ export interface UiCopy {
     filterWeb: string;
     formatBadges: Record<string, string>;
   };
+  signalFlow: SignalFlowCopy;
 }
 
 export const UI_COPY: Record<Locale, UiCopy> = {
   en: {
     skipToContent: 'Skip to main content',
     hero: {
+      folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
+      folioRight: 'Folio 01 / 08',
       disciplineTag: 'Broadcast + Production Technologist',
       statement:
         'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
@@ -217,6 +250,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       cvCta: 'CV (3 Tracks)',
       inspectCase: 'Inspect Board',
       playReel: 'Play Showreel (0:32)',
+      playReelShort: 'Showreel 0:32',
       pauseReel: 'Stop Reel',
       soundOn: 'Sound On',
       soundOff: 'Sound Off',
@@ -270,6 +304,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Work',
       indexLabel: 'Index',
       profile: 'Profile',
+      kpKitLabel: 'KP Kit',
       contact: 'Contact',
       menuOpen: 'Menu',
       menuClose: 'Close',
@@ -499,11 +534,82 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'proj-04a': 'FULL-STACK',
         'proj-04b': '3D STAGE RIG'
       }
+    },
+    signalFlow: {
+      heading: 'Verified Broadcast Signal Flow',
+      sub: 'End-to-end live production routing built from verified STMM On Air, Evio Multimedia Batch #4, Flow Media, Ace One Radio, and Native Radio roles.',
+      svgAria: 'Interactive 5-stage live broadcast signal flow schematic from camera ingest through vMix switching, graphics playback, audio cueing, and SRT/RTMP streaming.',
+      tablistAria: 'Broadcast signal flow stages',
+      legendPgm: 'PGM / SDI / HDMI Video',
+      legendAudio: 'Audio Cue Bus',
+      legendIp: 'IP / NDI / SRT Stream',
+      stationsLabel: 'Verified Stations',
+      protocolLabel: 'Gear & Protocol',
+      dutyLabel: 'Operational Duty',
+      stages: [
+        {
+          code: '01',
+          shortLabel: 'Cam & NDI In',
+          svgLine1: 'Multi-Cam &',
+          svgLine2: 'NDI / SDI In',
+          bus: 'ip',
+          title: 'Camera Ingest & Capture Cards',
+          stations: 'Flow Media \u00b7 STMM On Air',
+          protocol: 'HDMI / SDI / NDI \u00b7 Capture Card \u00b7 Broadcast Cam & Mirrorless',
+          responsibility: 'Frame live event angles cleanly and route wired HDMI/SDI or networked NDI camera feeds into the control room.'
+        },
+        {
+          code: '02',
+          shortLabel: 'vMix Switcher',
+          svgLine1: 'vMix Live',
+          svgLine2: 'Switcher Bus',
+          bus: 'pgm',
+          title: 'Live Multi-Cam Program Switching',
+          stations: 'Evio Multimedia Batch #4 \u00b7 Native Radio',
+          protocol: 'vMix Live \u00b7 PGM / PVW Bus \u00b7 Quad Multiview',
+          responsibility: 'Execute clean camera cuts, preview verification, and multi-view monitoring across live studio and event runs.'
+        },
+        {
+          code: '03',
+          shortLabel: 'GFX & VT',
+          svgLine1: 'Graphics &',
+          svgLine2: 'VT Playback',
+          bus: 'pgm',
+          title: 'Overlay Packaging & Playback Deck',
+          stations: 'Ace One Radio \u00b7 Evio Multimedia Batch #4',
+          protocol: 'Lower-Thirds \u00b7 Stingers \u00b7 VT & Bumper Cueing',
+          responsibility: 'Queue and roll VT inserts, sponsor bumpers, stingers, and graphic lower-thirds on exact cue timing.'
+        },
+        {
+          code: '04',
+          shortLabel: 'Audio Cue',
+          svgLine1: 'Audio Cue &',
+          svgLine2: 'Sync Monitor',
+          bus: 'audio',
+          title: 'Audio Cueing & Studio Handoffs',
+          stations: 'Ace One Radio \u00b7 Native Radio \u00b7 STMM On Air',
+          protocol: 'Audio Cue Bus \u00b7 Program Monitoring \u00b7 Sync Check',
+          responsibility: 'Verify live lip-sync, track levels, and radio/studio cue transitions during host and VT handoffs.'
+        },
+        {
+          code: '05',
+          shortLabel: 'SRT / RTMP',
+          svgLine1: 'Stream Out &',
+          svgLine2: '1080p60 Rec',
+          bus: 'ip',
+          title: 'Live Encoding & Local Master',
+          stations: 'Evio Multimedia Batch #4 \u00b7 Native Radio',
+          protocol: 'SRT / RTMP \u00b7 OBS Studio \u00b7 1080p60 Program Master',
+          responsibility: 'Monitor stream health end-to-end while capturing clean local 1080p60 program masters for archive and recap edits.'
+        }
+      ]
     }
   },
   id: {
     skipToContent: 'Lewati ke konten utama',
     hero: {
+      folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
+      folioRight: 'Folio 01 / 08',
       disciplineTag: 'Teknologi Broadcast + Produksi',
       statement:
         'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
@@ -512,6 +618,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       cvCta: 'CV (3 Jalur)',
       inspectCase: 'Buka Board',
       playReel: 'Putar Showreel (0:32)',
+      playReelShort: 'Showreel 0:32',
       pauseReel: 'Hentikan Reel',
       soundOn: 'Suara On',
       soundOff: 'Suara Off',
@@ -565,6 +672,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Karya',
       indexLabel: 'Indeks',
       profile: 'Profil',
+      kpKitLabel: 'Paket KP',
       contact: 'Kontak',
       menuOpen: 'Menu',
       menuClose: 'Tutup',
@@ -794,6 +902,75 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'proj-04a': 'FULL-STACK',
         'proj-04b': '3D STAGE RIG'
       }
+    },
+    signalFlow: {
+      heading: 'Alur Sinyal Broadcast Terverifikasi',
+      sub: 'Routing produksi siaran langsung berdasarkan pengalaman nyata di STMM On Air, Evio Multimedia Batch #4, Flow Media, Ace One Radio, dan Native Radio.',
+      svgAria: 'Skema interaktif 5 tahap alur sinyal broadcast dari input kamera melalui switcher vMix, playback grafis, audio cueing, hingga streaming SRT/RTMP.',
+      tablistAria: 'Tahap alur sinyal broadcast',
+      legendPgm: 'Video PGM / SDI / HDMI',
+      legendAudio: 'Bus Audio Cue',
+      legendIp: 'Stream IP / NDI / SRT',
+      stationsLabel: 'Stasiun Terverifikasi',
+      protocolLabel: 'Perangkat & Protokol',
+      dutyLabel: 'Tanggung Jawab',
+      stages: [
+        {
+          code: '01',
+          shortLabel: 'Cam & NDI In',
+          svgLine1: 'Multi-Kamera',
+          svgLine2: 'NDI / SDI In',
+          bus: 'ip',
+          title: 'Input Kamera & Capture Card',
+          stations: 'Flow Media \u00b7 STMM On Air',
+          protocol: 'HDMI / SDI / NDI \u00b7 Capture Card \u00b7 Camcorder & Mirrorless',
+          responsibility: 'Menjaga framing sudut kamera live dan mengalirkan sinyal HDMI/SDI atau NDI ke ruang kontrol produksi.'
+        },
+        {
+          code: '02',
+          shortLabel: 'vMix Switcher',
+          svgLine1: 'vMix Live',
+          svgLine2: 'Switcher Bus',
+          bus: 'pgm',
+          title: 'Switching Program Multi-Kamera',
+          stations: 'Evio Multimedia Batch #4 \u00b7 Native Radio',
+          protocol: 'vMix Live \u00b7 Bus PGM / PVW \u00b7 Quad Multiview',
+          responsibility: 'Menjalankan perpindahan kamera presisi, verifikasi preview, dan pemantauan multiview selama siaran langsung.'
+        },
+        {
+          code: '03',
+          shortLabel: 'GFX & VT',
+          svgLine1: 'Grafis &',
+          svgLine2: 'Playback VT',
+          bus: 'pgm',
+          title: 'Packaging Overlay & Playback Deck',
+          stations: 'Ace One Radio \u00b7 Evio Multimedia Batch #4',
+          protocol: 'Lower-Thirds \u00b7 Stinger \u00b7 Cueing VT & Bumper',
+          responsibility: 'Menyiapkan dan memutar materi VT, bumper, stinger, serta grafis lower-third sesuai cue rundown.'
+        },
+        {
+          code: '04',
+          shortLabel: 'Audio Cue',
+          svgLine1: 'Audio Cue &',
+          svgLine2: 'Cek Sinkron',
+          bus: 'audio',
+          title: 'Audio Cueing & Transisi Studio',
+          stations: 'Ace One Radio \u00b7 Native Radio \u00b7 STMM On Air',
+          protocol: 'Audio Cue Bus \u00b7 Monitoring Program \u00b7 Cek Sinkron',
+          responsibility: 'Memastikan sinkronisasi audio-video, level audio stabil, serta transisi cue host dan VT berjalan mulus.'
+        },
+        {
+          code: '05',
+          shortLabel: 'SRT / RTMP',
+          svgLine1: 'Stream Out &',
+          svgLine2: 'Rekam 1080p60',
+          bus: 'ip',
+          title: 'Encoding Live & Master Lokal',
+          stations: 'Evio Multimedia Batch #4 \u00b7 Native Radio',
+          protocol: 'SRT / RTMP \u00b7 OBS Studio \u00b7 Master Program 1080p60',
+          responsibility: 'Memantau kesehatan stream dari awal hingga selesai sekaligus merekam master 1080p60 untuk arsip dan rekap.'
+        }
+      ]
     }
   }
 };
