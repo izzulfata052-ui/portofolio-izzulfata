@@ -14,6 +14,7 @@ interface BehanceClosingBoardProps {
   onPrintPdf: () => void;
   onToggleMotion: () => void;
   onToggleSound: () => void;
+  onOpenArchive: () => void;
 }
 
 const WORDMARK_CLASSES = [
@@ -37,7 +38,8 @@ export function BehanceClosingBoard({
   soundAria,
   onPrintPdf,
   onToggleMotion,
-  onToggleSound
+  onToggleSound,
+  onOpenArchive
 }: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
   const waContact = profile.contacts.find((c) => c.id === 'whatsapp');
@@ -148,6 +150,17 @@ export function BehanceClosingBoard({
               {soundEnabled ? copy.soundOn : copy.soundOff}
             </button>
             <a href="#selected-work">{copy.works}</a>
+            <a
+              href="/archive"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onOpenArchive();
+                }
+              }}
+            >
+              {copy.archive}
+            </a>
             <a href="#behind-the-visuals">{copy.profile}</a>
             <a href="#top">{copy.top}</a>
           </div>

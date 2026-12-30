@@ -101,6 +101,7 @@ export interface UiCopy {
     workLabel: string;
     indexLabel: string;
     profile: string;
+    archiveLabel: string;
     contact: string;
     menuOpen: string;
     menuClose: string;
@@ -153,6 +154,7 @@ export interface UiCopy {
     top: string;
     profile: string;
     works: string;
+    archive: string;
     pdfDeck: string;
     pauseMotion: string;
     resumeMotion: string;
@@ -225,6 +227,8 @@ export interface UiCopy {
     openDossier: string;
     viewBoard: string;
     filterAria: string;
+    openArchiveNote: string;
+    openArchiveCta: string;
   };
   index: {
     heading: string;
@@ -318,6 +322,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Work',
       indexLabel: 'Index',
       profile: 'Profile',
+      archiveLabel: 'Archive',
       contact: 'Contact',
       menuOpen: 'Menu',
       menuClose: 'Close',
@@ -434,6 +439,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
+      archive: 'Full Archive',
       pdfDeck: 'Export PDF Deck',
       pauseMotion: 'Pause Motion',
       resumeMotion: 'Resume Motion',
@@ -506,7 +512,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       sub: 'Eight verified productions spanning live broadcast switching, narrative film, motion packaging, Bukanofficial concert photography, and full-stack web builds.',
       openDossier: 'Technical Dossier',
       viewBoard: 'View Board',
-      filterAria: 'Filter selected work by discipline'
+      filterAria: 'Filter selected work by discipline',
+      openArchiveNote: 'Browse 28 additional Drive works spanning BBC News studio docs, Drama Radio KISMIS, futsal, cultural documentary, and crew photography.',
+      openArchiveCta: 'Open Full Archive (28 More Works)'
     },
     index: {
       heading: 'Project Index',
@@ -764,6 +772,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Karya',
       indexLabel: 'Indeks',
       profile: 'Profil',
+      archiveLabel: 'Arsip',
       contact: 'Kontak',
       menuOpen: 'Menu',
       menuClose: 'Tutup',
@@ -880,6 +889,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
+      archive: 'Arsip Karya',
       pdfDeck: 'Ekspor Deck PDF',
       pauseMotion: 'Jeda Animasi',
       resumeMotion: 'Putar Animasi',
@@ -952,7 +962,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film naratif, motion packaging, fotografi panggung Bukanofficial, dan web full-stack.',
       openDossier: 'Dossier Teknis',
       viewBoard: 'Buka Board',
-      filterAria: 'Filter karya pilihan berdasarkan disiplin'
+      filterAria: 'Filter karya pilihan berdasarkan disiplin',
+      openArchiveNote: 'Telusuri 28 karya Drive tambahan mencakup dokumentasi BBC News, Drama Radio KISMIS, futsal, kirab budaya, dan foto kru produksi.',
+      openArchiveCta: 'Buka Arsip Lengkap (28 Karya Lain)'
     },
     index: {
       heading: 'Indeks Proyek',

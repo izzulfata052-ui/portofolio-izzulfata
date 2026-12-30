@@ -291,10 +291,10 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.sh-menu-trigger').click();
   await page.waitForSelector('#mobile-nav-drawer[role="dialog"]');
-  assert.equal(await page.locator('.nk-drawer-link').count(), 4, 'Expected 4 numbered links in mobile drawer');
+  assert.equal(await page.locator('.nk-drawer-link').count(), 5, 'Expected 5 numbered links in mobile drawer');
   await page.locator('.nk-drawer-close').click();
   assert.equal(await page.locator('#mobile-nav-drawer').count(), 0);
-  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (4 links) open/close');
+  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (5 links) open/close');
 
   // CHECK 10: Bilingual EN/ID toggle & print media sanity (#selected-work & #index hidden in print)
   await page.setViewportSize({ width: 1360, height: 1000 });
@@ -471,7 +471,119 @@ try {
   assert.deepEqual(consoleErrors, [], `Console errors after Check 17: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
   console.log('CHECK 17 PASS: Spotlight 4 tabs & Signal Flow / KP Kit / Clean View removal verified');
-  console.log('E2E VERIFICATION COMPLETE: 18/18 CHECKS PASSED');
+
+  // CHECK 19: Dedicated /archive Full Drive Catalog Page (28 unseen works, filters, video HTTP 200, lightbox, EN/ID, direct load)
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.studio-header .sh-nav a[href="/archive"]').click();
+  await page.waitForSelector('h1.arc-h1');
+  assert.equal(new URL(page.url()).pathname, '/archive', 'Expected /archive pathname after clicking Archive nav link');
+  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 4 && document.querySelectorAll('[data-arc-item="photo"]').length === 24);
+
+  // Scroll through archive so lazy images decode
+  await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img'));
+    imgs.forEach((img) => { img.loading = 'eager'; });
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            })
+      )
+    );
+  });
+  const arcBroken = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('#main-content img'))
+      .filter((i) => !i.complete || i.naturalWidth === 0)
+      .map((i) => i.getAttribute('src'))
+  );
+  assert.deepEqual(arcBroken, [], `Broken archive images: ${arcBroken.join(', ')}`);
+
+  // Category filter counts (broadcast: 3v+4p, stage: 0v+6p, culture: 0v+7p, crew: 1v+7p, all: 4v+24p)
+  const expectCounts = async (v, p) => {
+    assert.equal(await page.locator('[data-arc-item="video"]').count(), v, `Expected ${v} videos`);
+    assert.equal(await page.locator('[data-arc-item="photo"]').count(), p, `Expected ${p} photos`);
+  };
+  await page.locator('[data-arc-cat="broadcast"]').click();
+  await expectCounts(3, 4);
+  await page.locator('[data-arc-cat="stage"]').click();
+  await expectCounts(0, 6);
+  await page.locator('[data-arc-cat="culture"]').click();
+  await expectCounts(0, 7);
+  await page.locator('[data-arc-cat="crew"]').click();
+  await expectCounts(1, 7);
+  await page.locator('[data-arc-cat="all"]').click();
+  await expectCounts(4, 24);
+
+  // Media filter toggles
+  await page.locator('[data-arc-media="video"]').click();
+  await expectCounts(4, 0);
+  await page.locator('[data-arc-media="photo"]').click();
+  await expectCounts(0, 24);
+  await page.locator('[data-arc-media="all"]').click();
+  await expectCounts(4, 24);
+
+  // Play Drama Radio KISMIS + HEAD check all 4 new MP4 files
+  await page.locator('.arc-video-card', { hasText: 'KISMIS' }).locator('.reel-play-overlay').click();
+  await page.waitForSelector('.arc-video-stage video.arc-video-el');
+  for (const urlPath of [
+    '/media/reels/arc-native-switcher-bts.mp4',
+    '/media/reels/arc-drama-radio-kismis.mp4',
+    '/media/reels/arc-bbc-studio-visit.mp4',
+    '/media/reels/arc-podcast-ningkost-16x9.mp4'
+  ]) {
+    const r = await fetch(new URL(urlPath, BASE_URL).href, { method: 'HEAD' });
+    assert.equal(r.status, 200, `${urlPath} returned HTTP ${r.status}`);
+  }
+  await page.locator('.arc-close-btn').click();
+
+  // Archive Cinema Lightbox open + ArrowRight + Escape
+  await page.locator('.arc-photo-card').first().click();
+  await page.waitForSelector('#arc-lb-title');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(120);
+  const arcLbTitle = await page.locator('#arc-lb-title').textContent();
+  assert.ok(arcLbTitle?.includes('2 / 24'), `Expected archive lightbox 2 / 24, got ${arcLbTitle}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#arc-lb-title').count(), 0);
+
+  // EN/ID toggle on /archive
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'id');
+  assert.equal((await page.locator('h1.arc-h1').textContent())?.trim(), 'Arsip Karya Lengkap');
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+
+  // Responsive zero-overflow sweep on /archive
+  for (const vp of [
+    { width: 1360, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 }
+  ]) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(150);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert.equal(ov, false, `Horizontal overflow on /archive at ${vp.width}x${vp.height}`);
+  }
+
+  // Direct load /archive & return cleanly to /
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.goto(new URL('/archive', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
+  await page.waitForSelector('h1.arc-h1');
+  await page.locator('.arc-back-link').click();
+  await page.waitForSelector('h1.bh-morph-h1');
+  assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /archive');
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 19: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 19: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 19 PASS: /archive route (28 works, 0 broken imgs, filters, 4 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+  console.log('E2E VERIFICATION COMPLETE: 19/19 CHECKS PASSED');
 } finally {
   await browser.close();
 }

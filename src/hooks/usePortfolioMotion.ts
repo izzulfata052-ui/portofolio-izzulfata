@@ -142,16 +142,20 @@ export function usePortfolioMotion(
 
     const ctx = gsap.context(() => {
       // 2. Hero opening motion (opacity stays 1 so LCP never stalls)
-      gsap.fromTo(
-        '.bh-cinema-stage',
-        { y: 16 },
-        { y: 0, duration: 0.68, ease: 'power3.out', clearProps: 'transform' }
-      );
-      gsap.fromTo(
-        '.bh-cinema-hud',
-        { y: 14 },
-        { y: 0, duration: 0.72, ease: 'power3.out', delay: 0.06, clearProps: 'transform' }
-      );
+      if (root.querySelector('.bh-cinema-stage')) {
+        gsap.fromTo(
+          '.bh-cinema-stage',
+          { y: 16 },
+          { y: 0, duration: 0.68, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+      if (root.querySelector('.bh-cinema-hud')) {
+        gsap.fromTo(
+          '.bh-cinema-hud',
+          { y: 14 },
+          { y: 0, duration: 0.72, ease: 'power3.out', delay: 0.06, clearProps: 'transform' }
+        );
+      }
 
       // 3. Interactive Production Crew Pass subtle pointer spring tilt
       const lyHost = root.querySelector('.bh-lanyard-stage') as HTMLElement | null;

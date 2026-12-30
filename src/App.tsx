@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { BehanceClosingBoard } from './components/BehanceClosingBoard';
 import { BehanceHero } from './components/BehanceHero';
 import { BehanceProfileBoard } from './components/BehanceProfileBoard';
@@ -11,6 +11,7 @@ import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { ProductionInActionSection } from './components/ProductionInActionSection';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
+import { ARCHIVE_COPY } from './data/archiveCatalog';
 import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId, PortfolioProject } from './data/types';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
@@ -23,6 +24,21 @@ import {
 } from './i18n/translations';
 import { playRelayClick } from './utils/studioSound';
 
+const ArchivePage = lazy(() => import('./components/ArchivePage'));
+
+type AppRoute = 'home' | 'archive';
+
+function readInitialRoute(): AppRoute {
+  try {
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (pathname === '/archive') return 'archive';
+    if (new URLSearchParams(window.location.search).get('page') === 'archive') return 'archive';
+  } catch {
+    // ignore URL errors
+  }
+  return 'home';
+}
+
 function readInitialFocus(): FilterId {
   const raw = new URLSearchParams(window.location.search).get('focus');
   if (raw === '01' || raw === '02' || raw === '03' || raw === '04') return raw;
@@ -31,6 +47,7 @@ function readInitialFocus(): FilterId {
 
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const [route, setRoute] = useState<AppRoute>(readInitialRoute);
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
   const [motionPaused, setMotionPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -44,6 +61,59 @@ export function App() {
     document.documentElement.lang = locale;
     persistLocale(locale);
   }, [locale]);
+
+  useEffect(() => {
+    document.title =
+      route === 'archive'
+        ? locale === 'id'
+          ? 'Arsip Karya Lengkap | Izzul Fata 2026'
+          : 'Full Works Archive | Izzul Fata 2026'
+        : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
+  }, [route, locale]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(readInitialRoute());
+      setFilter(readInitialFocus());
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleNavigateRoute = (next: AppRoute, hash?: string) => {
+    const targetUrl = new URL(window.location.href);
+    targetUrl.searchParams.delete('page');
+    if (next === 'archive') {
+      targetUrl.pathname = '/archive';
+      targetUrl.searchParams.delete('focus');
+      targetUrl.hash = '';
+      if (locale === 'en') targetUrl.searchParams.delete('lang');
+      else targetUrl.searchParams.set('lang', locale);
+      window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
+      setRoute('archive');
+      setDossierProjectId(null);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    targetUrl.pathname = '/';
+    targetUrl.searchParams.delete('cat');
+    if (locale === 'en') targetUrl.searchParams.delete('lang');
+    else targetUrl.searchParams.set('lang', locale);
+    const cleanHash = hash && hash !== '#top' ? hash : '';
+    window.history.pushState({}, '', targetUrl.pathname + targetUrl.search + cleanHash);
+    setRoute('home');
+    if (cleanHash) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.querySelector(cleanHash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
 
   const handleToggleLocale = () => {
     playRelayClick(soundEnabled);
@@ -151,7 +221,7 @@ export function App() {
     }
   };
 
-  usePortfolioMotion(rootRef, motionPaused, `${filter}|${visibleProjects.length}|${locale}`, {
+  usePortfolioMotion(rootRef, motionPaused, `${route}|${filter}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId
   });
 
@@ -162,12 +232,14 @@ export function App() {
       </a>
 
       <FloatingChapterNav
+        route={route}
         activeId={activeSectionId}
         motionPaused={motionPaused}
         soundEnabled={soundEnabled}
         copy={copy.nav}
         railCopy={copy.rail}
         closingCopy={copy.closing}
+        onNavigateRoute={handleNavigateRoute}
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleSound={handleToggleSound}
         onToggleLocale={handleToggleLocale}
@@ -175,99 +247,121 @@ export function App() {
         onPrintPdf={handleExportPdf}
       />
 
-      <div className="behance-board">
-        <main id="main-content">
-          <BehanceHero
-            profile={displayState.profile}
-            motionPaused={motionPaused}
+      {route === 'archive' ? (
+        <Suspense
+          fallback={
+            <div id="main-content" className="arc-loading theme-dark">
+              {ARCHIVE_COPY[locale].loadingLabel}
+            </div>
+          }
+        >
+          <ArchivePage
+            locale={locale}
             soundEnabled={soundEnabled}
-            copy={copy.hero}
-            onOpenCv={() => setCvOpen(true)}
-          />
-
-          <DisciplineSpotlight
-            soundEnabled={soundEnabled}
-            copy={copy.spotlight}
-            onFilterDiscipline={handleFilterChange}
-          />
-
-          <SelectedWorkGallery
-            projects={displayState.projects}
-            filter={filter}
-            soundEnabled={soundEnabled}
-            copy={copy.gallery}
-            indexCopy={copy.index}
-            onChangeFilter={handleFilterChange}
-            onSelectProject={handleJumpToProject}
-            onOpenDossier={(project) => setDossierProjectId(project.id)}
-          />
-
-          <EditorialWorksIndex
-            projects={displayState.projects}
-            filter={filter}
-            soundEnabled={soundEnabled}
-            copy={copy.index}
-            onSelectProject={handleJumpToProject}
-            onOpenDossier={(project) => setDossierProjectId(project.id)}
-          />
-
-          <BehanceProfileBoard
-            profile={displayState.profile}
-            soundEnabled={soundEnabled}
-            copy={copy.profile}
-            onOpenCv={() => setCvOpen(true)}
-          />
-
-          <ProductionInActionSection
-            soundEnabled={soundEnabled}
-            copy={copy.inProduction}
             boardCopy={copy.boards}
+            onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
+            onOpenCv={() => setCvOpen(true)}
           />
+        </Suspense>
+      ) : (
+        <div className="behance-board">
+          <main id="main-content">
+            <BehanceHero
+              profile={displayState.profile}
+              motionPaused={motionPaused}
+              soundEnabled={soundEnabled}
+              copy={copy.hero}
+              onOpenCv={() => setCvOpen(true)}
+            />
 
-          <section id="works" aria-label="Portfolio project boards">
-            {groupedSections.map(({ section, items }) => (
-              <div
-                key={section.code}
-                className={`bh-section-block ${section.code === '01' || section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
-              >
-                <div className="ed-container">
-                  <BehanceSectionDivider section={section} />
-                  {items.map((project) => (
-                    <CaseStudyBoard
-                      key={project.id}
-                      project={project}
-                      motionPaused={motionPaused}
-                      soundEnabled={soundEnabled}
-                      copy={copy.boards}
-                      stageRigCopy={copy.stageRig}
-                      onOpenDossier={(proj) => setDossierProjectId(proj.id)}
-                    />
-                  ))}
+            <DisciplineSpotlight
+              soundEnabled={soundEnabled}
+              copy={copy.spotlight}
+              onFilterDiscipline={handleFilterChange}
+            />
+
+            <SelectedWorkGallery
+              projects={displayState.projects}
+              filter={filter}
+              soundEnabled={soundEnabled}
+              copy={copy.gallery}
+              indexCopy={copy.index}
+              onChangeFilter={handleFilterChange}
+              onSelectProject={handleJumpToProject}
+              onOpenDossier={(project) => setDossierProjectId(project.id)}
+              onOpenArchive={() => handleNavigateRoute('archive')}
+            />
+
+            <EditorialWorksIndex
+              projects={displayState.projects}
+              filter={filter}
+              soundEnabled={soundEnabled}
+              copy={copy.index}
+              onSelectProject={handleJumpToProject}
+              onOpenDossier={(project) => setDossierProjectId(project.id)}
+            />
+
+            <BehanceProfileBoard
+              profile={displayState.profile}
+              soundEnabled={soundEnabled}
+              copy={copy.profile}
+              onOpenCv={() => setCvOpen(true)}
+            />
+
+            <ProductionInActionSection
+              soundEnabled={soundEnabled}
+              copy={copy.inProduction}
+              boardCopy={copy.boards}
+            />
+
+            <section id="works" aria-label="Portfolio project boards">
+              {groupedSections.map(({ section, items }) => (
+                <div
+                  key={section.code}
+                  className={`bh-section-block ${section.code === '01' || section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
+                >
+                  <div className="ed-container">
+                    <BehanceSectionDivider section={section} />
+                    {items.map((project) => (
+                      <CaseStudyBoard
+                        key={project.id}
+                        project={project}
+                        motionPaused={motionPaused}
+                        soundEnabled={soundEnabled}
+                        copy={copy.boards}
+                        stageRigCopy={copy.stageRig}
+                        onOpenDossier={(proj) => setDossierProjectId(proj.id)}
+                      />
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </section>
+              ))}
+            </section>
 
-          <BehanceClosingBoard
-            profile={displayState.profile}
-            motionPaused={motionPaused}
-            soundEnabled={soundEnabled}
-            copy={copy.closing}
-            soundAria={copy.hero.soundAria}
-            onPrintPdf={handleExportPdf}
-            onToggleMotion={() => setMotionPaused((p) => !p)}
-            onToggleSound={handleToggleSound}
-          />
-        </main>
-      </div>
+            <BehanceClosingBoard
+              profile={displayState.profile}
+              motionPaused={motionPaused}
+              soundEnabled={soundEnabled}
+              copy={copy.closing}
+              soundAria={copy.hero.soundAria}
+              onPrintPdf={handleExportPdf}
+              onToggleMotion={() => setMotionPaused((p) => !p)}
+              onToggleSound={handleToggleSound}
+              onOpenArchive={() => handleNavigateRoute('archive')}
+            />
+          </main>
+        </div>
+      )}
 
-      <CaseStudyDetailDrawer
-        project={activeDossierProject}
-        copy={copy.dossier}
-        boardCopy={copy.boards}
-        onJumpToBoard={handleJumpToProject}
-        onClose={() => setDossierProjectId(null)}
-      />
+      {route === 'home' && (
+        <CaseStudyDetailDrawer
+          project={activeDossierProject}
+          copy={copy.dossier}
+          boardCopy={copy.boards}
+          onJumpToBoard={handleJumpToProject}
+          onClose={() => setDossierProjectId(null)}
+        />
+      )}
 
       <CvModal
         open={cvOpen}

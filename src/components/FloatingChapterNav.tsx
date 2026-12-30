@@ -4,12 +4,14 @@ import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
 interface FloatingChapterNavProps {
+  route: 'home' | 'archive';
   activeId: string;
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['nav'];
   railCopy: UiCopy['rail'];
   closingCopy: UiCopy['closing'];
+  onNavigateRoute: (next: 'home' | 'archive', hash?: string) => void;
   onToggleMotion: () => void;
   onToggleSound: () => void;
   onToggleLocale: () => void;
@@ -18,12 +20,14 @@ interface FloatingChapterNavProps {
 }
 
 export function FloatingChapterNav({
+  route,
   activeId,
   motionPaused,
   soundEnabled,
   copy,
   railCopy,
   closingCopy,
+  onNavigateRoute,
   onToggleMotion,
   onToggleSound,
   onToggleLocale,
@@ -48,11 +52,28 @@ export function FloatingChapterNav({
     };
   }, [menuOpen]);
 
+  const handleHomeAnchor = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (route === 'archive' && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      playRelayClick(soundEnabled);
+      onNavigateRoute('home', hash);
+    }
+  };
+
+  const handleArchiveClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      playRelayClick(soundEnabled);
+      onNavigateRoute('archive');
+    }
+  };
+
   const drawerLinks = [
-    { num: '01', label: copy.workLabel, href: '#selected-work' },
-    { num: '02', label: copy.indexLabel, href: '#index' },
-    { num: '03', label: copy.profile, href: '#behind-the-visuals' },
-    { num: '04', label: copy.contact, href: '#contact' }
+    { num: '01', label: copy.workLabel, href: '#selected-work', isArchive: false },
+    { num: '02', label: copy.indexLabel, href: '#index', isArchive: false },
+    { num: '03', label: copy.profile, href: '#behind-the-visuals', isArchive: false },
+    { num: '04', label: copy.contact, href: '#contact', isArchive: false },
+    { num: '05', label: copy.archiveLabel, href: '/archive', isArchive: true }
   ];
 
   const closeAndRun = (fn: () => void) => {
@@ -69,7 +90,8 @@ export function FloatingChapterNav({
               href="#top"
               className="sh-brand"
               aria-label={`Izzul Fata, ${copy.backToTop}`}
-              aria-current={activeId === 'top' ? 'location' : undefined}
+              aria-current={route === 'home' && activeId === 'top' ? 'location' : undefined}
+              onClick={(e) => handleHomeAnchor(e, '#top')}
             >
               Izzul Fata
             </a>
@@ -77,24 +99,35 @@ export function FloatingChapterNav({
             <nav className="sh-nav" aria-label={copy.ariaLabel}>
               <a
                 href="#selected-work"
-                className={`sh-link ${activeId === 'selected-work' ? 'is-active' : ''}`}
-                aria-current={activeId === 'selected-work' ? 'location' : undefined}
+                className={`sh-link ${route === 'home' && activeId === 'selected-work' ? 'is-active' : ''}`}
+                aria-current={route === 'home' && activeId === 'selected-work' ? 'location' : undefined}
+                onClick={(e) => handleHomeAnchor(e, '#selected-work')}
               >
                 {copy.workLabel}
               </a>
               <a
                 href="#index"
-                className={`sh-link ${activeId === 'index' ? 'is-active' : ''}`}
-                aria-current={activeId === 'index' ? 'location' : undefined}
+                className={`sh-link ${route === 'home' && activeId === 'index' ? 'is-active' : ''}`}
+                aria-current={route === 'home' && activeId === 'index' ? 'location' : undefined}
+                onClick={(e) => handleHomeAnchor(e, '#index')}
               >
                 {copy.indexLabel}
               </a>
               <a
                 href="#behind-the-visuals"
-                className={`sh-link ${activeId === 'behind-the-visuals' ? 'is-active' : ''}`}
-                aria-current={activeId === 'behind-the-visuals' ? 'location' : undefined}
+                className={`sh-link ${route === 'home' && activeId === 'behind-the-visuals' ? 'is-active' : ''}`}
+                aria-current={route === 'home' && activeId === 'behind-the-visuals' ? 'location' : undefined}
+                onClick={(e) => handleHomeAnchor(e, '#behind-the-visuals')}
               >
                 {copy.profile}
+              </a>
+              <a
+                href="/archive"
+                className={`sh-link ${route === 'archive' ? 'is-active' : ''}`}
+                aria-current={route === 'archive' ? 'page' : undefined}
+                onClick={handleArchiveClick}
+              >
+                {copy.archiveLabel}
               </a>
             </nav>
           </div>
@@ -121,8 +154,9 @@ export function FloatingChapterNav({
             </button>
             <a
               href="#contact"
-              className={`sh-action sh-contact-link ${activeId === 'contact' ? 'is-active' : ''}`}
-              aria-current={activeId === 'contact' ? 'location' : undefined}
+              className={`sh-action sh-contact-link ${route === 'home' && activeId === 'contact' ? 'is-active' : ''}`}
+              aria-current={route === 'home' && activeId === 'contact' ? 'location' : undefined}
+              onClick={(e) => handleHomeAnchor(e, '#contact')}
             >
               {copy.contact}
             </a>
@@ -192,7 +226,14 @@ export function FloatingChapterNav({
                   key={item.href}
                   href={item.href}
                   className="nk-drawer-link"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    setMenuOpen(false);
+                    if (item.isArchive) {
+                      handleArchiveClick(e);
+                    } else {
+                      handleHomeAnchor(e, item.href);
+                    }
+                  }}
                 >
                   <span className="nk-drawer-num">{item.num}</span>
                   <span className="nk-drawer-text">{item.label}</span>
@@ -201,13 +242,15 @@ export function FloatingChapterNav({
             </nav>
 
             <div className="nk-drawer-utils">
-              <button
-                type="button"
-                className="nk-drawer-util"
-                onClick={() => closeAndRun(onPrintPdf)}
-              >
-                {closingCopy.pdfDeck}
-              </button>
+              {route === 'home' && (
+                <button
+                  type="button"
+                  className="nk-drawer-util"
+                  onClick={() => closeAndRun(onPrintPdf)}
+                >
+                  {closingCopy.pdfDeck}
+                </button>
+              )}
               <button
                 type="button"
                 className="nk-drawer-util"

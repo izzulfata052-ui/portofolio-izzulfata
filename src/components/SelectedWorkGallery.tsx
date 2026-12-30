@@ -12,6 +12,7 @@ interface SelectedWorkGalleryProps {
   onChangeFilter: (next: FilterId) => void;
   onSelectProject: (projectId: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
+  onOpenArchive: () => void;
 }
 
 const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
@@ -47,7 +48,8 @@ export function SelectedWorkGallery({
   indexCopy,
   onChangeFilter,
   onSelectProject,
-  onOpenDossier
+  onOpenDossier,
+  onOpenArchive
 }: SelectedWorkGalleryProps) {
   const filtered = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.section === filter)),
@@ -165,6 +167,24 @@ export function SelectedWorkGallery({
               </article>
             );
           })}
+        </div>
+
+        <div className="sw-archive-banner print-hide">
+          <p className="sw-archive-note">{copy.openArchiveNote}</p>
+          <a
+            href="/archive"
+            className="sw-archive-btn"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                e.preventDefault();
+                playRelayClick(soundEnabled);
+                onOpenArchive();
+              }
+            }}
+          >
+            <span>{copy.openArchiveCta}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
