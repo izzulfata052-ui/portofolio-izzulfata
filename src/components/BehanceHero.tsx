@@ -9,9 +9,7 @@ interface BehanceHeroProps {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['hero'];
-  isCleanView: boolean;
   onOpenCv: () => void;
-  onOpenKpKit: () => void;
 }
 
 const EV_MARKS = ['-2', '-1', '0', '+1', '+2'];
@@ -21,9 +19,7 @@ export function BehanceHero({
   motionPaused,
   soundEnabled,
   copy,
-  isCleanView,
-  onOpenCv,
-  onOpenKpKit
+  onOpenCv
 }: BehanceHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [switchNonce, setSwitchNonce] = useState(0);
@@ -202,16 +198,9 @@ export function BehanceHero({
                     <a href="#selected-work" className="bh-stmt-link">
                       {copy.seeWork}
                     </a>
-                    {!isCleanView && (
-                      <>
-                        <button type="button" className="bh-stmt-link-btn" onClick={onOpenKpKit}>
-                          {copy.kpKitCta}
-                        </button>
-                        <button type="button" className="bh-stmt-link-btn" onClick={onOpenCv}>
-                          {copy.cvCta}
-                        </button>
-                      </>
-                    )}
+                    <button type="button" className="bh-stmt-link-btn" onClick={onOpenCv}>
+                      {copy.cvCta}
+                    </button>
                   </div>
                 </div>
               </div>

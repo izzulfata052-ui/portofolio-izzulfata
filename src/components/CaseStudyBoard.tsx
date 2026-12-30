@@ -21,7 +21,6 @@ import { SlotVisual } from './SlotVisual';
 
 interface CaseStudyBoardProps {
   project: PortfolioProject;
-  isCleanView: boolean;
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['boards'];
@@ -77,7 +76,6 @@ function getBoardCarouselFrames(project: PortfolioProject): Array<{ src: string;
 
 export function CaseStudyBoard({
   project,
-  isCleanView,
   motionPaused,
   soundEnabled,
   copy,
@@ -133,7 +131,6 @@ export function CaseStudyBoard({
 
   const ctx: BoardRenderContext = {
     project,
-    isCleanView,
     motionPaused,
     soundEnabled,
     copy,

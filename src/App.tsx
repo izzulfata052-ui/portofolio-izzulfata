@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BehanceClosingBoard } from './components/BehanceClosingBoard';
 import { BehanceHero } from './components/BehanceHero';
 import { BehanceProfileBoard } from './components/BehanceProfileBoard';
@@ -22,30 +22,14 @@ import {
 } from './i18n/translations';
 import { playRelayClick } from './utils/studioSound';
 
-const KpKitPage = lazy(() => import('./components/KpKitPage'));
-
-type AppRoute = 'home' | 'kit';
-
-function readInitialRoute(): AppRoute {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  if (path === '/kit') return 'kit';
-  if (new URLSearchParams(window.location.search).get('page') === 'kit') return 'kit';
-  return 'home';
-}
-
 function readInitialFocus(): FilterId {
   const raw = new URLSearchParams(window.location.search).get('focus');
   if (raw === '01' || raw === '02' || raw === '03' || raw === '04') return raw;
   return 'all';
 }
 
-function readCleanView(): boolean {
-  return new URLSearchParams(window.location.search).get('view') === 'clean';
-}
-
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [route, setRoute] = useState<AppRoute>(readInitialRoute);
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
   const [motionPaused, setMotionPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -53,48 +37,12 @@ export function App() {
   const [dossierProjectId, setDossierProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
-  const isCleanView = readCleanView();
   const copy = UI_COPY[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
     persistLocale(locale);
   }, [locale]);
-
-  useEffect(() => {
-    document.title =
-      route === 'kit'
-        ? 'Izzul Fata | KP & Production Kit 2026'
-        : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
-  }, [route]);
-
-  useEffect(() => {
-    const onPopState = () => {
-      setRoute(readInitialRoute());
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const navigateTo = (next: AppRoute, hash?: string) => {
-    const url = new URL(window.location.href);
-    url.pathname = next === 'kit' ? '/kit' : '/';
-    url.searchParams.delete('page');
-    url.hash = next === 'home' && hash && hash !== 'top' ? `#${hash}` : '';
-    if (window.location.pathname !== url.pathname || window.location.hash !== url.hash) {
-      window.history.pushState({}, '', url.toString());
-    }
-    setRoute(next);
-    if (next === 'kit' || !hash || hash === 'top') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      return;
-    }
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  };
 
   const handleToggleLocale = () => {
     playRelayClick(soundEnabled);
@@ -202,18 +150,7 @@ export function App() {
     }
   };
 
-  const handlePrintDeckFromKit = () => {
-    if (route === 'kit') {
-      navigateTo('home', 'top');
-      window.setTimeout(() => {
-        void handleExportPdf();
-      }, 350);
-      return;
-    }
-    void handleExportPdf();
-  };
-
-  usePortfolioMotion(rootRef, motionPaused, `${route}|${filter}|${visibleProjects.length}|${locale}`, {
+  usePortfolioMotion(rootRef, motionPaused, `${filter}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId
   });
 
@@ -224,136 +161,107 @@ export function App() {
       </a>
 
       <FloatingChapterNav
-        route={route}
-        isCleanView={isCleanView}
         activeId={activeSectionId}
         motionPaused={motionPaused}
         soundEnabled={soundEnabled}
         copy={copy.nav}
         railCopy={copy.rail}
         closingCopy={copy.closing}
-        onNavigateRoute={navigateTo}
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleSound={handleToggleSound}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
-        onPrintPdf={handlePrintDeckFromKit}
+        onPrintPdf={handleExportPdf}
       />
 
-      {route === 'kit' ? (
-        <div className="behance-board">
-          <Suspense fallback={<main id="main-content" className="kp-loading-pad" />}>
-            <KpKitPage
-              profile={displayState.profile}
-              locale={locale}
-              soundEnabled={soundEnabled}
-              signalCopy={copy.signalFlow}
-              closingCopy={copy.closing}
-              onBackToMonograph={() => navigateTo('home', 'top')}
-              onOpenCv={() => setCvOpen(true)}
-              onPrintDeck={handlePrintDeckFromKit}
-            />
-          </Suspense>
-        </div>
-      ) : (
-        <div className="behance-board">
-          <main id="main-content">
-            <BehanceHero
-              profile={displayState.profile}
-              motionPaused={motionPaused}
-              soundEnabled={soundEnabled}
-              copy={copy.hero}
-              isCleanView={isCleanView}
-              onOpenCv={() => setCvOpen(true)}
-              onOpenKpKit={() => navigateTo('kit')}
-            />
+      <div className="behance-board">
+        <main id="main-content">
+          <BehanceHero
+            profile={displayState.profile}
+            motionPaused={motionPaused}
+            soundEnabled={soundEnabled}
+            copy={copy.hero}
+            onOpenCv={() => setCvOpen(true)}
+          />
 
-            <DisciplineSpotlight
-              soundEnabled={soundEnabled}
-              copy={copy.spotlight}
-              onFilterDiscipline={handleFilterChange}
-            />
+          <DisciplineSpotlight
+            soundEnabled={soundEnabled}
+            copy={copy.spotlight}
+            onFilterDiscipline={handleFilterChange}
+          />
 
-            <SelectedWorkGallery
-              projects={displayState.projects}
-              filter={filter}
-              soundEnabled={soundEnabled}
-              copy={copy.gallery}
-              indexCopy={copy.index}
-              onChangeFilter={handleFilterChange}
-              onSelectProject={handleJumpToProject}
-              onOpenDossier={(project) => setDossierProjectId(project.id)}
-            />
+          <SelectedWorkGallery
+            projects={displayState.projects}
+            filter={filter}
+            soundEnabled={soundEnabled}
+            copy={copy.gallery}
+            indexCopy={copy.index}
+            onChangeFilter={handleFilterChange}
+            onSelectProject={handleJumpToProject}
+            onOpenDossier={(project) => setDossierProjectId(project.id)}
+          />
 
-            <EditorialWorksIndex
-              projects={displayState.projects}
-              filter={filter}
-              soundEnabled={soundEnabled}
-              copy={copy.index}
-              onSelectProject={handleJumpToProject}
-              onOpenDossier={(project) => setDossierProjectId(project.id)}
-            />
+          <EditorialWorksIndex
+            projects={displayState.projects}
+            filter={filter}
+            soundEnabled={soundEnabled}
+            copy={copy.index}
+            onSelectProject={handleJumpToProject}
+            onOpenDossier={(project) => setDossierProjectId(project.id)}
+          />
 
-            <BehanceProfileBoard
-              profile={displayState.profile}
-              isCleanView={isCleanView}
-              soundEnabled={soundEnabled}
-              copy={copy.profile}
-              onOpenCv={() => setCvOpen(true)}
-            />
+          <BehanceProfileBoard
+            profile={displayState.profile}
+            soundEnabled={soundEnabled}
+            copy={copy.profile}
+            onOpenCv={() => setCvOpen(true)}
+          />
 
-            <section id="works" aria-label="Portfolio project boards">
-              {groupedSections.map(({ section, items }) => (
-                <div
-                  key={section.code}
-                  className={`bh-section-block ${section.code === '01' || section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
-                >
-                  <div className="ed-container">
-                    <BehanceSectionDivider section={section} />
-                    {items.map((project) => (
-                      <CaseStudyBoard
-                        key={project.id}
-                        project={project}
-                        isCleanView={isCleanView}
-                        motionPaused={motionPaused}
-                        soundEnabled={soundEnabled}
-                        copy={copy.boards}
-                        stageRigCopy={copy.stageRig}
-                        signalFlowCopy={copy.signalFlow}
-                        onOpenDossier={(proj) => setDossierProjectId(proj.id)}
-                      />
-                    ))}
-                  </div>
+          <section id="works" aria-label="Portfolio project boards">
+            {groupedSections.map(({ section, items }) => (
+              <div
+                key={section.code}
+                className={`bh-section-block ${section.code === '01' || section.code === '03' ? 'bh-section-block--darkroom theme-dark' : ''}`}
+              >
+                <div className="ed-container">
+                  <BehanceSectionDivider section={section} />
+                  {items.map((project) => (
+                    <CaseStudyBoard
+                      key={project.id}
+                      project={project}
+                      motionPaused={motionPaused}
+                      soundEnabled={soundEnabled}
+                      copy={copy.boards}
+                      stageRigCopy={copy.stageRig}
+                      signalFlowCopy={copy.signalFlow}
+                      onOpenDossier={(proj) => setDossierProjectId(proj.id)}
+                    />
+                  ))}
                 </div>
-              ))}
-            </section>
+              </div>
+            ))}
+          </section>
 
-            <BehanceClosingBoard
-              profile={displayState.profile}
-              isCleanView={isCleanView}
-              motionPaused={motionPaused}
-              soundEnabled={soundEnabled}
-              copy={copy.closing}
-              kpKitLabel={copy.nav.kpKitLabel}
-              soundAria={copy.hero.soundAria}
-              onNavigateRoute={navigateTo}
-              onPrintPdf={handleExportPdf}
-              onToggleMotion={() => setMotionPaused((p) => !p)}
-              onToggleSound={handleToggleSound}
-            />
-          </main>
-        </div>
-      )}
+          <BehanceClosingBoard
+            profile={displayState.profile}
+            motionPaused={motionPaused}
+            soundEnabled={soundEnabled}
+            copy={copy.closing}
+            soundAria={copy.hero.soundAria}
+            onPrintPdf={handleExportPdf}
+            onToggleMotion={() => setMotionPaused((p) => !p)}
+            onToggleSound={handleToggleSound}
+          />
+        </main>
+      </div>
 
-      {route === 'home' && (
-        <CaseStudyDetailDrawer
-          project={activeDossierProject}
-          copy={copy.dossier}
-          boardCopy={copy.boards}
-          onJumpToBoard={handleJumpToProject}
-          onClose={() => setDossierProjectId(null)}
-        />
-      )}
+      <CaseStudyDetailDrawer
+        project={activeDossierProject}
+        copy={copy.dossier}
+        boardCopy={copy.boards}
+        onJumpToBoard={handleJumpToProject}
+        onClose={() => setDossierProjectId(null)}
+      />
 
       <CvModal
         open={cvOpen}

@@ -291,10 +291,10 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.sh-menu-trigger').click();
   await page.waitForSelector('#mobile-nav-drawer[role="dialog"]');
-  assert.equal(await page.locator('.nk-drawer-link').count(), 5, 'Expected 5 numbered links in mobile drawer (incl. KP Kit)');
+  assert.equal(await page.locator('.nk-drawer-link').count(), 4, 'Expected 4 numbered links in mobile drawer');
   await page.locator('.nk-drawer-close').click();
   assert.equal(await page.locator('#mobile-nav-drawer').count(), 0);
-  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (5 links) open/close');
+  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (4 links) open/close');
 
   // CHECK 10: Bilingual EN/ID toggle & print media sanity (#selected-work & #index hidden in print)
   await page.setViewportSize({ width: 1360, height: 1000 });
@@ -413,7 +413,7 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join(' | ')}`);
   console.log('CHECK 16 PASS: 0 console errors & 0 page errors on Monograph');
 
-  // CHECK 17: Discipline Spotlight (#disciplines) + Signal Flow on 01A + Dedicated /kit KP Kit + PDF Pack
+  // CHECK 17: Discipline Spotlight (#disciplines) + Signal Flow on 01A + KP Kit & Clean View fully removed
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.locator('#disciplines').scrollIntoViewIfNeeded();
   const dsTabs = page.locator('#disciplines .ds-btn');
@@ -429,53 +429,17 @@ try {
   assert.equal(await sfTabsHome.nth(4).getAttribute('aria-selected'), 'true');
   assert.ok((await page.locator('#proj-01a .sf-detail-title').textContent())?.includes('Live Encoding'));
 
-  await page.locator('.sh-nav a[href="/kit"]').click();
-  await page.waitForSelector('h1.kp-h1');
-  assert.equal(new URL(page.url()).pathname, '/kit', 'Expected navigation to /kit');
-
-  await page.locator('.kp-poster-btn').click();
-  await page.waitForSelector('.kp-video');
-  const kitVideoSrc = await page.locator('.kp-video').getAttribute('src');
-  assert.equal(kitVideoSrc, '/media/reels/master-showreel-2026.mp4');
-  const kitVideoResp = await fetch(new URL(kitVideoSrc, BASE_URL).href, { method: 'HEAD' });
-  assert.equal(kitVideoResp.status, 200);
-  await page.locator('.kp-player-stop').click();
-
-  const sfTabsKit = page.locator('.kp-page .sf-tab');
-  assert.equal(await sfTabsKit.count(), 5, 'Expected 5 signal flow stage tabs on /kit');
-  await sfTabsKit.nth(0).click();
-  assert.equal(await sfTabsKit.nth(0).getAttribute('aria-selected'), 'true');
-
-  const inqTabs = page.locator('.kp-inq-tab');
-  assert.equal(await inqTabs.count(), 4, 'Expected 4 inquiry tabs on /kit');
-  await inqTabs.nth(2).click();
-  const waPhotoHref = await page.locator('.kp-inq-wa').getAttribute('href');
-  const mailPhotoHref = await page.locator('.kp-inq-mail').getAttribute('href');
-  assert.ok(waPhotoHref?.includes('Bukanofficial'), `Expected Bukanofficial in WA draft: ${waPhotoHref}`);
-  assert.ok(mailPhotoHref?.includes('Bukanofficial'), `Expected Bukanofficial in mail draft: ${mailPhotoHref}`);
-
-  const deckResp = await fetch(new URL('/downloads/izzul-fata-portfolio-deck-2026-email.pdf', BASE_URL).href, { method: 'HEAD' });
-  assert.equal(deckResp.status, 200, `Email PDF deck returned HTTP ${deckResp.status}`);
-  const deckLen = Number(deckResp.headers.get('content-length') || '0');
-  assert.ok(deckLen > 0 && deckLen < 8 * 1024 * 1024, `Email PDF deck size out of bounds: ${deckLen}`);
-
-  const cvResp = await fetch(new URL('/downloads/izzul-fata-cv-2026-kp.pdf', BASE_URL).href, { method: 'HEAD' });
-  assert.equal(cvResp.status, 200, `KP CV PDF returned HTTP ${cvResp.status}`);
-
-  const kitOvDesktop = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  assert.equal(kitOvDesktop, false, 'Horizontal overflow detected on /kit at 1360x900');
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(180);
-  const kitOvMobile = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  assert.equal(kitOvMobile, false, 'Horizontal overflow detected on /kit at 390x844');
-
-  await page.setViewportSize({ width: 1360, height: 900 });
-  await page.locator('.kp-back-link').click();
-  await page.waitForSelector('h1.bh-morph-h1');
-  assert.equal(new URL(page.url()).pathname, '/', 'Expected back link to return to /');
-  assert.deepEqual(consoleErrors, [], `Console errors after /kit: ${consoleErrors.join(' | ')}`);
-  assert.deepEqual(pageErrors, [], `Page errors after /kit: ${pageErrors.join(' | ')}`);
-  console.log(`CHECK 17 PASS: Signal Flow 01-05, /kit page, inquiry drafts, PDF pack (${Math.round(deckLen / 1024)} KB) & return nav verified`);
+  assert.equal(await page.locator('a[href="/kit"], a[href*="page=kit"]').count(), 0, 'Removed /kit links must not exist');
+  assert.equal(await page.locator('a[href*="view=clean"]').count(), 0, 'Removed Clean View links must not exist');
+  const chromeText = await page.evaluate(() => [
+    document.querySelector('.studio-header')?.textContent || '',
+    document.querySelector('.bh-hero')?.textContent || '',
+    document.querySelector('.bh-footer')?.textContent || ''
+  ].join(' '));
+  assert.ok(!/kp kit|paket kp/i.test(chromeText), `Removed KP Kit label leaked into chrome: ${chromeText}`);
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 17: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 17 PASS: Spotlight 4 tabs, Signal Flow 01-05 & KP Kit / Clean View removal verified');
   console.log('E2E VERIFICATION COMPLETE: 17/17 CHECKS PASSED');
 } finally {
   await browser.close();

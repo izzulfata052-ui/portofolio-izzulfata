@@ -3,7 +3,6 @@ import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
 interface BroadcastSignalFlowProps {
-  mode?: 'compact' | 'full';
   soundEnabled: boolean;
   copy: UiCopy['signalFlow'];
 }
@@ -23,7 +22,6 @@ const BUS_COLORS: Record<'pgm' | 'audio' | 'ip', string> = {
 };
 
 export function BroadcastSignalFlow({
-  mode = 'full',
   soundEnabled,
   copy
 }: BroadcastSignalFlowProps) {
@@ -43,14 +41,11 @@ export function BroadcastSignalFlow({
     return 'var(--border-dark-strong)';
   };
 
-  const HeadingTag = mode === 'full' ? 'h2' : 'h4';
-
   return (
-    <div className={`sf-bay theme-dark sf-bay--${mode}`}>
+    <div className="sf-bay theme-dark sf-bay--compact">
       <div className="sf-head">
         <div className="sf-head-copy">
-          <HeadingTag className="sf-heading">{copy.heading}</HeadingTag>
-          {mode === 'full' && <p className="sf-sub">{copy.sub}</p>}
+          <h4 className="sf-heading">{copy.heading}</h4>
         </div>
         <div className="sf-legend" aria-hidden="true">
           <span className="sf-legend-item">

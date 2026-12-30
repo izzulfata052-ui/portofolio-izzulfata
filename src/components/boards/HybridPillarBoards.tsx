@@ -8,7 +8,6 @@ import { SlotVisual } from '../SlotVisual';
 
 export interface BoardRenderContext {
   project: PortfolioProject;
-  isCleanView: boolean;
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['boards'];
@@ -66,7 +65,7 @@ function WebLayerDiagram({ mode, mobile = false }: { mode: WebStageMode; mobile?
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, isCleanView, motionPaused, soundEnabled, copy, signalFlowCopy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, motionPaused, soundEnabled, copy, signalFlowCopy, slot, openZoom, onOpenDossier } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
@@ -139,7 +138,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               <span className="bbr-spec-live">{activeFeed}</span>
               <span> &middot; {currentTimecode} &middot; 1080p60</span>
             </span>
-            {!isCleanView && !safeEmbedUrl && !project.videoFileUrl && (
+            {!safeEmbedUrl && !project.videoFileUrl && (
               <div className="bbr-mv-switch print-hide" role="group" aria-label={copy.multiviewAria}>
                 <button
                   type="button"
@@ -302,7 +301,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
       </div>
 
       <div className="bbr-signal-wrap print-hide">
-        <BroadcastSignalFlow mode="compact" soundEnabled={soundEnabled} copy={signalFlowCopy} />
+        <BroadcastSignalFlow soundEnabled={soundEnabled} copy={signalFlowCopy} />
       </div>
 
       <div className="bbr-footer">
@@ -409,7 +408,7 @@ export function PhotoEditorialBoard({
 }
 
 export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, isCleanView, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const [webStageMode, setWebStageMode] = useState<WebStageMode>('preview');
   const modeOptions: Array<{ id: WebStageMode; label: string }> = [
     { id: 'preview', label: copy.preview },
@@ -458,24 +457,22 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
 
         <div className="bwb-stage screening-room-open" data-depth-stage="web3d">
-          {!isCleanView && (
-            <div className="bwb-mode-bar print-hide" role="group" aria-label={copy.viewportModeAria}>
-              {modeOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  className={`bwb-mode-btn ${webStageMode === opt.id ? 'is-active' : ''}`}
-                  aria-pressed={webStageMode === opt.id}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setWebStageMode(opt.id);
-                  }}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="bwb-mode-bar print-hide" role="group" aria-label={copy.viewportModeAria}>
+            {modeOptions.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`bwb-mode-btn ${webStageMode === opt.id ? 'is-active' : ''}`}
+                aria-pressed={webStageMode === opt.id}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  setWebStageMode(opt.id);
+                }}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
           <div className="bwb-browser theme-dark">
             <div className="bwb-browser-bar" aria-hidden="true">
               <span className="bwb-browser-url">dhanisproduction.vercel.app</span>

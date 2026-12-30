@@ -62,7 +62,6 @@ export interface SignalStageCopy {
 
 export interface SignalFlowCopy {
   heading: string;
-  sub: string;
   svgAria: string;
   tablistAria: string;
   legendPgm: string;
@@ -78,30 +77,21 @@ export interface UiCopy {
   skipToContent: string;
   hero: {
     folioLeft: string;
-    folioRight: string;
-    disciplineTag: string;
     tagline: string;
-    kpKitCta: string;
     statement: string;
     seeWork: string;
-    primaryCta: string;
     cvCta: string;
-    inspectCase: string;
     playReel: string;
     playReelShort: string;
     pauseReel: string;
-    soundOn: string;
-    soundOff: string;
     soundAria: string;
     switcherAria: string;
-    availabilityShort: string;
     frames: HeroFrameCopy[];
   };
   nav: {
     workLabel: string;
     indexLabel: string;
     profile: string;
-    kpKitLabel: string;
     contact: string;
     menuOpen: string;
     menuClose: string;
@@ -110,25 +100,10 @@ export interface UiCopy {
     ariaLabel: string;
   };
   rail: {
-    ariaLabel: string;
-    filter: string;
-    filterAria: string;
-    pause: string;
-    play: string;
-    pauseAria: string;
-    playAria: string;
-    pdf: string;
-    pdfAria: string;
     cv: string;
     cvAria: string;
     langButton: string;
     langAria: string;
-    filterBoards: string;
-    close: string;
-    all: string;
-    searchLabel: string;
-    searchPlaceholder: string;
-    visibleSuffix: string;
   };
   profile: {
     behindVisuals: string;
@@ -169,7 +144,6 @@ export interface UiCopy {
     top: string;
     profile: string;
     works: string;
-    cleanView: string;
     pdfDeck: string;
     pauseMotion: string;
     resumeMotion: string;
@@ -267,24 +241,16 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     skipToContent: 'Skip to main content',
     hero: {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
-      folioRight: 'Folio 01 / 08',
-      disciplineTag: 'Broadcast + Production Technologist',
       tagline: 'Every Frame, Engineered.',
-      kpKitCta: 'KP Kit',
       statement:
         'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
       seeWork: 'See the Work',
-      primaryCta: 'See the Work',
       cvCta: 'CV (3 Tracks)',
-      inspectCase: 'Inspect Board',
       playReel: 'Play Showreel (0:32)',
       playReelShort: 'Showreel 0:32',
       pauseReel: 'Stop Reel',
-      soundOn: 'Sound On',
-      soundOff: 'Sound Off',
       soundAria: 'Toggle mechanical switcher click audio',
       switcherAria: 'Hero program bus switcher',
-      availabilityShort: 'Open for National TV / PH Broadcast KP & Freelance 2026',
       frames: [
         {
           id: 'broadcast',
@@ -340,7 +306,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Work',
       indexLabel: 'Index',
       profile: 'Profile',
-      kpKitLabel: 'KP Kit',
       contact: 'Contact',
       menuOpen: 'Menu',
       menuClose: 'Close',
@@ -349,25 +314,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ariaLabel: 'Portfolio sections'
     },
     rail: {
-      ariaLabel: 'Portfolio controls',
-      filter: 'Filter',
-      filterAria: 'Open section filter and search',
-      pause: 'Pause',
-      play: 'Play',
-      pauseAria: 'Pause animations',
-      playAria: 'Resume animations',
-      pdf: 'PDF',
-      pdfAria: 'PDF, print or save 11-page Portfolio Deck',
       cv: 'CV',
       cvAria: 'CV, open 3-track 1-page printable resume',
       langButton: 'EN',
-      langAria: 'EN, switch language to Bahasa Indonesia',
-      filterBoards: 'Filter Boards',
-      close: 'Close',
-      all: 'All',
-      searchLabel: 'Search title, client, or role',
-      searchPlaceholder: 'e.g. broadcast, vMix, 3D, photo',
-      visibleSuffix: 'visible'
+      langAria: 'EN, switch language to Bahasa Indonesia'
     },
     profile: {
       behindVisuals: 'Behind the Visuals',
@@ -472,7 +422,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
-      cleanView: 'Clean View',
       pdfDeck: 'Export PDF Deck',
       pauseMotion: 'Pause Motion',
       resumeMotion: 'Resume Motion',
@@ -573,7 +522,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     signalFlow: {
       heading: 'Verified Broadcast Signal Flow',
-      sub: 'End-to-end live production routing built from verified STMM On Air, Evio Multimedia Batch #4, Flow Media, Ace One Radio, and Native Radio roles.',
       svgAria: 'Interactive 5-stage live broadcast signal flow schematic from camera ingest through vMix switching, graphics playback, audio cueing, and SRT/RTMP streaming.',
       tablistAria: 'Broadcast signal flow stages',
       legendPgm: 'PGM / SDI / HDMI Video',
@@ -698,24 +646,16 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     skipToContent: 'Lewati ke konten utama',
     hero: {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
-      folioRight: 'Folio 01 / 08',
-      disciplineTag: 'Teknologi Broadcast + Produksi',
       tagline: 'Setiap Frame, Terukur.',
-      kpKitCta: 'Paket KP',
       statement:
         'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
       seeWork: 'Lihat Karya',
-      primaryCta: 'Lihat Karya',
       cvCta: 'CV (3 Jalur)',
-      inspectCase: 'Buka Board',
       playReel: 'Putar Showreel (0:32)',
       playReelShort: 'Showreel 0:32',
       pauseReel: 'Hentikan Reel',
-      soundOn: 'Suara On',
-      soundOff: 'Suara Off',
       soundAria: 'Aktifkan atau matikan bunyi klik switcher mekanik',
       switcherAria: 'Program bus switcher hero',
-      availabilityShort: 'Terbuka untuk KP Broadcast TV/PH & Freelance 2026',
       frames: [
         {
           id: 'broadcast',
@@ -771,7 +711,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       workLabel: 'Karya',
       indexLabel: 'Indeks',
       profile: 'Profil',
-      kpKitLabel: 'Paket KP',
       contact: 'Kontak',
       menuOpen: 'Menu',
       menuClose: 'Tutup',
@@ -780,25 +719,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ariaLabel: 'Bagian portofolio'
     },
     rail: {
-      ariaLabel: 'Kontrol portofolio',
-      filter: 'Filter',
-      filterAria: 'Buka filter bagian dan pencarian',
-      pause: 'Jeda',
-      play: 'Putar',
-      pauseAria: 'Jeda animasi',
-      playAria: 'Putar kembali animasi',
-      pdf: 'PDF',
-      pdfAria: 'PDF, cetak atau simpan Portfolio Deck 11 halaman',
       cv: 'CV',
       cvAria: 'CV, buka ringkasan CV 1 halaman (3 jalur)',
       langButton: 'ID',
-      langAria: 'ID, ganti bahasa ke English',
-      filterBoards: 'Filter Board',
-      close: 'Tutup',
-      all: 'Semua',
-      searchLabel: 'Cari judul, klien, atau peran',
-      searchPlaceholder: 'mis. broadcast, vMix, 3D, foto',
-      visibleSuffix: 'tampil'
+      langAria: 'ID, ganti bahasa ke English'
     },
     profile: {
       behindVisuals: 'Di Balik Visual',
@@ -903,7 +827,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
-      cleanView: 'Mode Bersih',
       pdfDeck: 'Ekspor Deck PDF',
       pauseMotion: 'Jeda Animasi',
       resumeMotion: 'Putar Animasi',
@@ -1004,7 +927,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     signalFlow: {
       heading: 'Alur Sinyal Broadcast Terverifikasi',
-      sub: 'Routing produksi siaran langsung berdasarkan pengalaman nyata di STMM On Air, Evio Multimedia Batch #4, Flow Media, Ace One Radio, dan Native Radio.',
       svgAria: 'Skema interaktif 5 tahap alur sinyal broadcast dari input kamera melalui switcher vMix, playback grafis, audio cueing, hingga streaming SRT/RTMP.',
       tablistAria: 'Tahap alur sinyal broadcast',
       legendPgm: 'Video PGM / SDI / HDMI',

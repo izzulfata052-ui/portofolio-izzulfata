@@ -89,7 +89,7 @@ export function LanyardBadge({ profile }: LanyardBadgeProps) {
 
           <div className="ly-card-photo-frame">
             <img
-              src={profile.avatarUrl || '/assets/art/lanyard-avatar-alpha.webp'}
+              src={profile.avatarUrl || '/media/ingested/profile-avatar.webp'}
               alt={`${profile.displayName} portrait`}
               width={220}
               height={220}

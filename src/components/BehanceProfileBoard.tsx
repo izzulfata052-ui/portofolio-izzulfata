@@ -7,7 +7,6 @@ import { LanyardBadge } from './LanyardBadge';
 
 interface BehanceProfileBoardProps {
   profile: ProfileInfo;
-  isCleanView: boolean;
   soundEnabled: boolean;
   copy: UiCopy['profile'];
   onOpenCv: () => void;
@@ -46,7 +45,6 @@ function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
 
 export function BehanceProfileBoard({
   profile,
-  isCleanView,
   soundEnabled,
   copy,
   onOpenCv
@@ -86,11 +84,9 @@ export function BehanceProfileBoard({
                   <span className="bh-avail-dot" aria-hidden="true" />
                   <span>{copy.availability}</span>
                 </span>
-                {!isCleanView && (
-                  <button type="button" className="btn btn-dark bh-cv-trigger print-hide" onClick={onOpenCv}>
-                    {copy.openCv}
-                  </button>
-                )}
+                <button type="button" className="btn btn-dark bh-cv-trigger print-hide" onClick={onOpenCv}>
+                  {copy.openCv}
+                </button>
               </div>
 
               <h2 id="profile-heading" className="bh-ed-h2">
@@ -125,7 +121,7 @@ export function BehanceProfileBoard({
                           {contact.value}
                         </span>
                       </a>
-                      {contact.id === 'email' && !isCleanView && (
+                      {contact.id === 'email' && (
                         <button
                           type="button"
                           className="bh-bare-copy-icon print-hide"

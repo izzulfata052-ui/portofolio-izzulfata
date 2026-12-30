@@ -439,7 +439,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
 const LIGHT_IDS: StageLightPreset[] = ['tungsten', 'crimson', 'cool'];
 
 export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, isCleanView, motionPaused, soundEnabled, copy, stageRigCopy, onOpenDossier } = ctx;
+  const { project, motionPaused, soundEnabled, copy, stageRigCopy, onOpenDossier } = ctx;
   const [activeCam, setActiveCam] = useState<StageCamId>(0);
   const [lightPreset, setLightPreset] = useState<StageLightPreset>('tungsten');
   const [resetNonce, setResetNonce] = useState(0);
@@ -490,7 +490,7 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
               lightPreset={lightPreset}
               paused={motionPaused}
               resetNonce={resetNonce}
-              hint={isCleanView ? undefined : stageRigCopy.orbitHint}
+              hint={stageRigCopy.orbitHint}
             />
           </Suspense>
           <img
@@ -500,8 +500,7 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
           />
         </div>
 
-        {!isCleanView && (
-          <div className="rig-control-bar print-hide">
+        <div className="rig-control-bar print-hide">
             <div className="rig-ctrl-group">
               <span className="rig-ctrl-lbl">{stageRigCopy.camLabel}</span>
               <div className="rig-btn-row" role="group" aria-label={stageRigCopy.camAria}>
@@ -553,7 +552,6 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
               </div>
             </div>
           </div>
-        )}
       </div>
 
       <dl className="b03a-spec-grid">

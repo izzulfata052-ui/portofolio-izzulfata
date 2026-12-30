@@ -1,6 +1,6 @@
-# DESIGN.md: Izzul Fata Cinema Darkroom Premiere x Editorial Paper Monograph (v21)
+# DESIGN.md: Izzul Fata Cinema Darkroom Premiere x Editorial Paper Monograph (v22)
 
-See [PRODUCT.md](PRODUCT.md) for verified profile truth, routes, showreel specs, dual PDF pack, and honest-content rules.
+See [PRODUCT.md](PRODUCT.md) for verified profile truth, architecture, showreel specs, and honest-content rules.
 
 ## Direction & Live References (21st.dev x Behance)
 Complete UI/UX overhaul synthesizing verified `21st.dev` templates/components with Behance Pro (`portofolio`) leaders:
@@ -20,10 +20,7 @@ Complete UI/UX overhaul synthesizing verified `21st.dev` templates/components wi
 7. **Chapters (`#works`):** `01` Broadcast & Film (`#0B0A09` Darkroom) -> `02` Motion & ILM (`#F5F2EB` Paper) -> `03` Bukanofficial Photo (`#0B0A09` Darkroom) -> `04` Creative Web & 3D Stage Rig (`#F5F2EB` Paper).
 8. **Clients Ledger & Obsidian GLSL `Thank You.` Finale.**
 
-## Synced `/kit` KP & Production Kit Rhythm
-1. Cinema Darkroom Dossier Header (`#0B0A09`) -> 2. Warm Paper Quick Facts & 1-Click PDF Pack (`#F5F2EB`) -> 3. Obsidian Screening Room & Full Signal Flow (`#0B0A09`) -> 4. Warm Paper Role Readiness Matrix (`#F5F2EB`) -> 5. Obsidian Direct Inquiry Brief & Footer (`#0B0A09`).
-
 ## Typography, Tokens & Print
 - **Palette:** `#0B0A09` Cinema Darkroom ground, `#131210` darkroom bay, `#F5F2EB` Warm Archival Paper, `#F4F0E8` warm ivory ink, `#A8A39A` muted dark-mode ink, `#C83E2B` / `#E97868` vermilion cue, `#C89B54` brass telemetry accent.
 - **Type:** `Bricolage Grotesque`, `DM Serif Display` (italic roles/spotlight/finale), `Plus Jakarta Sans`, `IBM Plex Mono` strictly for EV ticks, EXIF, folio numbers, protocols, and SMPTE.
-- **Print Safety:** `@media print` hides `.ds-section`, `.bwi-float-preview`, and `.bbr-signal-wrap` and resets the Hero plus Darkroom Chapters `01` & `03` back to `#F5F2EB` paper for an exact **11-page A4 deck** (`< 8 MB` email edition).
+- **Print Safety:** `@media print` hides `.ds-section`, `.bwi-float-preview`, and `.bbr-signal-wrap` and resets the Hero plus Darkroom Chapters `01` & `03` back to `#F5F2EB` paper for an exact **11-page A4 deck**.

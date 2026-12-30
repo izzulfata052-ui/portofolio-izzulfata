@@ -7,13 +7,10 @@ const ThreeHeroAccent = lazy(() => import('./three/ThreeHeroAccent'));
 
 interface BehanceClosingBoardProps {
   profile: ProfileInfo;
-  isCleanView: boolean;
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['closing'];
-  kpKitLabel: string;
   soundAria: string;
-  onNavigateRoute: (next: 'home' | 'kit', hash?: string) => void;
   onPrintPdf: () => void;
   onToggleMotion: () => void;
   onToggleSound: () => void;
@@ -34,13 +31,10 @@ const WORDMARK_CLASSES = [
 
 export function BehanceClosingBoard({
   profile,
-  isCleanView,
   motionPaused,
   soundEnabled,
   copy,
-  kpKitLabel,
   soundAria,
-  onNavigateRoute,
   onPrintPdf,
   onToggleMotion,
   onToggleSound
@@ -124,52 +118,40 @@ export function BehanceClosingBoard({
           </div>
         </article>
 
-        {!isCleanView && (
-          <footer className="bh-footer print-hide">
-            <span>
-              {profile.displayName} ({profile.year}) &middot; {profile.location}
-            </span>
-            <div className="bh-footer-links">
-              <button
-                type="button"
-                className="bh-footer-util-btn"
-                onClick={onPrintPdf}
-              >
-                {copy.pdfDeck}
-              </button>
-              <button
-                type="button"
-                className="bh-footer-util-btn"
-                aria-pressed={motionPaused}
-                onClick={onToggleMotion}
-              >
-                {motionPaused ? copy.resumeMotion : copy.pauseMotion}
-              </button>
-              <button
-                type="button"
-                className={`bh-footer-util-btn ${soundEnabled ? 'is-sound-on' : ''}`}
-                aria-pressed={soundEnabled}
-                aria-label={`${soundEnabled ? copy.soundOn : copy.soundOff}, ${soundAria}`}
-                onClick={onToggleSound}
-              >
-                {soundEnabled ? copy.soundOn : copy.soundOff}
-              </button>
-              <a
-                href="/kit"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateRoute('kit');
-                }}
-              >
-                {kpKitLabel}
-              </a>
-              <a href="?view=clean">{copy.cleanView}</a>
-              <a href="#selected-work">{copy.works}</a>
-              <a href="#behind-the-visuals">{copy.profile}</a>
-              <a href="#top">{copy.top}</a>
-            </div>
-          </footer>
-        )}
+        <footer className="bh-footer print-hide">
+          <span>
+            {profile.displayName} ({profile.year}) &middot; {profile.location}
+          </span>
+          <div className="bh-footer-links">
+            <button
+              type="button"
+              className="bh-footer-util-btn"
+              onClick={onPrintPdf}
+            >
+              {copy.pdfDeck}
+            </button>
+            <button
+              type="button"
+              className="bh-footer-util-btn"
+              aria-pressed={motionPaused}
+              onClick={onToggleMotion}
+            >
+              {motionPaused ? copy.resumeMotion : copy.pauseMotion}
+            </button>
+            <button
+              type="button"
+              className={`bh-footer-util-btn ${soundEnabled ? 'is-sound-on' : ''}`}
+              aria-pressed={soundEnabled}
+              aria-label={`${soundEnabled ? copy.soundOn : copy.soundOff}, ${soundAria}`}
+              onClick={onToggleSound}
+            >
+              {soundEnabled ? copy.soundOn : copy.soundOff}
+            </button>
+            <a href="#selected-work">{copy.works}</a>
+            <a href="#behind-the-visuals">{copy.profile}</a>
+            <a href="#top">{copy.top}</a>
+          </div>
+        </footer>
       </div>
     </section>
   );
