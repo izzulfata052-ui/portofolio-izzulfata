@@ -4,7 +4,8 @@
 
 ## Sections
 
-- [Cover & Master Showreel](https://izzulfata.portfolio/#top): Tactile Broadcast & Darkroom Atelier cover with a playable Master Showreel, tactile 4-channel Program Bus switcher, and live SMPTE 25fps timecode.
+- [Cover & Master Showreel](https://izzulfata.portfolio/#top): Tactile Broadcast & Darkroom Atelier cover with a playable 45-second beat-locked Master Showreel, tactile 4-channel Program Bus switcher, and live SMPTE timecode.
+- [In Production (BTS Video & Photos)](https://izzulfata.portfolio/#in-production): Behind-the-scenes highlight reels (Evio Multimedia vMix ops, Garis Tangan Pengrajin documentary, M4HAKAL LOTM live concert, Kenapa Wrap Lagi vertical film) and 6 verified on-set operator photos.
 - [Production Index (8 Works)](https://izzulfata.portfolio/#index): Inline focus filter, live preview monitor, and click-to-open Technical Dossier drawers covering role, signal flow, gear stack, field notes, and deliverables.
 - [Behind the Visuals](https://izzulfata.portfolio/#behind-the-visuals): STMM MMTC Matekstosi education, career overview, interactive broadcast switcher toolkit keycaps, STMM crew pass, capabilities, 3-track 1-page printable ATS CV, and direct contact links.
 - [Selected Works (8 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A` with interactive Quad-Split Multiviewer), Ningkost Podcast & Reels (`01B` with playable 9:16 video previews), Short Films & Documentary (`01C`), Motion Graphics & ILM (`02A` with playable 16:9 reels), Bukanofficial Stage & Editorial (`03A` with 35mm contact sheet viewer), Event Coverage & Visual Posters (`03B`), Dhanis Pro & Interactive Web (`04A`), and Interactive 3D Broadcast & Concert Stage Rig (`04B`, Three.js r188).

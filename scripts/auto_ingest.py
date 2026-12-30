@@ -348,7 +348,7 @@ def map_slots(layout: str, image_items: list[tuple[str, str, float]]) -> dict[st
 
     if layout == "photo-editorial":
         slots["hero"] = urls[0]
-        for i, url in enumerate(urls[:4], start=1):
+        for i, url in enumerate(urls[:6], start=1):
             slots[f"photo{i}"] = url
         return slots
 

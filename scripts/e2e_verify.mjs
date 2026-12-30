@@ -215,15 +215,15 @@ try {
   await page.locator('#proj-04b .rig-btn', { hasText: 'Reset View' }).click();
   console.log('CHECK 5 PASS: 04A Dhanis Pro switcher + 04B 3D Broadcast Stage Rig CAM 1-4 & lighting cues');
 
-  // CHECK 6: 35mm Contact Sheet Lightbox on 03A + carousel on 01C
+  // CHECK 6: 35mm Contact Sheet Lightbox on 03A (6 frames) + carousel on 01C
   await page.locator('#proj-03a').scrollIntoViewIfNeeded();
   await page.locator('#proj-03a .bph-frame-btn').first().click();
   await page.waitForSelector('.cs-film-strip');
-  assert.equal(await page.locator('.cs-film-strip .cs-thumb').count(), 4, 'Expected 4 frames in 35mm Contact Sheet strip');
+  assert.equal(await page.locator('.cs-film-strip .cs-thumb').count(), 6, 'Expected 6 frames in 35mm Contact Sheet strip');
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const lbTitle3a = await page.locator('#photo-lb-title').textContent();
-  assert.ok(lbTitle3a?.includes('2 / 4'), `Expected 03A contact sheet to advance to 2 / 4, got ${lbTitle3a}`);
+  assert.ok(lbTitle3a?.includes('2 / 6'), `Expected 03A contact sheet to advance to 2 / 6, got ${lbTitle3a}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.lightbox-box[role="dialog"]').count(), 0);
 
@@ -370,6 +370,43 @@ try {
   await page.locator('#proj-02a .reel-close-btn').click();
   console.log('CHECK 12 PASS: 01B & 02A playable MP4 reels verified (HTTP 200)');
 
+  // CHECK 18: v23 In Production gallery + playable BTS/Doc/Wrap/Concert videos + 0:45 Hero Showreel
+  const heroReelText = await page.locator('.bh-stmt-btn--primary').textContent();
+  assert.ok(heroReelText?.includes('0:45'), `Expected 0:45 showreel duration label, got ${heroReelText}`);
+  await page.locator('#in-production').scrollIntoViewIfNeeded();
+  const piaImgs = await page.locator('#in-production .pia-photo-card img').evaluateAll((els) =>
+    els.map((img) => ({ ok: img.complete && img.naturalWidth > 0, src: img.getAttribute('src') }))
+  );
+  assert.equal(piaImgs.length, 6, `Expected 6 BTS photos in #in-production, got ${piaImgs.length}`);
+  assert.ok(piaImgs.every((i) => i.ok), `Broken BTS photos: ${JSON.stringify(piaImgs)}`);
+  await page.locator('#in-production .pia-photo-card').first().click();
+  await page.waitForSelector('#pia-lb-title');
+  await page.keyboard.press('Escape');
+  await page.locator('#in-production .reel-play-overlay').click();
+  await page.waitForSelector('#in-production video.pia-video-el');
+  for (const urlPath of [
+    '/media/reels/bts-evio-vmix-ops.mp4',
+    '/media/reels/doc-garis-tangan-pengrajin.mp4',
+    '/media/reels/film-kenapa-wrap-lagi.mp4',
+    '/media/reels/concert-mahakal-lotm.mp4'
+  ]) {
+    const r = await fetch(new URL(urlPath, BASE_URL).href, { method: 'HEAD' });
+    assert.equal(r.status, 200, `${urlPath} returned HTTP ${r.status}`);
+  }
+  await page.locator('#proj-01a').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'LIVE BTS' }).click();
+  await page.waitForSelector('#proj-01a video.bbr-video');
+  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'PGM' }).click();
+  await page.locator('#proj-01b').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01b .reel-pill-btn', { hasText: 'Wrap Lagi' }).click();
+  await page.locator('#proj-01c').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
+  await page.waitForSelector('#proj-01c .b02d-doc-bay video');
+  await page.locator('#proj-03a').scrollIntoViewIfNeeded();
+  await page.locator('#proj-03a .bph-live-card .reel-play-overlay').click();
+  await page.waitForSelector('#proj-03a .bph-live-card video');
+  console.log('CHECK 18 PASS: v23 In Production (6 BTS photos + 4 playable videos), 01A/01B/01C/03A players & 0:45 Hero');
+
   // CHECK 13: Sillage Hero fits cleanly above the fold at 1360x900
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
@@ -440,7 +477,7 @@ try {
   assert.deepEqual(consoleErrors, [], `Console errors after Check 17: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
   console.log('CHECK 17 PASS: Spotlight 4 tabs, Signal Flow 01-05 & KP Kit / Clean View removal verified');
-  console.log('E2E VERIFICATION COMPLETE: 17/17 CHECKS PASSED');
+  console.log('E2E VERIFICATION COMPLETE: 18/18 CHECKS PASSED');
 } finally {
   await browser.close();
 }

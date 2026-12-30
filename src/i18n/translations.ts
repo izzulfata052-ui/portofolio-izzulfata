@@ -73,6 +73,40 @@ export interface SignalFlowCopy {
   stages: SignalStageCopy[];
 }
 
+export interface ProductionReelCopy {
+  id: string;
+  code: string;
+  duration: string;
+  label: string;
+  role: string;
+  note: string;
+  videoSrc: string;
+  poster: string;
+  alt: string;
+  vertical?: boolean;
+}
+
+export interface ProductionPhotoCopy {
+  id: string;
+  tag: string;
+  title: string;
+  caption: string;
+  src: string;
+  alt: string;
+}
+
+export interface InProductionCopy {
+  kicker: string;
+  heading: string;
+  sub: string;
+  reelTablistAria: string;
+  photoHeading: string;
+  photoHint: string;
+  openFrameAria: string;
+  reels: ProductionReelCopy[];
+  photos: ProductionPhotoCopy[];
+}
+
 export interface UiCopy {
   skipToContent: string;
   hero: {
@@ -171,7 +205,10 @@ export interface UiCopy {
     finalArtwork: string;
     pgmView: string;
     quadView: string;
+    liveBtsBtn: string;
     watchReel: string;
+    watchDocReel: string;
+    watchConcertReel: string;
     closePlayer: string;
     selectReelAria: string;
     multiviewAria: string;
@@ -234,6 +271,7 @@ export interface UiCopy {
   };
   signalFlow: SignalFlowCopy;
   spotlight: DisciplineSpotlightCopy;
+  inProduction: InProductionCopy;
 }
 
 export const UI_COPY: Record<Locale, UiCopy> = {
@@ -246,8 +284,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
       seeWork: 'See the Work',
       cvCta: 'CV (3 Tracks)',
-      playReel: 'Play Showreel (0:32)',
-      playReelShort: 'Showreel 0:32',
+      playReel: 'Play Showreel (0:45)',
+      playReelShort: 'Showreel 0:45',
       pauseReel: 'Stop Reel',
       soundAria: 'Toggle mechanical switcher click audio',
       switcherAria: 'Hero program bus switcher',
@@ -450,7 +488,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       finalArtwork: 'Final Artwork',
       pgmView: 'PGM',
       quadView: 'QUAD MV',
+      liveBtsBtn: 'LIVE BTS',
       watchReel: 'Watch Reel',
+      watchDocReel: 'Watch Documentary Highlight',
+      watchConcertReel: 'Live Stage Cut',
       closePlayer: 'Show Poster',
       selectReelAria: 'Select video reel',
       multiviewAria: 'Broadcast multiviewer mode',
@@ -640,6 +681,112 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           href: '#section-04'
         }
       ]
+    },
+    inProduction: {
+      kicker: 'On Set & Control Room',
+      heading: 'In Production',
+      sub: 'Direct behind-the-scenes proof from live broadcast desks, camera pedestals, cinema sets, and concert stages in Yogyakarta. Both playable video cuts and verified on-set frames.',
+      reelTablistAria: 'Select production highlight reel',
+      photoHeading: 'Behind the Scenes Frames',
+      photoHint: 'Select any frame for fullscreen lightbox',
+      openFrameAria: 'open fullscreen photo viewer',
+      reels: [
+        {
+          id: 'evio-bts',
+          code: '01',
+          duration: '0:16',
+          label: 'Evio Multimedia: Live vMix Ops',
+          role: 'vMix & Stream Operator (BTS)',
+          note: 'Three-panel live booth recording showing multi-view switching, graphics cueing, and dark workstation monitoring.',
+          videoSrc: '/media/reels/bts-evio-vmix-ops.mp4',
+          poster: '/media/bts/poster-evio-vmix.webp',
+          alt: 'Three-panel behind-the-scenes clip of Izzul operating vMix live switching monitors at Evio Multimedia'
+        },
+        {
+          id: 'doc-pengrajin',
+          code: '02',
+          duration: '0:18',
+          label: 'Garis Tangan Pengrajin (Doc Cut)',
+          role: 'Camera Person & Online Editor',
+          note: 'Selected wood-carving, batik painting, and mask sequences from the completed 8-minute documentary.',
+          videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
+          poster: '/media/bts/poster-doc-pengrajin.webp',
+          alt: 'Artisan carving wood inside Sanggar Peni during Garis Tangan Pengrajin documentary'
+        },
+        {
+          id: 'mahakal-live',
+          code: '03',
+          duration: '0:14',
+          label: 'M4HAKAL at LOTM 2026 (Live)',
+          role: 'Live Stage Video Capture',
+          note: 'Full-band concert capture under blue and golden stage lighting rigs in Yogyakarta.',
+          videoSrc: '/media/reels/concert-mahakal-lotm.mp4',
+          poster: '/media/bts/poster-mahakal-live.webp',
+          alt: 'M4HAKAL performing live on stage under blue truss lighting at LOTM 2026'
+        },
+        {
+          id: 'wrap-lagi',
+          code: '04',
+          duration: '0:16',
+          label: 'Kenapa Wrap Lagi (9:16 Film)',
+          role: 'Director of Photography',
+          note: 'Vertical narrative framing and natural daylight pacing from the completed 3:31 short fiction film.',
+          videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+          poster: '/media/bts/poster-wrap-lagi.webp',
+          alt: 'Two actors walking across a sunlit boardwalk overlooking a lake in Kenapa Wrap Lagi',
+          vertical: true
+        }
+      ],
+      photos: [
+        {
+          id: 'bts-01',
+          tag: 'VISION MIXER',
+          title: 'STMM On Air TV Control',
+          caption: 'Izzul centered at the live studio switcher and lighting desk during multi-cam broadcast ops.',
+          src: '/media/bts/bts-01-fisheye-console.webp',
+          alt: 'Circular fisheye photo of Izzul Fata operating the broadcast switcher and lighting console at STMM'
+        },
+        {
+          id: 'bts-02',
+          tag: 'PEDESTAL CAM',
+          title: 'Flow Media Broadcast Camera',
+          caption: 'Izzul wearing comms headset operating a Grass Valley studio camera on pedestal.',
+          src: '/media/bts/bts-02-flow-pedestal.webp',
+          alt: 'Backlit side profile of Izzul Fata operating a Grass Valley broadcast pedestal camera at Flow Media'
+        },
+        {
+          id: 'bts-03',
+          tag: 'CINEMA RIG',
+          title: "How's It Going to End Set",
+          caption: 'Izzul framing a rigged cinema camera alongside the boom operator on set.',
+          src: '/media/bts/bts-03-cinema-rig.webp',
+          alt: 'Izzul Fata operating a rigged cinema camera with overhead boom mic on a narrative film set'
+        },
+        {
+          id: 'bts-04',
+          tag: 'PLAYBACK OPS',
+          title: 'Ace One Radio Playback Desk',
+          caption: 'Izzul in Matekstosi uniform cueing live VT, bumper, and audio playback tracks.',
+          src: '/media/bts/bts-04-aceone-playback.webp',
+          alt: 'Izzul Fata wearing studio headphones operating the Ace One Radio playback laptop'
+        },
+        {
+          id: 'bts-05',
+          tag: 'ON AIR CONTROL',
+          title: 'Native Radio Live Room',
+          caption: 'Wide control-room view with active ON AIR tally sign and Izzul seated at the console.',
+          src: '/media/bts/bts-05-native-onair.webp',
+          alt: 'Wide Native Radio control room with glowing ON AIR sign and Izzul seated with headset at desk'
+        },
+        {
+          id: 'bts-06',
+          tag: 'SET WRAP CREW',
+          title: 'Short Film Cast & Crew Wrap',
+          caption: 'Full production wrap portrait on set with Izzul seated front-left by the clapperboard.',
+          src: '/media/bts/bts-06-set-wrap-crew.webp',
+          alt: 'Full cast and crew group photo holding a clapperboard with Izzul Fata seated front-left'
+        }
+      ]
     }
   },
   id: {
@@ -651,8 +798,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
       seeWork: 'Lihat Karya',
       cvCta: 'CV (3 Jalur)',
-      playReel: 'Putar Showreel (0:32)',
-      playReelShort: 'Showreel 0:32',
+      playReel: 'Putar Showreel (0:45)',
+      playReelShort: 'Showreel 0:45',
       pauseReel: 'Hentikan Reel',
       soundAria: 'Aktifkan atau matikan bunyi klik switcher mekanik',
       switcherAria: 'Program bus switcher hero',
@@ -855,7 +1002,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       finalArtwork: 'Karya Akhir',
       pgmView: 'PGM',
       quadView: 'QUAD MV',
+      liveBtsBtn: 'BTS LIVE',
       watchReel: 'Putar Reel',
+      watchDocReel: 'Putar Cuplikan Dokumenter',
+      watchConcertReel: 'Video Panggung Live',
       closePlayer: 'Tutup Video',
       selectReelAria: 'Pilih reel video',
       multiviewAria: 'Mode multiviewer siaran',
@@ -1043,6 +1193,112 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
           alt: 'Pratinjau rig panggung siaran dan konser 3D interaktif Three.js r188',
           href: '#section-04'
+        }
+      ]
+    },
+    inProduction: {
+      kicker: 'Di Lokasi & Ruang Kontrol',
+      heading: 'Di Lokasi Produksi',
+      sub: 'Dokumentasi langsung keterlibatan Izzul di ruang kontrol broadcast, kamera pedestal, set film naratif, dan panggung konser di Yogyakarta. Tersedia dalam video putar langsung dan galeri foto.',
+      reelTablistAria: 'Pilih reel produksi',
+      photoHeading: 'Foto Di Balik Layar',
+      photoHint: 'Klik foto mana pun untuk layar penuh',
+      openFrameAria: 'buka tampilan foto layar penuh',
+      reels: [
+        {
+          id: 'evio-bts',
+          code: '01',
+          duration: '0:16',
+          label: 'Evio Multimedia: Operasi vMix Live',
+          role: 'Operator vMix & Stream (BTS)',
+          note: 'Rekaman 3 panel booth live saat switching multiview, cueing grafis, dan pemantauan workstation.',
+          videoSrc: '/media/reels/bts-evio-vmix-ops.mp4',
+          poster: '/media/bts/poster-evio-vmix.webp',
+          alt: 'Cuplikan 3 panel Izzul mengoperasikan monitor switching vMix di Evio Multimedia'
+        },
+        {
+          id: 'doc-pengrajin',
+          code: '02',
+          duration: '0:18',
+          label: 'Garis Tangan Pengrajin (Dokumenter)',
+          role: 'Camera Person & Editor Online',
+          note: 'Rangkaian ukiran kayu, pewarnaan batik, dan topeng Jawa dari dokumenter 8 menit yang telah rampung.',
+          videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
+          poster: '/media/bts/poster-doc-pengrajin.webp',
+          alt: 'Pengrajin mengukir kayu di Sanggar Peni dalam dokumenter Garis Tangan Pengrajin'
+        },
+        {
+          id: 'mahakal-live',
+          code: '03',
+          duration: '0:14',
+          label: 'M4HAKAL at LOTM 2026 (Live)',
+          role: 'Rekaman Panggung Konser',
+          note: 'Dokumentasi video panggung penuh di bawah tata cahaya biru dan keemasan di Yogyakarta.',
+          videoSrc: '/media/reels/concert-mahakal-lotm.mp4',
+          poster: '/media/bts/poster-mahakal-live.webp',
+          alt: 'Penampilan live M4HAKAL di bawah rigging lampu biru pada acara LOTM 2026'
+        },
+        {
+          id: 'wrap-lagi',
+          code: '04',
+          duration: '0:16',
+          label: 'Kenapa Wrap Lagi (Film 9:16)',
+          role: 'Director of Photography',
+          note: 'Komposisi vertikal dan ritme cahaya alami dari film fiksi pendek berdurasi 3:31.',
+          videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+          poster: '/media/bts/poster-wrap-lagi.webp',
+          alt: 'Dua pemeran berjalan di jembatan kayu menghadap danau pada film Kenapa Wrap Lagi',
+          vertical: true
+        }
+      ],
+      photos: [
+        {
+          id: 'bts-01',
+          tag: 'VISION MIXER',
+          title: 'Ruang Kontrol STMM On Air TV',
+          caption: 'Izzul tepat di tengah konsol switcher dan tata cahaya saat siaran multi-kamera berlangsung.',
+          src: '/media/bts/bts-01-fisheye-console.webp',
+          alt: 'Foto fisheye Izzul Fata mengoperasikan konsol switcher dan lighting di STMM'
+        },
+        {
+          id: 'bts-02',
+          tag: 'KAMERA PEDESTAL',
+          title: 'Kamera Broadcast Flow Media',
+          caption: 'Izzul mengenakan headset komunikasi saat mengoperasikan kamera studio Grass Valley.',
+          src: '/media/bts/bts-02-flow-pedestal.webp',
+          alt: 'Siluet cahaya belakang Izzul Fata mengoperasikan kamera pedestal Grass Valley di Flow Media'
+        },
+        {
+          id: 'bts-03',
+          tag: 'RIG SINEMA',
+          title: "Set How's It Going to End",
+          caption: 'Izzul membidik dengan rig kamera sinema bersama operator boom di lokasi syuting.',
+          src: '/media/bts/bts-03-cinema-rig.webp',
+          alt: 'Izzul Fata mengoperasikan rig kamera sinema bersama mikrofon boom di set film naratif'
+        },
+        {
+          id: 'bts-04',
+          tag: 'PLAYBACK OPS',
+          title: 'Meja Playback Ace One Radio',
+          caption: 'Izzul berseragam Matekstosi menjalankan cueing VT, bumper, dan audio siaran.',
+          src: '/media/bts/bts-04-aceone-playback.webp',
+          alt: 'Izzul Fata memakai headphone studio saat mengoperasikan laptop playback Ace One Radio'
+        },
+        {
+          id: 'bts-05',
+          tag: 'KONTROL ON AIR',
+          title: 'Ruang Siaran Native Radio',
+          caption: 'Pandangan lebar ruang kontrol dengan lampu ON AIR aktif dan Izzul di meja operator.',
+          src: '/media/bts/bts-05-native-onair.webp',
+          alt: 'Ruang kontrol lebar Native Radio dengan tanda ON AIR merah dan Izzul di depan konsol'
+        },
+        {
+          id: 'bts-06',
+          tag: 'KRU WRAP SYUTING',
+          title: 'Foto Kru Film Pendek',
+          caption: 'Foto bersama seluruh pemain dan kru saat wrap produksi; Izzul duduk di depan kiri.',
+          src: '/media/bts/bts-06-set-wrap-crew.webp',
+          alt: 'Foto bersama pemain dan kru memegang clapperboard dengan Izzul Fata duduk di depan kiri'
         }
       ]
     }

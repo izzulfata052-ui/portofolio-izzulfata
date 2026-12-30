@@ -19,10 +19,12 @@ export interface BoardRenderContext {
 }
 
 export const PHOTO_FRAMES = [
-  { key: 'photo1', code: '01A', label: 'M4HAKAL Stage' },
-  { key: 'photo2', code: '02A', label: 'Numinous Portrait' },
-  { key: 'photo3', code: '03A', label: 'The Lucy Live' },
-  { key: 'photo4', code: '04A', label: 'Backstage' }
+  { key: 'photo1', code: '01A', label: 'M4HAKAL LOTM Stage' },
+  { key: 'photo2', code: '02A', label: 'M4HAKAL AXPO Bassist' },
+  { key: 'photo3', code: '03A', label: 'M4HAKAL AXPO Drum Fisheye' },
+  { key: 'photo4', code: '04A', label: 'Showklik 2025 Crimson Stage' },
+  { key: 'photo5', code: '05A', label: 'Numinous Editorial Portrait' },
+  { key: 'photo6', code: '06A', label: 'The Gardens Live LED' }
 ];
 
 type BroadcastFeed = 'CAM 1' | 'PGM' | 'PVW';
@@ -69,7 +71,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
-  const [viewMode, setViewMode] = useState<'pgm' | 'quad'>('pgm');
+  const [viewMode, setViewMode] = useState<'pgm' | 'quad' | 'bts'>('pgm');
   const [wipeKey, setWipeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -88,7 +90,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
     { key: 'hero', code: 'CAM 01', label: 'STMM ON AIR CTRL', src: project.coverImageUrl || slot('hero'), chapterIdx: 0, feed: 'PGM' },
     { key: 'frame1', code: 'CAM 02', label: 'FLOW MEDIA CAM', src: slot('frame1'), chapterIdx: 1, feed: 'CAM 1' },
     { key: 'frame2', code: 'CAM 03', label: 'ACE ONE PLAYBACK', src: slot('frame2'), chapterIdx: 2, feed: 'PGM' },
-    { key: 'frame3', code: 'CAM 04', label: 'EVIO MULTIMEDIA VMIX', src: slot('frame3'), chapterIdx: 3, feed: 'PVW' }
+    { key: 'frame3', code: 'CAM 04', label: 'NATIVE RADIO ON AIR', src: slot('frame3'), chapterIdx: 3, feed: 'PVW' }
   ];
   const activeQuadIdx = Math.max(0, quadSources.findIndex((q) => q.key === selectedMonitorKey));
   const previewQuadIdx = (activeQuadIdx + 1) % quadSources.length;
@@ -100,7 +102,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   }> = [
     { id: 'CAM 1', slotKey: 'frame1', label: 'camera feed', shortLabel: 'CAM 01' },
     { id: 'PGM', slotKey: 'frame2', label: 'playback feed', shortLabel: 'PLAYBACK' },
-    { id: 'PVW', slotKey: 'frame3', label: 'vmix live feed', shortLabel: 'VMIX LIVE' }
+    { id: 'PVW', slotKey: 'frame3', label: 'native radio control feed', shortLabel: 'ON AIR' }
   ];
 
   const chapterKeys: Array<'hero' | 'frame1' | 'frame2' | 'frame3'> = ['hero', 'frame1', 'frame2', 'frame3'];
@@ -116,7 +118,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
         ? 'Flow Media Camera Feed'
         : selectedMonitorKey === 'frame2'
           ? 'Ace One Playback Feed'
-          : 'Evio Multimedia vMix Live';
+          : 'Native Radio ON AIR Control';
 
   const handleSelectChapter = (idx: number, tc: string) => {
     playRelayClick(soundEnabled);
@@ -162,6 +164,17 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                 >
                   {copy.quadView}
                 </button>
+                <button
+                  type="button"
+                  className={`bbr-mv-btn ${viewMode === 'bts' ? 'is-active' : ''}`}
+                  aria-pressed={viewMode === 'bts'}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setViewMode('bts');
+                  }}
+                >
+                  {copy.liveBtsBtn}
+                </button>
               </div>
             )}
           </div>
@@ -196,6 +209,16 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               playsInline
               preload="metadata"
               className="bbr-video"
+            />
+          ) : viewMode === 'bts' ? (
+            <video
+              src="/media/reels/bts-evio-vmix-ops.mp4"
+              poster="/media/bts/poster-evio-vmix.webp"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              className="bbr-video print-hide"
             />
           ) : viewMode === 'quad' ? (
             <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
@@ -339,6 +362,7 @@ export function PhotoEditorialBoard({
 }) {
   const { project, soundEnabled, copy, slot, onOpenDossier } = ctx;
   const exif = project.exifMeta || ['35mm', 'f/2.2', '1/320s', 'ISO 1600'];
+  const [playingConcert, setPlayingConcert] = useState(false);
 
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
     const item = PHOTO_FRAMES[idx];
@@ -401,6 +425,60 @@ export function PhotoEditorialBoard({
         <div className="bph-sub">
           {renderPhotoCell(2, '16 / 10')}
           {renderPhotoCell(3, '16 / 10')}
+        </div>
+      </div>
+
+      <div className="bph-sub-extra">
+        {renderPhotoCell(4, '4 / 5', true)}
+        {renderPhotoCell(5, '16 / 10', true)}
+        <div className="bph-live-card screening-room theme-dark print-hide">
+          {playingConcert ? (
+            <>
+              <video
+                src="/media/reels/concert-mahakal-lotm.mp4"
+                poster="/media/bts/poster-mahakal-live.webp"
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className="reel-video-el"
+              />
+              <button
+                type="button"
+                className="bph-live-close"
+                onClick={() => setPlayingConcert(false)}
+              >
+                {copy.closePlayer}
+              </button>
+            </>
+          ) : (
+            <>
+              <img
+                src="/media/bts/poster-mahakal-live.webp"
+                alt="M4HAKAL LOTM live stage video capture"
+                loading="lazy"
+                className="art-img-cover"
+              />
+              <button
+                type="button"
+                className="reel-play-overlay"
+                aria-label={`${copy.watchConcertReel} 0:14`}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  setPlayingConcert(true);
+                }}
+              >
+                <span className="reel-play-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <polygon points="8 5 19 12 8 19 8 5" />
+                  </svg>
+                </span>
+                <span className="reel-play-label">
+                  {copy.watchConcertReel} &bull; 0:14
+                </span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </article>

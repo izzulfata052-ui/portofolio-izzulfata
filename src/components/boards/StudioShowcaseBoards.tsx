@@ -173,7 +173,17 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
-  const reels = [
+  const reels: Array<{
+    id: string;
+    code: string;
+    badge: string;
+    shortLabel: string;
+    title: string;
+    duration: string;
+    posterKey?: string;
+    posterUrl?: string;
+    videoSrc: string;
+  }> = [
     {
       id: 'fomo',
       code: '01',
@@ -203,12 +213,22 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       duration: '0:16',
       posterKey: 'still3',
       videoSrc: '/media/reels/ningkost-03-zul.mp4'
+    },
+    {
+      id: 'wrap',
+      code: '04',
+      badge: '04 WRAP',
+      shortLabel: 'Wrap Lagi',
+      title: 'Kenapa Wrap Lagi (9:16 DOP)',
+      duration: '0:16',
+      posterUrl: '/media/bts/poster-wrap-lagi.webp',
+      videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4'
     }
   ];
   const [activeReelIdx, setActiveReelIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const activeReel = reels[activeReelIdx] ?? reels[0];
-  const activePoster = slot(activeReel.posterKey) || slot('reelVertical') || project.coverImageUrl;
+  const activePoster = activeReel.posterUrl || (activeReel.posterKey ? slot(activeReel.posterKey) : undefined) || slot('reelVertical') || project.coverImageUrl;
 
   return (
     <article id={project.id} className="bh-board bh-board--crimson" aria-labelledby={`${project.id}-h`}>
@@ -239,7 +259,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="b02c-right b02c-strip-bay screening-room-strip">
           <div className="b02c-strip-3up" role="group" aria-label={copy.selectReelAria}>
             {reels.map((r, idx) => {
-              const posterUrl = slot(r.posterKey);
+              const posterUrl = r.posterUrl || (r.posterKey ? slot(r.posterKey) : undefined);
               const isSelected = idx === activeReelIdx;
               return (
                 <button
@@ -367,6 +387,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const [playingDoc, setPlayingDoc] = useState(false);
   return (
     <article id={project.id} className="bh-board bh-board--cream" aria-labelledby={`${project.id}-h`}>
       <div className="b02d-top">
@@ -423,7 +444,57 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               </div>
             </div>
           </div>
-          <SlotVisual src={slot('keyPack')} label="Clapper & On-Set Slate" ratio="16 / 9.5" onZoom={openZoom} className="bh-round-none" />
+          <SlotVisual src={slot('keyPack')} label="On-Set Cinema Rig & Boom" ratio="16 / 9.5" onZoom={openZoom} className="bh-round-none" />
+        </div>
+
+        <div className="b02d-doc-bay screening-room theme-dark print-hide">
+          {playingDoc ? (
+            <div className="b02d-doc-playing">
+              <video
+                src="/media/reels/doc-garis-tangan-pengrajin.mp4"
+                poster="/media/bts/poster-doc-pengrajin.webp"
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className="reel-video-el"
+              />
+              <button
+                type="button"
+                className="reel-close-btn b02d-doc-close"
+                onClick={() => setPlayingDoc(false)}
+              >
+                {copy.closePlayer}
+              </button>
+            </div>
+          ) : (
+            <div className="b02d-doc-poster">
+              <img
+                src="/media/bts/poster-doc-pengrajin.webp"
+                alt="Dokumenter Garis Tangan Pengrajin highlight cut"
+                loading="lazy"
+                className="art-img-cover"
+              />
+              <button
+                type="button"
+                className="reel-play-overlay"
+                aria-label={`${copy.watchDocReel} 0:18`}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  setPlayingDoc(true);
+                }}
+              >
+                <span className="reel-play-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <polygon points="8 5 19 12 8 19 8 5" />
+                  </svg>
+                </span>
+                <span className="reel-play-label">
+                  {copy.watchDocReel} &bull; 0:18
+                </span>
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="b02d-strip-bleed">

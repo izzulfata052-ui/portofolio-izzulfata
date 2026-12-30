@@ -59,16 +59,18 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
     "slotImages": {
       "hero": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
       "photo1": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
-      "photo2": "/media/ingested/proj-03a/02-02-portrait-numinous.webp",
-      "photo3": "/media/ingested/proj-03a/03-03-doc-thelucy.webp",
-      "photo4": "/media/ingested/proj-03a/04-04-backstage-thelucy.webp"
+      "photo2": "/media/ingested/proj-03a/02-02-portrait-bassist.webp",
+      "photo3": "/media/ingested/proj-03a/03-03-stage-drum-fisheye.webp",
+      "photo4": "/media/ingested/proj-03a/04-04-stage-showklik.webp",
+      "photo5": "/media/ingested/proj-03a/05-05-portrait-numinous.webp",
+      "photo6": "/media/ingested/proj-03a/06-06-stage-gardens.webp"
     },
     "coverImageUrl": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
     "exifMeta": [
       "35mm",
-      "f/2.2",
-      "1/320s",
-      "ISO 1600"
+      "f/1.8",
+      "1/40s",
+      "ISO 320"
     ]
   },
   "proj-03b": {
@@ -83,9 +85,7 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
     },
     "coverImageUrl": "/media/ingested/proj-03b/01-01-hero-upnext.webp",
     "exifMeta": [
-      "35mm",
-      "f/2",
-      "1/320s",
+      "1/160s",
       "ISO 2500"
     ]
   },

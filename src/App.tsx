@@ -9,6 +9,7 @@ import { CvModal } from './components/CvModal';
 import { DisciplineSpotlight } from './components/DisciplineSpotlight';
 import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
+import { ProductionInActionSection } from './components/ProductionInActionSection';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
 import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId, PortfolioProject } from './data/types';
@@ -215,6 +216,12 @@ export function App() {
             soundEnabled={soundEnabled}
             copy={copy.profile}
             onOpenCv={() => setCvOpen(true)}
+          />
+
+          <ProductionInActionSection
+            soundEnabled={soundEnabled}
+            copy={copy.inProduction}
+            boardCopy={copy.boards}
           />
 
           <section id="works" aria-label="Portfolio project boards">
