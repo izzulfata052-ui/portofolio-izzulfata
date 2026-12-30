@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/studies", "destination": "/index.html" },
     { "source": "/archive", "destination": "/index.html" }
   ],
   "headers": [

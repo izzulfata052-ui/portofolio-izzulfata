@@ -291,10 +291,10 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.sh-menu-trigger').click();
   await page.waitForSelector('#mobile-nav-drawer[role="dialog"]');
-  assert.equal(await page.locator('.nk-drawer-link').count(), 5, 'Expected 5 numbered links in mobile drawer');
+  assert.equal(await page.locator('.nk-drawer-link').count(), 6, 'Expected 6 numbered links in mobile drawer');
   await page.locator('.nk-drawer-close').click();
   assert.equal(await page.locator('#mobile-nav-drawer').count(), 0);
-  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (5 links) open/close');
+  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (6 links) open/close');
 
   // CHECK 10: Bilingual EN/ID toggle & print media sanity (#selected-work & #index hidden in print)
   await page.setViewportSize({ width: 1360, height: 1000 });
@@ -472,13 +472,13 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
   console.log('CHECK 17 PASS: Spotlight 4 tabs & Signal Flow / KP Kit / Clean View removal verified');
 
-  // CHECK 19: Dedicated /archive Full Drive Catalog Page (28 unseen works, filters, video HTTP 200, lightbox, EN/ID, direct load)
+  // CHECK 19: Dedicated /archive Full Drive Catalog Page (32 unseen works, filters, video HTTP 200, lightbox, EN/ID, direct load)
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.studio-header .sh-nav a[href="/archive"]').click();
   await page.waitForSelector('h1.arc-h1');
   assert.equal(new URL(page.url()).pathname, '/archive', 'Expected /archive pathname after clicking Archive nav link');
-  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 4 && document.querySelectorAll('[data-arc-item="photo"]').length === 24);
+  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 4 && document.querySelectorAll('[data-arc-item="photo"]').length === 28);
 
   // Scroll through archive so lazy images decode
   await page.evaluate(async () => {
@@ -503,29 +503,29 @@ try {
   );
   assert.deepEqual(arcBroken, [], `Broken archive images: ${arcBroken.join(', ')}`);
 
-  // Category filter counts (broadcast: 3v+4p, stage: 0v+6p, culture: 0v+7p, crew: 1v+7p, all: 4v+24p)
+  // Category filter counts (broadcast: 3v+6p, stage: 0v+7p, culture: 0v+7p, crew: 1v+8p, all: 4v+28p)
   const expectCounts = async (v, p) => {
     assert.equal(await page.locator('[data-arc-item="video"]').count(), v, `Expected ${v} videos`);
     assert.equal(await page.locator('[data-arc-item="photo"]').count(), p, `Expected ${p} photos`);
   };
   await page.locator('[data-arc-cat="broadcast"]').click();
-  await expectCounts(3, 4);
+  await expectCounts(3, 6);
   await page.locator('[data-arc-cat="stage"]').click();
-  await expectCounts(0, 6);
+  await expectCounts(0, 7);
   await page.locator('[data-arc-cat="culture"]').click();
   await expectCounts(0, 7);
   await page.locator('[data-arc-cat="crew"]').click();
-  await expectCounts(1, 7);
+  await expectCounts(1, 8);
   await page.locator('[data-arc-cat="all"]').click();
-  await expectCounts(4, 24);
+  await expectCounts(4, 28);
 
   // Media filter toggles
   await page.locator('[data-arc-media="video"]').click();
   await expectCounts(4, 0);
   await page.locator('[data-arc-media="photo"]').click();
-  await expectCounts(0, 24);
+  await expectCounts(0, 28);
   await page.locator('[data-arc-media="all"]').click();
-  await expectCounts(4, 24);
+  await expectCounts(4, 28);
 
   // Play Drama Radio KISMIS + HEAD check all 4 new MP4 files
   await page.locator('.arc-video-card', { hasText: 'KISMIS' }).locator('.reel-play-overlay').click();
@@ -547,7 +547,7 @@ try {
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const arcLbTitle = await page.locator('#arc-lb-title').textContent();
-  assert.ok(arcLbTitle?.includes('2 / 24'), `Expected archive lightbox 2 / 24, got ${arcLbTitle}`);
+  assert.ok(arcLbTitle?.includes('2 / 28'), `Expected archive lightbox 2 / 28, got ${arcLbTitle}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#arc-lb-title').count(), 0);
 
@@ -582,8 +582,110 @@ try {
   assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /archive');
   assert.deepEqual(consoleErrors, [], `Console errors after Check 19: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 19: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 19 PASS: /archive route (28 works, 0 broken imgs, filters, 4 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
-  console.log('E2E VERIFICATION COMPLETE: 19/19 CHECKS PASSED');
+  console.log('CHECK 19 PASS: /archive route (32 works, 0 broken imgs, filters, 4 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+
+  // CHECK 20: Dedicated /studies Production Case Studies page (4 spreads, explicit img dimensions, filters, video, lightbox, /archive?cat=broadcast deep-link, 820px header, direct load)
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('.studio-header .sh-nav a[href="/studies"]').click();
+  await page.waitForSelector('h1.std-h1');
+  assert.equal(new URL(page.url()).pathname, '/studies', 'Expected /studies pathname after clicking Studies nav link');
+  assert.equal(await page.locator('article.std-spread').count(), 4, 'Expected 4 production studies on /studies');
+
+  await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img'));
+    imgs.forEach((img) => { img.loading = 'eager'; });
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            })
+      )
+    );
+  });
+  const stdImgAudit = await page.evaluate(() => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img'));
+    return {
+      broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+      unsized: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src'))
+    };
+  });
+  assert.deepEqual(stdImgAudit.broken, [], `Broken /studies images: ${stdImgAudit.broken.join(', ')}`);
+  assert.deepEqual(stdImgAudit.unsized, [], `Unsized /studies images: ${stdImgAudit.unsized.join(', ')}`);
+
+  // Focus filter tabs
+  await page.locator('[data-std-filter="01"]').click();
+  assert.equal(await page.locator('article.std-spread').count(), 1);
+  await page.locator('[data-std-filter="04"]').click();
+  assert.equal(await page.locator('article.std-spread').count(), 1);
+  assert.ok((await page.locator('#study-04 a.btn-cobalt').getAttribute('href'))?.includes('dhanisproduction.vercel.app'));
+  await page.locator('[data-std-filter="all"]').click();
+  assert.equal(await page.locator('article.std-spread').count(), 4);
+
+  // Study 01 inline video + supporting plate lightbox
+  await page.locator('#study-01 .reel-play-overlay').click();
+  await page.waitForSelector('#study-01 video.std-video-el');
+  await page.locator('#study-01 .reel-close-btn').click();
+  await page.locator('#study-01 .std-plate-btn').first().click();
+  await page.waitForSelector('#std-lb-title');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#std-lb-title').count(), 0);
+
+  // Deep cross-link into /archive?cat=broadcast
+  await page.locator('[data-std-archive-link="broadcast"]').click();
+  await page.waitForSelector('h1.arc-h1');
+  assert.equal(new URL(page.url()).pathname, '/archive');
+  assert.equal(new URL(page.url()).searchParams.get('cat'), 'broadcast');
+  await expectCounts(3, 6);
+
+  // Direct load /studies + EN/ID toggle + multi-viewport sweep incl. 820px header height
+  await page.goto(new URL('/studies', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
+  await page.waitForSelector('h1.std-h1');
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+  assert.equal((await page.locator('h1.std-h1').textContent())?.trim(), 'Studi Produksi');
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.waitForTimeout(150);
+  const hdr820 = await page.evaluate(() => {
+    const links = Array.from(document.querySelectorAll('.studio-header a, .studio-header button'))
+      .filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0);
+    return {
+      h: Math.round(document.querySelector('.studio-header')?.getBoundingClientRect().height || 0),
+      ov: document.documentElement.scrollWidth > window.innerWidth + 1,
+      wrapped: links.filter((el) => el.getClientRects().length > 1).map((el) => el.textContent?.trim())
+    };
+  });
+  assert.equal(hdr820.h, 52, `Expected 52px header at 820px, got ${hdr820.h}px`);
+  assert.equal(hdr820.ov, false, 'Horizontal overflow at 820px on /studies');
+  assert.deepEqual(hdr820.wrapped, [], `Header wrapped at 820px: ${hdr820.wrapped.join(', ')}`);
+
+  for (const vp of [
+    { width: 1360, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 }
+  ]) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(120);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert.equal(ov, false, `Horizontal overflow on /studies at ${vp.width}x${vp.height}`);
+  }
+
+  // Return cleanly to /
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('.arc-back-link').click();
+  await page.waitForSelector('h1.bh-morph-h1');
+  assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /studies');
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 20: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 20: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 20 PASS: /studies route (4 spreads, 0 broken/unsized imgs, filters, video, lightbox, /archive?cat=broadcast link, 820px header 52px, EN/ID, return)');
+  console.log('E2E VERIFICATION COMPLETE: 20/20 CHECKS PASSED');
 } finally {
   await browser.close();
 }

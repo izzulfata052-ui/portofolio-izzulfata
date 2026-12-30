@@ -14,6 +14,7 @@ interface BehanceClosingBoardProps {
   onPrintPdf: () => void;
   onToggleMotion: () => void;
   onToggleSound: () => void;
+  onOpenStudies: () => void;
   onOpenArchive: () => void;
 }
 
@@ -39,6 +40,7 @@ export function BehanceClosingBoard({
   onPrintPdf,
   onToggleMotion,
   onToggleSound,
+  onOpenStudies,
   onOpenArchive
 }: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
@@ -150,6 +152,17 @@ export function BehanceClosingBoard({
               {soundEnabled ? copy.soundOn : copy.soundOff}
             </button>
             <a href="#selected-work">{copy.works}</a>
+            <a
+              href="/studies"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onOpenStudies();
+                }
+              }}
+            >
+              {copy.studies}
+            </a>
             <a
               href="/archive"
               onClick={(e) => {

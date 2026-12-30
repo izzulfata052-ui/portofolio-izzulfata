@@ -100,6 +100,7 @@ export interface UiCopy {
   nav: {
     workLabel: string;
     indexLabel: string;
+    studiesLabel: string;
     profile: string;
     archiveLabel: string;
     contact: string;
@@ -154,6 +155,7 @@ export interface UiCopy {
     top: string;
     profile: string;
     works: string;
+    studies: string;
     archive: string;
     pdfDeck: string;
     pauseMotion: string;
@@ -228,6 +230,7 @@ export interface UiCopy {
     viewBoard: string;
     filterAria: string;
     openArchiveNote: string;
+    openStudiesCta: string;
     openArchiveCta: string;
   };
   index: {
@@ -321,6 +324,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     nav: {
       workLabel: 'Work',
       indexLabel: 'Index',
+      studiesLabel: 'Studies',
       profile: 'Profile',
       archiveLabel: 'Archive',
       contact: 'Contact',
@@ -439,6 +443,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
+      studies: 'Studies',
       archive: 'Full Archive',
       pdfDeck: 'Export PDF Deck',
       pauseMotion: 'Pause Motion',
@@ -513,8 +518,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Technical Dossier',
       viewBoard: 'View Board',
       filterAria: 'Filter selected work by discipline',
-      openArchiveNote: 'Browse 28 additional Drive works spanning BBC News studio docs, Drama Radio KISMIS, futsal, cultural documentary, and crew photography.',
-      openArchiveCta: 'Open Full Archive (28 More Works)'
+      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 32 additional Drive works spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, and cultural documentary.',
+      openStudiesCta: 'Read 4 Production Studies',
+      openArchiveCta: 'Open Full Archive (32 Works)'
     },
     index: {
       heading: 'Project Index',
@@ -771,6 +777,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     nav: {
       workLabel: 'Karya',
       indexLabel: 'Indeks',
+      studiesLabel: 'Studi',
       profile: 'Profil',
       archiveLabel: 'Arsip',
       contact: 'Kontak',
@@ -889,6 +896,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
+      studies: 'Studi Produksi',
       archive: 'Arsip Karya',
       pdfDeck: 'Ekspor Deck PDF',
       pauseMotion: 'Jeda Animasi',
@@ -963,8 +971,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Dossier Teknis',
       viewBoard: 'Buka Board',
       filterAria: 'Filter karya pilihan berdasarkan disiplin',
-      openArchiveNote: 'Telusuri 28 karya Drive tambahan mencakup dokumentasi BBC News, Drama Radio KISMIS, futsal, kirab budaya, dan foto kru produksi.',
-      openArchiveCta: 'Buka Arsip Lengkap (28 Karya Lain)'
+      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 32 karya Drive tambahan mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, dan kirab budaya.',
+      openStudiesCta: 'Baca 4 Studi Produksi',
+      openArchiveCta: 'Buka Arsip Lengkap (32 Karya)'
     },
     index: {
       heading: 'Indeks Proyek',

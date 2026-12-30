@@ -69,7 +69,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Back to Monograph',
     folioLine: 'Google Drive Catalog \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Full Works Archive',
-    lead: 'Twenty-eight additional verified works from production drives, arranged by category. None of these plates repeat the main frames on the 8-board Monograph.',
+    lead: 'Thirty-two additional verified works from production drives, arranged by category. None of these plates repeat the main frames on the 8-board Monograph.',
     statTotalLabel: 'Total Works',
     statVideoLabel: 'Video Cuts',
     statPhotoLabel: 'Photo Plates',
@@ -103,7 +103,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Kembali ke Monograf',
     folioLine: 'Katalog Google Drive \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Arsip Karya Lengkap',
-    lead: 'Dua puluh delapan karya tambahan terverifikasi dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang foto utama pada Monograf 8 board.',
+    lead: 'Tiga puluh dua karya tambahan terverifikasi dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang foto utama pada Monograf 8 board.',
     statTotalLabel: 'Total Karya',
     statVideoLabel: 'Potongan Video',
     statPhotoLabel: 'Galeri Foto',
@@ -323,6 +323,57 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       alt: 'Foto vertikal dekat monitor multi-view vMix dan panel kendali di Evio Multimedia'
     }
   },
+  {
+    id: 'arc-b05-showklik-foh',
+    code: 'BR-05',
+    category: 'broadcast',
+    mediaType: 'photo',
+    year: '2025',
+    aspectLabel: '3:2 FOH',
+    src: '/media/archive/arc-b05-showklik-foh.webp',
+    objectPosition: 'center 35%',
+    en: {
+      title: 'Showklik 2025: Live FOH Switching Desk',
+      tag: 'LIVE FOH',
+      project: 'Showklik 2025 Technical Production',
+      role: 'Bukanofficial Tech Documentation',
+      caption: 'Wide behind-the-desk frame showing dual multiviewer laptops, comms headsets, and live concert stage monitoring.',
+      alt: 'Wide photo of the live FOH broadcast technical desk with multiviewer laptops and comms headsets facing the stage at Showklik 2025'
+    },
+    idText: {
+      title: 'Showklik 2025: Meja Switching FOH Live',
+      tag: 'FOH LIVE',
+      project: 'Produksi Teknis Showklik 2025',
+      role: 'Dokumentasi Teknis Bukanofficial',
+      caption: 'Tangkapan lebar dari belakang meja FOH menampilkan dua laptop multiviewer, headset komunikasi, dan panggung utama.',
+      alt: 'Foto lebar meja teknis FOH siaran langsung dengan laptop multiviewer dan headset komunikasi menghadap panggung Showklik 2025'
+    }
+  },
+  {
+    id: 'arc-b06-upnext-control',
+    code: 'BR-06',
+    category: 'broadcast',
+    mediaType: 'photo',
+    year: '2026',
+    aspectLabel: '16:9 ON AIR',
+    src: '/media/archive/arc-b06-upnext-control.webp',
+    en: {
+      title: 'UPNext On-Air: vMix & Stream Deck Ops',
+      tag: 'CONTROL ROOM',
+      project: 'UPNext Live Broadcast',
+      role: 'Bukanofficial Control Room Doc',
+      caption: 'Live switching station pairing an RGB Stream Deck macro pad, dual monitors for vMix program feeds, and rundown prompter script.',
+      alt: 'Live broadcast control room desk showing an operator using an RGB Stream Deck and dual monitors running vMix and rundown prompter'
+    },
+    idText: {
+      title: 'UPNext On-Air: Operasi vMix & Stream Deck',
+      tag: 'RUANG KONTROL',
+      project: 'Siaran Langsung UPNext',
+      role: 'Dokumentasi Kontrol Bukanofficial',
+      caption: 'Stasiun switching siaran memadukan macro pad Stream Deck, dua monitor vMix multiview, dan teks prompter rundown.',
+      alt: 'Meja ruang kontrol siaran langsung memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
+    }
+  },
 
   // ==========================================================
   // 02. STAGE & CONCERT (0 videos + 6 photos = 6)
@@ -479,6 +530,31 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       role: 'Fotografer (Bukanofficial)',
       caption: 'Momen tenang di ruang tunggu menjelang naik panggung saat anggota band memeriksa lembar setlist.',
       alt: 'Foto backstage dua personel band membaca lembar setlist sebelum naik panggung'
+    }
+  },
+  {
+    id: 'arc-s07-thelucy-25am-flash',
+    code: 'ST-07',
+    category: 'stage',
+    mediaType: 'photo',
+    year: '2026',
+    aspectLabel: '3:2 FLASH',
+    src: '/media/archive/arc-s07-thelucy-25am-flash.webp',
+    en: {
+      title: 'The Lucy at 25AM: Direct-Flash Floor Solo',
+      tag: 'CONCERT FLASH',
+      project: 'The Lucy at 25AM',
+      role: 'Photographer (Bukanofficial)',
+      caption: 'Overhead direct-flash capture of the guitarist leaning back on concrete beside a multi-FX pedal mid-solo.',
+      alt: 'Overhead direct-flash concert photo of a guitarist leaning back on the concrete floor playing a red electric guitar'
+    },
+    idText: {
+      title: 'The Lucy di 25AM: Solo Lantai Direct-Flash',
+      tag: 'FLASH KONSER',
+      project: 'The Lucy di 25AM',
+      role: 'Fotografer (Bukanofficial)',
+      caption: 'Tangkapan direct-flash dari atas memperlihatkan gitaris bersandar di lantai beton bersama pedal multi-FX saat solo.',
+      alt: 'Foto konser direct-flash dari atas memperlihatkan gitaris bermain gitar listrik merah sambil bersandar di lantai'
     }
   },
 
@@ -873,6 +949,32 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       role: 'Asisten Kamera',
       caption: 'Dokumentasi slate lokasi syuting untuk Roll 14 Scene B Shot 1 Take 2 tepat di depan matte box kamera.',
       alt: 'Foto dekat clapperboard film Hows It Going to End di depan rig kamera sinema'
+    }
+  },
+  {
+    id: 'arc-k08-showklik-lighting-rig',
+    code: 'CR-08',
+    category: 'crew',
+    mediaType: 'photo',
+    year: '2025',
+    aspectLabel: '3:2 RIGGING',
+    src: '/media/archive/arc-k08-showklik-lighting-rig.webp',
+    objectPosition: 'center 25%',
+    en: {
+      title: 'Showklik 2025: Stage Lighting Rigging Crew',
+      tag: 'TECH CREW',
+      project: 'Showklik 2025 Technical Production',
+      role: 'Bukanofficial Backstage Doc',
+      caption: 'Candid load-in frame documenting a lighting technician rigging stage PAR fixtures and cables before showtime.',
+      alt: 'Backstage photo of a lighting crew technician setting up stage PAR fixtures on a truss bar at Showklik 2025'
+    },
+    idText: {
+      title: 'Showklik 2025: Kru Rigging Lampu Panggung',
+      tag: 'KRU TEKNIS',
+      project: 'Produksi Teknis Showklik 2025',
+      role: 'Dokumentasi Backstage Bukanofficial',
+      caption: 'Momen persiapan panggung saat teknisi tata cahaya memasang dan merapikan lampu PAR sebelum acara dimulai.',
+      alt: 'Foto backstage teknisi tata cahaya memasang lampu PAR di bar rigging panggung Showklik 2025'
     }
   }
 ];

@@ -111,7 +111,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
                   preload="metadata"
                   className="reel-video-el print-hide"
                 />
-                <img src={activeMotion.poster} alt={activeMotion.label} className="print-only-art reel-print-poster" />
+                <img src={activeMotion.poster} alt={activeMotion.label} width={960} height={540} className="print-only-art reel-print-poster" />
               </>
             ) : (
               <>
@@ -298,12 +298,12 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                   className="reel-video-el print-hide"
                 />
                 {activePoster && (
-                  <img src={activePoster} alt={activeReel.title} className="print-only-art reel-print-poster" />
+                  <img src={activePoster} alt={activeReel.title} width={540} height={960} className="print-only-art reel-print-poster" />
                 )}
               </>
             ) : activePoster ? (
               <>
-                <img src={activePoster} alt={activeReel.title} loading="lazy" className="art-img-cover" />
+                <img src={activePoster} alt={activeReel.title} width={540} height={960} loading="lazy" className="art-img-cover" />
                 <button
                   type="button"
                   className="reel-play-overlay print-hide"
@@ -472,6 +472,8 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               <img
                 src="/media/bts/poster-doc-pengrajin.webp"
                 alt="Dokumenter Garis Tangan Pengrajin highlight cut"
+                width={960}
+                height={540}
                 loading="lazy"
                 className="art-img-cover"
               />
@@ -552,6 +554,8 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
               <img
                 src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
                 alt={project.title}
+                width={960}
+                height={540}
                 className="art-img-cover"
               />
             }
@@ -567,6 +571,8 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
           <img
             src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
             alt={project.title}
+            width={960}
+            height={540}
             className="print-only-art art-img-cover"
           />
         </div>

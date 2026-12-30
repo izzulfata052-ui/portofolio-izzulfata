@@ -14,6 +14,7 @@ export interface ArchivePageProps {
   soundEnabled: boolean;
   boardCopy: UiCopy['boards'];
   onNavigateHome: (hash?: string) => void;
+  onNavigateStudies: () => void;
   onOpenCv: () => void;
 }
 
@@ -32,6 +33,7 @@ export function ArchivePage({
   soundEnabled,
   boardCopy,
   onNavigateHome,
+  onNavigateStudies,
   onOpenCv
 }: ArchivePageProps) {
   const copy = ARCHIVE_COPY[locale];
@@ -438,8 +440,21 @@ export function ArchivePage({
           </div>
           <div className="arc-closing-actions">
             <a
-              href="/"
+              href="/studies"
               className="btn btn-paper-ink"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  playRelayClick(soundEnabled);
+                  onNavigateStudies();
+                }
+              }}
+            >
+              {locale === 'id' ? 'Baca Studi Produksi' : 'Read Production Studies'}
+            </a>
+            <a
+              href="/"
+              className="btn btn-ghost-dark"
               onClick={(e) => handleHomeClick(e)}
             >
               {copy.closingHomeCta}

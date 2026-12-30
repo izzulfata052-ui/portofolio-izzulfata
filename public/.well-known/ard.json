@@ -1,16 +1,22 @@
 {
-  "specVersion": "1.0",
-  "host": "izzulfata.portfolio",
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Izzul Fata Portfolio 2026",
+    "identifier": "izzulfata.portfolio",
+    "documentationUrl": "https://izzulfata.portfolio/llms.txt"
+  },
   "entries": [
     {
-      "identifier": "urn:air:izzulfata.portfolio:web:portfolio",
+      "identifier": "urn:air:izzulfata.portfolio:portfolio:web",
       "displayName": "Izzul Fata Portfolio 2026",
-      "type": "application/ai-skill",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://izzulfata.portfolio/llms.txt",
-      "description": "Tactile Broadcast & Darkroom Atelier portfolio of Izzul Fata (STMM MMTC Yogyakarta, Matekstosi 2024): playable Master Showreel, live broadcast with Quad-Split Multiviewer (Evio Multimedia, Flow Media, Ace One Radio, Native Radio), playable 9:16 Ningkost Shorts & 16:9 ILM motion reels, short films & documentary, Bukanofficial 35mm contact sheet photography (Sony ILCE-6300), Dhanis Production solo full-stack web app, Interactive 3D Broadcast & Concert Stage Rig (04B, Three.js r188), technical dossiers, and 3-track 1-page ATS CV.",
+      "version": "2.5.0",
+      "description": "Hybrid Creative Technologist portfolio of Izzul Fata (STMM MMTC Yogyakarta, Matekstosi): 8-board monograph, 45-second Master Showreel, deep-dive Production Studies (/studies), categorized Full Works Archive (/archive, 32 Drive works), Interactive 3D Broadcast Stage Rig (Three.js r188), Dhanis Production web app, and 3-track printable ATS CV.",
+      "tags": ["broadcast", "vmix", "cinematography", "photography", "bukanofficial", "fullstack-web", "threejs"],
       "representativeQueries": [
-        "Who is Izzul Fata and what multimedia or broadcast roles is he ready for?",
-        "Show Izzul Fata's live broadcast, motion graphics, photography, and web development portfolio projects.",
+        "Who is Izzul Fata and what broadcast, film, photo, or web roles is he ready for?",
+        "Show Izzul Fata production case studies and categorized archive works.",
         "How can I contact Izzul Fata for a Broadcast KP internship or project in Yogyakarta?"
       ]
     }

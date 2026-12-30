@@ -193,7 +193,7 @@ export function EditorialWorksIndex({
         className={`bwi-float-preview ${hoveringList ? 'is-visible' : ''}`}
         aria-hidden="true"
       >
-        <img src={activePreviewSrc} alt="" className="bwi-float-img" />
+        <img src={activePreviewSrc} alt="" width={320} height={200} className="bwi-float-img" />
         <span className="bwi-float-cap">{activeProject.code} \ {activeFormat}</span>
       </div>
     </section>

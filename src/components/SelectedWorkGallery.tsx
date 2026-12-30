@@ -12,6 +12,7 @@ interface SelectedWorkGalleryProps {
   onChangeFilter: (next: FilterId) => void;
   onSelectProject: (projectId: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
+  onOpenStudies: () => void;
   onOpenArchive: () => void;
 }
 
@@ -49,6 +50,7 @@ export function SelectedWorkGallery({
   onChangeFilter,
   onSelectProject,
   onOpenDossier,
+  onOpenStudies,
   onOpenArchive
 }: SelectedWorkGalleryProps) {
   const filtered = useMemo(
@@ -171,20 +173,35 @@ export function SelectedWorkGallery({
 
         <div className="sw-archive-banner print-hide">
           <p className="sw-archive-note">{copy.openArchiveNote}</p>
-          <a
-            href="/archive"
-            className="sw-archive-btn"
-            onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                e.preventDefault();
-                playRelayClick(soundEnabled);
-                onOpenArchive();
-              }
-            }}
-          >
-            <span>{copy.openArchiveCta}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+          <div className="sw-archive-actions">
+            <a
+              href="/studies"
+              className="sw-studies-btn"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  playRelayClick(soundEnabled);
+                  onOpenStudies();
+                }
+              }}
+            >
+              <span>{copy.openStudiesCta}</span>
+            </a>
+            <a
+              href="/archive"
+              className="sw-archive-btn"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  playRelayClick(soundEnabled);
+                  onOpenArchive();
+                }
+              }}
+            >
+              <span>{copy.openArchiveCta}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

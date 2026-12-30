@@ -237,7 +237,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                       setWipeKey((k) => k + 1);
                     }}
                   >
-                    {q.src && <img src={q.src} alt={`${q.code} ${q.label}`} loading="lazy" />}
+                    {q.src && <img src={q.src} alt={`${q.code} ${q.label}`} width={480} height={270} loading="lazy" />}
                     <span className="bbr-quad-scrim" aria-hidden="true" />
                     <span className="bbr-quad-umd">
                       <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
@@ -311,7 +311,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               >
                 {feedSrc && (
                   <span className="bbr-feed-img-wrap">
-                    <img src={feedSrc} alt={`${feed.shortLabel} ${feed.label}`} loading="lazy" />
+                    <img src={feedSrc} alt={`${feed.shortLabel} ${feed.label}`} width={480} height={270} loading="lazy" />
                     <span className={`bbr-feed-tag ${isSelected ? 'is-live' : ''}`}>{feed.shortLabel}</span>
                   </span>
                 )}
@@ -361,6 +361,13 @@ export function PhotoEditorialBoard({
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
     const item = PHOTO_FRAMES[idx];
     const src = idx === 0 ? project.coverImageUrl || slot(item.key) || slot('hero') : slot(item.key);
+    const dimMap: Record<string, { w: number; h: number }> = {
+      '4 / 3': { w: 800, h: 600 },
+      '3 / 4': { w: 600, h: 800 },
+      '16 / 10': { w: 800, h: 500 },
+      '4 / 5': { w: 640, h: 800 }
+    };
+    const dims = dimMap[ratio] ?? { w: 800, h: 600 };
     return (
       <button
         type="button"
@@ -373,7 +380,7 @@ export function PhotoEditorialBoard({
         }}
       >
         <span className="bph-frame-media">
-          {src && <img src={src} alt={`${item.label} photography frame`} loading="lazy" />}
+          {src && <img src={src} alt={`${item.label} photography frame`} width={dims.w} height={dims.h} loading="lazy" />}
           <span className="bph-frame-code" aria-hidden="true">{item.code}</span>
         </span>
       </button>
@@ -450,6 +457,8 @@ export function PhotoEditorialBoard({
               <img
                 src="/media/bts/poster-mahakal-live.webp"
                 alt="M4HAKAL LOTM live stage video capture"
+                width={960}
+                height={540}
                 loading="lazy"
                 className="art-img-cover"
               />
@@ -623,6 +632,8 @@ export function PhotoGalleryLightbox({
             <img
               src={src}
               alt={`${current.label} frame`}
+              width={960}
+              height={640}
               style={{ width: '100%', height: 'auto', maxHeight: '46dvh', objectFit: 'contain' }}
             />
           )}
@@ -641,7 +652,7 @@ export function PhotoGalleryLightbox({
                 onClick={() => onChangeIndex(fIdx)}
               >
                 <span className="cs-sprockets" aria-hidden="true" />
-                {thumbSrc && <img src={thumbSrc} alt={frame.label} />}
+                {thumbSrc && <img src={thumbSrc} alt={frame.label} width={160} height={100} />}
                 <span className="cs-thumb-code">{frame.code}</span>
                 <span className="cs-sprockets" aria-hidden="true" />
               </button>

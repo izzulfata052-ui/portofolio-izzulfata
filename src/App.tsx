@@ -11,7 +11,8 @@ import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { ProductionInActionSection } from './components/ProductionInActionSection';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
-import { ARCHIVE_COPY } from './data/archiveCatalog';
+import { ARCHIVE_COPY, type ArchiveCategoryId } from './data/archiveCatalog';
+import { STUDIES_COPY } from './data/productionStudies';
 import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId, PortfolioProject } from './data/types';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
@@ -25,14 +26,18 @@ import {
 import { playRelayClick } from './utils/studioSound';
 
 const ArchivePage = lazy(() => import('./components/ArchivePage'));
+const StudiesPage = lazy(() => import('./components/StudiesPage'));
 
-type AppRoute = 'home' | 'archive';
+type AppRoute = 'home' | 'studies' | 'archive';
 
 function readInitialRoute(): AppRoute {
   try {
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (pathname === '/studies') return 'studies';
     if (pathname === '/archive') return 'archive';
-    if (new URLSearchParams(window.location.search).get('page') === 'archive') return 'archive';
+    const qPage = new URLSearchParams(window.location.search).get('page');
+    if (qPage === 'studies') return 'studies';
+    if (qPage === 'archive') return 'archive';
   } catch {
     // ignore URL errors
   }
@@ -68,7 +73,11 @@ export function App() {
         ? locale === 'id'
           ? 'Arsip Karya Lengkap | Izzul Fata 2026'
           : 'Full Works Archive | Izzul Fata 2026'
-        : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
+        : route === 'studies'
+          ? locale === 'id'
+            ? 'Studi Produksi | Izzul Fata 2026'
+            : 'Production Studies | Izzul Fata 2026'
+          : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
   }, [route, locale]);
 
   useEffect(() => {
@@ -81,17 +90,33 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleNavigateRoute = (next: AppRoute, hash?: string) => {
+  const handleNavigateRoute = (next: AppRoute, hash?: string, cat?: string) => {
     const targetUrl = new URL(window.location.href);
     targetUrl.searchParams.delete('page');
     if (next === 'archive') {
       targetUrl.pathname = '/archive';
       targetUrl.searchParams.delete('focus');
       targetUrl.hash = '';
+      if (cat && cat !== 'all') targetUrl.searchParams.set('cat', cat);
+      else targetUrl.searchParams.delete('cat');
       if (locale === 'en') targetUrl.searchParams.delete('lang');
       else targetUrl.searchParams.set('lang', locale);
       window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
       setRoute('archive');
+      setDossierProjectId(null);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    if (next === 'studies') {
+      targetUrl.pathname = '/studies';
+      targetUrl.searchParams.delete('focus');
+      targetUrl.searchParams.delete('cat');
+      targetUrl.hash = '';
+      if (locale === 'en') targetUrl.searchParams.delete('lang');
+      else targetUrl.searchParams.set('lang', locale);
+      window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
+      setRoute('studies');
       setDossierProjectId(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
@@ -260,6 +285,24 @@ export function App() {
             soundEnabled={soundEnabled}
             boardCopy={copy.boards}
             onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
+            onNavigateStudies={() => handleNavigateRoute('studies')}
+            onOpenCv={() => setCvOpen(true)}
+          />
+        </Suspense>
+      ) : route === 'studies' ? (
+        <Suspense
+          fallback={
+            <div id="main-content" className="arc-loading theme-dark">
+              {STUDIES_COPY[locale].loadingLabel}
+            </div>
+          }
+        >
+          <StudiesPage
+            locale={locale}
+            soundEnabled={soundEnabled}
+            boardCopy={copy.boards}
+            onNavigateHome={(hash) => handleNavigateRoute('home', hash)}
+            onNavigateArchive={(cat?: ArchiveCategoryId) => handleNavigateRoute('archive', undefined, cat)}
             onOpenCv={() => setCvOpen(true)}
           />
         </Suspense>
@@ -289,6 +332,7 @@ export function App() {
               onChangeFilter={handleFilterChange}
               onSelectProject={handleJumpToProject}
               onOpenDossier={(project) => setDossierProjectId(project.id)}
+              onOpenStudies={() => handleNavigateRoute('studies')}
               onOpenArchive={() => handleNavigateRoute('archive')}
             />
 
@@ -347,6 +391,7 @@ export function App() {
               onPrintPdf={handleExportPdf}
               onToggleMotion={() => setMotionPaused((p) => !p)}
               onToggleSound={handleToggleSound}
+              onOpenStudies={() => handleNavigateRoute('studies')}
               onOpenArchive={() => handleNavigateRoute('archive')}
             />
           </main>
