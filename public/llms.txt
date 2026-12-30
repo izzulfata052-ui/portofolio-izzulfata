@@ -1,17 +1,18 @@
 # Izzul Fata | Portfolio 2026
 
-> Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present; SMA Negeri 1 Wedung, 2024). Live broadcast operator (Evio Multimedia Batch #4, Flow Media, Ace One Radio, Native Radio), DOP, video editor, motion designer, stage photographer (Bukanofficial), and creative web developer (Dhanis Production, React + GSAP + Three.js).
+> Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present; SMA Negeri 1 Wedung, 2024). Hybrid Creative Technologist working across live broadcast (Evio Multimedia Batch #4, Flow Media, Ace One Radio, Native Radio), DOP, video editing, motion graphics, stage photography (Bukanofficial), and solo full-stack web development (Dhanis Production, React + PostgreSQL + GSAP + Three.js).
 
 ## Sections
 
-- [Cover & Hero](https://izzulfata.portfolio/#top): Obsidian Broadcast x A24 Editorial cover with an interactive 4-frame production monitor (Broadcast, Cinema, Stage, Web) and live SMPTE 25fps timecode.
-- [Behind the Visuals](https://izzulfata.portfolio/#behind-the-visuals): STMM MMTC Matekstosi education, career overview, interactive broadcast switcher toolkit keys, crew pass, capabilities, 1-page printable CV, and direct contact links.
-- [Selected Works (8 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A` with interactive Quad-Split Multiviewer), Ningkost Podcast & Reels (`01B` with playable 9:16 video previews), Short Films & Documentary (`01C`: Sebab Akibat DOP, How's It Going to End Assistant Camera, Dokumenter Garis Tangan Pengrajin), Motion Graphics & ILM (`02A` with playable 16:9 ILM Balik Botolnya and Algoritma Scroll reels), Bukanofficial Stage & Editorial (`03A`), Event Coverage & Visual Posters (`03B`), Dhanis Pro & Interactive Web (`04A`), and Interactive 3D WebGL Lab (`04B`).
-- [Contact & Collaborations](https://izzulfata.portfolio/#contact): 10 verified project partners, Cinema End Slate, scannable WhatsApp QR, and direct collaboration links.
+- [Cover & Master Showreel](https://izzulfata.portfolio/#top): Tactile Broadcast & Darkroom Atelier cover with a playable Master Showreel, tactile 4-channel Program Bus switcher, and live SMPTE 25fps timecode.
+- [Production Index (8 Works)](https://izzulfata.portfolio/#index): Inline focus filter, live preview monitor, and click-to-open Technical Dossier drawers covering role, signal flow, gear stack, field notes, and deliverables.
+- [Behind the Visuals](https://izzulfata.portfolio/#behind-the-visuals): STMM MMTC Matekstosi education, career overview, interactive broadcast switcher toolkit keycaps, STMM crew pass, capabilities, 3-track 1-page printable ATS CV, and direct contact links.
+- [Selected Works (8 Boards)](https://izzulfata.portfolio/#works): Live Broadcast & Studio Ops (`01A` with interactive Quad-Split Multiviewer), Ningkost Podcast & Reels (`01B` with playable 9:16 video previews), Short Films & Documentary (`01C`), Motion Graphics & ILM (`02A` with playable 16:9 reels), Bukanofficial Stage & Editorial (`03A` with 35mm contact sheet viewer), Event Coverage & Visual Posters (`03B`), Dhanis Pro & Interactive Web (`04A`), and Interactive 3D Broadcast & Concert Stage Rig (`04B`, Three.js r188).
+- [Contact & Collaborations](https://izzulfata.portfolio/#contact): 10 verified project partners, end slate, scannable WhatsApp QR, and 4 direct collaboration links.
 
 ## Live Projects & Contact
 
-- [Dhanis Production](https://dhanisproduction.vercel.app): Event equipment rental website (1,000+ DIY & Central Java events), real-time catalog, Dhanis AI automated package advisor, and internal operations portal.
+- [Dhanis Production](https://dhanisproduction.vercel.app): Solo full-stack event equipment rental platform (1,000+ DIY & Central Java events), real-time catalog, Dhanis AI automated package advisor, PostgreSQL database, and internal operations portal.
 - [Dhanis Production GitHub](https://github.com/izzulfata052-ui/dhanisproduction): Source repository.
 - [Email](mailto:izzulfata052@gmail.com): izzulfata052@gmail.com
 - [WhatsApp](https://wa.me/6288233790806): +62 882-3379-0806

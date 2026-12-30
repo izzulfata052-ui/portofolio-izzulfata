@@ -1,4 +1,4 @@
-import type { PortfolioProject, PortfolioSectionMeta, PortfolioState } from '../data/types';
+import type { CvTrackId, PortfolioProject, PortfolioSectionMeta, PortfolioState } from '../data/types';
 
 export type Locale = 'en' | 'id';
 
@@ -15,15 +15,28 @@ export interface HeroFrameCopy {
   alt: string;
 }
 
+export interface CvTrackCopy {
+  label: string;
+  roleLine: string;
+  summaryText: string;
+  experience: Array<{ org: string; period: string; title: string }>;
+  projects: Array<{ title: string; role: string; note: string }>;
+  tools: string[];
+  capabilities: string[];
+}
+
 export interface UiCopy {
   skipToContent: string;
   hero: {
     primaryCta: string;
     cvCta: string;
     inspectCase: string;
+    playReel: string;
+    pauseReel: string;
+    soundOn: string;
+    soundOff: string;
+    soundAria: string;
     switcherAria: string;
-    recLabel: string;
-    holdLabel: string;
     availabilityShort: string;
     frames: HeroFrameCopy[];
   };
@@ -33,18 +46,11 @@ export interface UiCopy {
     contact: string;
     backToTop: string;
     ariaLabel: string;
-    coverLabel: string;
-    profileTelemetry: string;
-    endSlateTelemetry: string;
   };
   rail: {
     ariaLabel: string;
-    studio: string;
-    studioAria: string;
     filter: string;
     filterAria: string;
-    edit: string;
-    editAria: string;
     pause: string;
     play: string;
     pauseAria: string;
@@ -54,7 +60,6 @@ export interface UiCopy {
     cv: string;
     cvAria: string;
     langButton: string;
-    langCaption: string;
     langAria: string;
     filterBoards: string;
     close: string;
@@ -62,7 +67,6 @@ export interface UiCopy {
     searchLabel: string;
     searchPlaceholder: string;
     visibleSuffix: string;
-    exportJson: string;
   };
   profile: {
     behindVisuals: string;
@@ -84,13 +88,14 @@ export interface UiCopy {
     close: string;
     fullNameSub: string;
     summaryHeading: string;
-    summaryText: string;
     experienceHeading: string;
     projectsHeading: string;
     educationHeading: string;
     toolsHeading: string;
     capabilitiesHeading: string;
     qrCaption: string;
+    trackSwitcherAria: string;
+    tracks: Record<CvTrackId, CvTrackCopy>;
   };
   closing: {
     clientsHeading: string;
@@ -103,12 +108,11 @@ export interface UiCopy {
     profile: string;
     works: string;
     cleanView: string;
-    studioMode: string;
   };
   boards: {
     client: string;
     role: string;
-    editBoard: string;
+    dossierBtn: string;
     liveDemo: string;
     githubRepo: string;
     viewChannel: string;
@@ -116,10 +120,6 @@ export interface UiCopy {
     wireframe: string;
     grid: string;
     viewportModeAria: string;
-    inspectTurntable: string;
-    exit3d: string;
-    watchFinishAria: string;
-    resetWatch: string;
     prevFrame: string;
     nextFrame: string;
     close: string;
@@ -128,21 +128,55 @@ export interface UiCopy {
     noMatchBody: (count: number) => string;
     showAllBoards: string;
     finalArtwork: string;
-    setLink: string;
     pgmView: string;
     quadView: string;
     watchReel: string;
     closePlayer: string;
     selectReelAria: string;
     multiviewAria: string;
+    contactSheetLabel: string;
+  };
+  stageRig: {
+    camAria: string;
+    lightAria: string;
+    cams: [string, string, string, string];
+    lights: {
+      tungsten: string;
+      crimson: string;
+      cool: string;
+    };
+    resetView: string;
+    orbitHint: string;
+    camLabel: string;
+    lightLabel: string;
+    specRigLabel: string;
+    specRigVal: string;
+    specLightLabel: string;
+    specLightVal: string;
+    specRenderLabel: string;
+    specRenderVal: string;
+  };
+  dossier: {
+    heading: string;
+    roleLabel: string;
+    signalLabel: string;
+    gearLabel: string;
+    fieldLabel: string;
+    deliverablesLabel: string;
+    jumpBoard: string;
+    close: string;
   };
   index: {
-    eyebrow: string;
     heading: string;
     sub: string;
     monitorLabel: string;
     jumpLabel: string;
-    countLabel: string;
+    specBtn: string;
+    filterAll: string;
+    filterBroadcast: string;
+    filterMotion: string;
+    filterPhoto: string;
+    filterWeb: string;
     formatBadges: Record<string, string>;
   };
 }
@@ -152,17 +186,20 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     skipToContent: 'Skip to main content',
     hero: {
       primaryCta: 'View Selected Works',
-      cvCta: '1-Page CV',
+      cvCta: 'CV (3 Tracks)',
       inspectCase: 'Inspect Board',
-      switcherAria: 'Hero production contact sheet',
-      recLabel: 'REC',
-      holdLabel: 'HOLD',
-      availabilityShort: 'Open for Broadcast KP & Freelance 2026',
+      playReel: 'Play Showreel',
+      pauseReel: 'Stop Reel',
+      soundOn: 'Sound On',
+      soundOff: 'Sound Off',
+      soundAria: 'Toggle mechanical switcher click audio',
+      switcherAria: 'Hero program bus switcher',
+      availabilityShort: 'Open for National TV / PH Broadcast KP & Freelance 2026',
       frames: [
         {
           id: 'broadcast',
           code: '01',
-          tag: 'BROADCAST',
+          tag: 'LIVE PGM',
           title: 'Live Control Room & vMix Ops',
           caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
           src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
@@ -192,9 +229,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'web',
           code: '04',
-          tag: 'WEB',
-          title: 'Dhanis Pro & Dhanis AI Portal',
-          caption: '1,000+ Events / JavaScript / PostgreSQL / Vercel',
+          tag: 'WEB+3D',
+          title: 'Dhanis Pro & 3D Stage Rig',
+          caption: '1,000+ Events / PostgreSQL / Dhanis AI / Three.js',
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
           alt: 'Dhanis Production web application desktop preview showing catalog and Dhanis AI'
@@ -206,19 +243,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       profile: 'Profile',
       contact: 'Contact',
       backToTop: 'Back to top',
-      ariaLabel: 'Portfolio sections',
-      coverLabel: 'Cover',
-      profileTelemetry: 'Profile',
-      endSlateTelemetry: 'Contact'
+      ariaLabel: 'Portfolio sections'
     },
     rail: {
-      ariaLabel: 'Portfolio template controls',
-      studio: 'Studio',
-      studioAria: 'Open Template Studio to customize boards and profile',
+      ariaLabel: 'Portfolio controls',
       filter: 'Filter',
       filterAria: 'Open section filter and search',
-      edit: 'Edit',
-      editAria: 'Toggle inline edit and upload buttons on boards',
       pause: 'Pause',
       play: 'Play',
       pauseAria: 'Pause animations',
@@ -226,46 +256,107 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       pdf: 'PDF',
       pdfAria: 'PDF, print or save 11-page Portfolio Deck',
       cv: 'CV',
-      cvAria: 'CV, open 1-page printable resume',
+      cvAria: 'CV, open 3-track 1-page printable resume',
       langButton: 'EN',
-      langCaption: 'EN/ID',
       langAria: 'EN, switch language to Bahasa Indonesia',
       filterBoards: 'Filter Boards',
       close: 'Close',
       all: 'All',
       searchLabel: 'Search title, client, or role',
-      searchPlaceholder: 'e.g. broadcast, 3D, photography',
-      visibleSuffix: 'visible',
-      exportJson: 'Export JSON'
+      searchPlaceholder: 'e.g. broadcast, vMix, 3D, photo',
+      visibleSuffix: 'visible'
     },
     profile: {
       behindVisuals: 'Behind the Visuals',
       letsConnect: "Let's Connect",
       education: 'Creative Education',
-      toolkit: 'Creative Toolkit',
+      toolkit: 'Production Toolkit',
       career: 'Career Overview',
       capabilities: 'Capabilities',
-      toolkitHint: 'Hover or select a tool to inspect',
+      toolkitHint: 'Hover or press a keycap to inspect',
       copied: 'Copied',
       copyEmail: 'Copy email address',
       copiedAnnouncement: 'Email address copied to clipboard.',
       availability: 'Open for Broadcast Internship (KP) & Freelance 2026',
-      openCv: '1-Page CV'
+      openCv: 'CV (3 Tracks)'
     },
     cv: {
-      dialogLabel: '1-Page Printable CV of Izzulfata Ahsan As Sidqy',
+      dialogLabel: '1-Page Printable ATS CV of Izzulfata Ahsan As Sidqy',
       printBtn: 'Print / Save 1-Page CV (PDF)',
       close: 'Close',
       fullNameSub: 'Known as Izzul Fata  |  Yogyakarta, Indonesia',
       summaryHeading: 'Profile Summary',
-      summaryText:
-        'Matekstosi (Broadcast Studio Engineering Management) student at STMM "MMTC" Yogyakarta with hands-on production experience in live broadcast (vMix, streaming, playback, camera operation), short film & documentary cinematography, video editing, motion graphics, stage photography (Bukanofficial), and production web development.',
-      experienceHeading: 'Broadcast & Production Experience',
-      projectsHeading: 'Selected Film, Motion, Photo & Web Projects',
+      experienceHeading: 'Experience',
+      projectsHeading: 'Selected Projects',
       educationHeading: 'Education',
       toolsHeading: 'Tools & Tech Stack',
       capabilitiesHeading: 'Capabilities',
-      qrCaption: 'Scan for WhatsApp'
+      qrCaption: 'Scan for WhatsApp',
+      trackSwitcherAria: 'Select CV focus track',
+      tracks: {
+        kp: {
+          label: 'Broadcast & TV KP',
+          roleLine: 'Broadcast Operator, Camera Person & Video Editor (KP Candidate)',
+          summaryText:
+            'Matekstosi (Broadcast Studio Engineering Management) student at STMM "MMTC" Yogyakarta (2024 - Present) focused on live broadcast switching (vMix, NDI/SDI, RTMP streaming), playback cueing, multi-cam operation, offline/online editing, and broadcast motion packaging.',
+          experience: [
+            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator (live multi-cam)' },
+            { org: 'Flow Media', period: '2026', title: 'Camera Person (multi-cam live event coverage)' },
+            { org: 'Ace One Radio & Native Radio', period: '2026', title: 'Playback Operator (VT/audio cueing) & vMix Operator' },
+            { org: 'STMM On Air TV / Radio', period: '2026', title: 'Production Documentation & Broadcast Studio Support' }
+          ],
+          projects: [
+            { title: 'SEBAB AKIBAT (Short Film)', role: 'DOP', note: 'Narrative lighting and framing, STMM MMTC Yogyakarta' },
+            { title: "HOW'S IT GOING TO END (Short Film)", role: 'Assistant Camera', note: 'Cinema rig build and on-set camera support' },
+            { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Camera & Online Editor', note: 'Field capture and documentary online assembly' },
+            { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Full episode grade and 1080x1920 vertical reels' },
+            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: '1080p25 subtitled PSA & 16:9 broadcast explainer' }
+          ],
+          tools: ['vMix Live', 'NDI / SDI / Capture', 'OBS Studio', 'Playback Cueing', 'Camera & Gimbal', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'CapCut', 'Sony ILCE-6300'],
+          capabilities: ['vMix Live Switching', 'Stream Ops (RTMP/SRT)', 'VT & Audio Playback', 'Multi-Cam Operation', 'DOP & Framing', 'Offline/Online Edit', 'Color Grading', 'Broadcast Packaging']
+        },
+        hybrid: {
+          label: 'Hybrid General',
+          roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Photo & Web',
+          summaryText:
+            'Matekstosi student at STMM "MMTC" Yogyakarta bridging live broadcast production (vMix, streaming, playback, camera), short film & documentary cinematography, motion graphics, Bukanofficial stage photography (Sony ILCE-6300), and solo full-stack web engineering.',
+          experience: [
+            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator' },
+            { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & vMix Operator' },
+            { org: 'Bukanofficial (Sub-Brand)', period: '2025 - 2026', title: 'Stage, Concert & Editorial Photographer' },
+            { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
+          ],
+          projects: [
+            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Garis Tangan Pengrajin' },
+            { title: 'Ningkost Podcast & Kenapa Wrap Lagi', role: 'Editor / DOP', note: 'Full episode grade, 3 vertical Shorts, vertical short film' },
+            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
+            { title: 'Bukanofficial Concert Archive', role: 'Photographer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
+            { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
+          ],
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'Three.js r188'],
+          capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Interactive 3D']
+        },
+        web: {
+          label: 'Creative Web Dev',
+          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, Three.js)',
+          summaryText:
+            'Solo full-stack builder combining frontend UI/UX craftsmanship, PostgreSQL backend systems, AI workflow integration, and real-time Three.js WebGL scenes rooted in broadcast and event production.',
+          experience: [
+            { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
+            { org: 'Portfolio 2026 & 3D Stage Rig', period: '2026', title: 'React 19 + TypeScript + GSAP + Three.js r188 Engineer' },
+            { org: 'Broadcast Studio Ops (STMM MMTC)', period: '2026', title: 'Live vMix, Streaming & Playback Domain Background' }
+          ],
+          projects: [
+            { title: 'Dhanis Production Web Platform', role: 'Solo Lead Builder', note: 'Real-time rental catalog for 1,000+ DIY & Central Java events' },
+            { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Automated event equipment recommendation workflow' },
+            { title: 'Internal Operations Portal', role: 'Backend / DB', note: 'PostgreSQL schema & operational tracking dashboard' },
+            { title: 'Interactive 3D Broadcast Stage Rig', role: 'WebGL / Three.js', note: 'Real-time CAM 1-4 switcher, tally LEDs & lighting cues' },
+            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track print CV & 11-page PDF engine' }
+          ],
+          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'Three.js r188', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y'],
+          capabilities: ['Frontend UI/UX', 'Real-Time Catalogs', 'AI Integration', 'PostgreSQL Backend', 'Three.js WebGL', 'Motion Choreography', 'Responsive Layouts', 'Performance & A11y']
+        }
+      }
     },
     closing: {
       clientsHeading: 'Clients & Project Experience',
@@ -273,18 +364,17 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       thankYou: 'Thank You.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
-        'Available for Broadcast Internships (KP), Live Production Crew, Photography & Web Builds',
+        'Open for National TV / PH Broadcast Internships (KP), Live Crew, Bukanofficial Bookings & Web Builds',
       scanQr: 'Scan for WhatsApp',
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
-      cleanView: 'Clean View',
-      studioMode: 'Studio Mode'
+      cleanView: 'Clean View'
     },
     boards: {
       client: 'Client:',
       role: 'Role:',
-      editBoard: 'Edit Board',
+      dossierBtn: 'Technical Dossier',
       liveDemo: 'Live Demo',
       githubRepo: 'GitHub Repo',
       viewChannel: 'View Channel / Reel',
@@ -292,10 +382,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       wireframe: 'Wireframe',
       grid: 'Grid',
       viewportModeAria: 'Interactive viewport layer mode',
-      inspectTurntable: 'Inspect 3D Turntable \u2022 Move Pointer to Orbit',
-      exit3d: 'Exit 3D Preview',
-      watchFinishAria: '3D watch finish selector',
-      resetWatch: 'Reset',
       prevFrame: 'Prev Frame',
       nextFrame: 'Next Frame',
       close: 'Close',
@@ -305,30 +391,64 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         `Try a different search keyword or reset the filter to view all ${count} boards.`,
       showAllBoards: 'Show All Boards',
       finalArtwork: 'Final Artwork',
-      setLink: 'Set link in Edit Board',
       pgmView: 'PGM',
       quadView: 'QUAD MV',
       watchReel: 'Watch Reel',
       closePlayer: 'Show Poster',
       selectReelAria: 'Select video reel',
-      multiviewAria: 'Broadcast multiviewer mode'
+      multiviewAria: 'Broadcast multiviewer mode',
+      contactSheetLabel: 'Bukanofficial \u00b7 35mm Contact Sheet \u00b7 Sony ILCE-6300'
+    },
+    stageRig: {
+      camAria: 'Select active program camera',
+      lightAria: 'Select stage lighting cue',
+      cams: ['CAM 1 WIDE', 'CAM 2 FOH', 'CAM 3 STAGE L', 'CAM 4 CRANE'],
+      lights: {
+        tungsten: 'Tungsten',
+        crimson: 'Crimson Live',
+        cool: 'Broadcast Cool'
+      },
+      resetView: 'Reset View',
+      orbitHint: 'Drag to orbit active camera',
+      camLabel: 'Program Camera Bus',
+      lightLabel: 'Lighting Cue',
+      specRigLabel: 'Camera Rig',
+      specRigVal: '4 broadcast positions (Wide, FOH, Stage Left, Crane) with active vermilion tally',
+      specLightLabel: 'Lighting Cues',
+      specLightVal: '5 moving-head beams with real-time Tungsten, Crimson Live & Broadcast Cool presets',
+      specRenderLabel: 'Renderer',
+      specRenderVal: 'Three.js r188 WebGL, ACES Filmic tone mapping & animated CanvasTexture LED wall'
+    },
+    dossier: {
+      heading: 'Technical Dossier',
+      roleLabel: 'Role & Credits',
+      signalLabel: 'Signal Flow / Pipeline',
+      gearLabel: 'Gear & Software',
+      fieldLabel: 'Field Execution',
+      deliverablesLabel: 'Verified Deliverables',
+      jumpBoard: 'Jump to Board',
+      close: 'Close'
     },
     index: {
-      eyebrow: 'Selected Works (08)',
       heading: 'Production Index',
-      sub: 'Eight verified productions across live broadcast, film, motion, photography, and web. Select any entry to jump directly to its board.',
+      sub: 'Eight verified productions across live broadcast, film, motion, Bukanofficial photography, and full-stack web. Click a row to scroll or Spec for its technical dossier.',
       monitorLabel: 'Preview Frame',
       jumpLabel: 'View',
-      countLabel: '08',
+      specBtn: 'Spec',
+      filterAll: 'All (8)',
+      filterBroadcast: '01 Broadcast',
+      filterMotion: '02 Motion',
+      filterPhoto: '03 Photo',
+      filterWeb: '04 Web & 3D',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',
         'proj-01c': 'CINEMA / DOC',
         'proj-02a': '16:9 ILM',
-        'proj-03a': '35MM RAW',
+        'proj-03a': 'SONY a6300',
         'proj-03b': 'EVENT ARCHIVE',
-        'proj-04a': 'LIVE WEB APP',
-        'proj-04b': 'THREE.JS R188'
+        'proj-04a': 'FULL-STACK',
+        'proj-04b': '3D STAGE RIG'
       }
     }
   },
@@ -336,17 +456,20 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     skipToContent: 'Lewati ke konten utama',
     hero: {
       primaryCta: 'Lihat Karya Pilihan',
-      cvCta: 'CV 1 Halaman',
+      cvCta: 'CV (3 Jalur)',
       inspectCase: 'Buka Board',
-      switcherAria: 'Pilihan karya utama',
-      recLabel: 'REC',
-      holdLabel: 'JEDA',
-      availabilityShort: 'Terbuka untuk KP Broadcast & Freelance 2026',
+      playReel: 'Putar Showreel',
+      pauseReel: 'Hentikan Reel',
+      soundOn: 'Suara On',
+      soundOff: 'Suara Off',
+      soundAria: 'Aktifkan atau matikan bunyi klik switcher mekanik',
+      switcherAria: 'Program bus switcher hero',
+      availabilityShort: 'Terbuka untuk KP Broadcast TV/PH & Freelance 2026',
       frames: [
         {
           id: 'broadcast',
           code: '01',
-          tag: 'BROADCAST',
+          tag: 'LIVE PGM',
           title: 'Ruang Kontrol Live & Operasi vMix',
           caption: 'STMM ON AIR / Evio Batch #4 / 1080p60 PGM',
           src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
@@ -376,9 +499,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'web',
           code: '04',
-          tag: 'WEB',
-          title: 'Portal Dhanis Pro & Dhanis AI',
-          caption: '1.000+ Acara / JavaScript / PostgreSQL / Vercel',
+          tag: 'WEB+3D',
+          title: 'Dhanis Pro & 3D Stage Rig',
+          caption: '1.000+ Acara / PostgreSQL / Dhanis AI / Three.js',
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
           alt: 'Pratinjau desktop aplikasi web Dhanis Production dengan katalog dan Dhanis AI'
@@ -390,19 +513,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       profile: 'Profil',
       contact: 'Kontak',
       backToTop: 'Kembali ke atas',
-      ariaLabel: 'Bagian portofolio',
-      coverLabel: 'Sampul',
-      profileTelemetry: 'Profil',
-      endSlateTelemetry: 'Kontak'
+      ariaLabel: 'Bagian portofolio'
     },
     rail: {
-      ariaLabel: 'Kontrol template portofolio',
-      studio: 'Studio',
-      studioAria: 'Buka Template Studio untuk mengubah board dan profil',
+      ariaLabel: 'Kontrol portofolio',
       filter: 'Filter',
       filterAria: 'Buka filter bagian dan pencarian',
-      edit: 'Ubah',
-      editAria: 'Aktifkan tombol ubah dan unggah di setiap board',
       pause: 'Jeda',
       play: 'Putar',
       pauseAria: 'Jeda animasi',
@@ -410,46 +526,107 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       pdf: 'PDF',
       pdfAria: 'PDF, cetak atau simpan Portfolio Deck 11 halaman',
       cv: 'CV',
-      cvAria: 'CV, buka ringkasan CV 1 halaman',
+      cvAria: 'CV, buka ringkasan CV 1 halaman (3 jalur)',
       langButton: 'ID',
-      langCaption: 'ID/EN',
       langAria: 'ID, ganti bahasa ke English',
       filterBoards: 'Filter Board',
       close: 'Tutup',
       all: 'Semua',
       searchLabel: 'Cari judul, klien, atau peran',
-      searchPlaceholder: 'mis. broadcast, 3D, fotografi',
-      visibleSuffix: 'tampil',
-      exportJson: 'Ekspor JSON'
+      searchPlaceholder: 'mis. broadcast, vMix, 3D, foto',
+      visibleSuffix: 'tampil'
     },
     profile: {
       behindVisuals: 'Di Balik Visual',
       letsConnect: 'Mari Terhubung',
       education: 'Pendidikan',
-      toolkit: 'Perangkat Kerja',
+      toolkit: 'Perangkat Produksi',
       career: 'Ringkasan Pengalaman',
       capabilities: 'Keahlian Utama',
-      toolkitHint: 'Arahkan atau pilih ikon alat untuk melihat nama',
+      toolkitHint: 'Arahkan atau klik tombol alat untuk melihat detail',
       copied: 'Disalin',
       copyEmail: 'Salin alamat email',
       copiedAnnouncement: 'Alamat email disalin ke papan klip.',
       availability: 'Terbuka untuk Magang/KP Broadcast & Proyek Freelance 2026',
-      openCv: 'CV 1 Halaman'
+      openCv: 'CV (3 Jalur)'
     },
     cv: {
-      dialogLabel: 'CV Ringkas 1 Halaman Izzulfata Ahsan As Sidqy',
+      dialogLabel: 'CV ATS 1 Halaman Izzulfata Ahsan As Sidqy',
       printBtn: 'Cetak / Simpan CV 1 Halaman (PDF)',
       close: 'Tutup',
       fullNameSub: 'Izzul Fata  |  Yogyakarta, Indonesia',
       summaryHeading: 'Ringkasan Profil',
-      summaryText:
-        'Mahasiswa Manajemen Teknik Studio Produksi (Matekstosi) STMM "MMTC" Yogyakarta dengan pengalaman langsung di live broadcast (operator vMix, stream, playback, camera person), sinematografi film pendek & dokumenter, editing video, motion graphics, fotografi panggung (Bukanofficial), serta pengembangan web produksi.',
-      experienceHeading: 'Pengalaman Broadcast & Produksi',
-      projectsHeading: 'Proyek Film, Motion, Fotografi & Web Pilihan',
+      experienceHeading: 'Pengalaman',
+      projectsHeading: 'Proyek Pilihan',
       educationHeading: 'Pendidikan',
       toolsHeading: 'Perangkat & Stack Teknologi',
       capabilitiesHeading: 'Keahlian Utama',
-      qrCaption: 'Pindai untuk WhatsApp'
+      qrCaption: 'Pindai untuk WhatsApp',
+      trackSwitcherAria: 'Pilih jalur fokus CV',
+      tracks: {
+        kp: {
+          label: 'KP Broadcast & TV',
+          roleLine: 'Operator Broadcast, Camera Person & Editor Video (Kandidat KP)',
+          summaryText:
+            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang fokus pada switching siaran langsung (vMix, NDI/SDI, RTMP streaming), playback cueing, operasi multi-kamera, editing offline/online, dan packaging motion broadcast.',
+          experience: [
+            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream (live multi-cam)' },
+            { org: 'Flow Media', period: '2026', title: 'Camera Person (liputan acara live multi-kamera)' },
+            { org: 'Ace One Radio & Native Radio', period: '2026', title: 'Operator Playback (cue VT/audio) & Operator vMix' },
+            { org: 'STMM On Air TV / Radio', period: '2026', title: 'Dokumentasi Produksi & Dukungan Studio' }
+          ],
+          projects: [
+            { title: 'SEBAB AKIBAT (Film Pendek)', role: 'DOP', note: 'Tata cahaya dan komposisi naratif, STMM MMTC Yogyakarta' },
+            { title: "HOW'S IT GOING TO END (Film Pendek)", role: 'Asisten Kamera', note: 'Perakitan rig kamera dan dukungan produksi di lokasi' },
+            { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Kamera & Editor Online', note: 'Pengambilan gambar lapangan dan editing online' },
+            { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Grading episode penuh dan 3 klip vertikal 1080x1920' },
+            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'PSA 1080p25 bersubtitle & explainer 16:9' }
+          ],
+          tools: ['vMix Live', 'NDI / SDI / Capture', 'OBS Studio', 'Playback Cueing', 'Kamera & Gimbal', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'CapCut', 'Sony ILCE-6300'],
+          capabilities: ['Switching vMix Live', 'Streaming RTMP/SRT', 'Playback VT & Audio', 'Operasi Multi-Kamera', 'DOP & Framing', 'Edit Offline/Online', 'Color Grading', 'Packaging Broadcast']
+        },
+        hybrid: {
+          label: 'Hybrid Umum',
+          roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Foto & Web',
+          summaryText:
+            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang menggabungkan produksi live broadcast (vMix, streaming, playback, kamera), sinematografi film & dokumenter, motion graphics, fotografi panggung Bukanofficial (Sony ILCE-6300), serta rekayasa web full-stack mandiri.',
+          experience: [
+            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream' },
+            { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & Operator vMix' },
+            { org: 'Bukanofficial (Sub-Brand)', period: '2025 - 2026', title: 'Fotografer Panggung, Konser & Editorial' },
+            { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
+          ],
+          projects: [
+            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Garis Tangan Pengrajin' },
+            { title: 'Podcast Ningkost & Kenapa Wrap Lagi', role: 'Editor / DOP', note: 'Grading penuh, 3 klip Shorts vertikal, film pendek vertikal' },
+            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
+            { title: 'Arsip Konser Bukanofficial', role: 'Fotografer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
+            { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
+          ],
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'Three.js r188'],
+          capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', '3D Interaktif']
+        },
+        web: {
+          label: 'Creative Web Dev',
+          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, Three.js)',
+          summaryText:
+            'Pembangun web full-stack mandiri yang memadukan frontend UI/UX, backend PostgreSQL, integrasi AI, dan visualisasi Three.js WebGL real-time yang berakar dari industri broadcast dan event.',
+          experience: [
+            { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
+            { org: 'Portfolio 2026 & 3D Stage Rig', period: '2026', title: 'React 19 + TypeScript + GSAP + Three.js r188' },
+            { org: 'Studio Broadcast STMM MMTC', period: '2026', title: 'Pengalaman Langsung vMix, Streaming & Playback' }
+          ],
+          projects: [
+            { title: 'Platform Web Dhanis Production', role: 'Solo Lead Builder', note: 'Katalog sewa alat real-time untuk 1.000+ acara DIY & Jateng' },
+            { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Asisten rekomendasi paket alat event otomatis' },
+            { title: 'Portal Operasional Internal', role: 'Backend / DB', note: 'Skema PostgreSQL & pelacakan operasional internal' },
+            { title: 'Interactive 3D Broadcast Stage Rig', role: 'WebGL / Three.js', note: 'Switcher CAM 1-4 real-time, tally LED & cue lampu' },
+            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur & ekspor PDF 11 halaman' }
+          ],
+          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'Three.js r188', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y'],
+          capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Three.js WebGL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y']
+        }
+      }
     },
     closing: {
       clientsHeading: 'Klien & Pengalaman Proyek',
@@ -457,18 +634,17 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       thankYou: 'Terima Kasih.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
-        'Terbuka untuk Magang/KP Broadcast, Kru Produksi Live, Fotografi & Pengembangan Web',
+        'Terbuka untuk Magang/KP Broadcast TV/PH, Kru Live, Dokumentasi Bukanofficial & Pembuatan Web',
       scanQr: 'Pindai WhatsApp',
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
-      cleanView: 'Mode Bersih',
-      studioMode: 'Mode Studio'
+      cleanView: 'Mode Bersih'
     },
     boards: {
       client: 'Klien:',
       role: 'Peran:',
-      editBoard: 'Edit Board',
+      dossierBtn: 'Dossier Teknis',
       liveDemo: 'Demo Langsung',
       githubRepo: 'Repo GitHub',
       viewChannel: 'Lihat Kanal / Profil',
@@ -476,10 +652,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       wireframe: 'Kerangka',
       grid: 'Kisi',
       viewportModeAria: 'Mode lapisan viewport interaktif',
-      inspectTurntable: 'Putar 3D Turntable \u2022 Gerakkan Kursor',
-      exit3d: 'Tutup Pratinjau 3D',
-      watchFinishAria: 'Pilihan finishing jam 3D',
-      resetWatch: 'Reset',
       prevFrame: 'Sebelumnya',
       nextFrame: 'Berikutnya',
       close: 'Tutup',
@@ -489,30 +661,64 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         `Coba kata kunci lain atau reset filter untuk melihat seluruh ${count} board.`,
       showAllBoards: 'Tampilkan Semua Board',
       finalArtwork: 'Karya Akhir',
-      setLink: 'Atur tautan di Edit Board',
       pgmView: 'PGM',
       quadView: 'QUAD MV',
       watchReel: 'Putar Reel',
       closePlayer: 'Tutup Video',
       selectReelAria: 'Pilih reel video',
-      multiviewAria: 'Mode multiviewer siaran'
+      multiviewAria: 'Mode multiviewer siaran',
+      contactSheetLabel: 'Bukanofficial \u00b7 Contact Sheet 35mm \u00b7 Sony ILCE-6300'
+    },
+    stageRig: {
+      camAria: 'Pilih kamera program aktif',
+      lightAria: 'Pilih cue pencahayaan panggung',
+      cams: ['CAM 1 WIDE', 'CAM 2 FOH', 'CAM 3 STAGE L', 'CAM 4 CRANE'],
+      lights: {
+        tungsten: 'Tungsten',
+        crimson: 'Crimson Live',
+        cool: 'Broadcast Cool'
+      },
+      resetView: 'Reset Kamera',
+      orbitHint: 'Seret untuk menggeser sudut kamera',
+      camLabel: 'Bus Kamera Program',
+      lightLabel: 'Cue Pencahayaan',
+      specRigLabel: 'Rig Kamera',
+      specRigVal: '4 posisi broadcast (Wide, FOH, Stage Left, Crane) dengan indikator tally aktif',
+      specLightLabel: 'Cue Lampu',
+      specLightVal: '5 moving-head beam dengan preset Tungsten, Crimson Live & Broadcast Cool real-time',
+      specRenderLabel: 'Renderer',
+      specRenderVal: 'Three.js r188 WebGL, tone mapping ACES Filmic & dinding LED animasi CanvasTexture'
+    },
+    dossier: {
+      heading: 'Dossier Teknis',
+      roleLabel: 'Peran & Kredit',
+      signalLabel: 'Alur Sinyal / Pipeline',
+      gearLabel: 'Gear & Software',
+      fieldLabel: 'Catatan Lapangan',
+      deliverablesLabel: 'Hasil Produksi',
+      jumpBoard: 'Ke Board Proyek',
+      close: 'Tutup'
     },
     index: {
-      eyebrow: 'Karya Pilihan (08)',
       heading: 'Indeks Produksi',
-      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film, motion, fotografi, dan web. Pilih baris mana pun untuk membuka board.',
+      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film, motion, fotografi Bukanofficial, dan web full-stack. Klik baris untuk melompat atau Spec untuk dossier teknis.',
       monitorLabel: 'Pratinjau Karya',
       jumpLabel: 'Lihat',
-      countLabel: '08',
+      specBtn: 'Spec',
+      filterAll: 'Semua (8)',
+      filterBroadcast: '01 Broadcast',
+      filterMotion: '02 Motion',
+      filterPhoto: '03 Foto',
+      filterWeb: '04 Web & 3D',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',
         'proj-01c': 'SINEMA / DOK',
         'proj-02a': '16:9 ILM',
-        'proj-03a': '35MM RAW',
+        'proj-03a': 'SONY a6300',
         'proj-03b': 'ARSIP ACARA',
-        'proj-04a': 'APLIKASI WEB',
-        'proj-04b': 'THREE.JS R188'
+        'proj-04a': 'FULL-STACK',
+        'proj-04b': '3D STAGE RIG'
       }
     }
   }
@@ -539,21 +745,19 @@ export function persistLocale(locale: Locale): void {
 }
 
 const ID_PROFILE_TRANSLATIONS = {
-  roleLine: 'Broadcast, Multimedia & Web Developer',
-  location: 'Yogyakarta, Indonesia',
-  birthLine: 'Yogyakarta \u2022 2026',
+  roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Foto & Web',
   bio: [
-    'Mahasiswa Matekstosi di STMM MMTC Yogyakarta yang aktif di produksi live broadcast (operator vMix, operator stream, playback, camera person), film pendek, editing video, motion graphics, dan fotografi panggung lewat personal brand Bukanofficial.',
-    'Saya juga membangun aplikasi web dan situs interaktif dengan JavaScript, PostgreSQL, React, TypeScript, GSAP, dan Three.js, termasuk portal sewa alat event dan operasional internal untuk Dhanis Production.'
+    'Mahasiswa Matekstosi di STMM "MMTC" Yogyakarta yang aktif di produksi live broadcast (operator vMix, operator stream, playback, camera person), film pendek, editing video, motion graphics, dan fotografi panggung lewat sub-brand Bukanofficial.',
+    'Saya juga merancang dan membangun aplikasi web produksi secara mandiri memakai JavaScript, PostgreSQL, React, TypeScript, GSAP, dan Three.js, termasuk Dhanis Production (1.000+ acara DIY & Jateng).'
   ],
   capabilities: [
-    'Live Broadcast & vMix',
-    'Operator Kamera & Stream',
-    'DOP & Edit Film Pendek',
+    'vMix Live & Streaming',
+    'Kamera, DOP & Playback',
+    'Edit Offline/Online & Warna',
     'Motion Graphics & ILM',
-    'Foto Panggung & Editorial',
+    'Foto Panggung (Bukanofficial)',
     'Pengarah Visual',
-    'Pengembangan Web',
+    'Web Full-Stack',
     '3D Interaktif & GSAP'
   ],
   education: [
@@ -586,14 +790,14 @@ const ID_PROFILE_TRANSLATIONS = {
     {
       id: 'car-3',
       period: '2025\n2026',
-      organization: 'Bukanofficial (Personal Brand)',
+      organization: 'Bukanofficial (Sub-Brand)',
       title: 'Fotografer Panggung, Konser & Editorial'
     },
     {
       id: 'car-4',
       period: '2025\n2026',
-      organization: 'Film Independen, Motion & Web Dev',
-      title: 'DOP, Video Editor, Motion Designer & Web Builder'
+      organization: 'Dhanis Production, Film & Motion',
+      title: 'Solo Full-Stack Builder, DOP, Editor & Motion Designer'
     }
   ],
   collaboratorCategories: {
@@ -603,7 +807,7 @@ const ID_PROFILE_TRANSLATIONS = {
     'col-4': 'Radio Siaran',
     'col-5': 'Radio Siaran',
     'col-6': 'Pemotretan Editorial',
-    'col-7': 'Konser & Web',
+    'col-7': 'Arsip Konser',
     'col-8': 'Foto Konser',
     'col-9': 'Acara Musik Live',
     'col-10': 'Podcast & Shorts'
@@ -625,13 +829,13 @@ const ID_SECTIONS: Record<string, Partial<PortfolioSectionMeta>> = {
   '03': {
     headingLine1: 'Fotografi &',
     headingLine2: 'Arahan Visual',
-    pillItems: ['Panggung & Event', 'Foto Editorial']
+    pillItems: ['Bukanofficial', 'Sony ILCE-6300']
   },
   '04': {
     headingLine1: 'Web Kreatif &',
-    headingLine2: 'Lab 3D Interaktif',
-    pillItems: ['React & TypeScript', 'Three.js WebGL', 'Motion GSAP'],
-    subRoleNote: 'Platform Web Produksi & Visualisasi 3D Real-Time'
+    headingLine2: '3D Stage Rig',
+    pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'Three.js r188'],
+    subRoleNote: 'Web Produksi Full-Stack & Simulasi Panggung Siaran Real-Time'
   }
 };
 
@@ -645,7 +849,19 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Switching multi-kamera langsung, kontrol siaran streaming, dan playback studio pada Evio Multimedia Batch #4 (Operator vMix & Stream), Flow Media (Camera Person), Ace One Radio (Operator Playback), Native Radio (Operator vMix), serta dokumentasi STMM On Air TV/Radio.',
     contributionHeading: 'Alur Sinyal & Kontrol Siaran',
     contributionText:
-      'Simulasi pengalihan multi-kamera dan daftar babak produksi dari pengalaman live broadcast di Evio Multimedia Batch #4, Flow Media, Ace One Radio, dan Native Radio.'
+      'Simulasi pengalihan multi-kamera dan daftar babak produksi dari pengalaman live broadcast di Evio Multimedia Batch #4, Flow Media, Ace One Radio, dan Native Radio.',
+    dossier: {
+      signalFlow:
+        'Input kamera HDMI/SDI dan NDI masuk melalui capture card ke vMix -> overlay grafis & lower-third -> bus playback VT dan cueing audio -> pemantauan stream SRT/RTMP dan rekaman lokal.',
+      gearStack: ['vMix Live Switcher', 'OBS Studio', 'NDI / SDI / Capture Card', 'Kamera Broadcast & Mirrorless', 'Playback Deck (VT & Bumper)', 'Cueing Audio'],
+      fieldNotes: 'Menjaga perpindahan kamera tetap mulus, ketepatan cue grafis, serta sinkronisasi audio selama serah terima siaran studio dan radio.',
+      deliverables: [
+        'Output program live 1080p60 (Evio Batch #4 & Native Radio)',
+        'Feed kamera liputan multi-angle (Flow Media)',
+        'Playback VT, bumper, dan stinger (Ace One Radio)',
+        'Dokumentasi ruang kontrol & siaran (STMM On Air)'
+      ]
+    }
   },
   'proj-01b': {
     title: 'NINGKOST PODCAST & REELS',
@@ -656,7 +872,17 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Pascaproduksi penuh dan color grading Podcast Ningkost Eps 1 "Gacoan", dipotong menjadi tiga klip Shorts vertikal 1080x1920, dipadukan dengan film pendek vertikal "Kenapa Wrap Lagi" (DOP).',
     contributionHeading: 'Editing, Warna & Ritme Vertikal',
     contributionText:
-      'Menangani editing offline/online, color grading, ritme B-roll, dan komposisi 9:16 untuk klip sosial ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul") serta sinematografi fiksi pendek vertikal.'
+      'Menangani editing offline/online, color grading, ritme B-roll, dan komposisi 9:16 untuk klip sosial ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul") serta sinematografi fiksi pendek vertikal.',
+    dossier: {
+      signalFlow: 'Sinkronisasi kamera & audio multi-track -> pemotongan alur cerita -> penyamaan warna & grading -> reframe vertikal 9:16, takarir & ekspor master sosial.',
+      gearStack: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut', 'Rig Kamera Mirrorless', 'Master Vertikal 1080x1920'],
+      fieldNotes: 'Memadatkan percakapan podcast panjang menjadi potongan vertikal 16 detik dengan ritme tajam dan warna kulit seragam antar kamera.',
+      deliverables: [
+        'Editing & grading episode penuh: Podcast Ningkost Eps 1 "Gacoan"',
+        '3 klip Shorts vertikal (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)',
+        'Sinematografi fiksi pendek vertikal: "Kenapa Wrap Lagi" (DOP)'
+      ]
+    }
   },
   'proj-01c': {
     title: 'Film Pendek & Dokumenter',
@@ -667,7 +893,17 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Pengambilan gambar naratif dan dokumenter pada tiga produksi: "Sebab Akibat" (Director of Photography), "How\'s It Going to End" (Asisten Kamera), serta "Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online).',
     contributionHeading: 'Sinematografi & Editing Online',
     contributionText:
-      'Menyusun komposisi naratif, dukungan operasional kamera di lokasi syuting, dan editing online dokumenter pada produksi film mahasiswa serta independen di Yogyakarta.'
+      'Menyusun komposisi naratif, dukungan operasional kamera di lokasi syuting, dan editing online dokumenter pada produksi film mahasiswa serta independen di Yogyakarta.',
+    dossier: {
+      signalFlow: 'Blocking & tata cahaya -> pengambilan gambar tripod/gimbal -> ingest & proxy -> perakitan offline -> conform & finishing online.',
+      gearStack: ['Rig Kamera Mirrorless', 'Tripod & Gimbal', 'Setup Monitor Nirkabel', 'Adobe Premiere Pro', 'DaVinci Resolve'],
+      fieldNotes: 'Menyeimbangkan tata cahaya terarah di set studio naratif sekaligus bergerak gesit saat mengikuti subjek dokumenter di bengkel pengrajin.',
+      deliverables: [
+        'Film pendek "Sebab Akibat" (Director of Photography)',
+        'Film pendek "How\'s It Going to End" (Asisten Kamera)',
+        '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online)'
+      ]
+    }
   },
   'proj-02a': {
     title: 'Motion Graphics & ILM',
@@ -675,19 +911,19 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     clientLabel: 'Studio Motion STMM MMTC',
     role: 'Motion Designer & Animator',
     summary:
-      'Karya animasi layanan masyarakat dan explainer mencakup "ILM Balik Botolnya" (1080p25 bersubtitle) serta "Algoritma Scroll" (motion studio 16:9), dibangun dengan tipografi terukur, animasi vektor, dan sinkronisasi audio.',
+      'Karya animasi layanan masyarakat dan explainer mencakup "ILM Balik Botolnya" (1080p25 bersubtitle) serta "Algoritma Scroll" (explainer kinetik 16:9), dibangun dengan tipografi terukur, animasi vektor, dan sinkronisasi audio.',
     contributionHeading: 'Alur Kerja Motion',
     contributionText:
-      'Merancang aset visual, kurva keyframe, timing sheet, dan render master akhir menggunakan After Effects, Premiere Pro, dan EffectCraft.'
-  },
-  'proj-04b': {
-    title: 'Lab 3D WebGL Interaktif',
-    subtitle: 'MATERIAL PBR REAL-TIME, THREE.JS R188 & TURNTABLE',
-    clientLabel: 'Studio R&D Pribadi',
-    role: 'Creative Developer & 3D Generalist',
-    summary:
-      'Studi produk Three.js r188 interaktif dengan material titanium brushed anisotropik, tekstur tali anyaman, jarum OLED aktif, pengganti finishing anodized, dan pencahayaan studio.',
-    contributionHeading: 'Visualisasi 3D real-time dibangun dengan Three.js r188'
+      'Merancang aset visual, kurva keyframe, timing sheet, dan render master akhir menggunakan After Effects, Premiere Pro, dan EffectCraft.',
+    dossier: {
+      signalFlow: 'Naskah & beat board -> aset vektor & tata letak tipografi -> animasi keyframe After Effects -> sinkronisasi subtitle/audio -> master broadcast 1080p25.',
+      gearStack: ['Adobe After Effects', 'Adobe Premiere Pro', 'EffectCraft', 'Packaging Siaran (Bumper / Lower-Third / ILM)', 'Master 1080p25'],
+      fieldNotes: 'Menyusun grafis data dan teks kinetik agar pesan layanan masyarakat terbaca jelas dalam durasi tayang singkat.',
+      deliverables: [
+        '"ILM Balik Botolnya" (master PSA 1080p25 bersubtitle)',
+        '"Algoritma Scroll" (reel explainer kinetik 16:9)'
+      ]
+    }
   },
   'proj-03a': {
     title: 'Bukanofficial: Panggung & Editorial',
@@ -698,7 +934,17 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Arsip fotografi pribadi di bawah Bukanofficial yang mencakup panggung konser (M4HAKAL di LOTM/AXPO/Chroma, The Lucy di 25AM/Chroma, The Gardens, Showklik 2025), potret editorial Numinous Crew, dan dokumentasi backstage.',
     contributionHeading: 'Catatan Kamera & Cahaya',
     contributionText:
-      'Klik foto mana pun untuk membuka lightbox dengan navigasi panah keyboard. Tag EXIF asli (35mm, f/2.2, 1/320s, ISO 1600) terbaca otomatis dari file JPG Sony ILCE-6300.'
+      'Klik foto mana pun untuk membuka tampilan contact sheet 35mm layar penuh dengan navigasi keyboard. Tag EXIF asli dibaca langsung dari file Sony ILCE-6300.',
+    dossier: {
+      signalFlow: 'Metering panggung di bawah sorotan lampu konser -> burst capture Sony ILCE-6300 -> kurasi contact sheet -> grading Lightroom -> retouch Photoshop.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Adobe Photoshop', 'High-ISO Concert Metering'],
+      fieldNotes: 'Menjaga warna kulit alami dan roll-off highlight di bawah lampu LED pekat serta kabut panggung tanpa merusak kontras.',
+      deliverables: [
+        'Rangkaian konser: M4HAKAL, The Lucy, The Gardens, Showklik 2025',
+        'Seri potret editorial: Numinous Crew',
+        'Dokumentasi backstage & seleksi contact sheet 35mm'
+      ]
+    }
   },
   'proj-03b': {
     title: 'Dokumentasi Event & Poster Visual',
@@ -709,18 +955,57 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Dokumentasi acara multi-hari dan visual kunci kampanye meliputi STMM On Air TV/Radio, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026, serta poster film seperti Sebab Akibat.',
     contributionHeading: 'Arahan Visual & Pengiriman',
     contributionText:
-      'Menghasilkan set foto color-graded, varian monokrom, serta layout poster cetak dan media sosial siap pakai untuk promosi panggung.'
+      'Menghasilkan set foto color-graded, varian monokrom, serta layout poster cetak dan media sosial siap pakai untuk promosi panggung.',
+    dossier: {
+      signalFlow: 'Penyusunan shot list -> liputan siang dan ruangan gelap -> seleksi cepat -> grading konsisten Lightroom -> komposisi poster Photoshop.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Adobe Photoshop'],
+      fieldNotes: 'Menjaga keseragaman nada visual antara acara luar ruang siang hari, flash keramaian, dan ruang siaran redup.',
+      deliverables: [
+        'Galeri acara: STMM On Air, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026',
+        'Poster film & visual promosi (termasuk Sebab Akibat)'
+      ]
+    }
   },
   'proj-04a': {
     title: 'Dhanis Pro & Web Interaktif',
-    subtitle: 'PORTAL SEWA ALAT EVENT, M4HAKAL STUDIO & PORTOFOLIO 3D',
-    clientLabel: 'Dhanis Production & Proyek Terbuka GitHub',
-    role: 'Web Developer & Creative Technologist',
+    subtitle: 'PORTAL SEWA ALAT EVENT FULL-STACK, DHANIS AI & BACKEND OPS',
+    clientLabel: 'Dhanis Production (Aplikasi Web Produksi)',
+    role: 'Solo Full-Stack / Lead Builder',
     summary:
-      'Membangun Dhanis Pro untuk vendor sound system, lighting, dan panggung Yogyakarta dengan jangkauan 1.000+ acara DIY & Jateng: katalog alat real-time, Dhanis AI pemberi saran paket otomatis, dan portal operasional internal memakai JavaScript, PostgreSQL, dan Vercel, berdampingan dengan Unit Studio M4hakal serta portofolio React 19 + GSAP + Three.js ini.',
+      'Membangun secara mandiri platform vendor sound system, lighting, dan panggung Yogyakarta untuk 1.000+ acara DIY & Jateng: frontend UI/UX dengan katalog sewa real-time, asisten paket otomatis Dhanis AI, database PostgreSQL, dan portal operasional internal.',
     contributionHeading: 'Stack Produksi, Dhanis AI & Portal Internal',
     contributionText:
-      'Ubah tampilan Pratinjau, Kerangka, dan Kisi di kanan, atau buka aplikasi live Dhanis Production (katalog + Dhanis AI) dan repo GitHub langsung di bawah.'
+      'Ubah tampilan Pratinjau, Kerangka, dan Kisi di kanan, atau buka aplikasi live Dhanis Production dan repo GitHub langsung di bawah.',
+    dossier: {
+      signalFlow: 'Antarmuka katalog alat responsif -> asisten paket otomatis Dhanis AI -> backend inventaris PostgreSQL -> portal pelacakan operasional internal di Vercel.',
+      gearStack: ['JavaScript & TypeScript', 'React 19 & GSAP', 'PostgreSQL', 'Integrasi Dhanis AI', 'Vercel Hosting'],
+      fieldNotes: 'Dirancang dan dikerjakan solo dari UX, skema database, hingga prompt rekomendasi AI agar tim event cepat menyusun penawaran paket.',
+      deliverables: [
+        'Katalog alat event real-time (1.000+ acara DIY & Jateng)',
+        'Alur rekomendasi paket otomatis Dhanis AI',
+        'Database PostgreSQL & portal operasional internal',
+        'Platform portofolio 2026 (React 19 + GSAP + Three.js r188)'
+      ]
+    }
+  },
+  'proj-04b': {
+    title: 'Interactive 3D Broadcast & Stage Rig',
+    subtitle: 'SWITCHER MULTI-KAMERA & KONSOL LAMPU PANGGUNG THREE.JS R188',
+    clientLabel: 'R&D Broadcast & Teknologi Kreatif',
+    role: 'Creative Technologist & 3D Web Developer',
+    summary:
+      'Simulator panggung siaran dan konser Three.js r188 real-time yang menyatukan alur switching kamera dan pencahayaan. Pindahkan kamera program aktif (CAM 1 WIDE, CAM 2 FOH, CAM 3 STAGE L, CAM 4 CRANE), amati indikator tally, dan picu preset lampu Tungsten, Crimson Live, atau Broadcast Cool.',
+    contributionHeading: 'Rig panggung multi-kamera 3D real-time dibangun dengan Three.js r188',
+    dossier: {
+      signalFlow: 'Geometri truss, panggung, 4 rig kamera & dinding LED CanvasTexture -> interpolasi kamera aktif (CAM 1-4) dengan tally PGM -> SpotLight & beam volumetrik real-time.',
+      gearStack: ['Three.js r188', 'WebGL / ACES Filmic', 'TypeScript', 'React 19', 'Dinding LED CanvasTexture'],
+      fieldNotes: 'Dibangun untuk menggantikan demo produk umum dengan konsol interaktif yang selaras dengan peran switching broadcast dan lighting panggung.',
+      deliverables: [
+        '4 posisi kamera broadcast dengan indikator tally aktif',
+        '3 cue lampu real-time (Tungsten, Crimson Live, Broadcast Cool)',
+        'Dinding LED animasi & kontrol orbit seret kursor'
+      ]
+    }
   }
 };
 
@@ -731,104 +1016,53 @@ export function localizePortfolioState(
 ): PortfolioState {
   if (locale === 'en') return state;
 
-  const defEduMap = new Map(baseDefault.profile.education.map((e) => [e.id, e]));
-  const defCareerMap = new Map(baseDefault.profile.career.map((c) => [c.id, c]));
-  const defSecMap = new Map(baseDefault.sections.map((s) => [s.code, s]));
-  const defProjMap = new Map(baseDefault.projects.map((p) => [p.id, p]));
-
-  const nextBio = state.profile.bio.map((line, idx) =>
-    line === baseDefault.profile.bio[idx] ? ID_PROFILE_TRANSLATIONS.bio[idx] ?? line : line
-  );
-
-  const nextCaps = state.profile.capabilities.map((cap, idx) =>
-    cap === baseDefault.profile.capabilities[idx]
-      ? ID_PROFILE_TRANSLATIONS.capabilities[idx] ?? cap
-      : cap
-  );
-
-  const nextEdu = state.profile.education.map((edu) => {
-    const def = defEduMap.get(edu.id);
-    const idEntry = ID_PROFILE_TRANSLATIONS.education.find((e) => e.id === edu.id);
-    if (!def || !idEntry) return edu;
-    return {
-      ...edu,
-      period: edu.period === def.period ? idEntry.period : edu.period,
-      title: edu.title === def.title ? idEntry.title : edu.title
-    };
-  });
-
-  const nextCareer = state.profile.career.map((item) => {
-    const def = defCareerMap.get(item.id);
-    const idEntry = ID_PROFILE_TRANSLATIONS.career.find((c) => c.id === item.id);
-    if (!def || !idEntry) return item;
-    return {
-      ...item,
-      period: item.period === def.period ? idEntry.period : item.period,
-      title: item.title === def.title ? idEntry.title : item.title
-    };
-  });
-
-  const nextCollaborators = state.profile.collaborators.map((col) => {
-    const idCat = ID_PROFILE_TRANSLATIONS.collaboratorCategories[col.id];
-    const defCol = baseDefault.profile.collaborators.find((c) => c.id === col.id);
-    if (!idCat || !defCol || col.category !== defCol.category) return col;
-    return { ...col, category: idCat };
-  });
-
   const nextSections = state.sections.map((sec) => {
-    const def = defSecMap.get(sec.code);
     const tr = ID_SECTIONS[sec.code];
-    if (!def || !tr) return sec;
+    if (!tr) return sec;
     return {
       ...sec,
-      headingLine1: sec.headingLine1 === def.headingLine1 ? tr.headingLine1 ?? sec.headingLine1 : sec.headingLine1,
-      headingLine2: sec.headingLine2 === def.headingLine2 ? tr.headingLine2 ?? sec.headingLine2 : sec.headingLine2,
-      pillItems:
-        sec.pillItems.join('|') === def.pillItems.join('|') && tr.pillItems
-          ? tr.pillItems
-          : sec.pillItems,
-      subRoleNote:
-        sec.subRoleNote && sec.subRoleNote === def.subRoleNote
-          ? tr.subRoleNote ?? sec.subRoleNote
-          : sec.subRoleNote
+      headingLine1: tr.headingLine1 ?? sec.headingLine1,
+      headingLine2: tr.headingLine2 ?? sec.headingLine2,
+      pillItems: tr.pillItems ?? sec.pillItems,
+      subRoleNote: tr.subRoleNote ?? sec.subRoleNote
     };
   });
 
   const nextProjects = state.projects.map((proj) => {
-    const def = defProjMap.get(proj.id);
     const tr = ID_PROJECTS[proj.id];
-    if (!def || !tr) return proj;
+    if (!tr) return proj;
     return {
       ...proj,
-      title: proj.title === def.title ? tr.title ?? proj.title : proj.title,
-      subtitle: proj.subtitle === def.subtitle ? tr.subtitle ?? proj.subtitle : proj.subtitle,
-      clientLabel: proj.clientLabel === def.clientLabel ? tr.clientLabel ?? proj.clientLabel : proj.clientLabel,
-      role: proj.role === def.role ? tr.role ?? proj.role : proj.role,
-      summary: proj.summary === def.summary ? tr.summary ?? proj.summary : proj.summary,
-      contributionHeading:
-        proj.contributionHeading === def.contributionHeading
-          ? tr.contributionHeading ?? proj.contributionHeading
-          : proj.contributionHeading,
-      contributionText:
-        proj.contributionText === def.contributionText
-          ? tr.contributionText ?? proj.contributionText
-          : proj.contributionText
+      title: tr.title ?? proj.title,
+      subtitle: tr.subtitle ?? proj.subtitle,
+      clientLabel: tr.clientLabel ?? proj.clientLabel,
+      role: tr.role ?? proj.role,
+      summary: tr.summary ?? proj.summary,
+      contributionHeading: tr.contributionHeading ?? proj.contributionHeading,
+      contributionText: tr.contributionText ?? proj.contributionText,
+      dossier: tr.dossier ?? proj.dossier
     };
   });
 
   return {
     ...state,
     profile: {
-      ...state.profile,
-      roleLine:
-        state.profile.roleLine === baseDefault.profile.roleLine
-          ? ID_PROFILE_TRANSLATIONS.roleLine
-          : state.profile.roleLine,
-      bio: nextBio,
-      capabilities: nextCaps,
-      education: nextEdu,
-      career: nextCareer,
-      collaborators: nextCollaborators
+      ...baseDefault.profile,
+      roleLine: ID_PROFILE_TRANSLATIONS.roleLine,
+      bio: ID_PROFILE_TRANSLATIONS.bio,
+      capabilities: ID_PROFILE_TRANSLATIONS.capabilities,
+      education: baseDefault.profile.education.map((edu) => {
+        const idEntry = ID_PROFILE_TRANSLATIONS.education.find((e) => e.id === edu.id);
+        return idEntry ? { ...edu, period: idEntry.period, title: idEntry.title } : edu;
+      }),
+      career: baseDefault.profile.career.map((item) => {
+        const idEntry = ID_PROFILE_TRANSLATIONS.career.find((c) => c.id === item.id);
+        return idEntry ? { ...item, period: idEntry.period, title: idEntry.title } : item;
+      }),
+      collaborators: baseDefault.profile.collaborators.map((col) => ({
+        ...col,
+        category: ID_PROFILE_TRANSLATIONS.collaboratorCategories[col.id] ?? col.category
+      }))
     },
     sections: nextSections,
     projects: nextProjects

@@ -1,5 +1,6 @@
 export type SectionCode = '01' | '02' | '03' | '04';
 export type FilterId = 'all' | SectionCode;
+export type CvTrackId = 'kp' | 'hybrid' | 'web';
 
 export type BoardLayoutVariant =
   | 'key-visual'
@@ -14,7 +15,15 @@ export type BoardLayoutVariant =
   | 'spark-pipeline'
   | 'showreel-broadcast'
   | 'photo-editorial'
-  | 'web-3d-showcase';
+  | 'web-3d-showcase'
+  | 'stage-rig-3d';
+
+export interface TechnicalDossier {
+  signalFlow: string;
+  gearStack: string[];
+  fieldNotes: string;
+  deliverables: string[];
+}
 
 export interface ContactChannel {
   id: 'email' | 'location' | 'instagram' | 'whatsapp' | 'github' | 'linkedin' | 'behance';
@@ -113,6 +122,7 @@ export interface PortfolioProject {
   techStack?: string[];
   chapters?: { time: string; label: string }[];
   exifMeta?: string[];
+  dossier?: TechnicalDossier;
   autoMatchedReason?: string;
   isTemplateSlot: boolean;
   createdAt: string;
@@ -124,19 +134,3 @@ export interface PortfolioState {
   sections: PortfolioSectionMeta[];
   projects: PortfolioProject[];
 }
-
-export const LAYOUT_OPTIONS: { id: BoardLayoutVariant; label: string; swatch: string }[] = [
-  { id: 'showreel-broadcast', label: '01-A Dark Broadcast Showreel', swatch: '#0E1118' },
-  { id: 'crimson-campaign', label: '01-B Crimson Highlight & Reel', swatch: '#C4242B' },
-  { id: 'midnight-cgi', label: '02-A Midnight Navy CGI', swatch: '#100E2B' },
-  { id: 'ice-3d-video', label: '02-B Ice Blue 3D & Video', swatch: '#DFE8EA' },
-  { id: 'spark-pipeline', label: '02-C Spark Pipeline 3x2', swatch: '#E4E9EC' },
-  { id: 'photo-editorial', label: '03-A Editorial Photo Contact Sheet', swatch: '#F5F6F8' },
-  { id: 'key-visual', label: '03-B Key Visual Breakdown', swatch: '#FFFFFF' },
-  { id: 'swatch-gallery', label: 'Swatch Gallery Editorial', swatch: '#E8ECEF' },
-  { id: 'brand-identity', label: 'Brand Identity Bento', swatch: '#F0F4F2' },
-  { id: 'mint-product', label: 'Mint Aqua Product Studio', swatch: '#B8F2EC' },
-  { id: 'cream-orange', label: 'Warm Cream & Orange', swatch: '#C23D0A' },
-  { id: 'sky-storyboard', label: 'Sky Storyboard Grid', swatch: '#BAE9FC' },
-  { id: 'web-3d-showcase', label: '04-A Interactive Web & 3D Dev', swatch: '#111622' }
-];

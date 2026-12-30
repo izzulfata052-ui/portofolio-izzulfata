@@ -1,88 +1,57 @@
 :root {
-  /* Studio Monograph Design Tokens (v15, Neutral Carbon & Archival Paper) */
-  --outer-backdrop: #0F0F0E;
-  --outer-hairline: rgba(239, 236, 230, 0.12);
-  --board-bg: #0F0F0E;
+  /* Tactile Broadcast & Darkroom Atelier Tokens (v16, Option A) */
+  --outer-backdrop: #11100F;
+  --outer-hairline: rgba(242, 236, 225, 0.14);
+  --board-bg: #11100F;
   --board-dot: transparent;
 
-  /* Primary Matte Carbon Surfaces (zero blue cast) */
-  --surface-panel: #151514;
-  --surface-panel-2: #1B1B19;
-  --surface-elevated: #22221F;
+  /* Matte Charcoal Darkroom Surfaces */
+  --surface-panel: #181715;
+  --surface-panel-2: #211F1C;
+  --surface-elevated: #2A2723;
 
-  /* Full-Bleed Warm Archival Gallery Paper (Profile, 03A, 03B) */
-  --surface-paper: #F2EFE9;
-  --surface-paper-2: #E8E3D9;
+  /* Warm Archival Studio Paper (Profile Card + Section 03 Photography) */
+  --surface-paper: #F2ECE1;
+  --surface-paper-2: #E6DDD0;
   --bezel-white: transparent;
-  --profile-surface: #F2EFE9;
+  --profile-surface: #F3EFE6;
 
-  --hero-sky: #0F0F0E;
-  --closing-sky: #0F0F0E;
+  --hero-sky: #11100F;
+  --closing-sky: #11100F;
 
   /* Typography Ink Pairs (WCAG AA >= 4.5:1) */
-  --ink-on-dark: #EFECE6;
-  --ink-on-dark-sec: #A59F95;
-  --ink-primary: #141413;
-  --ink-secondary: #56524A;
+  --ink-on-dark: #F2ECE1;
+  --ink-on-dark-sec: #B2AAA0;
+  --ink-primary: #161513;
+  --ink-secondary: #565046;
 
   /* Hairlines */
-  --border-dark: rgba(239, 236, 230, 0.14);
-  --border-dark-strong: rgba(239, 236, 230, 0.28);
-  --border-soft: #D6D0C4;
-  --border-strong: #B5AD9E;
+  --border-dark: rgba(242, 236, 225, 0.14);
+  --border-dark-strong: rgba(242, 236, 225, 0.28);
+  --border-soft: #D3C9B9;
+  --border-strong: #B4A894;
 
-  /* Single Restrained Cinema Vermilion Accent (active/live states only) */
+  /* Broadcast Tally & Studio Brass Accents */
   --accent-crimson: #C83E2B;
-  --accent-crimson-deep: #A93222;
-  --accent-crimson-text: #E97868;
+  --accent-crimson-deep: #A42E1F;
+  --accent-crimson-text: #EE7D6C;
   --accent-amber: #C69C53;
+  --accent-steel: #6CA8C8;
   --accent-cyan: #C9C3B8;
 
-  /* Legacy alias mappings kept for child component compatibility */
-  --lanyard-cobalt: #A93222;
-  --badge-coral: #A93222;
+  /* Legacy alias mappings */
+  --lanyard-cobalt: #A42E1F;
+  --badge-coral: #A42E1F;
   --star-gold: #C69C53;
 
-  --lcd-cyan: #EFECE6;
+  --lcd-cyan: #F2ECE1;
   --lcd-coral: #C83E2B;
   --lcd-yellow: #C69C53;
-  --lcd-screen: #0C0C0B;
+  --lcd-screen: #0A0A09;
 
   /* Functional State Tokens */
   --state-ok: #1F6E47;
   --state-err: #C83E2B;
-
-  /* Unified Neutral Monograph Palette Roles */
-  --theme-navy-bg: #0F0F0E;
-  --theme-navy-panel: #151514;
-  --theme-navy-ink: #EFECE6;
-  --theme-navy-sec: #A59F95;
-  --theme-navy-accent: #EFECE6;
-
-  --theme-neutral-top: #0F0F0E;
-  --theme-mint-bg: #0F0F0E;
-  --theme-magenta: #C83E2B;
-  --theme-mint-sec: #A59F95;
-
-  --theme-crimson-top: #0F0F0E;
-  --theme-sky-right: #151514;
-  --theme-crimson-deep: #151514;
-  --theme-gold-ink: #EFECE6;
-
-  --theme-cream-bg: #0F0F0E;
-  --theme-terracotta: #C83E2B;
-  --theme-orange-band: #151514;
-
-  --theme-sky-top: #0F0F0E;
-  --theme-sky-bot: #0F0F0E;
-  --theme-sky-ink: #EFECE6;
-
-  --theme-ice-bg: #0F0F0E;
-  --theme-ice-ink: #EFECE6;
-  --theme-ice-sec: #A59F95;
-
-  --theme-gray-band: #151514;
-  --theme-gray-sec: #A59F95;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -107,12 +76,11 @@
   --btn-radius: 0px;
   --pill-radius: 0px;
 
-  /* Flat Exhibition Surfaces (zero floating drop shadows) */
   --shadow-board: none;
   --shadow-pill: none;
   --shadow-keycap: none;
 
-  --focus-ring: #EFECE6;
-  --focus-ring-dark: #EFECE6;
-  --focus-ring-light: #141413;
+  --focus-ring: #F2ECE1;
+  --focus-ring-dark: #F2ECE1;
+  --focus-ring-light: #161513;
 }

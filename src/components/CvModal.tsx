@@ -1,72 +1,29 @@
-import { useEffect, useRef } from 'react';
-import type { ProfileInfo } from '../data/types';
+import { useEffect, useRef, useState } from 'react';
+import type { CvTrackId, ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
+import { playRelayClick } from '../utils/studioSound';
 import { QrCodeSvg } from './BehanceIcons';
 
 interface CvModalProps {
   open: boolean;
   profile: ProfileInfo;
+  soundEnabled: boolean;
   copy: UiCopy['cv'];
   onPrintCv: () => void;
   onClose: () => void;
 }
 
-const SELECTED_PROJECTS = [
-  {
-    title: 'SEBAB AKIBAT (Short Film)',
-    role: 'Director of Photography',
-    note: 'Narrative lighting and camera framing (STMM MMTC Yogyakarta)'
-  },
-  {
-    title: "HOW'S IT GOING TO END (Short Film)",
-    role: 'Assistant Camera',
-    note: 'Cinema rig build, wireless monitor, and on-set camera support'
-  },
-  {
-    title: 'Dokumenter Garis Tangan Pengrajin',
-    role: 'Camera Person & Online Editor',
-    note: 'Field camera capture and documentary online assembly'
-  },
-  {
-    title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts',
-    role: 'Video Editor, Colorist & Shorts Editor',
-    note: 'Full episode grade plus 1080x1920 vertical social reels'
-  },
-  {
-    title: 'ILM Balik Botolnya & Algoritma Scroll',
-    role: 'Motion Designer & Animator',
-    note: '1080p25 subtitled PSA & 16:9 kinetic explainer animations'
-  },
-  {
-    title: 'Bukanofficial Archive',
-    role: 'Stage & Editorial Photographer',
-    note: 'M4HAKAL, The Lucy, Numinous Crew, Showklik 2025, Petak Umpet, Inaugurasi 2026'
-  },
-  {
-    title: 'Dhanis Production & Unit Studio M4hakal',
-    role: 'Web Developer',
-    note: 'dhanisproduction.vercel.app (1,000+ events, catalog, Dhanis AI, PostgreSQL)'
-  }
-];
+const TRACK_ORDER: CvTrackId[] = ['kp', 'hybrid', 'web'];
 
-const TOOL_TAGS = [
-  'vMix Live',
-  'OBS Studio',
-  'Multi-Cam',
-  'Premiere Pro',
-  'After Effects',
-  'EffectCraft',
-  'Photoshop',
-  'Sony ILCE-6300',
-  'JavaScript',
-  'PostgreSQL',
-  'React 19',
-  'TypeScript',
-  'GSAP',
-  'Three.js'
-];
-
-export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProps) {
+export function CvModal({
+  open,
+  profile,
+  soundEnabled,
+  copy,
+  onPrintCv,
+  onClose
+}: CvModalProps) {
+  const [track, setTrack] = useState<CvTrackId>('kp');
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -80,6 +37,8 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
   }, [open, onClose]);
 
   if (!open) return null;
+
+  const activeTrack = copy.tracks[track];
 
   return (
     <div
@@ -96,9 +55,28 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
         aria-labelledby="cv-modal-title"
       >
         <div className="cv-modal-toolbar print-hide">
-          <strong id="cv-modal-title" className="cv-toolbar-title">
-            {copy.dialogLabel}
-          </strong>
+          <div className="cv-toolbar-left">
+            <strong id="cv-modal-title" className="cv-toolbar-title">
+              {copy.dialogLabel}
+            </strong>
+            <div className="cv-track-tabs" role="tablist" aria-label={copy.trackSwitcherAria}>
+              {TRACK_ORDER.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={track === id}
+                  className={`cv-track-btn ${track === id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setTrack(id);
+                  }}
+                >
+                  {copy.tracks[id].label}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="cv-toolbar-actions">
             <button type="button" className="btn btn-cobalt" onClick={onPrintCv}>
               {copy.printBtn}
@@ -109,12 +87,12 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
           </div>
         </div>
 
-        <article className="cv-sheet" aria-label={copy.dialogLabel}>
+        <article className="cv-sheet" data-cv-track={track} aria-label={copy.dialogLabel}>
           <header className="cv-header">
             <div className="cv-header-main">
               <h2 className="cv-name">Izzulfata Ahsan As Sidqy</h2>
               <p className="cv-sub">{copy.fullNameSub}</p>
-              <p className="cv-role">{profile.roleLine}</p>
+              <p className="cv-role">{activeTrack.roleLine}</p>
             </div>
             <div className="cv-contact-col">
               <a href="mailto:izzulfata052@gmail.com">izzulfata052@gmail.com</a>
@@ -135,7 +113,7 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
 
           <section className="cv-section">
             <h3 className="cv-h3">{copy.summaryHeading}</h3>
-            <p className="cv-p">{copy.summaryText}</p>
+            <p className="cv-p">{activeTrack.summaryText}</p>
           </section>
 
           <div className="cv-grid">
@@ -143,11 +121,11 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.experienceHeading}</h3>
                 <ul className="cv-list">
-                  {profile.career.map((item) => (
-                    <li key={item.id} className="cv-entry">
+                  {activeTrack.experience.map((item) => (
+                    <li key={`${item.org}-${item.title}`} className="cv-entry">
                       <div className="cv-entry-head">
-                        <strong>{item.organization}</strong>
-                        <span className="cv-period">{item.period.replace(/\n/g, ' - ')}</span>
+                        <strong>{item.org}</strong>
+                        <span className="cv-period">{item.period}</span>
                       </div>
                       <div className="cv-entry-role">{item.title}</div>
                     </li>
@@ -158,7 +136,7 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.projectsHeading}</h3>
                 <ul className="cv-list">
-                  {SELECTED_PROJECTS.map((proj) => (
+                  {activeTrack.projects.map((proj) => (
                     <li key={proj.title} className="cv-entry">
                       <div className="cv-entry-head">
                         <strong>{proj.title}</strong>
@@ -188,7 +166,7 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.toolsHeading}</h3>
                 <div className="cv-chips">
-                  {TOOL_TAGS.map((tag) => (
+                  {activeTrack.tools.map((tag) => (
                     <span key={tag} className="cv-chip">
                       {tag}
                     </span>
@@ -199,7 +177,7 @@ export function CvModal({ open, profile, copy, onPrintCv, onClose }: CvModalProp
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.capabilitiesHeading}</h3>
                 <ul className="cv-caps">
-                  {profile.capabilities.map((cap) => (
+                  {activeTrack.capabilities.map((cap) => (
                     <li key={cap}>{cap}</li>
                   ))}
                 </ul>

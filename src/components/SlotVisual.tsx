@@ -1,5 +1,4 @@
-import { useRef, type ReactNode } from 'react';
-import { compressImageFile } from '../state/usePortfolioStore';
+import type { ReactNode } from 'react';
 import { sanitizeMediaUrl } from '../utils/security';
 
 interface SlotVisualProps {
@@ -10,8 +9,6 @@ interface SlotVisualProps {
   pattern?: 'none' | 'editorial' | 'blueprint' | 'dark-sheen' | 'sketch-lines';
   fallbackArt?: ReactNode;
   frameless?: boolean;
-  editMode: boolean;
-  onUpload?: (dataUrl: string) => void;
   onZoom?: (src: string, label: string) => void;
   className?: string;
   children?: ReactNode;
@@ -25,26 +22,11 @@ export function SlotVisual({
   pattern = 'editorial',
   fallbackArt,
   frameless = false,
-  editMode,
-  onUpload,
   onZoom,
   className = '',
   children
 }: SlotVisualProps) {
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  const handleFile = async (file?: File) => {
-    if (!file || !onUpload) return;
-    try {
-      const dataUrl = await compressImageFile(file, 1280, 0.82);
-      onUpload(dataUrl);
-    } catch {
-      // ignore invalid image silently
-    }
-  };
-
   const safeSrc = sanitizeMediaUrl(src);
-  const hasArt = Boolean(safeSrc || fallbackArt);
 
   return (
     <div
@@ -71,29 +53,6 @@ export function SlotVisual({
       )}
 
       {children}
-
-      {editMode && onUpload && (
-        <>
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            className="sr-only"
-            aria-label={`Upload image for ${label}`}
-            onChange={(e) => {
-              handleFile(e.target.files?.[0]);
-              e.target.value = '';
-            }}
-          />
-          <button
-            type="button"
-            className="slot-upload-btn print-hide"
-            onClick={() => inputRef.current?.click()}
-          >
-            {hasArt ? 'Replace' : 'Upload'}
-          </button>
-        </>
-      )}
     </div>
   );
 }

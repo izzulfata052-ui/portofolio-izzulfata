@@ -2,12 +2,14 @@ import { lazy, Suspense, useState } from 'react';
 import type { ProfileInfo } from '../data/types';
 import { useSmpteTimecode } from '../hooks/useSmpteTimecode';
 import type { UiCopy } from '../i18n/translations';
+import { playRelayClick } from '../utils/studioSound';
 
 const ThreeHeroAccent = lazy(() => import('./three/ThreeHeroAccent'));
 
 interface BehanceHeroProps {
   profile: ProfileInfo;
   motionPaused: boolean;
+  soundEnabled: boolean;
   copy: UiCopy['hero'];
   isCleanView: boolean;
   onOpenCv: () => void;
@@ -16,20 +18,29 @@ interface BehanceHeroProps {
 export function BehanceHero({
   profile,
   motionPaused,
+  soundEnabled,
   copy,
   isCleanView,
   onOpenCv
 }: BehanceHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [switchNonce, setSwitchNonce] = useState(0);
+  const [playingReel, setPlayingReel] = useState(false);
   const timecode = useSmpteTimecode(motionPaused);
 
   const frames = copy.frames;
   const activeFrame = frames[activeIndex] ?? frames[0];
 
   const handleSelectFrame = (idx: number) => {
+    playRelayClick(soundEnabled);
+    setPlayingReel(false);
     setActiveIndex(idx);
     setSwitchNonce((n) => n + 1);
+  };
+
+  const handleToggleReel = () => {
+    playRelayClick(soundEnabled);
+    setPlayingReel((prev) => !prev);
   };
 
   return (
@@ -66,46 +77,94 @@ export function BehanceHero({
           <div className="bh-pgm-monitor">
             <div className="bh-pgm-stage-wrap">
               <div className="bh-pgm-viewport">
-              <img
-                key={activeFrame.id}
-                src={activeFrame.src}
-                alt={activeFrame.alt}
-                width={1280}
-                height={720}
-                fetchPriority="high"
-                className="bh-pgm-img"
-              />
-              {switchNonce > 0 && (
-                <span key={switchNonce} className="bh-pgm-cut-flash" aria-hidden="true" />
-              )}
-              <div className="bh-pgm-scrim" aria-hidden="true" />
-            </div>
-
-            <div className="bh-pgm-overlay">
-              <div className="bh-pgm-meta">
-                <strong className="bh-pgm-title">
-                  <span className="bh-pgm-num">{activeFrame.code}</span>
-                  <span>{activeFrame.title}</span>
-                </strong>
-                <span className="bh-pgm-caption">{activeFrame.caption}</span>
+                {playingReel ? (
+                  <>
+                    <video
+                      src="/media/reels/master-showreel-2026.mp4"
+                      poster={activeFrame.src}
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="bh-pgm-video print-hide"
+                    />
+                    <img
+                      src={activeFrame.src}
+                      alt={activeFrame.alt}
+                      width={1280}
+                      height={720}
+                      className="bh-pgm-img print-only-art"
+                    />
+                  </>
+                ) : (
+                  <img
+                    key={activeFrame.id}
+                    src={activeFrame.src}
+                    alt={activeFrame.alt}
+                    width={1280}
+                    height={720}
+                    fetchPriority="high"
+                    className="bh-pgm-img"
+                  />
+                )}
+                {!playingReel && switchNonce > 0 && (
+                  <span key={switchNonce} className="bh-pgm-cut-flash" aria-hidden="true" />
+                )}
+                {!playingReel && <div className="bh-pgm-scrim" aria-hidden="true" />}
               </div>
-              <a href={activeFrame.href} className="bh-pgm-link print-hide">
-                {copy.inspectCase}
-              </a>
-            </div>
+
+              {!playingReel && (
+                <div className="bh-pgm-overlay">
+                  <div className="bh-pgm-meta">
+                    <strong className="bh-pgm-title">
+                      <span className="bh-pgm-num">{activeFrame.code}</span>
+                      <span>{activeFrame.title}</span>
+                    </strong>
+                    <span className="bh-pgm-caption">{activeFrame.caption}</span>
+                  </div>
+                  <div className="bh-pgm-controls print-hide">
+                    <button
+                      type="button"
+                      className="bh-reel-toggle"
+                      aria-pressed={playingReel}
+                      onClick={handleToggleReel}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                        <polygon points="2 1 11 6 2 11 2 1" />
+                      </svg>
+                      <span>{copy.playReel}</span>
+                    </button>
+                    <a href={activeFrame.href} className="bh-pgm-link">
+                      {copy.inspectCase}
+                    </a>
+                  </div>
+                </div>
+              )}
+              {playingReel && (
+                <button
+                  type="button"
+                  className="bh-reel-stop print-hide"
+                  onClick={handleToggleReel}
+                >
+                  {copy.pauseReel}
+                </button>
+              )}
             </div>
 
             <div className="bh-hero-thumbs" role="group" aria-label={copy.switcherAria}>
               {frames.map((frame, idx) => {
-                const isActive = idx === activeIndex;
+                const isActive = !playingReel && idx === activeIndex;
                 return (
                   <button
                     key={frame.id}
                     type="button"
-                    className={`bh-hero-thumb ${isActive ? 'is-active' : ''}`}
+                    className={`bh-hero-thumb bh-bus-key ${isActive ? 'is-active' : ''}`}
                     aria-pressed={isActive}
                     onClick={() => handleSelectFrame(idx)}
                   >
+                    <span className="bh-bus-led" aria-hidden="true" />
                     <span className="bh-hero-thumb-media">
                       <img
                         src={frame.src}

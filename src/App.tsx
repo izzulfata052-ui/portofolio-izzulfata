@@ -4,13 +4,13 @@ import { BehanceHero } from './components/BehanceHero';
 import { BehanceProfileBoard } from './components/BehanceProfileBoard';
 import { BehanceSectionDivider } from './components/BehanceSectionDivider';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
+import { CaseStudyDetailDrawer } from './components/CaseStudyDetailDrawer';
 import { CvModal } from './components/CvModal';
 import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { FloatingStudioRail } from './components/FloatingStudioRail';
-import { TemplateStudioDrawer, type StudioTab } from './components/TemplateStudioDrawer';
 import { defaultPortfolioState } from './data/defaultState';
-import type { FilterId } from './data/types';
+import type { FilterId, PortfolioProject } from './data/types';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import {
   localizePortfolioState,
@@ -19,7 +19,7 @@ import {
   UI_COPY,
   type Locale
 } from './i18n/translations';
-import { usePortfolioStore } from './state/usePortfolioStore';
+import { playRelayClick } from './utils/studioSound';
 
 function readInitialFocus(): FilterId {
   const raw = new URLSearchParams(window.location.search).get('focus');
@@ -31,23 +31,15 @@ function readCleanView(): boolean {
   return new URLSearchParams(window.location.search).get('view') === 'clean';
 }
 
-function readStudioAccess(): boolean {
-  return new URLSearchParams(window.location.search).get('studio') === '1';
-}
-
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const store = usePortfolioStore();
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
   const [search, setSearch] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
-  const [inlineEditMode, setInlineEditMode] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
-  const [studioOpen, setStudioOpen] = useState(false);
-  const [studioUnlocked, setStudioUnlocked] = useState<boolean>(readStudioAccess);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
-  const [studioTab, setStudioTab] = useState<StudioTab>('projects');
-  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [dossierProjectId, setDossierProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const isCleanView = readCleanView();
@@ -59,6 +51,7 @@ export function App() {
   }, [locale]);
 
   const handleToggleLocale = () => {
+    playRelayClick(soundEnabled);
     const next: Locale = locale === 'en' ? 'id' : 'en';
     setLocale(next);
     const url = new URL(window.location.href);
@@ -68,6 +61,14 @@ export function App() {
       url.searchParams.set('lang', next);
     }
     window.history.replaceState({}, '', url.toString());
+  };
+
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      if (next) playRelayClick(true);
+      return next;
+    });
   };
 
   const handleExportPdf = async () => {
@@ -92,8 +93,16 @@ export function App() {
   };
 
   const displayState = useMemo(
-    () => localizePortfolioState(store.state, defaultPortfolioState, locale),
-    [store.state, locale]
+    () => localizePortfolioState(defaultPortfolioState, defaultPortfolioState, locale),
+    [locale]
+  );
+
+  const activeDossierProject = useMemo<PortfolioProject | null>(
+    () =>
+      dossierProjectId
+        ? displayState.projects.find((p) => p.id === dossierProjectId) ?? null
+        : null,
+    [displayState.projects, dossierProjectId]
   );
 
   useEffect(() => {
@@ -104,21 +113,6 @@ export function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [filterOpen]);
-
-  const openStudio = (tab: StudioTab, projectId: string | null = null) => {
-    setFilterOpen(false);
-    setStudioTab(tab);
-    setEditingProjectId(projectId);
-    setStudioOpen(true);
-  };
-
-  const handleUnlockStudio = () => {
-    setStudioUnlocked(true);
-    const url = new URL(window.location.href);
-    url.searchParams.set('studio', '1');
-    window.history.replaceState({}, '', url.toString());
-    openStudio('projects');
-  };
 
   const handlePrintCv = () => {
     document.documentElement.classList.add('print-cv-only');
@@ -174,7 +168,7 @@ export function App() {
 
   const hasActiveFilter = filter !== 'all' || search.trim().length > 0;
 
-  const handleSelectIndexProject = (projectId: string) => {
+  const handleJumpToProject = (projectId: string) => {
     const isVisible = visibleProjects.some((p) => p.id === projectId);
     if (!isVisible && hasActiveFilter) {
       setSearch('');
@@ -184,6 +178,8 @@ export function App() {
           document.getElementById(projectId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
+    } else {
+      document.getElementById(projectId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -199,27 +195,25 @@ export function App() {
 
       <FloatingChapterNav
         isCleanView={isCleanView}
-        showStudioTools={studioUnlocked}
-        inlineEditMode={inlineEditMode}
         filterOpen={filterOpen}
         hasActiveFilter={hasActiveFilter}
         sections={displayState.sections}
         activeId={activeSectionId}
         motionPaused={motionPaused}
+        soundEnabled={soundEnabled}
         copy={copy.nav}
         railCopy={copy.rail}
+        heroCopy={copy.hero}
         onToggleFilter={() => setFilterOpen((o) => !o)}
-        onToggleEditMode={() => setInlineEditMode((m) => !m)}
         onToggleMotion={() => setMotionPaused((p) => !p)}
+        onToggleSound={handleToggleSound}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
         onPrintPdf={handleExportPdf}
-        onOpenStudio={(tab) => openStudio(tab)}
       />
 
       <FloatingStudioRail
         isCleanView={isCleanView}
-        showStudioTools={studioUnlocked}
         motionPaused={motionPaused}
         filterOpen={filterOpen}
         filter={filter}
@@ -235,7 +229,6 @@ export function App() {
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
-        onOpenStudio={(tab) => openStudio(tab)}
       />
 
       <div className="behance-board">
@@ -243,6 +236,7 @@ export function App() {
           <BehanceHero
             profile={displayState.profile}
             motionPaused={motionPaused}
+            soundEnabled={soundEnabled}
             copy={copy.hero}
             isCleanView={isCleanView}
             onOpenCv={() => setCvOpen(true)}
@@ -250,13 +244,18 @@ export function App() {
 
           <EditorialWorksIndex
             projects={displayState.projects}
+            filter={filter}
+            soundEnabled={soundEnabled}
             copy={copy.index}
-            onSelectProject={handleSelectIndexProject}
+            onChangeFilter={handleFilterChange}
+            onSelectProject={handleJumpToProject}
+            onOpenDossier={(project) => setDossierProjectId(project.id)}
           />
 
           <BehanceProfileBoard
             profile={displayState.profile}
             isCleanView={isCleanView}
+            soundEnabled={soundEnabled}
             copy={copy.profile}
             onOpenCv={() => setCvOpen(true)}
           />
@@ -291,12 +290,12 @@ export function App() {
                       <CaseStudyBoard
                         key={project.id}
                         project={project}
-                        showEditControls={!isCleanView && studioUnlocked && inlineEditMode}
                         isCleanView={isCleanView}
                         motionPaused={motionPaused}
+                        soundEnabled={soundEnabled}
                         copy={copy.boards}
-                        onEditProject={(id) => openStudio('projects', id)}
-                        onUpdateSlotImage={store.updateProjectSlotImage}
+                        stageRigCopy={copy.stageRig}
+                        onOpenDossier={(proj) => setDossierProjectId(proj.id)}
                       />
                     ))}
                   </div>
@@ -310,38 +309,25 @@ export function App() {
             isCleanView={isCleanView}
             motionPaused={motionPaused}
             copy={copy.closing}
-            onUnlockStudio={handleUnlockStudio}
           />
         </main>
       </div>
 
+      <CaseStudyDetailDrawer
+        project={activeDossierProject}
+        copy={copy.dossier}
+        boardCopy={copy.boards}
+        onJumpToBoard={handleJumpToProject}
+        onClose={() => setDossierProjectId(null)}
+      />
+
       <CvModal
         open={cvOpen}
         profile={displayState.profile}
+        soundEnabled={soundEnabled}
         copy={copy.cv}
         onPrintCv={handlePrintCv}
         onClose={() => setCvOpen(false)}
-      />
-
-      <TemplateStudioDrawer
-        open={studioOpen}
-        initialTab={studioTab}
-        initialProjectId={editingProjectId}
-        state={store.state}
-        storageWarning={store.storageWarning}
-        onClose={() => setStudioOpen(false)}
-        onUpdateProfile={store.updateProfile}
-        onUpdateContact={store.updateContact}
-        onAddProject={store.addProject}
-        onUpdateProject={store.updateProject}
-        onDeleteProject={store.deleteProject}
-        onMoveProject={store.moveProject}
-        onUpsertCollaborator={store.upsertCollaborator}
-        onDeleteCollaborator={store.deleteCollaborator}
-        onExportJson={store.exportJson}
-        onImportJson={store.importJson}
-        onGenerateTsExport={store.generateTsExport}
-        onResetToDefault={store.resetToDefault}
       />
     </div>
   );

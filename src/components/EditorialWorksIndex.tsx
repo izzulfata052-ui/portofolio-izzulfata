@@ -1,11 +1,16 @@
 import { useMemo, useState } from 'react';
-import type { PortfolioProject } from '../data/types';
+import type { FilterId, PortfolioProject } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
+import { playRelayClick } from '../utils/studioSound';
 
 interface EditorialWorksIndexProps {
   projects: PortfolioProject[];
+  filter: FilterId;
+  soundEnabled: boolean;
   copy: UiCopy['index'];
+  onChangeFilter: (next: FilterId) => void;
   onSelectProject: (projectId: string) => void;
+  onOpenDossier: (project: PortfolioProject) => void;
 }
 
 const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
@@ -16,7 +21,7 @@ const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
   'proj-03a': '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
   'proj-03b': '/media/ingested/proj-03b/01-01-hero-upnext.webp',
   'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
-  'proj-04b': '/media/ingested/proj-04b/01-01-watch-lab-preview.webp'
+  'proj-04b': '/media/ingested/proj-04b/01-01-stage-rig-preview.webp'
 };
 
 function resolvePreviewImage(project: PortfolioProject): string {
@@ -36,20 +41,40 @@ function resolvePreviewImage(project: PortfolioProject): string {
 
 export function EditorialWorksIndex({
   projects,
+  filter,
+  soundEnabled,
   copy,
-  onSelectProject
+  onChangeFilter,
+  onSelectProject,
+  onOpenDossier
 }: EditorialWorksIndexProps) {
   const [activeId, setActiveId] = useState<string>(() => projects[0]?.id ?? 'proj-01a');
 
+  const filteredProjects = useMemo(
+    () => (filter === 'all' ? projects : projects.filter((p) => p.section === filter)),
+    [projects, filter]
+  );
+
   const activeProject = useMemo(
-    () => projects.find((p) => p.id === activeId) ?? projects[0],
-    [projects, activeId]
+    () =>
+      filteredProjects.find((p) => p.id === activeId) ??
+      filteredProjects[0] ??
+      projects[0],
+    [filteredProjects, projects, activeId]
   );
 
   if (!activeProject) return null;
 
   const activePreviewSrc = resolvePreviewImage(activeProject);
   const activeFormat = copy.formatBadges[activeProject.id] ?? activeProject.section;
+
+  const filterChips: Array<{ id: FilterId; label: string }> = [
+    { id: 'all', label: copy.filterAll },
+    { id: '01', label: copy.filterBroadcast },
+    { id: '02', label: copy.filterMotion },
+    { id: '03', label: copy.filterPhoto },
+    { id: '04', label: copy.filterWeb }
+  ];
 
   return (
     <section
@@ -62,19 +87,36 @@ export function EditorialWorksIndex({
           <div className="bwi-header-main">
             <h2 id="works-index-heading" className="bwi-heading">
               {copy.heading}{' '}
-              <span className="bwi-count-inline">({projects.length})</span>
+              <span className="bwi-count-inline">({filteredProjects.length})</span>
             </h2>
             <p className="bwi-sub">{copy.sub}</p>
+          </div>
+
+          <div className="bwi-filter-bar" role="group" aria-label="Filter production index">
+            {filterChips.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                className={`bwi-filter-chip ${filter === chip.id ? 'is-active' : ''}`}
+                aria-pressed={filter === chip.id}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  onChangeFilter(chip.id);
+                }}
+              >
+                {chip.label}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="bwi-grid">
           <ol className="bwi-list">
-            {projects.map((project) => {
+            {filteredProjects.map((project) => {
               const isActive = project.id === activeProject.id;
               const formatBadge = copy.formatBadges[project.id] ?? project.section;
               return (
-                <li key={project.id} className="bwi-item">
+                <li key={project.id} className={`bwi-item ${isActive ? 'is-active' : ''}`}>
                   <a
                     href={`#${project.id}`}
                     className={`bwi-row ${isActive ? 'is-active' : ''}`}
@@ -90,6 +132,19 @@ export function EditorialWorksIndex({
                     <span className="bwi-format">{formatBadge}</span>
                     <span className="bwi-jump-text">{copy.jumpLabel}</span>
                   </a>
+                  <button
+                    type="button"
+                    className="bwi-spec-btn"
+                    aria-label={`${copy.specBtn} ${project.code} ${project.title}`}
+                    onMouseEnter={() => setActiveId(project.id)}
+                    onFocus={() => setActiveId(project.id)}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      onOpenDossier(project);
+                    }}
+                  >
+                    {copy.specBtn}
+                  </button>
                 </li>
               );
             })}
@@ -104,7 +159,7 @@ export function EditorialWorksIndex({
                 width={640}
                 height={400}
                 loading="eager"
-                className={`bwi-monitor-img ${activeProject.id === 'proj-04b' ? 'is-contain' : ''}`}
+                className="bwi-monitor-img"
               />
             </div>
 

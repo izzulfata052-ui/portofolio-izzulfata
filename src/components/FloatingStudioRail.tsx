@@ -3,7 +3,6 @@ import type { UiCopy } from '../i18n/translations';
 
 interface FloatingStudioRailProps {
   isCleanView: boolean;
-  showStudioTools: boolean;
   motionPaused: boolean;
   filterOpen: boolean;
   filter: FilterId;
@@ -19,12 +18,10 @@ interface FloatingStudioRailProps {
   onToggleMotion: () => void;
   onToggleLocale: () => void;
   onOpenCv: () => void;
-  onOpenStudio: (tab: 'profile' | 'projects' | 'clients' | 'export') => void;
 }
 
 export function FloatingStudioRail({
   isCleanView,
-  showStudioTools,
   motionPaused,
   filterOpen,
   filter,
@@ -39,8 +36,7 @@ export function FloatingStudioRail({
   onChangeSearch,
   onToggleMotion,
   onToggleLocale,
-  onOpenCv,
-  onOpenStudio
+  onOpenCv
 }: FloatingStudioRailProps) {
   if (isCleanView) return null;
 
@@ -80,15 +76,6 @@ export function FloatingStudioRail({
         >
           {copy.cv}
         </button>
-        {showStudioTools && (
-          <button
-            type="button"
-            className="rail-fab-btn"
-            onClick={() => onOpenStudio('projects')}
-          >
-            {copy.studio}
-          </button>
-        )}
       </nav>
 
       {filterOpen && (
@@ -140,11 +127,6 @@ export function FloatingStudioRail({
             <span>
               {visibleCount} / {totalCount} {copy.visibleSuffix}
             </span>
-            {showStudioTools && (
-              <button type="button" className="btn btn-light" onClick={() => onOpenStudio('export')}>
-                {copy.exportJson}
-              </button>
-            )}
           </div>
         </div>
       )}

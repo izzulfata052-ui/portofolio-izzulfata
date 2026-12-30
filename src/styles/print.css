@@ -41,8 +41,14 @@
   .bh-board-editbar,
   .bh-bare-copy-icon,
   .drawer-backdrop,
+  .dossier-backdrop,
   .modal-backdrop,
+  .cv-track-tabs,
   .three-watch-hint,
+  .rig-control-bar,
+  .bh-reel-toggle,
+  .bh-reel-stop,
+  .board-action-row,
   .b03a-finish-bar,
   .b03a-play-trigger,
   .b03a-exit-cinema,
@@ -58,6 +64,7 @@
   }
 
   .print-only-art { display: block !important; width: 100% !important; height: 100% !important; }
+  .stage-rig-canvas-wrap,
   .three-watch-canvas-wrap,
   .three-trio-canvas-wrap { display: none !important; }
 
@@ -239,9 +246,8 @@
   .bwb-mobile { width: 26% !important; max-width: 115px !important; margin: -95px 10px 0 auto !important; }
 
   /* 04B compact fit */
-  .b03a-top { grid-template-columns: 0.95fr 1.05fr !important; gap: 16px !important; padding-bottom: 12px !important; }
-  .b03a-render-wrap { max-width: 220px !important; }
-  .b03a-video-breakout { max-height: 280px !important; }
+  .sr-header { padding-bottom: 10px !important; }
+  .stage-rig-viewport { max-height: 360px !important; }
   .b03a-spec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .b03a-spec-cell { padding: 10px 12px !important; }
 

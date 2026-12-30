@@ -4,44 +4,42 @@ import type { UiCopy } from '../i18n/translations';
 
 interface FloatingChapterNavProps {
   isCleanView: boolean;
-  showStudioTools: boolean;
-  inlineEditMode: boolean;
   filterOpen: boolean;
   hasActiveFilter: boolean;
   sections: PortfolioSectionMeta[];
   activeId: string;
   motionPaused: boolean;
+  soundEnabled: boolean;
   copy: UiCopy['nav'];
   railCopy: UiCopy['rail'];
+  heroCopy: UiCopy['hero'];
   onNavigate?: (hash: string) => void;
   onToggleFilter: () => void;
-  onToggleEditMode: () => void;
   onToggleMotion: () => void;
+  onToggleSound: () => void;
   onToggleLocale: () => void;
   onOpenCv: () => void;
   onPrintPdf: () => void;
-  onOpenStudio: (tab: 'profile' | 'projects' | 'clients' | 'export') => void;
 }
 
 export function FloatingChapterNav({
   isCleanView,
-  showStudioTools,
-  inlineEditMode,
   filterOpen,
   hasActiveFilter,
   sections,
   activeId,
   motionPaused,
+  soundEnabled,
   copy,
   railCopy,
+  heroCopy,
   onNavigate,
   onToggleFilter,
-  onToggleEditMode,
   onToggleMotion,
+  onToggleSound,
   onToggleLocale,
   onOpenCv,
-  onPrintPdf,
-  onOpenStudio
+  onPrintPdf
 }: FloatingChapterNavProps) {
   const timecode = useSmpteTimecode(motionPaused);
 
@@ -64,7 +62,8 @@ export function FloatingChapterNav({
             aria-current={activeId === 'top' ? 'location' : undefined}
             onClick={(e) => handleClick(e, '#top')}
           >
-            Izzul Fata
+            <span className="sh-tally-dot" aria-hidden="true" />
+            <span>Izzul Fata</span>
           </a>
           <span className="sh-loc">Yogyakarta</span>
           <span className="sh-tc" data-smpte="true" aria-hidden="true">
@@ -118,6 +117,15 @@ export function FloatingChapterNav({
         <div className="sh-tools rail-desktop" aria-label={railCopy.ariaLabel}>
           <button
             type="button"
+            className={`sh-tool-btn rail-btn rail-btn--sound ${soundEnabled ? 'is-sound-on' : ''}`}
+            aria-pressed={soundEnabled}
+            aria-label={`${soundEnabled ? heroCopy.soundOn : heroCopy.soundOff}, ${heroCopy.soundAria}`}
+            onClick={onToggleSound}
+          >
+            {soundEnabled ? heroCopy.soundOn : heroCopy.soundOff}
+          </button>
+          <button
+            type="button"
             className={`sh-tool-btn rail-btn ${hasActiveFilter ? 'is-filtered' : ''}`}
             aria-expanded={filterOpen}
             aria-label={railCopy.filterAria}
@@ -158,27 +166,6 @@ export function FloatingChapterNav({
           >
             {motionPaused ? railCopy.play : railCopy.pause}
           </button>
-          {showStudioTools && (
-            <>
-              <button
-                type="button"
-                className="sh-tool-btn rail-btn"
-                aria-pressed={inlineEditMode}
-                aria-label={railCopy.editAria}
-                onClick={onToggleEditMode}
-              >
-                {railCopy.edit}
-              </button>
-              <button
-                type="button"
-                className="sh-tool-btn rail-btn rail-btn--primary"
-                aria-label={railCopy.studioAria}
-                onClick={() => onOpenStudio('projects')}
-              >
-                {railCopy.studio}
-              </button>
-            </>
-          )}
         </div>
       </div>
       <span className="chapter-nav-progress" aria-hidden="true" />
