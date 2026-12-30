@@ -13,8 +13,9 @@
 
   html,
   body {
-    background: #0F0F0E !important;
-    color: #EFECE6 !important;
+    background: #F5F2EB !important;
+    color: #111110 !important;
+    color-scheme: light !important;
     width: auto !important;
     height: auto !important;
     overflow: visible !important;
@@ -24,7 +25,7 @@
   .behance-board {
     max-width: 100% !important;
     border: 0 !important;
-    background: #0F0F0E !important;
+    background: #F5F2EB !important;
     padding: 0 !important;
     overflow: visible !important;
   }
@@ -33,40 +34,31 @@
     padding-inline: 12px !important;
   }
 
-  /* Hide interactive UI controls, sticky header, mobile bar, index & shader canvas */
+  /* Hide interactive UI controls, masthead, Selected Work grid, Index & shader canvas (exact 11 pages) */
   .studio-header,
-  .rail-mobile-fab,
-  .filter-popover,
-  .slot-upload-btn,
-  .bh-board-editbar,
+  .nk-drawer,
+  .sw-section,
+  .bh-works-index,
   .bh-bare-copy-icon,
-  .drawer-backdrop,
   .dossier-backdrop,
   .modal-backdrop,
   .cv-track-tabs,
   .three-watch-hint,
   .rig-control-bar,
-  .bh-reel-toggle,
+  .bh-statement-actions,
+  .bh-frame-ruler,
   .bh-reel-stop,
   .board-action-row,
-  .b03a-finish-bar,
-  .b03a-play-trigger,
-  .b03a-exit-cinema,
   .bwb-mode-bar,
   .bh-toolkit-readout,
   .three-accent-canvas,
-  .bh-pgm-link,
-  .bh-hero-cta-row,
-  .bh-works-index,
   .skip-link,
   .print-hide {
     display: none !important;
   }
 
   .print-only-art { display: block !important; width: 100% !important; height: 100% !important; }
-  .stage-rig-canvas-wrap,
-  .three-watch-canvas-wrap,
-  .three-trio-canvas-wrap { display: none !important; }
+  .stage-rig-canvas-wrap { display: none !important; }
 
   /* Prevent blank/faded sections from content-visibility */
   .bh-section-block {
@@ -74,20 +66,17 @@
     contain: none !important;
     contain-intrinsic-size: auto !important;
     display: block !important;
+    background: #F5F2EB !important;
+    color: #111110 !important;
     break-before: page !important;
     page-break-before: always !important;
     padding: 8px 0 !important;
-  }
-  .bh-section-block--paper {
-    background: #F2EFE9 !important;
-    color: #141413 !important;
-    border: 0 !important;
   }
 
   .bh-board,
   .bh-divider,
   .bh-profile-board,
-  .bh-hero-stage,
+  .bh-hero-plate,
   .bh-closing-slate {
     opacity: 1 !important;
     transform: none !important;
@@ -97,29 +86,27 @@
     animation: none !important;
   }
 
-  /* Page 1: Studio Monograph Cover */
+  /* Page 1: Sillage Warm Archival Paper Cover */
   .bh-hero {
-    padding: 16px 0 8px !important;
+    padding: 16px 0 12px !important;
     break-after: page !important;
     page-break-after: always !important;
   }
-  .bh-morph-h1 { font-size: 3.1rem !important; }
-  .bh-pgm-viewport { max-height: 410px !important; }
-  .bh-pgm-overlay {
+  .bh-morph-h1 { font-size: 4.1rem !important; }
+  .bh-pgm-img { max-height: 440px !important; }
+  .bh-plate-chrome {
     position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
+    left: 14px !important;
+    bottom: 14px !important;
     background: transparent !important;
-    padding: 16px !important;
+    padding: 0 !important;
   }
-  .bh-pgm-scrim { display: block !important; }
-  .bh-hero-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 
-  /* Page 2: Warm Archival Paper Profile Card + Lanyard (1 exact A4 page, restored v14) */
+  /* Page 2: Warm Archival Paper Profile Card + Lanyard (1 exact A4 page, preserved v14) */
   .bh-profile-wrap {
     padding: 0 !important;
     margin: 0 !important;
+    border: 0 !important;
     break-before: page !important;
     page-break-before: always !important;
     break-after: page !important;
@@ -128,7 +115,7 @@
   }
   .bh-profile-board {
     box-shadow: none !important;
-    border: 1px solid #D5CEBE !important;
+    border: 1px solid #CFC6B6 !important;
     padding: 20px 22px !important;
     gap: 16px !important;
     overflow: hidden !important;
@@ -275,8 +262,7 @@
   }
 
   body.print-cv-only .behance-board,
-  body.print-cv-only .cv-modal-toolbar,
-  body.print-cv-only .drawer-backdrop {
+  body.print-cv-only .cv-modal-toolbar {
     display: none !important;
   }
 

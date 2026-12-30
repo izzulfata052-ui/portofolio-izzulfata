@@ -9,7 +9,12 @@ interface BehanceClosingBoardProps {
   profile: ProfileInfo;
   isCleanView: boolean;
   motionPaused: boolean;
+  soundEnabled: boolean;
   copy: UiCopy['closing'];
+  soundAria: string;
+  onPrintPdf: () => void;
+  onToggleMotion: () => void;
+  onToggleSound: () => void;
 }
 
 const WORDMARK_CLASSES = [
@@ -29,7 +34,12 @@ export function BehanceClosingBoard({
   profile,
   isCleanView,
   motionPaused,
-  copy
+  soundEnabled,
+  copy,
+  soundAria,
+  onPrintPdf,
+  onToggleMotion,
+  onToggleSound
 }: BehanceClosingBoardProps) {
   const emailContact = profile.contacts.find((c) => c.id === 'email');
   const waContact = profile.contacts.find((c) => c.id === 'whatsapp');
@@ -116,10 +126,34 @@ export function BehanceClosingBoard({
               {profile.displayName} ({profile.year}) &middot; {profile.location}
             </span>
             <div className="bh-footer-links">
-              <a href="#top">{copy.top}</a>
-              <a href="#index">{copy.works}</a>
-              <a href="#behind-the-visuals">{copy.profile}</a>
+              <button
+                type="button"
+                className="bh-footer-util-btn"
+                onClick={onPrintPdf}
+              >
+                {copy.pdfDeck}
+              </button>
+              <button
+                type="button"
+                className="bh-footer-util-btn"
+                aria-pressed={motionPaused}
+                onClick={onToggleMotion}
+              >
+                {motionPaused ? copy.resumeMotion : copy.pauseMotion}
+              </button>
+              <button
+                type="button"
+                className={`bh-footer-util-btn ${soundEnabled ? 'is-sound-on' : ''}`}
+                aria-pressed={soundEnabled}
+                aria-label={`${soundEnabled ? copy.soundOn : copy.soundOff}, ${soundAria}`}
+                onClick={onToggleSound}
+              >
+                {soundEnabled ? copy.soundOn : copy.soundOff}
+              </button>
               <a href="?view=clean">{copy.cleanView}</a>
+              <a href="#selected-work">{copy.works}</a>
+              <a href="#behind-the-visuals">{copy.profile}</a>
+              <a href="#top">{copy.top}</a>
             </div>
           </footer>
         )}

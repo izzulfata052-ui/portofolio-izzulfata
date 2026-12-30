@@ -36,7 +36,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const activeMotion = motionReels[activeMotionIdx] ?? motionReels[0];
 
   return (
-    <article id={project.id} className="bh-board bh-board--navy theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--navy" aria-labelledby={`${project.id}-h`}>
       <div className="b02a-split-head">
         <div className="b02a-split-copy">
           <h3 id={`${project.id}-h`} className="b02a-title">{project.title}</h3>
@@ -52,7 +52,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="board-action-row print-hide">
               <button
                 type="button"
-                className="btn btn-paper-ink"
+                className="btn btn-dark"
                 onClick={() => {
                   playRelayClick(soundEnabled);
                   onOpenDossier(project);
@@ -64,7 +64,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                   target="_blank"
@@ -98,7 +98,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
             ))}
           </div>
 
-          <div className="b02a-monitor-frame">
+          <div className="b02a-monitor-frame screening-room theme-dark">
             {playingMotion ? (
               <>
                 <video
@@ -211,7 +211,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const activePoster = slot(activeReel.posterKey) || slot('reelVertical') || project.coverImageUrl;
 
   return (
-    <article id={project.id} className="bh-board bh-board--crimson theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--crimson" aria-labelledby={`${project.id}-h`}>
       <div className="b02c-top">
         <div className="b02c-left">
           <div className="b02c-copy-pad">
@@ -225,7 +225,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="board-action-row print-hide">
               <button
                 type="button"
-                className="btn btn-paper-ink"
+                className="btn btn-dark"
                 onClick={() => {
                   playRelayClick(soundEnabled);
                   onOpenDossier(project);
@@ -236,7 +236,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
             </div>
           </div>
         </div>
-        <div className="b02c-right b02c-strip-bay">
+        <div className="b02c-right b02c-strip-bay screening-room-strip">
           <div className="b02c-strip-3up" role="group" aria-label={copy.selectReelAria}>
             {reels.map((r, idx) => {
               const posterUrl = slot(r.posterKey);
@@ -264,7 +264,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 
       <div className="b02c-bottom">
         <div className="b02c-reel-player-wrap">
-          <div className="b02c-reel-player">
+          <div className="b02c-reel-player screening-room theme-dark">
             {isPlaying ? (
               <>
                 <video
@@ -342,7 +342,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="bh-qr-row">
             <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
             <div>
-              <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+              <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
               <a
                 href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                 target="_blank"
@@ -368,7 +368,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   return (
-    <article id={project.id} className="bh-board bh-board--cream theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--cream" aria-labelledby={`${project.id}-h`}>
       <div className="b02d-top">
         <div className="b02d-hero-flush">
           <SlotVisual
@@ -391,7 +391,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="board-action-row print-hide">
             <button
               type="button"
-              className="btn btn-paper-ink"
+              className="btn btn-dark"
               onClick={() => {
                 playRelayClick(soundEnabled);
                 onOpenDossier(project);
@@ -403,7 +403,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
       </div>
 
-      <div className="b02d-bottom theme-dark">
+      <div className="b02d-bottom">
         <div className="b02d-mid">
           <div className="stack-grid" style={{ gap: 12 }}>
             <h4 className="b02d-h4">{project.contributionHeading}</h4>
@@ -411,7 +411,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div className="bh-qr-row">
               <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
               <div>
-                <div className="mono-tag" style={{ color: 'var(--ink-on-dark)', fontWeight: 600 }}>{copy.finalArtwork}</div>
+                <div className="mono-tag" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{copy.finalArtwork}</div>
                 <a
                   href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
                   target="_blank"
@@ -445,7 +445,7 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
   const [resetNonce, setResetNonce] = useState(0);
 
   return (
-    <article id={project.id} className="bh-board bh-board--stagerig theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--stagerig" aria-labelledby={`${project.id}-h`}>
       <div className="sr-header">
         <div className="sr-meta">
           <h3 id={`${project.id}-h`} className="b03a-title">{project.title}</h3>
@@ -455,7 +455,7 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="board-action-row print-hide">
             <button
               type="button"
-              className="btn btn-paper-ink"
+              className="btn btn-dark"
               onClick={() => {
                 playRelayClick(soundEnabled);
                 onOpenDossier(project);
@@ -474,85 +474,87 @@ export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
       </div>
 
-      <div className="stage-rig-viewport">
-        <Suspense
-          fallback={
-            <img
-              src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
-              alt={project.title}
-              className="art-img-cover"
+      <div className="screening-room-bay theme-dark">
+        <div className="stage-rig-viewport">
+          <Suspense
+            fallback={
+              <img
+                src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
+                alt={project.title}
+                className="art-img-cover"
+              />
+            }
+          >
+            <ThreeBroadcastStageRig
+              activeCam={activeCam}
+              lightPreset={lightPreset}
+              paused={motionPaused}
+              resetNonce={resetNonce}
+              hint={isCleanView ? undefined : stageRigCopy.orbitHint}
             />
-          }
-        >
-          <ThreeBroadcastStageRig
-            activeCam={activeCam}
-            lightPreset={lightPreset}
-            paused={motionPaused}
-            resetNonce={resetNonce}
-            hint={isCleanView ? undefined : stageRigCopy.orbitHint}
+          </Suspense>
+          <img
+            src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
+            alt={project.title}
+            className="print-only-art art-img-cover"
           />
-        </Suspense>
-        <img
-          src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
-          alt={project.title}
-          className="print-only-art art-img-cover"
-        />
-      </div>
-
-      {!isCleanView && (
-        <div className="rig-control-bar print-hide">
-          <div className="rig-ctrl-group">
-            <span className="rig-ctrl-lbl">{stageRigCopy.camLabel}</span>
-            <div className="rig-btn-row" role="group" aria-label={stageRigCopy.camAria}>
-              {stageRigCopy.cams.map((label, idx) => (
-                <button
-                  key={label}
-                  type="button"
-                  className={`rig-btn rig-btn--cam ${activeCam === idx ? 'is-active' : ''}`}
-                  aria-pressed={activeCam === idx}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setActiveCam(idx as StageCamId);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="rig-ctrl-group">
-            <span className="rig-ctrl-lbl">{stageRigCopy.lightLabel}</span>
-            <div className="rig-btn-row" role="group" aria-label={stageRigCopy.lightAria}>
-              {LIGHT_IDS.map((lid) => (
-                <button
-                  key={lid}
-                  type="button"
-                  className={`rig-btn rig-btn--light ${lightPreset === lid ? 'is-active' : ''}`}
-                  aria-pressed={lightPreset === lid}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setLightPreset(lid);
-                  }}
-                >
-                  <span className={`rig-swatch rig-swatch--${lid}`} aria-hidden="true" />
-                  <span>{stageRigCopy.lights[lid]}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                className="rig-btn"
-                onClick={() => {
-                  playRelayClick(soundEnabled);
-                  setResetNonce((n) => n + 1);
-                }}
-              >
-                {stageRigCopy.resetView}
-              </button>
-            </div>
-          </div>
         </div>
-      )}
+
+        {!isCleanView && (
+          <div className="rig-control-bar print-hide">
+            <div className="rig-ctrl-group">
+              <span className="rig-ctrl-lbl">{stageRigCopy.camLabel}</span>
+              <div className="rig-btn-row" role="group" aria-label={stageRigCopy.camAria}>
+                {stageRigCopy.cams.map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className={`rig-btn rig-btn--cam ${activeCam === idx ? 'is-active' : ''}`}
+                    aria-pressed={activeCam === idx}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setActiveCam(idx as StageCamId);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rig-ctrl-group">
+              <span className="rig-ctrl-lbl">{stageRigCopy.lightLabel}</span>
+              <div className="rig-btn-row" role="group" aria-label={stageRigCopy.lightAria}>
+                {LIGHT_IDS.map((lid) => (
+                  <button
+                    key={lid}
+                    type="button"
+                    className={`rig-btn rig-btn--light ${lightPreset === lid ? 'is-active' : ''}`}
+                    aria-pressed={lightPreset === lid}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setLightPreset(lid);
+                    }}
+                  >
+                    <span className={`rig-swatch rig-swatch--${lid}`} aria-hidden="true" />
+                    <span>{stageRigCopy.lights[lid]}</span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="rig-btn"
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setResetNonce((n) => n + 1);
+                  }}
+                >
+                  {stageRigCopy.resetView}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       <dl className="b03a-spec-grid">
         <div className="b03a-spec-cell">

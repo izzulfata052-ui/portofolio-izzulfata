@@ -65,7 +65,7 @@ export function CaseStudyDetailDrawer({
             </h2>
             <p className="dossier-client">{project.clientLabel}</p>
           </div>
-          <button ref={closeRef} type="button" className="btn btn-ghost-dark" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn-light" onClick={onClose}>
             {copy.close}
           </button>
         </header>
@@ -141,7 +141,7 @@ export function CaseStudyDetailDrawer({
         <footer className="dossier-foot">
           <button
             type="button"
-            className="btn btn-paper-ink"
+            className="btn btn-dark"
             onClick={() => {
               onClose();
               onJumpToBoard(project.id);
@@ -154,7 +154,7 @@ export function CaseStudyDetailDrawer({
               href={safeDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-ghost-dark"
+              className="btn btn-light"
             >
               {boardCopy.liveDemo}
             </a>
@@ -164,7 +164,7 @@ export function CaseStudyDetailDrawer({
               href={safeRepo}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-ghost-dark"
+              className="btn btn-light"
             >
               {boardCopy.githubRepo}
             </a>

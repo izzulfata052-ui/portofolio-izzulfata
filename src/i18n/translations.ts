@@ -28,6 +28,9 @@ export interface CvTrackCopy {
 export interface UiCopy {
   skipToContent: string;
   hero: {
+    disciplineTag: string;
+    statement: string;
+    seeWork: string;
     primaryCta: string;
     cvCta: string;
     inspectCase: string;
@@ -41,9 +44,13 @@ export interface UiCopy {
     frames: HeroFrameCopy[];
   };
   nav: {
+    workLabel: string;
     indexLabel: string;
     profile: string;
     contact: string;
+    menuOpen: string;
+    menuClose: string;
+    drawerAria: string;
     backToTop: string;
     ariaLabel: string;
   };
@@ -108,6 +115,11 @@ export interface UiCopy {
     profile: string;
     works: string;
     cleanView: string;
+    pdfDeck: string;
+    pauseMotion: string;
+    resumeMotion: string;
+    soundOff: string;
+    soundOn: string;
   };
   boards: {
     client: string;
@@ -166,12 +178,24 @@ export interface UiCopy {
     jumpBoard: string;
     close: string;
   };
+  gallery: {
+    heading: string;
+    sub: string;
+    openDossier: string;
+    viewBoard: string;
+    filterAria: string;
+  };
   index: {
     heading: string;
     sub: string;
     monitorLabel: string;
     jumpLabel: string;
     specBtn: string;
+    colProject: string;
+    colClient: string;
+    colFormat: string;
+    colAction: string;
+    seeProject: string;
     filterAll: string;
     filterBroadcast: string;
     filterMotion: string;
@@ -185,7 +209,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
   en: {
     skipToContent: 'Skip to main content',
     hero: {
-      primaryCta: 'View Selected Works',
+      disciplineTag: 'Broadcast + Production Technologist',
+      statement:
+        'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
+      seeWork: 'See the Work',
+      primaryCta: 'See the Work',
       cvCta: 'CV (3 Tracks)',
       inspectCase: 'Inspect Board',
       playReel: 'Play Showreel',
@@ -239,9 +267,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ]
     },
     nav: {
+      workLabel: 'Work',
       indexLabel: 'Index',
       profile: 'Profile',
       contact: 'Contact',
+      menuOpen: 'Menu',
+      menuClose: 'Close',
+      drawerAria: 'Mobile navigation menu',
       backToTop: 'Back to top',
       ariaLabel: 'Portfolio sections'
     },
@@ -369,7 +401,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
-      cleanView: 'Clean View'
+      cleanView: 'Clean View',
+      pdfDeck: 'Export PDF Deck',
+      pauseMotion: 'Pause Motion',
+      resumeMotion: 'Resume Motion',
+      soundOff: 'Sound Off',
+      soundOn: 'Sound On'
     },
     boards: {
       client: 'Client:',
@@ -429,16 +466,28 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       jumpBoard: 'Jump to Board',
       close: 'Close'
     },
+    gallery: {
+      heading: 'Selected Work',
+      sub: 'Eight verified productions spanning live broadcast switching, narrative film, motion packaging, Bukanofficial concert photography, and full-stack web builds.',
+      openDossier: 'Technical Dossier',
+      viewBoard: 'View Board',
+      filterAria: 'Filter selected work by discipline'
+    },
     index: {
-      heading: 'Production Index',
-      sub: 'Eight verified productions across live broadcast, film, motion, Bukanofficial photography, and full-stack web. Click a row to scroll or Spec for its technical dossier.',
+      heading: 'Project Index',
+      sub: 'Complete archive of verified credits, formats, and production specs. Select any row to jump to its spread or open the technical call sheet.',
       monitorLabel: 'Preview Frame',
       jumpLabel: 'View',
       specBtn: 'Spec',
+      colProject: 'Project',
+      colClient: 'Client',
+      colFormat: 'Format',
+      colAction: 'Dossier',
+      seeProject: 'See Project',
       filterAll: 'All (8)',
-      filterBroadcast: '01 Broadcast',
+      filterBroadcast: '01 Broadcast & Film',
       filterMotion: '02 Motion',
-      filterPhoto: '03 Photo',
+      filterPhoto: '03 Photography',
       filterWeb: '04 Web & 3D',
       formatBadges: {
         'proj-01a': 'QUAD MV',
@@ -455,7 +504,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
   id: {
     skipToContent: 'Lewati ke konten utama',
     hero: {
-      primaryCta: 'Lihat Karya Pilihan',
+      disciplineTag: 'Teknologi Broadcast + Produksi',
+      statement:
+        'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
+      seeWork: 'Lihat Karya',
+      primaryCta: 'Lihat Karya',
       cvCta: 'CV (3 Jalur)',
       inspectCase: 'Buka Board',
       playReel: 'Putar Showreel',
@@ -509,9 +562,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       ]
     },
     nav: {
+      workLabel: 'Karya',
       indexLabel: 'Indeks',
       profile: 'Profil',
       contact: 'Kontak',
+      menuOpen: 'Menu',
+      menuClose: 'Tutup',
+      drawerAria: 'Menu navigasi seluler',
       backToTop: 'Kembali ke atas',
       ariaLabel: 'Bagian portofolio'
     },
@@ -639,7 +696,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
-      cleanView: 'Mode Bersih'
+      cleanView: 'Mode Bersih',
+      pdfDeck: 'Ekspor Deck PDF',
+      pauseMotion: 'Jeda Animasi',
+      resumeMotion: 'Putar Animasi',
+      soundOff: 'Suara Off',
+      soundOn: 'Suara On'
     },
     boards: {
       client: 'Klien:',
@@ -699,16 +761,28 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       jumpBoard: 'Ke Board Proyek',
       close: 'Tutup'
     },
+    gallery: {
+      heading: 'Karya Pilihan',
+      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film naratif, motion packaging, fotografi panggung Bukanofficial, dan web full-stack.',
+      openDossier: 'Dossier Teknis',
+      viewBoard: 'Buka Board',
+      filterAria: 'Filter karya pilihan berdasarkan disiplin'
+    },
     index: {
-      heading: 'Indeks Produksi',
-      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film, motion, fotografi Bukanofficial, dan web full-stack. Klik baris untuk melompat atau Spec untuk dossier teknis.',
+      heading: 'Indeks Proyek',
+      sub: 'Arsip lengkap kredit terverifikasi, format, dan spesifikasi teknis. Pilih baris mana pun untuk menuju halaman studi kasus atau membuka call sheet teknis.',
       monitorLabel: 'Pratinjau Karya',
       jumpLabel: 'Lihat',
       specBtn: 'Spec',
+      colProject: 'Proyek',
+      colClient: 'Klien',
+      colFormat: 'Format',
+      colAction: 'Dossier',
+      seeProject: 'Lihat Proyek',
       filterAll: 'Semua (8)',
-      filterBroadcast: '01 Broadcast',
+      filterBroadcast: '01 Broadcast & Film',
       filterMotion: '02 Motion',
-      filterPhoto: '03 Foto',
+      filterPhoto: '03 Fotografi',
       filterWeb: '04 Web & 3D',
       formatBadges: {
         'proj-01a': 'QUAD MV',

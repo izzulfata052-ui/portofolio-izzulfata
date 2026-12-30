@@ -8,7 +8,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   background: var(--outer-backdrop);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html:not(.lenis) {
@@ -18,7 +18,7 @@ html:not(.lenis) {
 section[id],
 article[id],
 div[id^='section-'] {
-  scroll-margin-top: 68px;
+  scroll-margin-top: 62px;
 }
 
 /* Global pause switch & OS reduced-motion support */
@@ -41,22 +41,18 @@ div[id^='section-'] {
     animation-iteration-count: 1 !important;
   }
 
-  .rail-btn:hover,
+  .sw-item:hover .sw-img,
   .bph-frame-btn:hover .bph-frame-media img,
   .bph-frame-btn:hover .bph-frame-media .art-svg,
-  .bbr-feed-btn:hover .art-svg,
-  .b03a-play-trigger:hover .b03a-play-circle {
+  .bbr-feed-btn:hover .art-svg {
     transform: none !important;
   }
 
   a,
   button,
-  .chapter-nav,
-  .rail-btn,
-  .bh-float-pill,
+  .bwi-item,
   .bbr-feed-cell,
   .bwb-mode-btn,
-  .b03a-finish-btn,
   .lightbox-box {
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 140ms !important;
@@ -65,8 +61,8 @@ div[id^='section-'] {
 }
 
 ::selection {
-  background: var(--accent-crimson);
-  color: #FFFFFF;
+  background: var(--ink-primary);
+  color: var(--surface-paper);
 }
 
 body {
@@ -74,9 +70,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.58;
-  color: var(--ink-on-dark);
+  color: var(--ink-primary);
   background: var(--outer-backdrop);
-  caret-color: var(--accent-amber);
+  caret-color: var(--accent-crimson-deep);
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
 }
@@ -91,13 +87,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2C2B28;
+  background: #BDB6A7;
   border-radius: 0;
   border: 2px solid var(--outer-backdrop);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #46443F;
+  background: #8E8779;
 }
 
 h1,
@@ -105,7 +101,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.028em;
   margin: 0;
 }
@@ -148,18 +144,14 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 2px;
 }
 
-.bh-profile-board :focus-visible,
-.bh-board--photo :focus-visible,
-.bh-board--kv :focus-visible,
-.cv-sheet :focus-visible {
-  outline-color: var(--focus-ring-light);
-}
-
-.theme-dark :focus-visible {
+.studio-header :focus-visible,
+.nk-drawer :focus-visible,
+.theme-dark :focus-visible,
+.lightbox-box :focus-visible {
   outline-color: var(--focus-ring-dark);
 }
 
@@ -168,10 +160,10 @@ textarea {
   top: -120px;
   left: 16px;
   z-index: 250;
-  background: var(--accent-amber);
-  color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--surface-paper);
   padding: 12px 18px;
-  border-radius: var(--btn-radius);
+  border-radius: 0;
   text-decoration: none;
   font-weight: 700;
   font-size: var(--text-sm);
@@ -197,7 +189,7 @@ textarea {
   max-width: var(--board-max);
   margin: 0 auto;
   padding: 32px var(--board-pad);
-  color: var(--ink-on-dark);
+  color: var(--ink-primary);
   display: grid;
   gap: 14px;
 }
@@ -208,21 +200,19 @@ textarea {
   gap: 6px;
 }
 
-/* Matte Obsidian Broadcast Artboard Canvas */
+/* Warm Archival Stone Paper Monograph Canvas */
 .behance-board {
   width: 100%;
-  max-width: var(--board-max);
-  margin: 0 auto;
   background-color: var(--board-bg);
-  padding-inline: var(--board-pad);
+  color: var(--ink-primary);
   min-height: 100dvh;
   overflow-x: clip;
 }
 
-@media (min-width: 1300px) {
-  .behance-board {
-    border-inline: 1px solid var(--outer-hairline);
-  }
+.ed-container {
+  max-width: var(--board-max);
+  margin-inline: auto;
+  padding-inline: var(--board-pad);
 }
 
 .stack-grid {
@@ -232,16 +222,10 @@ textarea {
 }
 
 .matted-card {
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--border-soft);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-board);
   min-width: 0;
-}
-
-.bh-profile-board.matted-card,
-.bh-board--photo.matted-card,
-.bh-board--kv.matted-card {
-  border-color: var(--border-soft);
 }
 
 .mono-tag {

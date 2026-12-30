@@ -31,7 +31,7 @@ const chromePaths = [
 ];
 const executablePath = chromePaths.find((p) => fs.existsSync(p));
 
-// CHECK 1: Raw HTML AI-crawler check (no JS execution, zero Unit Studio M4hakal)
+// CHECK 1: Raw HTML AI-crawler check (no JS execution, zero Unit Studio M4hakal, light theme-color)
 const rawHtml = await (await fetch(BASE_URL)).text();
 assert.ok(rawHtml.includes('application/ld+json'), 'Missing JSON-LD structured data in raw HTML');
 assert.ok(rawHtml.includes('"@type": "Person"'), 'Missing Person schema in raw HTML');
@@ -43,8 +43,9 @@ assert.ok(rawHtml.includes('STMM MMTC'), 'Missing STMM MMTC in raw HTML');
 assert.ok(rawHtml.includes('Matekstosi'), 'Missing Matekstosi in raw HTML');
 assert.ok(rawHtml.includes('Bukanofficial'), 'Missing Bukanofficial in raw HTML');
 assert.ok(rawHtml.includes('dhanisproduction.vercel.app'), 'Missing Dhanis Production URL in raw HTML');
+assert.ok(rawHtml.includes('#F5F2EB'), 'Missing light archival stone paper theme-color in raw HTML');
 assert.ok(!/unit[\s-]studio[\s-]m4hakal/i.test(rawHtml), 'Removed project Unit Studio M4hakal leaked into raw HTML');
-console.log('CHECK 1 PASS: Raw HTML AI-crawler fallback & JSON-LD verified (zero Unit Studio M4hakal)');
+console.log('CHECK 1 PASS: Raw HTML AI-crawler fallback, JSON-LD & #F5F2EB theme-color verified');
 
 const browser = await pw.chromium.launch({
   headless: true,
@@ -93,7 +94,7 @@ try {
     );
   });
 
-  // CHECK 2: Desktop render (8 boards, 04B stage rig in Pillar 04, 3 WebGL canvases, 100% visible imgs)
+  // CHECK 2: Light-first stone-paper ground, clean Sillage masthead, 8 boards, 2 WebGL canvases, 100% imgs
   const mediaStats = await page.evaluate(() => {
     const canvases = Array.from(document.querySelectorAll('canvas')).map((c) => ({
       w: c.width,
@@ -105,45 +106,63 @@ try {
     const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src'));
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const boards = document.querySelectorAll('article.bh-board').length;
-    const has04bInSec04 = Boolean(document.querySelector('#section-04')?.closest('.bh-section-block')?.querySelector('#proj-04b [data-stage-rig="three-r188"]'));
+    const has04bInSec04 = Boolean(
+      document.querySelector('#section-04')?.closest('.bh-section-block')?.querySelector('#proj-04b [data-stage-rig="three-r188"]')
+    );
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    const headerText = document.querySelector('.studio-header')?.textContent || '';
+    const hasToolbarNoise = /\b(Sound|Filter|PDF|Pause)\b/i.test(headerText);
     const bodyText = document.body.innerText || '';
     const hasM4hakalStudio = /unit[\s-]studio[\s-]m4hakal/i.test(bodyText);
     const hasStudioMode = /studio mode/i.test(bodyText);
-    return { canvases, totalImgs: imgs.length, broken, overflow, boards, has04bInSec04, hasM4hakalStudio, hasStudioMode };
+    return {
+      canvases,
+      totalImgs: imgs.length,
+      broken,
+      overflow,
+      boards,
+      has04bInSec04,
+      bodyBg,
+      hasToolbarNoise,
+      hasM4hakalStudio,
+      hasStudioMode
+    };
   });
+  assert.equal(mediaStats.bodyBg, 'rgb(245, 242, 235)', `Expected #F5F2EB body bg, got ${mediaStats.bodyBg}`);
+  assert.equal(mediaStats.hasToolbarNoise, false, 'Top bar must not contain boxed Sound/Filter/PDF/Pause tools');
   assert.equal(mediaStats.boards, 8, `Expected 8 boards, got ${mediaStats.boards}`);
   assert.equal(mediaStats.has04bInSec04, true, '#proj-04b Three.js Broadcast Stage Rig should live inside section 04');
   assert.equal(mediaStats.hasM4hakalStudio, false, 'Unit Studio M4hakal must not appear in DOM');
   assert.equal(mediaStats.hasStudioMode, false, 'Studio Mode must be completely removed from public DOM');
-  assert.equal(mediaStats.canvases.length, 3, `Expected 3 WebGL canvases (2 GLSL + 1 Stage Rig), got ${mediaStats.canvases.length}`);
+  assert.equal(mediaStats.canvases.length, 2, `Expected 2 WebGL canvases (1 closing GLSL + 1 Stage Rig), got ${mediaStats.canvases.length}`);
   assert.ok(mediaStats.canvases.every((c) => c.w > 0 && c.h > 0), 'One or more WebGL canvases have 0 size');
   assert.deepEqual(mediaStats.broken, [], `Broken images: ${mediaStats.broken.join(', ')}`);
   assert.equal(mediaStats.overflow, false, 'Horizontal overflow detected at 1360x1000');
   const dhanisHref = await page.locator('#proj-04a a.btn-cobalt').getAttribute('href');
   assert.equal(dhanisHref, 'https://dhanisproduction.vercel.app', `Unexpected 04A demo URL: ${dhanisHref}`);
-  console.log(`CHECK 2 PASS: Desktop render (${mediaStats.boards} boards, 04B Stage Rig in Pillar 04, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs)`);
+  console.log(`CHECK 2 PASS: #F5F2EB stone-paper ground, clean Sillage masthead, ${mediaStats.boards} boards, ${mediaStats.canvases.length} WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
-  // CHECK 3: Hero 4-frame tactile switcher + Master Showreel MP4 + SMPTE timecode
+  // CHECK 3: Hero numbered frame ruler (01-04) + Master Showreel MP4 + SMPTE timecode
   const smpteText = await page.locator('.hero-tc-readout').textContent();
   assert.match(smpteText?.trim() || '', /^01:\d{2}:\d{2}:\d{2}$/, `Unexpected SMPTE format: ${smpteText}`);
   const expectedHeroSrcs = ['onair-control', 'red-studio', 'stage-mahakal', 'dhanis-desktop'];
-  const thumbs = page.locator('.bh-hero-thumb');
-  assert.equal(await thumbs.count(), 4, 'Expected 4 hero bus keys');
+  const rulerKeys = page.locator('.bh-frame-ruler .bh-ruler-key');
+  assert.equal(await rulerKeys.count(), 4, 'Expected 4 numbered frame ruler keys');
   for (let i = 0; i < 4; i++) {
-    await thumbs.nth(i).click();
-    assert.equal(await thumbs.nth(i).getAttribute('aria-pressed'), 'true');
+    await rulerKeys.nth(i).click();
+    assert.equal(await rulerKeys.nth(i).getAttribute('aria-pressed'), 'true');
     const src = await page.locator('.bh-pgm-img').first().getAttribute('src');
-    assert.ok(src?.includes(expectedHeroSrcs[i]), `Hero thumb ${i} expected ${expectedHeroSrcs[i]}, got ${src}`);
+    assert.ok(src?.includes(expectedHeroSrcs[i]), `Hero ruler ${i} expected ${expectedHeroSrcs[i]}, got ${src}`);
   }
-  await page.locator('.bh-reel-toggle').click();
+  await page.locator('.bh-stmt-btn--primary').click();
   await page.waitForSelector('.bh-pgm-video');
   const masterSrc = await page.locator('.bh-pgm-video').getAttribute('src');
   assert.equal(masterSrc, '/media/reels/master-showreel-2026.mp4');
   const masterResp = await fetch(new URL(masterSrc, BASE_URL).href, { method: 'HEAD' });
   assert.equal(masterResp.status, 200, `Master Showreel returned HTTP ${masterResp.status}`);
   await page.locator('.bh-reel-stop').click();
-  await thumbs.first().click();
-  console.log(`CHECK 3 PASS: Hero tactile 4-channel bus + Master Showreel MP4 HTTP 200 + SMPTE (${smpteText?.trim()})`);
+  await rulerKeys.first().click();
+  console.log(`CHECK 3 PASS: Hero numbered frame ruler 01-04 + Master Showreel MP4 HTTP 200 + SMPTE (${smpteText?.trim()})`);
 
   // CHECK 4: Broadcast Showreel (#proj-01a) live PGM switching + QUAD MV
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
@@ -207,37 +226,46 @@ try {
   await page.keyboard.press('Escape');
   console.log('CHECK 6 PASS: 35mm Contact Sheet viewer (03A) & cinema carousel (01C)');
 
-  // CHECK 7: Case Study Technical Detail Drawer open/close via Index Spec button + Sound button
+  // CHECK 7: Archival Paper Technical Dossier call sheet + footer Sound Off/On toggle
   await page.locator('#index').scrollIntoViewIfNeeded();
   await page.locator('#index .bwi-spec-btn').first().click();
   await page.waitForSelector('.dossier-panel[role="dialog"]');
+  const dossierBg = await page.locator('.dossier-panel').evaluate((el) => getComputedStyle(el).backgroundColor);
+  assert.equal(dossierBg, 'rgb(245, 242, 235)', `Expected archival paper dossier bg #F5F2EB, got ${dossierBg}`);
   const dossierText = await page.locator('.dossier-panel').textContent();
   assert.ok(dossierText?.includes('vMix Live Switcher'), 'Expected real gear details inside 01A dossier');
   assert.ok(!/testimonial/i.test(dossierText || ''), 'Dossier must not contain testimonials');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.dossier-panel').count(), 0);
-  const soundBtn = page.locator('.rail-btn--sound');
+
+  await page.locator('.bh-footer').scrollIntoViewIfNeeded();
+  const soundBtn = page.locator('.bh-footer-util-btn', { hasText: /Sound Off|Sound On/i });
   await soundBtn.click();
   assert.equal(await soundBtn.getAttribute('aria-pressed'), 'true');
   await soundBtn.click();
   assert.equal(await soundBtn.getAttribute('aria-pressed'), 'false');
-  console.log('CHECK 7 PASS: Technical Dossier drawer & Sound On/Off toggle verified');
+  console.log('CHECK 7 PASS: Archival paper Technical Dossier call sheet & footer Sound toggle verified');
 
-  // CHECK 8: Inline Focus Filter chips in #index (01:3, 02:1, 03:2, 04:2, All:8) + zero Studio button
-  assert.equal(await page.locator('.rail-desktop .rail-btn--primary').count(), 0, 'Studio button must not exist');
-  await page.locator('#index .bwi-filter-chip', { hasText: '01 Broadcast' }).click();
+  // CHECK 8: Sillage Selected Work full-width category filter bar (01:3, 02:1, 03:2, 04:2, All:8)
+  await page.locator('#selected-work').scrollIntoViewIfNeeded();
+  await page.locator('#selected-work .sw-filter-tab', { hasText: '01 Broadcast' }).click();
+  assert.equal(await page.locator('#selected-work .sw-item').count(), 3);
   assert.equal(await page.locator('article.bh-board').count(), 3);
-  await page.locator('#index .bwi-filter-chip', { hasText: '02 Motion' }).click();
+  await page.locator('#selected-work .sw-filter-tab', { hasText: '02 Motion' }).click();
+  assert.equal(await page.locator('#selected-work .sw-item').count(), 1);
   assert.equal(await page.locator('article.bh-board').count(), 1);
-  await page.locator('#index .bwi-filter-chip', { hasText: '03 Photo' }).click();
+  await page.locator('#selected-work .sw-filter-tab', { hasText: '03 Photography' }).click();
+  assert.equal(await page.locator('#selected-work .sw-item').count(), 2);
   assert.equal(await page.locator('article.bh-board').count(), 2);
-  await page.locator('#index .bwi-filter-chip', { hasText: '04 Web & 3D' }).click();
+  await page.locator('#selected-work .sw-filter-tab', { hasText: '04 Web & 3D' }).click();
+  assert.equal(await page.locator('#selected-work .sw-item').count(), 2);
   assert.equal(await page.locator('article.bh-board').count(), 2);
-  await page.locator('#index .bwi-filter-chip', { hasText: 'All (8)' }).click();
+  await page.locator('#selected-work .sw-filter-tab', { hasText: 'All (8)' }).click();
+  assert.equal(await page.locator('#selected-work .sw-item').count(), 8);
   assert.equal(await page.locator('article.bh-board').count(), 8);
-  console.log('CHECK 8 PASS: Inline Index focus filters (01:3, 02:1, 03:2, 04:2, All:8) & zero Studio Mode');
+  console.log('CHECK 8 PASS: Sillage Selected Work filter bar (01:3, 02:1, 03:2, 04:2, All:8)');
 
-  // CHECK 9: Multi-viewport responsive zero-overflow sweep
+  // CHECK 9: Multi-viewport zero-overflow sweep + Noah Kessler Mobile Menu Drawer at 390px
   for (const vp of [
     { width: 768, height: 1024 },
     { width: 390, height: 844 },
@@ -248,9 +276,16 @@ try {
     const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert.equal(ov, false, `Horizontal overflow at ${vp.width}x${vp.height}`);
   }
-  console.log('CHECK 9 PASS: Responsive zero-overflow sweep (768x1024, 390x844, 320x568)');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.sh-menu-trigger').click();
+  await page.waitForSelector('#mobile-nav-drawer[role="dialog"]');
+  assert.equal(await page.locator('.nk-drawer-link').count(), 4, 'Expected 4 numbered links in mobile drawer');
+  await page.locator('.nk-drawer-close').click();
+  assert.equal(await page.locator('#mobile-nav-drawer').count(), 0);
+  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer open/close');
 
-  // CHECK 10: Bilingual EN/ID toggle & print media sanity
+  // CHECK 10: Bilingual EN/ID toggle & print media sanity (#selected-work & #index hidden in print)
   await page.setViewportSize({ width: 1360, height: 1000 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(150);
@@ -271,15 +306,19 @@ try {
     const hiddenCv = sections.filter((el) => getComputedStyle(el).contentVisibility === 'auto').length;
     const boards = Array.from(document.querySelectorAll('article.bh-board'));
     const zeroOpacity = boards.filter((el) => Number(getComputedStyle(el).opacity) < 0.99).length;
+    const swHidden = getComputedStyle(document.querySelector('#selected-work')).display === 'none';
+    const indexHidden = getComputedStyle(document.querySelector('#index')).display === 'none';
     const stageFallbackVisible = getComputedStyle(document.querySelector('#proj-04b .print-only-art')).display !== 'none';
-    return { sectionCount: sections.length, hiddenCv, boardCount: boards.length, zeroOpacity, stageFallbackVisible };
+    return { sectionCount: sections.length, hiddenCv, boardCount: boards.length, zeroOpacity, swHidden, indexHidden, stageFallbackVisible };
   });
   await page.emulateMedia({ media: 'screen' });
   assert.equal(printStats.hiddenCv, 0);
   assert.equal(printStats.zeroOpacity, 0);
   assert.equal(printStats.boardCount, 8);
+  assert.equal(printStats.swHidden, true, '#selected-work must be hidden in print deck');
+  assert.equal(printStats.indexHidden, true, '#index must be hidden in print deck');
   assert.equal(printStats.stageFallbackVisible, true, 'Expected 04B static print preview image visible in print mode');
-  console.log('CHECK 10 PASS: EN/ID toggle + print deck sanity (8 boards, 04B print fallback visible)');
+  console.log('CHECK 10 PASS: EN/ID toggle + print deck sanity (8 boards, #selected-work & #index hidden, 04B fallback)');
 
   // CHECK 11: Real scannable QR SVG modules + 3-Track 1-Page ATS CV switching
   const qrModules = await page.locator('svg[data-qr-modules]').evaluateAll((els) =>
@@ -320,15 +359,15 @@ try {
   await page.locator('#proj-02a .reel-close-btn').click();
   console.log('CHECK 12 PASS: 01B & 02A playable MP4 reels verified (HTTP 200)');
 
-  // CHECK 13: Hero fits cleanly above the fold at 1360x900
+  // CHECK 13: Sillage Hero fits cleanly above the fold at 1360x900
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(200);
-  const heroBottom = await page.locator('.bh-hero-actions').evaluate((el) => el.getBoundingClientRect().bottom);
-  assert.ok(heroBottom <= 910, `Hero pushed below fold at 1360x900: bottom=${Math.round(heroBottom)}px`);
-  console.log(`CHECK 13 PASS: Hero fits above the fold at 1360x900 (bottom=${Math.round(heroBottom)}px)`);
+  const heroBottom = await page.locator('.bh-hero-plate').evaluate((el) => el.getBoundingClientRect().bottom);
+  assert.ok(heroBottom <= 900, `Hero pushed below fold at 1360x900: bottom=${Math.round(heroBottom)}px`);
+  console.log(`CHECK 13 PASS: Sillage Hero fits above the fold at 1360x900 (bottom=${Math.round(heroBottom)}px)`);
 
-  // CHECK 14: Editorial Works Index hover/focus monitor sync including new 04B stage rig preview
+  // CHECK 14: Piercy&Co Tabular Project Index hover/focus preview sync including 04B
   await page.locator('#index').scrollIntoViewIfNeeded();
   const indexRows = page.locator('#index .bwi-row');
   assert.equal(await indexRows.count(), 8);
@@ -341,22 +380,22 @@ try {
   assert.ok(preview4b?.includes('01-01-stage-rig-preview.webp'), `Expected 04B stage rig preview, got ${preview4b}`);
   const preview4bOk = await page.locator('#index .bwi-monitor-img').evaluate((img) => img.complete && img.naturalWidth > 0);
   assert.equal(preview4bOk, true, '04B stage rig preview failed to load');
-  console.log('CHECK 14 PASS: Editorial Works Index (8 rows, 03A & 04B stage rig preview synced)');
+  console.log('CHECK 14 PASS: Piercy&Co Project Index (8 rows, 03A & 04B stage rig preview synced)');
 
-  // CHECK 15: 2 optical-glsl shaders + zero // cyber-slash chrome
+  // CHECK 15: 1 closing optical-glsl shader + zero // cyber-slash chrome
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(150);
   const shaderCanvases = await page.locator('[data-shader="optical-glsl"] canvas').evaluateAll((els) =>
     els.map((c) => ({ w: c.width, h: c.height }))
   );
-  assert.equal(shaderCanvases.length, 2);
+  assert.equal(shaderCanvases.length, 1, `Expected 1 closing GLSL shader canvas, got ${shaderCanvases.length}`);
   assert.ok(shaderCanvases.every((c) => c.w > 0 && c.h > 0));
   const slashLeaks = await page.evaluate(() => {
     const els = Array.from(document.querySelectorAll('h1, h2, h3, .bh-slate-tag, .studio-header, .bwi-monitor-code'));
     return els.map((e) => e.textContent || '').filter((t) => t.includes('//'));
   });
   assert.deepEqual(slashLeaks, [], `Cyber-slash // leaked: ${slashLeaks.join(' | ')}`);
-  console.log('CHECK 15 PASS: Monochrome GLSL grain (2 shader, 3 total WebGL) & 0 // slash chrome');
+  console.log('CHECK 15 PASS: Closing GLSL grain (1 shader, 2 total WebGL) & 0 // slash chrome');
 
   // CHECK 16: Zero console/page errors
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join(' | ')}`);

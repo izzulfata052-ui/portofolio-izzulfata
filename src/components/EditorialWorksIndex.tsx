@@ -8,7 +8,6 @@ interface EditorialWorksIndexProps {
   filter: FilterId;
   soundEnabled: boolean;
   copy: UiCopy['index'];
-  onChangeFilter: (next: FilterId) => void;
   onSelectProject: (projectId: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
 }
@@ -25,8 +24,7 @@ const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
 };
 
 function resolvePreviewImage(project: PortfolioProject): string {
-  const fromCover = project.coverImageUrl;
-  if (fromCover) return fromCover;
+  if (project.coverImageUrl) return project.coverImageUrl;
   const fromSlots =
     project.slotImages.hero ||
     project.slotImages.desktopMock ||
@@ -44,7 +42,6 @@ export function EditorialWorksIndex({
   filter,
   soundEnabled,
   copy,
-  onChangeFilter,
   onSelectProject,
   onOpenDossier
 }: EditorialWorksIndexProps) {
@@ -68,14 +65,6 @@ export function EditorialWorksIndex({
   const activePreviewSrc = resolvePreviewImage(activeProject);
   const activeFormat = copy.formatBadges[activeProject.id] ?? activeProject.section;
 
-  const filterChips: Array<{ id: FilterId; label: string }> = [
-    { id: 'all', label: copy.filterAll },
-    { id: '01', label: copy.filterBroadcast },
-    { id: '02', label: copy.filterMotion },
-    { id: '03', label: copy.filterPhoto },
-    { id: '04', label: copy.filterWeb }
-  ];
-
   return (
     <section
       id="index"
@@ -91,64 +80,55 @@ export function EditorialWorksIndex({
             </h2>
             <p className="bwi-sub">{copy.sub}</p>
           </div>
-
-          <div className="bwi-filter-bar" role="group" aria-label="Filter production index">
-            {filterChips.map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                className={`bwi-filter-chip ${filter === chip.id ? 'is-active' : ''}`}
-                aria-pressed={filter === chip.id}
-                onClick={() => {
-                  playRelayClick(soundEnabled);
-                  onChangeFilter(chip.id);
-                }}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="bwi-grid">
-          <ol className="bwi-list">
-            {filteredProjects.map((project) => {
-              const isActive = project.id === activeProject.id;
-              const formatBadge = copy.formatBadges[project.id] ?? project.section;
-              return (
-                <li key={project.id} className={`bwi-item ${isActive ? 'is-active' : ''}`}>
-                  <a
-                    href={`#${project.id}`}
-                    className={`bwi-row ${isActive ? 'is-active' : ''}`}
-                    onMouseEnter={() => setActiveId(project.id)}
-                    onFocus={() => setActiveId(project.id)}
-                    onClick={() => onSelectProject(project.id)}
-                  >
-                    <span className="bwi-code">{project.code}</span>
-                    <span className="bwi-meta">
-                      <span className="bwi-title">{project.title}</span>
+          <div className="bwi-table-wrap">
+            <div className="bwi-col-head" aria-hidden="true">
+              <span>{copy.colProject}</span>
+              <span className="bwi-col-client">{copy.colClient}</span>
+              <span className="bwi-col-format">{copy.colFormat}</span>
+              <span className="bwi-col-action">{copy.colAction}</span>
+            </div>
+
+            <ol className="bwi-list">
+              {filteredProjects.map((project) => {
+                const isActive = project.id === activeProject.id;
+                const formatBadge = copy.formatBadges[project.id] ?? project.section;
+                return (
+                  <li key={project.id} className={`bwi-item ${isActive ? 'is-active' : ''}`}>
+                    <a
+                      href={`#${project.id}`}
+                      className={`bwi-row ${isActive ? 'is-active' : ''}`}
+                      onMouseEnter={() => setActiveId(project.id)}
+                      onFocus={() => setActiveId(project.id)}
+                      onClick={() => onSelectProject(project.id)}
+                    >
+                      <span className="bwi-project-cell">
+                        <span className="bwi-code">{project.code}</span>
+                        <span className="bwi-title">{project.title}</span>
+                      </span>
                       <span className="bwi-client">{project.clientLabel}</span>
-                    </span>
-                    <span className="bwi-format">{formatBadge}</span>
-                    <span className="bwi-jump-text">{copy.jumpLabel}</span>
-                  </a>
-                  <button
-                    type="button"
-                    className="bwi-spec-btn"
-                    aria-label={`${copy.specBtn} ${project.code} ${project.title}`}
-                    onMouseEnter={() => setActiveId(project.id)}
-                    onFocus={() => setActiveId(project.id)}
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      onOpenDossier(project);
-                    }}
-                  >
-                    {copy.specBtn}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+                      <span className="bwi-format">{formatBadge}</span>
+                    </a>
+                    <button
+                      type="button"
+                      className="bwi-spec-btn"
+                      aria-label={`${copy.specBtn}, ${project.code} ${project.title}`}
+                      onMouseEnter={() => setActiveId(project.id)}
+                      onFocus={() => setActiveId(project.id)}
+                      onClick={() => {
+                        playRelayClick(soundEnabled);
+                        onOpenDossier(project);
+                      }}
+                    >
+                      {copy.specBtn}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           <aside className="bwi-monitor" aria-label={copy.monitorLabel}>
             <div className="bwi-monitor-frame">

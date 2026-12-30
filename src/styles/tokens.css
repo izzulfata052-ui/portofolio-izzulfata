@@ -1,57 +1,60 @@
 :root {
-  /* Tactile Broadcast & Darkroom Atelier Tokens (v16, Option A) */
-  --outer-backdrop: #11100F;
-  --outer-hairline: rgba(242, 236, 225, 0.14);
-  --board-bg: #11100F;
+  /* Sillage x Piercy&Co Editorial Monograph Tokens (v17, Light-First Archival Stone Paper) */
+  --outer-backdrop: #F5F2EB;
+  --outer-hairline: rgba(17, 17, 16, 0.12);
+  --board-bg: #F5F2EB;
   --board-dot: transparent;
 
-  /* Matte Charcoal Darkroom Surfaces */
-  --surface-panel: #181715;
-  --surface-panel-2: #211F1C;
-  --surface-elevated: #2A2723;
-
-  /* Warm Archival Studio Paper (Profile Card + Section 03 Photography) */
-  --surface-paper: #F2ECE1;
-  --surface-paper-2: #E6DDD0;
+  /* Light-First Warm Archival Stone Paper Surfaces */
+  --surface-paper: #F5F2EB;
+  --surface-paper-2: #EAE5DA;
   --bezel-white: transparent;
   --profile-surface: #F3EFE6;
 
-  --hero-sky: #11100F;
-  --closing-sky: #11100F;
+  /* Recessed Screening Room & Top Bar Obsidian Surfaces (Video / Broadcast / 3D Only) */
+  --screening-bg: #111110;
+  --surface-panel: #171715;
+  --surface-panel-2: #21201D;
+  --surface-elevated: #2A2723;
+  --masthead-bg: #0E0E0D;
+
+  --hero-sky: #F5F2EB;
+  --closing-sky: #111110;
 
   /* Typography Ink Pairs (WCAG AA >= 4.5:1) */
-  --ink-on-dark: #F2ECE1;
-  --ink-on-dark-sec: #B2AAA0;
-  --ink-primary: #161513;
-  --ink-secondary: #565046;
+  --ink-primary: #111110;
+  --ink-secondary: #59554E;
+  --ink-on-dark: #F4F1EA;
+  --ink-on-dark-sec: #A8A39A;
 
-  /* Hairlines */
-  --border-dark: rgba(242, 236, 225, 0.14);
-  --border-dark-strong: rgba(242, 236, 225, 0.28);
-  --border-soft: #D3C9B9;
-  --border-strong: #B4A894;
+  /* Hairlines & Editorial Rules */
+  --border-soft: rgba(17, 17, 16, 0.14);
+  --border-strong: rgba(17, 17, 16, 0.32);
+  --border-ink: #111110;
+  --border-dark: rgba(244, 241, 234, 0.15);
+  --border-dark-strong: rgba(244, 241, 234, 0.3);
 
-  /* Broadcast Tally & Studio Brass Accents */
-  --accent-crimson: #C83E2B;
-  --accent-crimson-deep: #A42E1F;
-  --accent-crimson-text: #EE7D6C;
-  --accent-amber: #C69C53;
-  --accent-steel: #6CA8C8;
+  /* Broadcast Tally & Studio Brass Accents (used strictly as functional cues) */
+  --accent-crimson: #B83222;
+  --accent-crimson-deep: #962719;
+  --accent-crimson-text: #E97868;
+  --accent-amber: #B0863D;
+  --accent-steel: #5893B3;
   --accent-cyan: #C9C3B8;
 
   /* Legacy alias mappings */
-  --lanyard-cobalt: #A42E1F;
-  --badge-coral: #A42E1F;
-  --star-gold: #C69C53;
+  --lanyard-cobalt: #962719;
+  --badge-coral: #962719;
+  --star-gold: #B0863D;
 
-  --lcd-cyan: #F2ECE1;
-  --lcd-coral: #C83E2B;
-  --lcd-yellow: #C69C53;
+  --lcd-cyan: #F4F1EA;
+  --lcd-coral: #B83222;
+  --lcd-yellow: #B0863D;
   --lcd-screen: #0A0A09;
 
   /* Functional State Tokens */
   --state-ok: #1F6E47;
-  --state-err: #C83E2B;
+  --state-err: #B83222;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -68,8 +71,8 @@
   --text-h2: clamp(1.65rem, 1.32rem + 1.2vw, 2.4rem);
 
   /* Editorial Artboard Proportions */
-  --board-max: 1320px;
-  --board-pad: clamp(18px, 4vw, 56px);
+  --board-max: 1360px;
+  --board-pad: clamp(18px, 3.6vw, 52px);
   --bezel-w: 0px;
   --card-radius: 0px;
   --inner-radius: 0px;
@@ -80,7 +83,7 @@
   --shadow-pill: none;
   --shadow-keycap: none;
 
-  --focus-ring: #F2ECE1;
-  --focus-ring-dark: #F2ECE1;
-  --focus-ring-light: #161513;
+  --focus-ring: #111110;
+  --focus-ring-dark: #F4F1EA;
+  --focus-ring-light: #111110;
 }

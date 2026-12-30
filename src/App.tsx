@@ -8,7 +8,7 @@ import { CaseStudyDetailDrawer } from './components/CaseStudyDetailDrawer';
 import { CvModal } from './components/CvModal';
 import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
-import { FloatingStudioRail } from './components/FloatingStudioRail';
+import { SelectedWorkGallery } from './components/SelectedWorkGallery';
 import { defaultPortfolioState } from './data/defaultState';
 import type { FilterId, PortfolioProject } from './data/types';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
@@ -34,8 +34,6 @@ function readCleanView(): boolean {
 export function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
-  const [search, setSearch] = useState('');
-  const [filterOpen, setFilterOpen] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
@@ -105,15 +103,6 @@ export function App() {
     [displayState.projects, dossierProjectId]
   );
 
-  useEffect(() => {
-    if (!filterOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setFilterOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [filterOpen]);
-
   const handlePrintCv = () => {
     document.documentElement.classList.add('print-cv-only');
     document.body.classList.add('print-cv-only');
@@ -138,24 +127,9 @@ export function App() {
   };
 
   const visibleProjects = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return displayState.projects.filter((project) => {
-      const matchSection = filter === 'all' || project.section === filter;
-      if (!matchSection) return false;
-      if (!q) return true;
-      const hay = [
-        project.title,
-        project.subtitle,
-        project.role,
-        project.clientLabel,
-        project.summary,
-        project.layout
-      ]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [displayState.projects, filter, search]);
+    if (filter === 'all') return displayState.projects;
+    return displayState.projects.filter((project) => project.section === filter);
+  }, [displayState.projects, filter]);
 
   const groupedSections = useMemo(() => {
     return displayState.sections
@@ -166,12 +140,9 @@ export function App() {
       .filter((g) => g.items.length > 0);
   }, [displayState.sections, visibleProjects]);
 
-  const hasActiveFilter = filter !== 'all' || search.trim().length > 0;
-
   const handleJumpToProject = (projectId: string) => {
     const isVisible = visibleProjects.some((p) => p.id === projectId);
-    if (!isVisible && hasActiveFilter) {
-      setSearch('');
+    if (!isVisible && filter !== 'all') {
       handleFilterChange('all');
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -183,7 +154,7 @@ export function App() {
     }
   };
 
-  usePortfolioMotion(rootRef, motionPaused, `${filter}|${search}|${visibleProjects.length}|${locale}`, {
+  usePortfolioMotion(rootRef, motionPaused, `${filter}|${visibleProjects.length}|${locale}`, {
     onActiveSection: setActiveSectionId
   });
 
@@ -195,40 +166,17 @@ export function App() {
 
       <FloatingChapterNav
         isCleanView={isCleanView}
-        filterOpen={filterOpen}
-        hasActiveFilter={hasActiveFilter}
-        sections={displayState.sections}
         activeId={activeSectionId}
         motionPaused={motionPaused}
         soundEnabled={soundEnabled}
         copy={copy.nav}
         railCopy={copy.rail}
-        heroCopy={copy.hero}
-        onToggleFilter={() => setFilterOpen((o) => !o)}
+        closingCopy={copy.closing}
         onToggleMotion={() => setMotionPaused((p) => !p)}
         onToggleSound={handleToggleSound}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
         onPrintPdf={handleExportPdf}
-      />
-
-      <FloatingStudioRail
-        isCleanView={isCleanView}
-        motionPaused={motionPaused}
-        filterOpen={filterOpen}
-        filter={filter}
-        hasActiveFilter={hasActiveFilter}
-        search={search}
-        sections={displayState.sections}
-        totalCount={displayState.projects.length}
-        visibleCount={visibleProjects.length}
-        copy={copy.rail}
-        onToggleFilter={() => setFilterOpen((o) => !o)}
-        onChangeFilter={handleFilterChange}
-        onChangeSearch={setSearch}
-        onToggleMotion={() => setMotionPaused((p) => !p)}
-        onToggleLocale={handleToggleLocale}
-        onOpenCv={() => setCvOpen(true)}
       />
 
       <div className="behance-board">
@@ -242,12 +190,22 @@ export function App() {
             onOpenCv={() => setCvOpen(true)}
           />
 
+          <SelectedWorkGallery
+            projects={displayState.projects}
+            filter={filter}
+            soundEnabled={soundEnabled}
+            copy={copy.gallery}
+            indexCopy={copy.index}
+            onChangeFilter={handleFilterChange}
+            onSelectProject={handleJumpToProject}
+            onOpenDossier={(project) => setDossierProjectId(project.id)}
+          />
+
           <EditorialWorksIndex
             projects={displayState.projects}
             filter={filter}
             soundEnabled={soundEnabled}
             copy={copy.index}
-            onChangeFilter={handleFilterChange}
             onSelectProject={handleJumpToProject}
             onOpenDossier={(project) => setDossierProjectId(project.id)}
           />
@@ -261,54 +219,40 @@ export function App() {
           />
 
           <section id="works" aria-label="Portfolio project boards">
-            {groupedSections.length === 0 ? (
-              <div className="ed-container">
-                <div className="empty-state" role="status">
-                  <h2>{copy.boards.noMatchTitle}</h2>
-                  <p>{copy.boards.noMatchBody(displayState.projects.length)}</p>
-                  <button
-                    type="button"
-                    className="btn btn-light"
-                    onClick={() => {
-                      setSearch('');
-                      handleFilterChange('all');
-                    }}
-                  >
-                    {copy.boards.showAllBoards}
-                  </button>
+            {groupedSections.map(({ section, items }) => (
+              <div
+                key={section.code}
+                className={`bh-section-block ${section.code === '03' ? 'bh-section-block--paper paper-band' : ''}`}
+              >
+                <div className="ed-container">
+                  <BehanceSectionDivider section={section} />
+                  {items.map((project) => (
+                    <CaseStudyBoard
+                      key={project.id}
+                      project={project}
+                      isCleanView={isCleanView}
+                      motionPaused={motionPaused}
+                      soundEnabled={soundEnabled}
+                      copy={copy.boards}
+                      stageRigCopy={copy.stageRig}
+                      onOpenDossier={(proj) => setDossierProjectId(proj.id)}
+                    />
+                  ))}
                 </div>
               </div>
-            ) : (
-              groupedSections.map(({ section, items }) => (
-                <div
-                  key={section.code}
-                  className={`bh-section-block ${section.code === '03' ? 'bh-section-block--paper paper-band' : ''}`}
-                >
-                  <div className="ed-container">
-                    <BehanceSectionDivider section={section} />
-                    {items.map((project) => (
-                      <CaseStudyBoard
-                        key={project.id}
-                        project={project}
-                        isCleanView={isCleanView}
-                        motionPaused={motionPaused}
-                        soundEnabled={soundEnabled}
-                        copy={copy.boards}
-                        stageRigCopy={copy.stageRig}
-                        onOpenDossier={(proj) => setDossierProjectId(proj.id)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))
-            )}
+            ))}
           </section>
 
           <BehanceClosingBoard
             profile={displayState.profile}
             isCleanView={isCleanView}
             motionPaused={motionPaused}
+            soundEnabled={soundEnabled}
             copy={copy.closing}
+            soundAria={copy.hero.soundAria}
+            onPrintPdf={handleExportPdf}
+            onToggleMotion={() => setMotionPaused((p) => !p)}
+            onToggleSound={handleToggleSound}
           />
         </main>
       </div>

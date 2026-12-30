@@ -83,7 +83,7 @@ export function LanyardBadge({ profile }: LanyardBadgeProps) {
           <div className="ly-card-slot" aria-hidden="true" />
 
           <div className="ly-pass-head">
-            <span>STMM MMTC // CREW</span>
+            <span>STMM MMTC &middot; CREW</span>
             <span className="ly-pass-year">{profile.year}</span>
           </div>
 

@@ -55,6 +55,7 @@ export function usePortfolioMotion(
     // Lightweight scroll spy active even when motion is paused or reduced
     const trackedIds = [
       'top',
+      'selected-work',
       'index',
       'behind-the-visuals',
       'section-01',
@@ -142,12 +143,12 @@ export function usePortfolioMotion(
     const ctx = gsap.context(() => {
       // 2. Hero opening motion (opacity stays 1 so LCP never stalls)
       gsap.fromTo(
-        '.bh-hero-masthead',
+        '.bh-hero-wordmark-row',
         { y: 18 },
         { y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform' }
       );
       gsap.fromTo(
-        '.bh-hero-stage',
+        '.bh-hero-plate',
         { y: 20, scale: 0.99 },
         { y: 0, scale: 1, duration: 0.78, ease: 'power3.out', delay: 0.05, clearProps: 'transform' }
       );

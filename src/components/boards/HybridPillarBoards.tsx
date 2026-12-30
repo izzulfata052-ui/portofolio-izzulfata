@@ -129,7 +129,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   };
 
   return (
-    <article id={project.id} className="bh-board bh-board--broadcast theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--broadcast" aria-labelledby={`${project.id}-h`}>
       <div className="bbr-header">
         <div className="bbr-meta">
           <div className="bbr-spec-bar">
@@ -173,7 +173,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
           <p className="bh-copy-sm">{project.summary}</p>
         </div>
 
-        <div className="bbr-player-wrap">
+        <div className="bbr-player-wrap screening-room theme-dark">
           {safeEmbedUrl ? (
             <iframe
               src={safeEmbedUrl}
@@ -306,7 +306,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="board-action-row print-hide">
           <button
             type="button"
-            className="btn btn-paper-ink"
+            className="btn btn-dark"
             onClick={() => {
               playRelayClick(soundEnabled);
               onOpenDossier(project);
@@ -315,7 +315,7 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
             {copy.dossierBtn}
           </button>
           {safeDeliverableUrl && (
-            <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+            <a href={safeDeliverableUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">
               {copy.viewChannel}
             </a>
           )}
@@ -414,7 +414,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
   const safeRepoUrl = sanitizeHref(project.repoUrl);
 
   return (
-    <article id={project.id} className="bh-board bh-board--web3d theme-dark" aria-labelledby={`${project.id}-h`}>
+    <article id={project.id} className="bh-board bh-board--web3d" aria-labelledby={`${project.id}-h`}>
       <div className="bwb-top">
         <div className="bwb-meta">
           <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
@@ -434,13 +434,13 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
               </a>
             )}
             {safeRepoUrl && (
-              <a href={safeRepoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+              <a href={safeRepoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">
                 {copy.githubRepo}
               </a>
             )}
             <button
               type="button"
-              className="btn btn-ghost-dark"
+              className="btn btn-light"
               onClick={() => {
                 playRelayClick(soundEnabled);
                 onOpenDossier(project);
@@ -451,7 +451,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
         </div>
 
-        <div className="bwb-stage" data-depth-stage="web3d">
+        <div className="bwb-stage screening-room-open" data-depth-stage="web3d">
           {!isCleanView && (
             <div className="bwb-mode-bar print-hide" role="group" aria-label={copy.viewportModeAria}>
               {modeOptions.map((opt) => (
@@ -470,7 +470,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
               ))}
             </div>
           )}
-          <div className="bwb-browser">
+          <div className="bwb-browser theme-dark">
             <div className="bwb-browser-bar" aria-hidden="true">
               <span className="bwb-browser-url">dhanisproduction.vercel.app</span>
             </div>
@@ -483,7 +483,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
               className="bh-round-none"
             />
           </div>
-          <div className="bwb-mobile">
+          <div className="bwb-mobile theme-dark">
             <SlotVisual
               src={webStageMode === 'preview' ? slot('mobileMock') : undefined}
               label="Mobile Preview (9:18)"
