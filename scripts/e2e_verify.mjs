@@ -708,7 +708,7 @@ try {
   await page.locator('#in-production .pia-pages-block').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#in-production .pia-page-card').count(), 5, 'Expected 5 production page cards in #in-production');
 
-  // Click Ace One Radio -> 8 photos + 1 video (DSCF2389)
+  // Click Ace One Radio -> 9 photos + 1 video (DSCF2389)
   await page.locator('#in-production [data-pia-page="ace-one-radio"]').click();
   await page.waitForSelector('h1.prd-h1');
   assert.equal(new URL(page.url()).pathname, '/production/ace-one-radio');
@@ -722,34 +722,34 @@ try {
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const aceLb = await page.locator('#prd-lb-title').textContent();
-  assert.ok(aceLb?.includes('2 / 8'), `Expected Ace One lightbox 2 / 8, got ${aceLb}`);
+  assert.ok(aceLb?.includes('2 / 9'), `Expected Ace One lightbox 2 / 9, got ${aceLb}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#prd-lb-title').count(), 0);
 
   const prodMatrix = [
-    { slug: 'ace-one-radio', photos: 8, videos: 1, mp4s: ['/media/reels/bts-aceone-playback-ops.mp4'] },
+    { slug: 'ace-one-radio', photos: 9, videos: 1, mp4s: ['/media/reels/bts-aceone-playback-ops.mp4'] },
     {
       slug: 'evio-multimedia',
       photos: 10,
-      videos: 4,
+      videos: 5,
       mp4s: [
         '/media/reels/bts-evio-01-switcher.mp4',
         '/media/reels/bts-evio-02-multiview.mp4',
         '/media/reels/bts-evio-03-workstation.mp4',
-        '/media/reels/bts-evio-04-stagehall.mp4'
+        '/media/reels/bts-evio-04-stagehall.mp4',
+        '/media/reels/bts-evio-05-audio-bus.mp4'
       ]
     },
     { slug: 'flow-media', photos: 8, videos: 0, mp4s: [] },
     { slug: 'hows-it-going-to-end', photos: 14, videos: 0, mp4s: [] },
     {
       slug: 'native-radio',
-      photos: 5,
-      videos: 4,
+      photos: 4,
+      videos: 3,
       mp4s: [
         '/media/reels/bts-native-01-mixer-crew.mp4',
         '/media/reels/bts-native-02-onair-monitor.mp4',
-        '/media/reels/arc-native-switcher-bts.mp4',
-        '/media/reels/bts-native-04-audio-bus.mp4'
+        '/media/reels/arc-native-switcher-bts.mp4'
       ]
     }
   ];

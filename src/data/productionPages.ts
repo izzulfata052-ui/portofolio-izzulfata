@@ -188,7 +188,7 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
 
 export const PRODUCTION_PAGES: ProductionPageData[] = [
   // ==========================================================
-  // 01. ACE ONE RADIO (8 photos + 1 video = 9 assets)
+  // 01. ACE ONE RADIO (9 photos + 1 video = 10 assets)
   // ==========================================================
   {
     slug: 'ace-one-radio',
@@ -400,12 +400,32 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           caption: 'Poster identitas resmi Ace One Radio untuk Izzulfata Ahsan As Sidqy sebagai Operator Playback.',
           alt: 'Poster resmi Playback Ace One Radio menampilkan Izzulfata Ahsan As Sidqy'
         }
+      },
+      {
+        id: 'ace-p09',
+        code: '09',
+        src: '/media/productions/ace-one-radio/09-wa0074-studio-wrap-group.webp',
+        width: 1400,
+        height: 788,
+        objectPosition: 'center 35%',
+        en: {
+          title: 'Acoustic Room Post-Show Crew',
+          tag: 'CREW WRAP',
+          caption: 'Wide group wrap photograph gathering the Ace One Radio broadcast crew inside the acoustic studio room.',
+          alt: 'Wide group wrap photo of the full Ace One Radio crew seated and standing inside the acoustic studio'
+        },
+        idText: {
+          title: 'Foto Wrap Seluruh Kru Studio',
+          tag: 'WRAP KRU',
+          caption: 'Foto penutupan bersama seluruh kru produksi Ace One Radio di dalam ruang studio akustik.',
+          alt: 'Foto grup lebar seluruh kru Ace One Radio setelah siaran di ruang akustik'
+        }
       }
     ]
   },
 
   // ==========================================================
-  // 02. EVIO MULTIMEDIA (10 photos + 4 videos = 14 assets)
+  // 02. EVIO MULTIMEDIA (10 photos + 5 videos = 15 assets)
   // ==========================================================
   {
     slug: 'evio-multimedia',
@@ -422,7 +442,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       subtitle: 'Batch #4 Training, Multi-Cam Switching & Live Production',
       role: 'vMix Operator & Stream Operator',
       location: 'Evio Multimedia Studio, Yogyakarta',
-      summary: 'All 14 behind-the-scenes assets from Evio Multimedia Batch #4 training and simulation broadcasts, pairing 10 field/control-room photos (including the stitched 4K simulation hall wide shot) with 4 upright video clips.',
+      summary: 'All 15 behind-the-scenes assets from Evio Multimedia Batch #4 training and simulation broadcasts, pairing 10 field/control-room photos (including the stitched 4K simulation hall wide shot) with 5 upright video clips.',
       fieldNote: 'Covered live switching desks, multi-view monitoring, camera rigging, cabling discipline, and live stream verification during full-scale hall simulations.',
       folderSource: 'SAYA DIBALIK LAYAR / EVIO MULTIMEDIA'
     },
@@ -431,7 +451,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       subtitle: 'Training Batch #4, Switching Multi-Kamera & Produksi Live',
       role: 'Operator vMix & Operator Stream',
       location: 'Studio Evio Multimedia, Yogyakarta',
-      summary: 'Seluruh 14 aset di balik layar pelatihan dan simulasi siaran Evio Multimedia Batch #4, memadukan 10 foto lapangan/ruang kontrol (termasuk foto lebar aula simulasi 4K) dengan 4 video vertikal.',
+      summary: 'Seluruh 15 aset di balik layar pelatihan dan simulasi siaran Evio Multimedia Batch #4, memadukan 10 foto lapangan/ruang kontrol (termasuk foto lebar aula simulasi 4K) dengan 5 video vertikal.',
       fieldNote: 'Meliputi operasi meja switcher, pantauan multiview, rigging kamera, kerapian kabel, dan verifikasi siaran langsung dalam simulasi produksi skala penuh.',
       folderSource: 'SAYA DIBALIK LAYAR / EVIO MULTIMEDIA'
     },
@@ -522,6 +542,28 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           tag: 'FLOOR OPS',
           caption: 'Pantauan aula simulasi memperlihatkan tata cahaya panggung, koordinasi kru, dan posisi kamera.',
           alt: 'Video vertikal aula simulasi produksi langsung Evio Multimedia lengkap dengan kru'
+        }
+      },
+      {
+        id: 'evio-v05',
+        code: 'V-05',
+        duration: '0:11',
+        videoSrc: '/media/reels/bts-evio-05-audio-bus.mp4',
+        poster: '/media/productions/evio-multimedia/v05-audio-bus.webp',
+        width: 540,
+        height: 960,
+        vertical: true,
+        en: {
+          title: 'Digital Audio Bus & Meters',
+          tag: 'AUDIO BUS',
+          caption: 'Eleven-second vMix audio mixer check tracking stereo meters, DeckLink input buses, and master faders during Evio Multimedia training.',
+          alt: 'Vertical video tracking live vMix digital audio meters and broadcast bus faders during Evio Multimedia training'
+        },
+        idText: {
+          title: 'Meter Bus Audio Digital',
+          tag: 'BUS AUDIO',
+          caption: 'Rekaman 11 detik memantau level meter stereo vMix, jalur DeckLink, dan fader master saat sesi training Evio Multimedia.',
+          alt: 'Video vertikal memantau meter audio digital vMix dan fader bus saat training Evio Multimedia'
         }
       }
     ],
@@ -1233,7 +1275,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
   },
 
   // ==========================================================
-  // 05. NATIVE RADIO (5 photos + 4 videos = 9 assets)
+  // 05. NATIVE RADIO (4 photos + 3 videos = 7 assets)
   // ==========================================================
   {
     slug: 'native-radio',
@@ -1250,7 +1292,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       subtitle: 'Live Control Room Switching, Audio Bus & Broadcast Crew',
       role: 'vMix Operator & Control Room Ops',
       location: 'STMM MMTC Yogyakarta',
-      summary: 'All 9 assets from the Native Radio live broadcast sessions, combining 5 control-room photos with 4 upright video clips capturing hardware switcher keys, mixer teamwork, and live dual-box transmission.',
+      summary: 'All 7 assets from the Native Radio live broadcast sessions, combining 4 control-room photos with 3 upright video clips capturing hardware switcher keys, mixer teamwork, and live dual-box transmission.',
       fieldNote: 'Balanced live vMix camera switching with audio console level monitoring inside an acoustic control room under active ON AIR tally light.',
       folderSource: 'SAYA DIBALIK LAYAR / NATIVE RADIO'
     },
@@ -1259,7 +1301,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       subtitle: 'Switching Ruang Kontrol, Bus Audio & Kru Siaran',
       role: 'Operator vMix & Ruang Kontrol',
       location: 'STMM MMTC Yogyakarta',
-      summary: 'Seluruh 9 aset dari sesi siaran langsung Native Radio, menggabungkan 5 foto ruang kontrol dengan 4 video vertikal yang merekam tombol switcher fisik, kerja tim mixer, dan transmisi dual-box.',
+      summary: 'Seluruh 7 aset dari sesi siaran langsung Native Radio, menggabungkan 4 foto ruang kontrol dengan 3 video vertikal yang merekam tombol switcher fisik, kerja tim mixer, dan transmisi dual-box.',
       fieldNote: 'Menyeimbangkan perpindahan kamera vMix dengan pemantauan level konsol audio di ruang kontrol akustik selama lampu tally ON AIR menyala.',
       folderSource: 'SAYA DIBALIK LAYAR / NATIVE RADIO'
     },
@@ -1328,28 +1370,6 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           tag: 'BTS SWITCHER',
           caption: 'Rekaman ruang kontrol memperlihatkan layar dual-box siaran dan tombol tally switcher aktif.',
           alt: 'Video vertikal panel tombol switcher vMix menyala dan monitor multiview di Native Radio'
-        }
-      },
-      {
-        id: 'nat-v04',
-        code: 'V-04',
-        duration: '0:11',
-        videoSrc: '/media/reels/bts-native-04-audio-bus.mp4',
-        poster: '/media/productions/native-radio/v04-audio-bus.webp',
-        width: 540,
-        height: 960,
-        vertical: true,
-        en: {
-          title: 'Digital Audio Bus & Meters',
-          tag: 'AUDIO BUS',
-          caption: 'Eleven-second screen check watching live stereo meters and master faders during broadcast.',
-          alt: 'Vertical video tracking live digital audio meters and broadcast bus faders at Native Radio'
-        },
-        idText: {
-          title: 'Meter Bus Audio Digital',
-          tag: 'BUS AUDIO',
-          caption: 'Rekaman 11 detik memantau level meter stereo dan fader master saat program berlangsung.',
-          alt: 'Video vertikal memantau meter audio digital dan fader bus siaran di Native Radio'
         }
       }
     ],
@@ -1431,26 +1451,6 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           tag: 'TIM SIARAN',
           caption: 'Potret tim ruang kontrol memegang banner stasiun Native Radio setelah siaran.',
           alt: 'Foto grup vertikal kru Native Radio memegang banner stasiun ungu di dalam studio'
-        }
-      },
-      {
-        id: 'nat-p05',
-        code: '05',
-        src: '/media/productions/native-radio/05-wa0074-studio-wrap-group.webp',
-        width: 1400,
-        height: 788,
-        objectPosition: 'center 35%',
-        en: {
-          title: 'Acoustic Room Post-Show Crew',
-          tag: 'CREW WRAP',
-          caption: 'Wide group wrap photograph gathering all broadcast crew inside the acoustic studio room.',
-          alt: 'Wide group wrap photo of the full Native Radio crew seated and standing inside the acoustic studio'
-        },
-        idText: {
-          title: 'Foto Wrap Seluruh Kru Studio',
-          tag: 'WRAP KRU',
-          caption: 'Foto penutupan bersama seluruh kru produksi di dalam ruang studio akustik.',
-          alt: 'Foto grup lebar seluruh kru Native Radio setelah siaran di ruang akustik'
         }
       }
     ]
