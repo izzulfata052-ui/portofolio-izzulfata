@@ -416,6 +416,7 @@ export function App() {
 
             <BehanceProfileBoard
               profile={displayState.profile}
+              motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.profile}
               onOpenCv={() => setCvOpen(true)}

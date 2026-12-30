@@ -135,7 +135,7 @@ export function StudiesPage({
             </div>
             <div className="arc-stat-cell">
               <dt>{copy.statPlatesLabel}</dt>
-              <dd>32</dd>
+              <dd>23</dd>
             </div>
           </dl>
         </div>

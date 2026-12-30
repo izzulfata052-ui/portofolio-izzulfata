@@ -87,8 +87,8 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'GitHub Repo',
     plateHint: 'Select any plate for Darkroom Lightbox',
     closingHeading: 'Inspect the Full Drive Catalog',
-    closingBody: 'Jump straight into the 32 categorized archive plates and videos, or return to the 8-board Monograph and 45-second Master Showreel.',
-    closingArchiveCta: 'Open Full Archive (32 Works)',
+    closingBody: 'Jump straight into the 23 unique archive plates and videos (zero duplicates), or return to the 8-board Monograph and 45-second Master Showreel.',
+    closingArchiveCta: 'Open Full Archive (23 Works)',
     closingHomeCta: 'Back to 8-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Production Studies...'
@@ -110,8 +110,8 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'Repo GitHub',
     plateHint: 'Klik foto mana pun untuk Lightbox Darkroom',
     closingHeading: 'Jelajahi Katalog Drive Lengkap',
-    closingBody: 'Buka 32 foto dan potongan video arsip terkelompok, atau kembali ke Monograf 8 board dan Master Showreel 45 detik.',
-    closingArchiveCta: 'Buka Arsip Lengkap (32 Karya)',
+    closingBody: 'Buka 23 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 8 board dan Master Showreel 45 detik.',
+    closingArchiveCta: 'Buka Arsip Lengkap (23 Karya)',
     closingHomeCta: 'Kembali ke Monograf 8 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Studi Produksi...'
@@ -145,7 +145,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Queued VT, bumper & stinger playback cues (Ace One Radio)',
         'Live FOH & control-room production documentation (Showklik 2025, UPNext)'
       ],
-      actionLabel: 'Open Broadcast Archive (9 Works)',
+      actionLabel: 'Open Broadcast Archive (7 Works)',
       plates: [
         {
           src: '/media/archive/arc-b06-upnext-control.webp',
@@ -181,7 +181,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Cueing VT, bumper, dan stinger playback (Ace One Radio)',
         'Dokumentasi teknis FOH & ruang kontrol (Showklik 2025, UPNext)'
       ],
-      actionLabel: 'Buka Arsip Broadcast (9 Karya)',
+      actionLabel: 'Buka Arsip Broadcast (7 Karya)',
       plates: [
         {
           src: '/media/archive/arc-b06-upnext-control.webp',
@@ -227,10 +227,10 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Completed 8-minute documentary: Garis Tangan Pengrajin (Camera & Online Editor)',
         'Full 16:9 grade + 3 vertical Shorts cuts for Podcast Ningkost Eps 1 "Gacoan"'
       ],
-      actionLabel: 'Open Film & Crew Archive (9 Works)',
+      actionLabel: 'Open Film & Crew Archive (2 Works)',
       plates: [
         {
-          src: '/media/archive/arc-k07-higte-clapperboard.webp',
+          src: '/media/productions/hows-it-going-to-end/03-dsc05921-clapperboard-14b.webp',
           width: 960,
           height: 540,
           tag: 'SLATE ROLL 14B',
@@ -262,10 +262,10 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Dokumenter 8 menit: Garis Tangan Pengrajin (Kamera & Editor Online)',
         'Grading penuh 16:9 + 3 klip Shorts vertikal Podcast Ningkost Eps 1 "Gacoan"'
       ],
-      actionLabel: 'Buka Arsip Film & Kru (9 Karya)',
+      actionLabel: 'Buka Arsip Film & Kru (2 Karya)',
       plates: [
         {
-          src: '/media/archive/arc-k07-higte-clapperboard.webp',
+          src: '/media/productions/hows-it-going-to-end/03-dsc05921-clapperboard-14b.webp',
           width: 960,
           height: 540,
           tag: 'SLATE ROLL 14B',

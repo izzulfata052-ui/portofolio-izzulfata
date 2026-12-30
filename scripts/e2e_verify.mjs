@@ -402,10 +402,19 @@ try {
   await page.waitForSelector('#proj-01a video.bbr-video');
   await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'PGM' }).click();
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();
-  await page.locator('#proj-01b .reel-pill-btn', { hasText: 'Wrap Lagi' }).click();
+  assert.equal(await page.locator('#proj-01b .reel-pill-btn').count(), 3, 'Expected 3 Ningkost reels in 01B (Wrap Lagi moved to 01C)');
   await page.locator('#proj-01c').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 2, 'Expected 2 films in 01C (Garis Tangan & Wrap Lagi)');
+  await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Wrap Lagi' }).click();
   await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
   await page.waitForSelector('#proj-01c .b02d-doc-bay video');
+  const avatarFilter = await page.locator('.ly-card-photo-frame img').evaluate((el) => getComputedStyle(el).filter);
+  assert.equal(avatarFilter.includes('grayscale'), false, `Profile photo must be full color, got filter=${avatarFilter}`);
+  const tkLogos = await page.locator('.bh-keycap-3d .tk-logo-img').evaluateAll((els) =>
+    els.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }))
+  );
+  assert.equal(tkLogos.length, 6, 'Expected 6 official toolkit logo images');
+  assert.ok(tkLogos.every((l) => l.ok), `Broken toolkit logos: ${JSON.stringify(tkLogos)}`);
   await page.locator('#proj-03a').scrollIntoViewIfNeeded();
   await page.locator('#proj-03a .bph-live-card .reel-play-overlay').click();
   await page.waitForSelector('#proj-03a .bph-live-card video');
@@ -476,13 +485,13 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
   console.log('CHECK 17 PASS: Spotlight 4 tabs & Signal Flow / KP Kit / Clean View removal verified');
 
-  // CHECK 19: Dedicated /archive Full Drive Catalog Page (32 unseen works, filters, video HTTP 200, lightbox, EN/ID, direct load)
+  // CHECK 19: Dedicated /archive Full Drive Catalog Page (23 unique unseen works, zero duplicates vs / or BTS pages)
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.studio-header .sh-nav a[href="/archive"]').click();
   await page.waitForSelector('h1.arc-h1');
   assert.equal(new URL(page.url()).pathname, '/archive', 'Expected /archive pathname after clicking Archive nav link');
-  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 4 && document.querySelectorAll('[data-arc-item="photo"]').length === 28);
+  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 3 && document.querySelectorAll('[data-arc-item="photo"]').length === 20);
 
   // Scroll through archive so lazy images decode
   await page.evaluate(async () => {
@@ -507,35 +516,34 @@ try {
   );
   assert.deepEqual(arcBroken, [], `Broken archive images: ${arcBroken.join(', ')}`);
 
-  // Category filter counts (broadcast: 3v+6p, stage: 0v+7p, culture: 0v+7p, crew: 1v+8p, all: 4v+28p)
+  // Category filter counts (broadcast: 2v+5p, stage: 0v+7p, culture: 0v+7p, crew: 1v+1p, all: 3v+20p)
   const expectCounts = async (v, p) => {
     assert.equal(await page.locator('[data-arc-item="video"]').count(), v, `Expected ${v} videos`);
     assert.equal(await page.locator('[data-arc-item="photo"]').count(), p, `Expected ${p} photos`);
   };
   await page.locator('[data-arc-cat="broadcast"]').click();
-  await expectCounts(3, 6);
+  await expectCounts(2, 5);
   await page.locator('[data-arc-cat="stage"]').click();
   await expectCounts(0, 7);
   await page.locator('[data-arc-cat="culture"]').click();
   await expectCounts(0, 7);
   await page.locator('[data-arc-cat="crew"]').click();
-  await expectCounts(1, 8);
+  await expectCounts(1, 1);
   await page.locator('[data-arc-cat="all"]').click();
-  await expectCounts(4, 28);
+  await expectCounts(3, 20);
 
   // Media filter toggles
   await page.locator('[data-arc-media="video"]').click();
-  await expectCounts(4, 0);
+  await expectCounts(3, 0);
   await page.locator('[data-arc-media="photo"]').click();
-  await expectCounts(0, 28);
+  await expectCounts(0, 20);
   await page.locator('[data-arc-media="all"]').click();
-  await expectCounts(4, 28);
+  await expectCounts(3, 20);
 
-  // Play Drama Radio KISMIS + HEAD check all 4 new MP4 files
+  // Play Drama Radio KISMIS + HEAD check all 3 unique archive MP4 files
   await page.locator('.arc-video-card', { hasText: 'KISMIS' }).locator('.reel-play-overlay').click();
   await page.waitForSelector('.arc-video-stage video.arc-video-el');
   for (const urlPath of [
-    '/media/reels/arc-native-switcher-bts.mp4',
     '/media/reels/arc-drama-radio-kismis.mp4',
     '/media/reels/arc-bbc-studio-visit.mp4',
     '/media/reels/arc-podcast-ningkost-16x9.mp4'
@@ -548,11 +556,11 @@ try {
   // Archive Grid | Index view switcher check
   await page.locator('[data-arc-view="index"]').click();
   await page.waitForSelector('[data-arc-index-layout="true"]');
-  assert.equal(await page.locator('.arc-idx-row').count(), 28, 'Expected 28 rows in /archive Index view');
+  assert.equal(await page.locator('.arc-idx-row').count(), 20, 'Expected 20 rows in /archive Index view');
   await page.locator('.arc-idx-row').nth(2).hover();
   await page.waitForTimeout(100);
   const idxCounter = await page.locator('.arc-idx-counter').textContent();
-  assert.ok(idxCounter?.includes('03 / 28'), `Expected 03 / 28 in archive index preview, got ${idxCounter}`);
+  assert.ok(idxCounter?.includes('03 / 20'), `Expected 03 / 20 in archive index preview, got ${idxCounter}`);
   await page.locator('[data-arc-view="grid"]').click();
   await page.waitForSelector('.arc-photo-grid');
 
@@ -562,7 +570,7 @@ try {
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const arcLbTitle = await page.locator('#arc-lb-title').textContent();
-  assert.ok(arcLbTitle?.includes('2 / 28'), `Expected archive lightbox 2 / 28, got ${arcLbTitle}`);
+  assert.ok(arcLbTitle?.includes('2 / 20'), `Expected archive lightbox 2 / 20, got ${arcLbTitle}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#arc-lb-title').count(), 0);
 
@@ -599,7 +607,7 @@ try {
   assert.equal(await page.locator('article.bh-board').count(), 8, 'Expected 8 boards after returning from /archive');
   assert.deepEqual(consoleErrors, [], `Console errors after Check 19: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 19: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 19 PASS: /archive route (32 works, 0 broken imgs, filters, 4 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+  console.log('CHECK 19 PASS: /archive route (23 unique works, 0 dupes, 0 broken imgs, filters, 3 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
 
   // CHECK 20: Dedicated /studies Production Case Studies page (4 spreads, explicit img dimensions, filters, video, lightbox, /archive?cat=broadcast deep-link, 820px header, direct load)
   await page.setViewportSize({ width: 1360, height: 900 });
@@ -656,7 +664,7 @@ try {
   await page.waitForSelector('h1.arc-h1');
   assert.equal(new URL(page.url()).pathname, '/archive');
   assert.equal(new URL(page.url()).searchParams.get('cat'), 'broadcast');
-  await expectCounts(3, 6);
+  await expectCounts(2, 5);
 
   // Direct load /studies + EN/ID toggle + multi-viewport sweep incl. 820px header height
   await page.goto(new URL('/studies', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });

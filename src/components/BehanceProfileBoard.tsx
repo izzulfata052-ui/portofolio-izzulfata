@@ -1,12 +1,17 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { ProfileInfo, ToolkitKeycap } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 import { ContactIcon } from './BehanceIcons';
 import { LanyardBadge } from './LanyardBadge';
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface BehanceProfileBoardProps {
   profile: ProfileInfo;
+  motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['profile'];
   onOpenCv: () => void;
@@ -21,36 +26,119 @@ const KEY_LED_TOKENS = [
   'var(--accent-steel)'
 ];
 
+const OFFICIAL_TOOLKIT_LOGOS: Record<string, { src: string; width: number; height: number; surface: string; pad?: string }> = {
+  pr: { src: '/media/logos/adobe-pr.svg', width: 60, height: 60, surface: '#00005B', pad: '0px' },
+  ae: { src: '/media/logos/adobe-ae.svg', width: 60, height: 60, surface: '#00005B', pad: '0px' },
+  vm: { src: '/media/logos/vmix-logo.png', width: 280, height: 106, surface: '#FFFFFF', pad: '6px' },
+  ps: { src: '/media/logos/adobe-lr.svg', width: 60, height: 60, surface: '#001E36', pad: '0px' },
+  d3: { src: '/media/logos/threejs.svg', width: 48, height: 48, surface: '#0B0A09', pad: '10px' },
+  dev: { src: '/media/logos/react.svg', width: 48, height: 48, surface: '#0E1621', pad: '9px' }
+};
+
 function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
-  if (tool.id === 'd3') {
-    return (
-      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-        <circle cx="23" cy="23" r="6.2" fill="currentColor" />
-        <ellipse cx="23" cy="23" rx="16.5" ry="7.6" transform="rotate(-24 23 23)" stroke="currentColor" strokeWidth="3.2" />
-        <ellipse cx="23" cy="23" rx="16.5" ry="7.6" transform="rotate(36 23 23)" stroke="currentColor" strokeWidth="3.2" strokeOpacity="0.9" />
-      </svg>
-    );
-  }
-  if (tool.id === 'dev') {
-    return (
-      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
-        <path d="M16 14L8 23L16 32" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M30 14L38 23L30 32" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M25.5 11L20.5 35" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return <strong>{tool.code}</strong>;
+  const asset = OFFICIAL_TOOLKIT_LOGOS[tool.id];
+  if (!asset) return <strong>{tool.code}</strong>;
+  return (
+    <img
+      src={asset.src}
+      alt={tool.name}
+      width={asset.width}
+      height={asset.height}
+      loading="lazy"
+      draggable={false}
+      className={`tk-logo-img tk-logo-img--${tool.id}`}
+    />
+  );
 }
 
 export function BehanceProfileBoard({
   profile,
+  motionPaused,
   soundEnabled,
   copy,
   onOpenCv
 }: BehanceProfileBoardProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolkitKeycap | null>(null);
+  const toolkitGridRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const grid = toolkitGridRef.current;
+    if (!grid) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || motionPaused) return;
+    const cards = Array.from(grid.querySelectorAll<HTMLButtonElement>('.bh-keycap-3d'));
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        cards,
+        { opacity: 0.25, y: 24, rotateX: -34, scale: 0.9, transformPerspective: 760 },
+        {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          scale: 1,
+          duration: 0.68,
+          stagger: 0.065,
+          ease: 'back.out(1.45)',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 88%',
+            once: true
+          }
+        }
+      );
+    }, grid);
+    return () => ctx.revert();
+  }, [motionPaused]);
+
+  const handleKeycapMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (motionPaused || !window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+    const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+    const rY = (px - 0.5) * 26;
+    const rX = (0.5 - py) * 26;
+    el.style.setProperty('--spot-x', `${Math.round(px * 100)}%`);
+    el.style.setProperty('--spot-y', `${Math.round(py * 100)}%`);
+    gsap.to(el, {
+      rotateX: rX,
+      rotateY: rY,
+      y: -5,
+      scale: 1.06,
+      transformPerspective: 760,
+      duration: 0.22,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  };
+
+  const handleKeycapLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget;
+    gsap.to(el, {
+      rotateX: 0,
+      rotateY: 0,
+      y: 0,
+      scale: 1,
+      duration: 0.55,
+      ease: 'elastic.out(1, 0.45)',
+      overwrite: 'auto'
+    });
+  };
+
+  const handleKeycapClick = (e: React.MouseEvent<HTMLButtonElement>, tool: ToolkitKeycap) => {
+    playRelayClick(soundEnabled);
+    setActiveTool(tool);
+    if (!motionPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(
+        e.currentTarget,
+        { scale: 0.92, y: 1 },
+        { scale: 1.04, y: -4, duration: 0.45, ease: 'elastic.out(1, 0.42)', overwrite: 'auto' }
+      );
+    }
+  };
 
   const handleCopy = async (text: string) => {
     try {
@@ -184,33 +272,40 @@ export function BehanceProfileBoard({
                 <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem)', marginBottom: 16 }}>
                   {copy.toolkit}
                 </h3>
-                <div className="bh-toolkit-grid">
-                  {profile.toolkit.map((tool, idx) => (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      className={`bh-keycap-3d ${activeTool?.id === tool.id ? 'is-active' : ''}`}
-                      style={{
-                        ['--key-led' as string]: KEY_LED_TOKENS[idx % KEY_LED_TOKENS.length]
-                      }}
-                      title={tool.name}
-                      aria-label={tool.id === 'd3' || tool.id === 'dev' ? tool.name : `${tool.code} ${tool.name}`}
-                      aria-pressed={activeTool?.id === tool.id}
-                      onMouseEnter={() => setActiveTool(tool)}
-                      onFocus={() => setActiveTool(tool)}
-                      onClick={() => {
-                        playRelayClick(soundEnabled);
-                        setActiveTool(tool);
-                      }}
-                    >
-                      <span className="bh-keycap-inner" aria-hidden="true">
-                        <ToolkitGlyph tool={tool} />
-                      </span>
-                      <span className="bh-keycap-tip" aria-hidden="true">
-                        {tool.name}
-                      </span>
-                    </button>
-                  ))}
+                <div ref={toolkitGridRef} className="bh-toolkit-grid">
+                  {profile.toolkit.map((tool, idx) => {
+                    const asset = OFFICIAL_TOOLKIT_LOGOS[tool.id];
+                    return (
+                      <button
+                        key={tool.id}
+                        type="button"
+                        className={`bh-keycap-3d ${activeTool?.id === tool.id ? 'is-active' : ''}`}
+                        style={{
+                          ['--key-led' as string]: KEY_LED_TOKENS[idx % KEY_LED_TOKENS.length]
+                        }}
+                        title={tool.name}
+                        aria-label={tool.id === 'd3' || tool.id === 'dev' ? tool.name : `${tool.code} ${tool.name}`}
+                        aria-pressed={activeTool?.id === tool.id}
+                        onPointerMove={handleKeycapMove}
+                        onPointerLeave={handleKeycapLeave}
+                        onMouseEnter={() => setActiveTool(tool)}
+                        onFocus={() => setActiveTool(tool)}
+                        onClick={(e) => handleKeycapClick(e, tool)}
+                      >
+                        <span
+                          className="bh-keycap-inner bh-keycap-inner--logo"
+                          style={{
+                            background: asset?.surface ?? '#0E1014',
+                            padding: asset?.pad ?? '4px'
+                          }}
+                          aria-hidden="true"
+                        >
+                          <ToolkitGlyph tool={tool} />
+                        </span>
+                        <span className="bh-keycap-sheen" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
                 </div>
                 <p className="bh-toolkit-readout" aria-live="polite">
                   {activeTool ? `${activeTool.name} \u00b7 ${activeTool.note}` : copy.toolkitHint}

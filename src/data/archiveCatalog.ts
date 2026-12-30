@@ -69,7 +69,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Back to Monograph',
     folioLine: 'Google Drive Catalog \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Full Works Archive',
-    lead: 'Thirty-two additional verified works from production drives, arranged by category. None of these plates repeat the main frames on the 8-board Monograph.',
+    lead: 'Twenty-three additional unique works from production drives, arranged by category. Zero overlap with the 8-board Monograph or the 5 behind-the-scenes production pages.',
     statTotalLabel: 'Total Works',
     statVideoLabel: 'Video Cuts',
     statPhotoLabel: 'Photo Plates',
@@ -103,7 +103,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Kembali ke Monograf',
     folioLine: 'Katalog Google Drive \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Arsip Karya Lengkap',
-    lead: 'Tiga puluh dua karya tambahan terverifikasi dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang foto utama pada Monograf 8 board.',
+    lead: 'Dua puluh tiga karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 8 board maupun 5 halaman di balik layar.',
     statTotalLabel: 'Total Karya',
     statVideoLabel: 'Potongan Video',
     statPhotoLabel: 'Galeri Foto',
@@ -137,36 +137,8 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
 
 export const ARCHIVE_ITEMS: ArchiveItem[] = [
   // ==========================================================
-  // 01. BROADCAST & RADIO (3 videos + 4 photos = 7)
+  // 01. BROADCAST & RADIO (2 videos + 5 photos = 7)
   // ==========================================================
-  {
-    id: 'arc-v01-native-switcher',
-    code: 'BR-V1',
-    category: 'broadcast',
-    mediaType: 'video',
-    year: '2026',
-    aspectLabel: '9:16 BTS',
-    src: '/media/archive/arc-v01-native-switcher.webp',
-    videoSrc: '/media/reels/arc-native-switcher-bts.mp4',
-    vertical: true,
-    duration: '0:09',
-    en: {
-      title: 'Native Radio: Live vMix Switcher Desk',
-      tag: 'LIVE BTS VIDEO',
-      project: 'Native Radio STMM MMTC',
-      role: 'vMix Operator & Control Room Ops',
-      caption: 'Upright control-room capture showing the dual-box live stream output and illuminated hardware switcher keys during broadcast.',
-      alt: 'Vertical video poster of the Native Radio vMix live switcher desk and multiview output monitor'
-    },
-    idText: {
-      title: 'Native Radio: Meja Switcher vMix Live',
-      tag: 'VIDEO BTS LIVE',
-      project: 'Native Radio STMM MMTC',
-      role: 'Operator vMix & Ruang Kontrol',
-      caption: 'Rekaman vertikal ruang kontrol saat layar dual-box siaran dan tombol tally switcher aktif mengawal program.',
-      alt: 'Poster video vertikal meja switcher vMix live dan monitor multiview di Native Radio'
-    }
-  },
   {
     id: 'arc-v02-kismis',
     code: 'BR-V2',
@@ -295,32 +267,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       role: 'Operator Kru (Dalam Frame)',
       caption: 'Lensa fisheye melingkar menampilkan Izzul di sisi tengah-kiri bersama kru di dekat konsol audio, monitor KRK, dan jendela ruang siar.',
       alt: 'Foto fisheye melingkar Izzul Fata dan kru radio di ruang kontrol menghadap bilik ON AIR'
-    }
-  },
-  {
-    id: 'arc-b04-evio-stack',
-    code: 'BR-04',
-    category: 'broadcast',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:4 BTS',
-    src: '/media/archive/arc-b04-evio-stack.webp',
-    objectPosition: 'center 42%',
-    en: {
-      title: 'Evio Multimedia: vMix & Hollyland Stack',
-      tag: 'SWITCHER RACK',
-      project: 'Evio Multimedia Batch #4',
-      role: 'vMix & Stream Operator',
-      caption: 'Live production monitor stack displaying active vMix multi-view program feeds alongside wireless comms monitoring.',
-      alt: 'Close vertical view of the vMix multi-view switcher monitors and control panel at Evio Multimedia'
-    },
-    idText: {
-      title: 'Evio Multimedia: Rak vMix & Hollyland',
-      tag: 'RAK SWITCHER',
-      project: 'Evio Multimedia Batch #4',
-      role: 'Operator vMix & Stream',
-      caption: 'Susunan monitor produksi saat siaran menampilkan feed multi-view vMix dan pemantauan sinyal nirkabel.',
-      alt: 'Foto vertikal dekat monitor multi-view vMix dan panel kendali di Evio Multimedia'
     }
   },
   {
@@ -769,186 +715,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       role: 'Editor Video & Colorist',
       caption: 'Cuplikan tiga sudut kamera saat senja di rooftop dari episode penuh 16:9 yang telah melalui proses color grading.',
       alt: 'Frame lebar senja di rooftop dua pembawa acara merekam Podcast Ningkost dengan mixer audio'
-    }
-  },
-  {
-    id: 'arc-k01-flow-ots-monitor',
-    code: 'CR-01',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 BTS',
-    src: '/media/archive/arc-k01-flow-ots-monitor.webp',
-    en: {
-      title: 'Flow Media: Over-the-Shoulder Monitor',
-      tag: 'CAMERA OPS',
-      project: 'Flow Media Live Event',
-      role: 'Camera Person (In Frame)',
-      caption: 'Over-the-shoulder perspective past Izzul in comms headset checking talent framing inside the live viewfinder monitor.',
-      alt: 'Over-the-shoulder photo past Izzul Fata looking at a live broadcast camera monitor facing the lit stage'
-    },
-    idText: {
-      title: 'Flow Media: Sudut Monitor Kamera',
-      tag: 'OPERASI KAMERA',
-      project: 'Acara Live Flow Media',
-      role: 'Camera Person (Dalam Frame)',
-      caption: 'Sudut pandang dari belakang bahu Izzul saat mengecek framing narasumber di layar viewfinder kamera broadcast.',
-      alt: 'Foto dari belakang bahu Izzul Fata memantau layar monitor kamera broadcast menghadap panggung'
-    }
-  },
-  {
-    id: 'arc-k02-flow-pedestal-front',
-    code: 'CR-02',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 BTS',
-    src: '/media/archive/arc-k02-flow-pedestal-front.webp',
-    objectPosition: 'center 25%',
-    en: {
-      title: 'Flow Media: Pedestal Operator Front',
-      tag: 'IN PRODUCTION',
-      project: 'Flow Media Live Event',
-      role: 'Camera Person (In Frame)',
-      caption: 'Front-angle frame capturing Izzul adjusting the Grass Valley studio camera controls and dolly position on the floor.',
-      alt: 'Front-side photo of Izzul Fata operating a pedestal broadcast camera during a live event'
-    },
-    idText: {
-      title: 'Flow Media: Operator Kamera Pedestal',
-      tag: 'DI PRODUKSI',
-      project: 'Acara Live Flow Media',
-      role: 'Camera Person (Dalam Frame)',
-      caption: 'Tangkapan depan saat Izzul mengatur kendali kamera pedestal Grass Valley di lantai produksi.',
-      alt: 'Foto tampak depan-samping Izzul Fata mengoperasikan kamera pedestal broadcast saat acara live'
-    }
-  },
-  {
-    id: 'arc-k03-flow-crew-poster',
-    code: 'CR-03',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '4:5 POSTER',
-    src: '/media/archive/arc-k03-flow-crew-poster.webp',
-    fit: 'contain',
-    en: {
-      title: 'Flow Media: Crew Camera ID Poster',
-      tag: 'CREW GRAPHIC',
-      project: 'Flow Media Broadcast Crew',
-      role: 'Camera Person (Izzulfata)',
-      caption: 'Official crew identification graphic issued for Flow Media live broadcast operations listing Izzulfata Ahsan As Sidqy.',
-      alt: 'Official Flow Media Crew Camera poster featuring Izzulfata Ahsan As Sidqy'
-    },
-    idText: {
-      title: 'Flow Media: Poster Kru Kamera Resmi',
-      tag: 'GRAFIS KRU',
-      project: 'Kru Broadcast Flow Media',
-      role: 'Camera Person (Izzulfata)',
-      caption: 'Grafis identitas kru resmi produksi live broadcast Flow Media atas nama Izzulfata Ahsan As Sidqy.',
-      alt: 'Poster resmi Flow Media Crew Camera menampilkan Izzulfata Ahsan As Sidqy'
-    }
-  },
-  {
-    id: 'arc-k04-aceone-desk',
-    code: 'CR-04',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '16:9 BTS',
-    src: '/media/archive/arc-k04-aceone-desk.webp',
-    objectPosition: 'center 25%',
-    en: {
-      title: 'Ace One Radio: Playback Workstation',
-      tag: 'PLAYBACK OPS',
-      project: 'Ace One Radio On Air',
-      role: 'Playback Operator (In Frame)',
-      caption: 'Tight workstation angle showing Izzul monitoring cues with studio headphones at the laptop playback desk.',
-      alt: 'Close side photo of Izzul Fata wearing headphones at the Ace One Radio playback laptop'
-    },
-    idText: {
-      title: 'Ace One Radio: Meja Playback',
-      tag: 'OPERASI PLAYBACK',
-      project: 'Siaran Ace One Radio',
-      role: 'Operator Playback (Dalam Frame)',
-      caption: 'Sudut dekat meja operator saat Izzul memantau cue audio dengan headphone di depan laptop playback.',
-      alt: 'Foto samping dekat Izzul Fata memakai headphone di meja laptop playback Ace One Radio'
-    }
-  },
-  {
-    id: 'arc-k05-native-mixer-crew',
-    code: 'CR-05',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:4 BTS',
-    src: '/media/archive/arc-k05-native-mixer-crew.webp',
-    objectPosition: 'center 28%',
-    en: {
-      title: 'Native Radio: Audio Console & Crew',
-      tag: 'CONTROL ROOM',
-      project: 'Native Radio Live Broadcast',
-      role: 'vMix & Crew Support (In Frame)',
-      caption: 'Side control-room angle documenting the audio mixing desk, monitor line, and Matekstosi crew during live transmission.',
-      alt: 'Vertical control-room photo of Izzul Fata and crew members operating the Native Radio audio mixer desk'
-    },
-    idText: {
-      title: 'Native Radio: Konsol Audio & Kru',
-      tag: 'RUANG KONTROL',
-      project: 'Siaran Langsung Native Radio',
-      role: 'Operator vMix & Kru (Dalam Frame)',
-      caption: 'Sudut samping ruang kontrol menampilkan meja mixer audio dan koordinasi kru Matekstosi saat siaran langsung.',
-      alt: 'Foto vertikal ruang kontrol Izzul Fata dan kru mengoperasikan konsol mixer Native Radio'
-    }
-  },
-  {
-    id: 'arc-k06-evio-studio-room',
-    code: 'CR-06',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:4 BTS',
-    src: '/media/archive/arc-k06-evio-studio-room.webp',
-    objectPosition: 'center 35%',
-    en: {
-      title: 'Evio Multimedia: Studio Rig Setup',
-      tag: 'TRAINING OPS',
-      project: 'Evio Multimedia Batch #4',
-      role: 'vMix & Stream Operator',
-      caption: 'Pre-broadcast training bay showing the Evio Multimedia backdrop, field camera rig, and cabling workstation.',
-      alt: 'Vertical photo inside the Evio Multimedia studio room showing camera rigging and operator desk'
-    },
-    idText: {
-      title: 'Evio Multimedia: Setup Rig Studio',
-      tag: 'PERSIAPAN OPS',
-      project: 'Evio Multimedia Batch #4',
-      role: 'Operator vMix & Stream',
-      caption: 'Suasana ruang latihan pra-siaran menampilkan papan Evio Multimedia, rig kamera lapangan, dan meja kabel.',
-      alt: 'Foto vertikal di ruang studio Evio Multimedia menampilkan rig kamera dan meja operator'
-    }
-  },
-  {
-    id: 'arc-k07-higte-clapperboard',
-    code: 'CR-07',
-    category: 'crew',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '16:9 FILM SET',
-    src: '/media/archive/arc-k07-higte-clapperboard.webp',
-    en: {
-      title: "How's It Going to End: Slate 14B",
-      tag: 'CLAPPERBOARD',
-      project: "Short Film: How's It Going to End",
-      role: 'Assistant Camera',
-      caption: 'On-set slate reading Roll 14, Scene B, Shot 1, Take 2 captured directly in front of the cinema camera matte box.',
-      alt: 'Close-up photo of the clapperboard slate for Hows It Going to End held before a cinema camera rig'
-    },
-    idText: {
-      title: "How's It Going to End: Slate 14B",
-      tag: 'CLAPPERBOARD',
-      project: "Film Pendek: How's It Going to End",
-      role: 'Asisten Kamera',
-      caption: 'Dokumentasi slate lokasi syuting untuk Roll 14 Scene B Shot 1 Take 2 tepat di depan matte box kamera.',
-      alt: 'Foto dekat clapperboard film Hows It Going to End di depan rig kamera sinema'
     }
   },
   {

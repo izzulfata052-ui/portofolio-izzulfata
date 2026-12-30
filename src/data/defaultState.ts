@@ -66,13 +66,13 @@ const baseProjects: PortfolioState['projects'] = [
     layout: 'crimson-campaign',
     title: 'NINGKOST PODCAST & REELS',
     subtitle: 'Podcast Editing, Color Grading & 9:16 Vertical Shorts',
-    clientLabel: 'Ningkost Podcast & Vertical Film Production',
-    role: 'Video Editor, Colorist, Shorts Editor & DOP',
+    clientLabel: 'Ningkost Podcast Production',
+    role: 'Video Editor, Colorist & Shorts Editor',
     summary:
-      'Full episode post-production and color grading for Podcast Ningkost Eps 1 "Gacoan", cut into three 1080x1920 vertical Shorts clips, paired with vertical short film "Kenapa Wrap Lagi" (DOP).',
+      'Full episode post-production and color grading for Podcast Ningkost Eps 1 "Gacoan", cut into three 1080x1920 vertical Shorts clips with matched skin tones and tight social pacing.',
     contributionHeading: 'Edit, Color & Vertical Pacing',
     contributionText:
-      'Handled offline/online editing, color grading, B-roll pacing, and vertical 9:16 framing for social clips ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul") plus cinematography on vertical short fiction.',
+      'Handled offline/online editing, color grading, B-roll pacing, and vertical 9:16 framing for all three social clips ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul").',
     paletteHexes: ['#C83E2B', '#C69C53', '#8E251A', '#F2ECE1'],
     dossier: {
       signalFlow:
@@ -88,8 +88,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Condensed long conversational podcast beats into sharp 16-second vertical cuts with readable timing and matched skin tones across camera angles.',
       deliverables: [
         'Full episode edit & color grade: Podcast Ningkost Eps 1 "Gacoan"',
-        '3 vertical Shorts clips (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)',
-        'Vertical short fiction cinematography: "Kenapa Wrap Lagi" (DOP)'
+        '3 vertical Shorts clips (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)'
       ]
     },
     deliverableUrl: 'https://instagram.com/izzulft',
@@ -104,11 +103,11 @@ const baseProjects: PortfolioState['projects'] = [
     section: '01',
     layout: 'cream-orange',
     title: 'Short Films & Documentary',
-    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END & GARIS TANGAN PENGRAJIN',
+    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END, KENAPA WRAP LAGI & GARIS TANGAN',
     clientLabel: 'STMM MMTC & Independent Film Productions',
     role: 'DOP, Assistant Camera, Camera Person & Online Editor',
     summary:
-      'Narrative and documentary camera work across three productions: "Sebab Akibat" (Director of Photography), "How\'s It Going to End" (Assistant Camera), and "Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor).',
+      'Narrative and documentary camera work across four productions: "Sebab Akibat" (DOP), "How\'s It Going to End" (AC), vertical short fiction "Kenapa Wrap Lagi" (DOP), and "Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor).',
     contributionHeading: 'Cinematography & Online Edit',
     contributionText:
       'Narrative framing, on-set camera assistance, and documentary online editing across student and independent film productions in Yogyakarta.',
@@ -128,6 +127,7 @@ const baseProjects: PortfolioState['projects'] = [
       deliverables: [
         '"Sebab Akibat" short film (Director of Photography)',
         '"How\'s It Going to End" short film (Assistant Camera)',
+        '"Kenapa Wrap Lagi" 9:16 vertical short film (DOP)',
         '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor)'
       ]
     },

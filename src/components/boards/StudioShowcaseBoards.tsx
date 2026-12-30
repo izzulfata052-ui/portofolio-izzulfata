@@ -213,16 +213,6 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       duration: '0:16',
       posterKey: 'still3',
       videoSrc: '/media/reels/ningkost-03-zul.mp4'
-    },
-    {
-      id: 'wrap',
-      code: '04',
-      badge: '04 WRAP',
-      shortLabel: 'Wrap Lagi',
-      title: 'Kenapa Wrap Lagi (9:16 DOP)',
-      duration: '0:16',
-      posterUrl: '/media/bts/poster-wrap-lagi.webp',
-      videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4'
     }
   ];
   const [activeReelIdx, setActiveReelIdx] = useState(0);
@@ -387,7 +377,39 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
+  const films: Array<{
+    id: string;
+    code: string;
+    shortLabel: string;
+    title: string;
+    duration: string;
+    poster: string;
+    videoSrc: string;
+    vertical?: boolean;
+  }> = [
+    {
+      id: 'pengrajin',
+      code: '01',
+      shortLabel: 'Garis Tangan',
+      title: 'Dokumenter Garis Tangan Pengrajin (16:9)',
+      duration: '0:18',
+      poster: '/media/bts/poster-doc-pengrajin.webp',
+      videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4'
+    },
+    {
+      id: 'wrap',
+      code: '02',
+      shortLabel: 'Wrap Lagi',
+      title: 'Kenapa Wrap Lagi (9:16 DOP)',
+      duration: '0:16',
+      poster: '/media/bts/poster-wrap-lagi.webp',
+      videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+      vertical: true
+    }
+  ];
+  const [activeFilmIdx, setActiveFilmIdx] = useState(0);
   const [playingDoc, setPlayingDoc] = useState(false);
+  const activeFilm = films[activeFilmIdx] ?? films[0];
   return (
     <article id={project.id} className="bh-board bh-board--cream" aria-labelledby={`${project.id}-h`}>
       <div className="b02d-top">
@@ -448,16 +470,35 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
         </div>
 
         <div className="b02d-doc-bay screening-room theme-dark print-hide">
+          <div className="b02d-film-pills reel-pill-row" role="group" aria-label={copy.selectReelAria}>
+            {films.map((film, idx) => (
+              <button
+                key={film.id}
+                type="button"
+                className={`reel-pill-btn ${idx === activeFilmIdx ? 'is-active' : ''}`}
+                aria-pressed={idx === activeFilmIdx}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  setActiveFilmIdx(idx);
+                  setPlayingDoc(false);
+                }}
+              >
+                <span className="reel-pill-code">{film.code}</span>
+                <span>{film.shortLabel}</span>
+              </button>
+            ))}
+          </div>
           {playingDoc ? (
             <div className="b02d-doc-playing">
               <video
-                src="/media/reels/doc-garis-tangan-pengrajin.mp4"
-                poster="/media/bts/poster-doc-pengrajin.webp"
+                key={activeFilm.videoSrc}
+                src={activeFilm.videoSrc}
+                poster={activeFilm.poster}
                 controls
                 autoPlay
                 playsInline
                 preload="metadata"
-                className="reel-video-el"
+                className={`reel-video-el ${activeFilm.vertical ? 'is-vertical' : ''}`}
               />
               <button
                 type="button"
@@ -470,17 +511,17 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           ) : (
             <div className="b02d-doc-poster">
               <img
-                src="/media/bts/poster-doc-pengrajin.webp"
-                alt="Dokumenter Garis Tangan Pengrajin highlight cut"
-                width={960}
-                height={540}
+                src={activeFilm.poster}
+                alt={activeFilm.title}
+                width={activeFilm.vertical ? 540 : 960}
+                height={activeFilm.vertical ? 960 : 540}
                 loading="lazy"
-                className="art-img-cover"
+                className={activeFilm.vertical ? 'art-img-contain' : 'art-img-cover'}
               />
               <button
                 type="button"
                 className="reel-play-overlay"
-                aria-label={`${copy.watchDocReel} 0:18`}
+                aria-label={`${copy.watchDocReel} ${activeFilm.duration}, ${activeFilm.title}`}
                 onClick={() => {
                   playRelayClick(soundEnabled);
                   setPlayingDoc(true);
@@ -492,7 +533,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                   </svg>
                 </span>
                 <span className="reel-play-label">
-                  {copy.watchDocReel} &bull; 0:18
+                  {copy.watchDocReel} &bull; {activeFilm.duration}
                 </span>
               </button>
             </div>

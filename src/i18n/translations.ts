@@ -401,8 +401,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
           ],
           projects: [
-            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Garis Tangan Pengrajin' },
-            { title: 'Ningkost Podcast & Kenapa Wrap Lagi', role: 'Editor / DOP', note: 'Full episode grade, 3 vertical Shorts, vertical short film' },
+            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Kenapa Wrap Lagi, Garis Tangan Pengrajin' },
+            { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
             { title: 'Bukanofficial Concert Archive', role: 'Photographer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
             { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
@@ -518,9 +518,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Technical Dossier',
       viewBoard: 'View Board',
       filterAria: 'Filter selected work by discipline',
-      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 32 additional Drive works spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, and cultural documentary.',
+      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 23 unique additional Drive works (zero duplicates) spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, and cultural documentary.',
       openStudiesCta: 'Read 4 Production Studies',
-      openArchiveCta: 'Open Full Archive (32 Works)'
+      openArchiveCta: 'Open Full Archive (23 Works)'
     },
     index: {
       heading: 'Project Index',
@@ -854,8 +854,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
           ],
           projects: [
-            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Garis Tangan Pengrajin' },
-            { title: 'Podcast Ningkost & Kenapa Wrap Lagi', role: 'Editor / DOP', note: 'Grading penuh, 3 klip Shorts vertikal, film pendek vertikal' },
+            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Kenapa Wrap Lagi, Garis Tangan Pengrajin' },
+            { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
             { title: 'Arsip Konser Bukanofficial', role: 'Fotografer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
             { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
@@ -971,9 +971,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Dossier Teknis',
       viewBoard: 'Buka Board',
       filterAria: 'Filter karya pilihan berdasarkan disiplin',
-      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 32 karya Drive tambahan mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, dan kirab budaya.',
+      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 23 karya Drive unik tambahan (tanpa duplikat) mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, dan kirab budaya.',
       openStudiesCta: 'Baca 4 Studi Produksi',
-      openArchiveCta: 'Buka Arsip Lengkap (32 Karya)'
+      openArchiveCta: 'Buka Arsip Lengkap (23 Karya)'
     },
     index: {
       heading: 'Indeks Proyek',
@@ -1306,31 +1306,30 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
   'proj-01b': {
     title: 'NINGKOST PODCAST & REELS',
     subtitle: 'Editing Podcast, Color Grading & Shorts Vertikal 9:16',
-    clientLabel: 'Podcast Ningkost & Produksi Film Vertikal',
-    role: 'Video Editor, Colorist, Editor Shorts & DOP',
+    clientLabel: 'Podcast Ningkost',
+    role: 'Video Editor, Colorist & Editor Shorts',
     summary:
-      'Pascaproduksi penuh dan color grading Podcast Ningkost Eps 1 "Gacoan", dipotong menjadi tiga klip Shorts vertikal 1080x1920, dipadukan dengan film pendek vertikal "Kenapa Wrap Lagi" (DOP).',
+      'Pascaproduksi penuh dan color grading Podcast Ningkost Eps 1 "Gacoan", dipotong menjadi tiga klip Shorts vertikal 1080x1920 dengan warna kulit seragam dan ritme sosial yang tajam.',
     contributionHeading: 'Editing, Warna & Ritme Vertikal',
     contributionText:
-      'Menangani editing offline/online, color grading, ritme B-roll, dan komposisi 9:16 untuk klip sosial ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul") serta sinematografi fiksi pendek vertikal.',
+      'Menangani editing offline/online, color grading, ritme B-roll, dan komposisi 9:16 untuk ketiga klip sosial ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul").',
     dossier: {
       signalFlow: 'Sinkronisasi kamera & audio multi-track -> pemotongan alur cerita -> penyamaan warna & grading -> reframe vertikal 9:16, takarir & ekspor master sosial.',
       gearStack: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut', 'Rig Kamera Mirrorless', 'Master Vertikal 1080x1920'],
       fieldNotes: 'Memadatkan percakapan podcast panjang menjadi potongan vertikal 16 detik dengan ritme tajam dan warna kulit seragam antar kamera.',
       deliverables: [
         'Editing & grading episode penuh: Podcast Ningkost Eps 1 "Gacoan"',
-        '3 klip Shorts vertikal (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)',
-        'Sinematografi fiksi pendek vertikal: "Kenapa Wrap Lagi" (DOP)'
+        '3 klip Shorts vertikal (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)'
       ]
     }
   },
   'proj-01c': {
     title: 'Film Pendek & Dokumenter',
-    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END & GARIS TANGAN PENGRAJIN',
+    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END, KENAPA WRAP LAGI & GARIS TANGAN',
     clientLabel: 'STMM MMTC & Produksi Film Independen',
     role: 'DOP, Asisten Kamera, Camera Person & Editor Online',
     summary:
-      'Pengambilan gambar naratif dan dokumenter pada tiga produksi: "Sebab Akibat" (Director of Photography), "How\'s It Going to End" (Asisten Kamera), serta "Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online).',
+      'Pengambilan gambar naratif dan dokumenter pada empat produksi: "Sebab Akibat" (DOP), "How\'s It Going to End" (Asisten Kamera), film pendek vertikal "Kenapa Wrap Lagi" (DOP), serta "Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online).',
     contributionHeading: 'Sinematografi & Editing Online',
     contributionText:
       'Menyusun komposisi naratif, dukungan operasional kamera di lokasi syuting, dan editing online dokumenter pada produksi film mahasiswa serta independen di Yogyakarta.',
@@ -1341,7 +1340,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       deliverables: [
         'Film pendek "Sebab Akibat" (Director of Photography)',
         'Film pendek "How\'s It Going to End" (Asisten Kamera)',
-        '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online)'
+        'Film pendek vertikal 9:16 "Kenapa Wrap Lagi" (DOP)',
+        '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor)'
       ]
     }
   },
