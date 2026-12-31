@@ -236,12 +236,16 @@ export function PhotoEditorialBoard({
     <article id={project.id} className="bh-board bh-board--photo" aria-labelledby={`${project.id}-h`}>
       <div className="bph-top">
         <div className="bph-meta">
-          <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
-          <p className="b01a-sub">{project.subtitle}</p>
+          <div>
+            <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
+            <p className="b01a-sub">{project.subtitle}</p>
+          </div>
           <div className="bh-kv-lines">
             <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
+        </div>
+        <div className="bph-lead">
           <p className="bh-copy-sm">{project.summary}</p>
           <div className="board-action-row print-hide">
             <button
@@ -296,12 +300,16 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
     <article id={project.id} className="bh-board bh-board--photo-series" aria-labelledby={`${project.id}-h`}>
       <div className="bph-top">
         <div className="bph-meta">
-          <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
-          <p className="b01a-sub">{project.subtitle}</p>
+          <div>
+            <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
+            <p className="b01a-sub">{project.subtitle}</p>
+          </div>
           <div className="bh-kv-lines">
             <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
+        </div>
+        <div className="bph-lead">
           <p className="bh-copy-sm">{project.summary}</p>
           <div className="board-action-row print-hide">
             <button

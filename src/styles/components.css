@@ -1783,7 +1783,7 @@
   contain-intrinsic-size: auto 1200px;
 }
 .bh-section-block--darkroom {
-  background: #0F0F0E;
+  background: var(--darkroom-bg);
   color: var(--ink-on-dark);
 }
 .bh-divider {

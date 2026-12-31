@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
-  background: var(--surface-paper);
+  background: transparent;
   color: var(--ink-primary);
   border-top: 1px solid var(--border-soft);
   padding: clamp(44px, 5.5vw, 76px) 0;
@@ -26,7 +26,7 @@
 .bh-board--cream,
 .bh-board--navy,
 .bh-board--web3d {
-  background: var(--surface-paper);
+  background: transparent;
   color: var(--ink-primary);
 }
 
@@ -634,9 +634,10 @@
 .b02a-credit-line { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-secondary); padding-top: 10px; border-top: 1px solid var(--border-soft); }
 
 /* 03A Photography Editorial */
-.bph-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: clamp(30px, 3.8vw, 44px); }
-@media (min-width: 780px) { .bph-top { grid-template-columns: 1.25fr 0.85fr; gap: clamp(40px, 4.5vw, 68px); align-items: end; } }
-.bph-meta { display: grid; gap: 18px; min-width: 0; }
+.bph-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: clamp(32px, 4vw, 48px); }
+@media (min-width: 820px) { .bph-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(40px, 4.5vw, 72px); align-items: end; } }
+.bph-meta { display: grid; gap: 16px; min-width: 0; }
+.bph-lead { display: grid; gap: 18px; min-width: 0; align-content: end; }
 .b01a-sub { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.48; letter-spacing: 0.04em; color: var(--ink-secondary); margin-top: 6px; }
 .bph-exif-wrap { padding-top: 12px; border-top: 1px solid var(--border-ink); display: grid; gap: 8px; }
 .bph-exif-head { font-size: var(--text-sm); font-weight: 700; color: var(--ink-primary); }
@@ -742,7 +743,7 @@
 .bh-section-block--darkroom .bh-board--photo,
 .bh-section-block--darkroom .bh-board--photo-series,
 .bh-section-block--darkroom .bh-board--kv {
-  background: var(--darkroom-bg);
+  background: transparent;
   color: var(--ink-on-dark);
   border-top-color: var(--border-dark);
 }
