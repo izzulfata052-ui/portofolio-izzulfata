@@ -89,6 +89,39 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
       "ISO 2500"
     ]
   },
+  "proj-03c": {
+    "slotImages": {
+      "hero": "/media/ingested/proj-03c/01-hero-thelucy-wide.webp",
+      "portrait": "/media/ingested/proj-03c/05-symphonima-silhouette.webp",
+      "sub1": "/media/ingested/proj-03c/02-thelucy-25am-flash.webp",
+      "sub2": "/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp",
+      "sub3": "/media/ingested/proj-03c/04-symphonima-cymbal.webp",
+      "sub4": "/media/ingested/proj-03c/06-thelucy-backstage.webp"
+    },
+    "coverImageUrl": "/media/ingested/proj-03c/01-hero-thelucy-wide.webp",
+    "exifMeta": [
+      "35mm",
+      "f/2.0",
+      "1/250s",
+      "ISO 1600"
+    ]
+  },
+  "proj-03d": {
+    "slotImages": {
+      "hero": "/media/ingested/proj-03d/01-hero-futsal-finish.webp",
+      "portrait": "/media/ingested/proj-03d/05-numinous-hydrant-bw.webp",
+      "sub1": "/media/ingested/proj-03d/02-futsal-aerial.webp",
+      "sub2": "/media/ingested/proj-03d/03-kirab-rebana.webp",
+      "sub3": "/media/ingested/proj-03d/04-kirab-prayer.webp"
+    },
+    "coverImageUrl": "/media/ingested/proj-03d/01-hero-futsal-finish.webp",
+    "exifMeta": [
+      "50mm",
+      "f/2.8",
+      "1/1000s",
+      "ISO 800"
+    ]
+  },
   "proj-04a": {
     "slotImages": {
       "desktopMock": "/media/ingested/proj-04a/01-01-dhanis-desktop.webp",

@@ -20,8 +20,9 @@ const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
   'proj-02a': '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
   'proj-03a': '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
   'proj-03b': '/media/ingested/proj-03b/01-01-hero-upnext.webp',
-  'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
-  'proj-04b': '/media/ingested/proj-04b/01-01-stage-rig-preview.webp'
+  'proj-03c': '/media/ingested/proj-03c/01-hero-thelucy-wide.webp',
+  'proj-03d': '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
+  'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp'
 };
 
 function resolvePreviewImage(project: PortfolioProject): string {

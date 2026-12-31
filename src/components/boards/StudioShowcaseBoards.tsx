@@ -1,14 +1,9 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { QrCodeSvg } from '../BehanceIcons';
 import { sanitizeHref } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
 import { SlotVisual } from '../SlotVisual';
-import type { StageCamId, StageLightPreset } from '../three/ThreeBroadcastStageRig';
 import type { BoardRenderContext } from './HybridPillarBoards';
-
-const ThreeBroadcastStageRig = lazy(() =>
-  import('../three/ThreeBroadcastStageRig').then((m) => ({ default: m.ThreeBroadcastStageRig }))
-);
 
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
@@ -546,146 +541,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           <SlotVisual src={slot('strip3')} label="Sebab Akibat Poster" ratio="4 / 3" onZoom={openZoom} className="bh-round-none" />
         </div>
       </div>
-    </article>
-  );
-}
-
-const LIGHT_IDS: StageLightPreset[] = ['tungsten', 'crimson', 'cool'];
-
-export function BroadcastStageRigBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, motionPaused, soundEnabled, copy, stageRigCopy, onOpenDossier } = ctx;
-  const [activeCam, setActiveCam] = useState<StageCamId>(0);
-  const [lightPreset, setLightPreset] = useState<StageLightPreset>('tungsten');
-  const [resetNonce, setResetNonce] = useState(0);
-
-  return (
-    <article id={project.id} className="bh-board bh-board--stagerig" aria-labelledby={`${project.id}-h`}>
-      <div className="sr-header">
-        <div className="sr-meta">
-          <h3 id={`${project.id}-h`} className="b03a-title">{project.title}</h3>
-          <p className="b03a-sub">{project.subtitle}</p>
-          <p className="b03a-pipeline">{project.contributionHeading}</p>
-          <p className="bh-copy-sm">{project.summary}</p>
-          <div className="board-action-row print-hide">
-            <button
-              type="button"
-              className="btn btn-dark"
-              onClick={() => {
-                playRelayClick(soundEnabled);
-                onOpenDossier(project);
-              }}
-            >
-              {copy.dossierBtn}
-            </button>
-          </div>
-        </div>
-
-        <div className="sr-console-note">
-          <span className="sr-status-dot" aria-hidden="true" />
-          <span>
-            {stageRigCopy.cams[activeCam]} &middot; {stageRigCopy.lights[lightPreset]}
-          </span>
-        </div>
-      </div>
-
-      <div className="screening-room-bay theme-dark">
-        <div className="stage-rig-viewport">
-          <Suspense
-            fallback={
-              <img
-                src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
-                alt={project.title}
-                width={960}
-                height={540}
-                className="art-img-cover"
-              />
-            }
-          >
-            <ThreeBroadcastStageRig
-              activeCam={activeCam}
-              lightPreset={lightPreset}
-              paused={motionPaused}
-              resetNonce={resetNonce}
-              hint={stageRigCopy.orbitHint}
-            />
-          </Suspense>
-          <img
-            src="/media/ingested/proj-04b/01-01-stage-rig-preview.webp"
-            alt={project.title}
-            width={960}
-            height={540}
-            className="print-only-art art-img-cover"
-          />
-        </div>
-
-        <div className="rig-control-bar print-hide">
-            <div className="rig-ctrl-group">
-              <span className="rig-ctrl-lbl">{stageRigCopy.camLabel}</span>
-              <div className="rig-btn-row" role="group" aria-label={stageRigCopy.camAria}>
-                {stageRigCopy.cams.map((label, idx) => (
-                  <button
-                    key={label}
-                    type="button"
-                    className={`rig-btn rig-btn--cam ${activeCam === idx ? 'is-active' : ''}`}
-                    aria-pressed={activeCam === idx}
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      setActiveCam(idx as StageCamId);
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rig-ctrl-group">
-              <span className="rig-ctrl-lbl">{stageRigCopy.lightLabel}</span>
-              <div className="rig-btn-row" role="group" aria-label={stageRigCopy.lightAria}>
-                {LIGHT_IDS.map((lid) => (
-                  <button
-                    key={lid}
-                    type="button"
-                    className={`rig-btn rig-btn--light ${lightPreset === lid ? 'is-active' : ''}`}
-                    aria-pressed={lightPreset === lid}
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      setLightPreset(lid);
-                    }}
-                  >
-                    <span className={`rig-swatch rig-swatch--${lid}`} aria-hidden="true" />
-                    <span>{stageRigCopy.lights[lid]}</span>
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  className="rig-btn"
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setResetNonce((n) => n + 1);
-                  }}
-                >
-                  {stageRigCopy.resetView}
-                </button>
-              </div>
-            </div>
-          </div>
-      </div>
-
-      <dl className="b03a-spec-grid">
-        <div className="b03a-spec-cell">
-          <dt>{stageRigCopy.specRigLabel}</dt>
-          <dd>{stageRigCopy.specRigVal}</dd>
-        </div>
-        <div className="b03a-spec-cell">
-          <dt>{stageRigCopy.specLightLabel}</dt>
-          <dd>{stageRigCopy.specLightVal}</dd>
-        </div>
-        <div className="b03a-spec-cell">
-          <dt>{stageRigCopy.specRenderLabel}</dt>
-          <dd>{stageRigCopy.specRenderVal}</dd>
-        </div>
-      </dl>
     </article>
   );
 }

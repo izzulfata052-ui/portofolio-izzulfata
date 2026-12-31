@@ -78,7 +78,6 @@ export function CaseStudyDetailDrawer({
                 alt={project.title}
                 width={960}
                 height={540}
-                className={project.id === 'proj-04b' ? 'is-contain' : ''}
               />
             </div>
           )}

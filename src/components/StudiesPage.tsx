@@ -54,7 +54,7 @@ export function StudiesPage({
     { id: '01', label: locale === 'id' ? '01 Broadcast' : '01 Broadcast' },
     { id: '02', label: locale === 'id' ? '02 Film & Dok' : '02 Film & Doc' },
     { id: '03', label: locale === 'id' ? '03 Fotografi' : '03 Photography' },
-    { id: '04', label: '04 Web & 3D' }
+    { id: '04', label: '04 Web' }
   ];
 
   useEffect(() => {
@@ -135,7 +135,7 @@ export function StudiesPage({
             </div>
             <div className="arc-stat-cell">
               <dt>{copy.statPlatesLabel}</dt>
-              <dd>23</dd>
+              <dd>13</dd>
             </div>
           </dl>
         </div>
@@ -271,7 +271,11 @@ export function StudiesPage({
                             width={plate.width}
                             height={plate.height}
                             loading="lazy"
-                            style={{ objectPosition: plate.objectPosition ?? 'center center' }}
+                            style={{
+                              objectFit: plate.fit ?? 'cover',
+                              objectPosition: plate.objectPosition ?? 'center center',
+                              background: plate.fit === 'contain' ? '#0B0A09' : undefined
+                            }}
                           />
                           <span className="std-plate-tag">{plate.tag}</span>
                         </span>
@@ -300,7 +304,11 @@ export function StudiesPage({
                           width={plate.width}
                           height={plate.height}
                           loading="lazy"
-                          style={{ objectPosition: plate.objectPosition ?? 'center center' }}
+                          style={{
+                            objectFit: plate.fit ?? 'cover',
+                            objectPosition: plate.objectPosition ?? 'center center',
+                            background: plate.fit === 'contain' ? '#0B0A09' : undefined
+                          }}
                         />
                         <span className="std-plate-tag">{plate.tag}</span>
                       </span>

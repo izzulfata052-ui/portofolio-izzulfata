@@ -14,7 +14,6 @@ interface BehanceProfileBoardProps {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['profile'];
-  onOpenCv: () => void;
 }
 
 const KEY_LED_TOKENS = [
@@ -55,8 +54,7 @@ export function BehanceProfileBoard({
   profile,
   motionPaused,
   soundEnabled,
-  copy,
-  onOpenCv
+  copy
 }: BehanceProfileBoardProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [activeTool, setActiveTool] = useState<ToolkitKeycap | null>(null);
@@ -167,16 +165,6 @@ export function BehanceProfileBoard({
         <article className="bh-profile-board matted-card">
           <div className="bh-profile-top">
             <div className="stack-grid" style={{ gap: 16 }}>
-              <div className="bh-avail-row">
-                <span className="bh-avail-pill">
-                  <span className="bh-avail-dot" aria-hidden="true" />
-                  <span>{copy.availability}</span>
-                </span>
-                <button type="button" className="btn btn-dark bh-cv-trigger print-hide" onClick={onOpenCv}>
-                  {copy.openCv}
-                </button>
-              </div>
-
               <h2 id="profile-heading" className="bh-ed-h2">
                 {copy.behindVisuals}
               </h2>

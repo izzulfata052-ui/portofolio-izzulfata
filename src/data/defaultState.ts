@@ -249,6 +249,139 @@ const baseProjects: PortfolioState['projects'] = [
     createdAt: '2026-01-08'
   },
   {
+    id: 'proj-03c',
+    code: '03C',
+    section: '03',
+    layout: 'photo-series',
+    title: 'Live Gigs & Band Sets',
+    subtitle: 'THE LUCY, GIGS SYMPHONIMA & M4HAKAL LOTM',
+    clientLabel: 'Bukanofficial Live Music Archive',
+    role: 'Photographer & Retoucher',
+    summary:
+      'Six-frame concert series covering The Lucy (full band wide, 25AM direct-flash floor solo, backstage setlist check), Gigs Symphonima (cymbal overhead & violet backlight portrait), and an unpublished teal backlit M4HAKAL LOTM guitar frame.',
+    contributionHeading: 'Stage Coverage & Flash Timing',
+    contributionText:
+      'Balanced ambient LED washes against direct on-camera flash in tight rooms. Select any plate to step through all six frames in the Darkroom Lightbox.',
+    paletteHexes: ['#0B0A09', '#2E5B78', '#B83928', '#EFECE6'],
+    exifMeta: ['35mm', 'f/2.0', '1/250s', 'ISO 1600'],
+    dossier: {
+      signalFlow:
+        'Venue soundcheck metering -> front-row & backstage RAW/JPG capture on Sony ILCE-6300 -> contact-sheet culling -> Lightroom color grade & highlight recovery.',
+      gearStack: [
+        'Sony ILCE-6300 (a6300)',
+        'Direct-Flash Strobe',
+        'Adobe Lightroom',
+        'Adobe Photoshop'
+      ],
+      fieldNotes:
+        'Paired wide stage blocking with intimate green-room pacing and low-angle floor solos without clipping tungsten skin highlights.',
+      deliverables: [
+        'The Lucy live & 25AM direct-flash gallery (3 selects)',
+        'Gigs Symphonima angle & silhouette series (2 selects)',
+        'M4HAKAL LOTM teal backlit guitarist plate (1 select)'
+      ]
+    },
+    slotImages: {},
+    galleryImages: [
+      {
+        id: '03c-1',
+        url: '/media/ingested/proj-03c/01-hero-thelucy-wide.webp',
+        caption: 'The Lucy: Full Band Wide Frame'
+      },
+      {
+        id: '03c-2',
+        url: '/media/ingested/proj-03c/05-symphonima-silhouette.webp',
+        caption: 'Gigs Symphonima: Violet Backlight Silhouette'
+      },
+      {
+        id: '03c-3',
+        url: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
+        caption: 'The Lucy at 25AM: Direct-Flash Floor Solo'
+      },
+      {
+        id: '03c-4',
+        url: '/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp',
+        caption: 'M4HAKAL at LOTM: Teal Backlit Guitarist'
+      },
+      {
+        id: '03c-5',
+        url: '/media/ingested/proj-03c/04-symphonima-cymbal.webp',
+        caption: 'Gigs Symphonima: Overhead Cymbal Angle'
+      },
+      {
+        id: '03c-6',
+        url: '/media/ingested/proj-03c/06-thelucy-backstage.webp',
+        caption: 'The Lucy: Pre-Show Setlist Check'
+      }
+    ],
+    isTemplateSlot: false,
+    createdAt: '2026-01-08'
+  },
+  {
+    id: 'proj-03d',
+    code: '03D',
+    section: '03',
+    layout: 'photo-series',
+    title: 'Sports, Cultural & Editorial',
+    subtitle: 'FUTSAL 2026, KIRAB BUDAYA & NUMINOUS CREW',
+    clientLabel: 'Bukanofficial Documentary & Editorial',
+    role: 'Photographer & Retoucher',
+    summary:
+      'Five-frame documentary set bridging high-shutter indoor Futsal 2026 action against UNY and STMM, daylight Javanese Kirab Budaya processions (rebana march & prayer chamber), and a vertical monochrome Numinous Crew street portrait.',
+    contributionHeading: 'Action Shutter & Documentary Pacing',
+    contributionText:
+      'Captured fast indoor court bursts at 1/1000s alongside natural window-lit cultural rituals. Select any plate to step through all five frames in the Darkroom Lightbox.',
+    paletteHexes: ['#141413', '#B83928', '#D7C4A2', '#EFECE6'],
+    exifMeta: ['50mm', 'f/2.8', '1/1000s', 'ISO 800'],
+    dossier: {
+      signalFlow:
+        'High-shutter burst setup for indoor sports & natural-light framing for cultural ceremonies -> selects culling -> cohesive Lightroom tone & monochrome grading.',
+      gearStack: [
+        'Sony ILCE-6300 (a6300)',
+        'High-Shutter Burst Mode',
+        'Adobe Lightroom',
+        'Adobe Photoshop'
+      ],
+      fieldNotes:
+        'Maintained crisp subject separation across harsh midday street glare, sheer white prayer curtains, and flickering indoor gym fluorescents.',
+      deliverables: [
+        'Futsal 2026 action coverage vs UNY & STMM (2 selects)',
+        'Kirab Budaya 2026 cultural documentary (2 selects)',
+        'Numinous Crew vertical B&W editorial portrait (1 select)'
+      ]
+    },
+    slotImages: {},
+    galleryImages: [
+      {
+        id: '03d-1',
+        url: '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
+        caption: 'Futsal 2026: 1v1 Box Finish vs UNY'
+      },
+      {
+        id: '03d-2',
+        url: '/media/ingested/proj-03d/05-numinous-hydrant-bw.webp',
+        caption: 'Numinous Crew: Hydrant Monochrome Portrait'
+      },
+      {
+        id: '03d-3',
+        url: '/media/ingested/proj-03d/02-futsal-aerial.webp',
+        caption: 'Futsal 2026: Mid-Air Challenge'
+      },
+      {
+        id: '03d-4',
+        url: '/media/ingested/proj-03d/03-kirab-rebana.webp',
+        caption: 'Kirab Budaya 2026: Rebana Procession'
+      },
+      {
+        id: '03d-5',
+        url: '/media/ingested/proj-03d/04-kirab-prayer.webp',
+        caption: 'Kirab Budaya 2026: Prayer Chamber'
+      }
+    ],
+    isTemplateSlot: false,
+    createdAt: '2026-01-09'
+  },
+  {
     id: 'proj-04a',
     code: '04A',
     section: '04',
@@ -261,7 +394,7 @@ const baseProjects: PortfolioState['projects'] = [
       'End-to-end build for a Yogyakarta sound, lighting, and staging vendor serving 1,000+ DIY & Central Java events: frontend UI/UX with a real-time equipment rental catalog, Dhanis AI automated package advisor, PostgreSQL database, and internal operations portal.',
     contributionHeading: 'Production Stack, Dhanis AI & Ops Portal',
     contributionText:
-      'Switch between Preview, Wireframe, and Grid modes on the right, or open the live Dhanis Production app and GitHub repository directly below.',
+      'Inspect the live desktop laptop and mobile device mockups beside the summary, or open the Dhanis Production web app and GitHub repository directly below.',
     paletteHexes: ['#11100F', '#C83E2B', '#6CA8C8', '#EFECE6'],
     techStack: ['JavaScript', 'PostgreSQL', 'Dhanis AI', 'React 19', 'TypeScript', 'GSAP', 'Vercel'],
     dossier: {
@@ -280,7 +413,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Live event equipment catalog (1,000+ DIY & Central Java events)',
         'Dhanis AI automated package recommendation flow',
         'PostgreSQL database & internal operations portal',
-        'Portfolio 2026 web platform (React 19 + GSAP + Three.js r188)'
+        'Portfolio 2026 web platform (React 19 + TypeScript + GSAP + WebGL shader)'
       ]
     },
     deliverableUrl: 'https://dhanisproduction.vercel.app',
@@ -289,45 +422,6 @@ const baseProjects: PortfolioState['projects'] = [
     galleryImages: [],
     isTemplateSlot: false,
     createdAt: '2026-01-09'
-  },
-  {
-    id: 'proj-04b',
-    code: '04B',
-    section: '04',
-    layout: 'stage-rig-3d',
-    title: 'Interactive 3D Broadcast & Stage Rig',
-    subtitle: 'THREE.JS R188 MULTI-CAM SWITCHER & CONCERT LIGHTING CONSOLE',
-    clientLabel: 'Broadcast & Creative Tech R&D',
-    role: 'Creative Technologist & 3D Web Developer',
-    summary:
-      'Real-time Three.js r188 broadcast stage simulator uniting live switching and concert lighting workflows. Switch active program cameras across CAM 1 WIDE, CAM 2 FOH, CAM 3 STAGE L, and CAM 4 CRANE, update tally LEDs, and trigger Tungsten, Crimson Live, or Broadcast Cool lighting cues.',
-    contributionHeading: 'Real-time 3D multi-cam stage rig built with Three.js r188',
-    contributionText: '',
-    paletteHexes: ['#11100F', '#C83E2B', '#C69C53', '#6CA8C8'],
-    coverImageUrl: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
-    techStack: ['Three.js r188', 'WebGL', 'TypeScript', 'Multi-Cam Rig', 'DMX Lighting Cues'],
-    dossier: {
-      signalFlow:
-        'Procedural WebGL truss, stage deck, 4 camera rigs & animated CanvasTexture LED wall -> live camera bus interpolation (CAM 1-4) with active PGM tally state -> real-time SpotLight & volumetric beam cues.',
-      gearStack: [
-        'Three.js r188',
-        'WebGL / ACES Filmic',
-        'TypeScript',
-        'React 19',
-        'CanvasTexture Live LED Wall'
-      ],
-      fieldNotes:
-        'Built specifically to replace generic 3D product demos with an interactive console matching live broadcast blocking and stage lighting responsibilities.',
-      deliverables: [
-        '4 switchable broadcast camera positions with tally indicators',
-        '3 real-time DMX-inspired lighting cues (Tungsten, Crimson Live, Broadcast Cool)',
-        'Animated backstage LED wall & pointer-drag orbit inspection'
-      ]
-    },
-    slotImages: {},
-    galleryImages: [],
-    isTemplateSlot: false,
-    createdAt: '2026-01-10'
   }
 ];
 
@@ -400,7 +494,7 @@ export const defaultPortfolioState: PortfolioState = {
       { id: 'ae', code: 'Ae', name: 'After Effects', bg: '#181715', fg: '#EFECE6', note: 'Motion graphics & broadcast ILM' },
       { id: 'vm', code: 'vM', name: 'vMix Live', bg: '#181715', fg: '#EFECE6', note: 'Live broadcast, playback & stream' },
       { id: 'ps', code: 'Lr', name: 'Lightroom & Photoshop', bg: '#181715', fg: '#EFECE6', note: 'Sony a6300 retouch & grading' },
-      { id: 'd3', code: '3D', name: '3D & WebGL', bg: '#181715', fg: '#EFECE6', note: 'Three.js r188 stage rigs' },
+      { id: 'd3', code: '3D', name: '3D & WebGL', bg: '#181715', fg: '#EFECE6', note: 'Three.js r188 & WebGL shaders' },
       { id: 'dev', code: 'Dev', name: 'Full-Stack Web', bg: '#181715', fg: '#EFECE6', note: 'React, TS, PostgreSQL & GSAP' }
     ],
     capabilities: [
@@ -504,10 +598,10 @@ export const defaultPortfolioState: PortfolioState = {
     {
       code: '04',
       headingLine1: 'Creative Web &',
-      headingLine2: '3D Stage Rig',
-      pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'Three.js r188'],
+      headingLine2: 'Full-Stack Apps',
+      pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'React & GSAP'],
       pillPosition: 'inline-right',
-      subRoleNote: 'Full-Stack Production Web & Real-Time Broadcast Simulation',
+      subRoleNote: 'Solo Full-Stack Production Web & AI Rental Workflows',
       accent: 'violet',
       lcdSide: 'left'
     }

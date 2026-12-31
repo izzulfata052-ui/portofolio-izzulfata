@@ -78,15 +78,15 @@ const ROLE_SCOPES: RoleScopeItem[] = [
   {
     id: 'web',
     code: '04',
-    titleEn: 'Creative Web & 3D Production Tools',
-    titleId: 'Web Kreatif & Perangkat 3D',
-    metaEn: 'React / TypeScript / Three.js',
-    metaId: 'React / TypeScript / Three.js',
+    titleEn: 'Creative Web',
+    titleId: 'Web Kreatif',
+    metaEn: 'React / TypeScript / PostgreSQL',
+    metaId: 'React / TypeScript / PostgreSQL',
     bodyEn:
-      'Interactive production house websites, broadcast-inspired dashboards, and lightweight Three.js stage pre-visualization built cleanly for fast desktop and mobile loading.',
+      'Full-stack event rental catalogs, AI package advisors, and responsive production websites built cleanly for fast desktop and mobile loading.',
     bodyId:
-      'Pembuatan situs web production house interaktif, tampilan katalog ala ruang kontrol, dan pra-visualisasi panggung 3D Three.js ringan yang cepat dibuka di desktop maupun ponsel.',
-    gear: ['React + Vite', 'TypeScript', 'Three.js', 'GSAP Motion'],
+      'Pembuatan katalog sewa alat event full-stack, asisten paket AI, dan situs web produksi responsif yang cepat dibuka di desktop maupun ponsel.',
+    gear: ['React + Vite', 'TypeScript', 'PostgreSQL', 'GSAP Motion'],
     linkLabelEn: 'Read 4 Production Studies',
     linkLabelId: 'Baca 4 Studi Produksi',
     target: { kind: 'studies' }
@@ -99,10 +99,7 @@ interface BehanceClosingBoardProps {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['closing'];
-  soundAria: string;
   onPrintPdf: () => void;
-  onToggleMotion: () => void;
-  onToggleSound: () => void;
   onOpenStudies: () => void;
   onOpenArchive: (cat?: ArchiveCategoryId) => void;
   onOpenProduction: (slug: ProductionSlug) => void;
@@ -127,10 +124,7 @@ export function BehanceClosingBoard({
   motionPaused,
   soundEnabled,
   copy,
-  soundAria,
   onPrintPdf,
-  onToggleMotion,
-  onToggleSound,
   onOpenStudies,
   onOpenArchive,
   onOpenProduction
@@ -317,23 +311,6 @@ export function BehanceClosingBoard({
               onClick={onPrintPdf}
             >
               {copy.pdfDeck}
-            </button>
-            <button
-              type="button"
-              className="bh-footer-util-btn"
-              aria-pressed={motionPaused}
-              onClick={onToggleMotion}
-            >
-              {motionPaused ? copy.resumeMotion : copy.pauseMotion}
-            </button>
-            <button
-              type="button"
-              className={`bh-footer-util-btn ${soundEnabled ? 'is-sound-on' : ''}`}
-              aria-pressed={soundEnabled}
-              aria-label={`${soundEnabled ? copy.soundOn : copy.soundOff}, ${soundAria}`}
-              onClick={onToggleSound}
-            >
-              {soundEnabled ? copy.soundOn : copy.soundOff}
             </button>
             <a href="#selected-work">{copy.works}</a>
             <a

@@ -193,26 +193,6 @@ export interface UiCopy {
     multiviewAria: string;
     contactSheetLabel: string;
   };
-  stageRig: {
-    camAria: string;
-    lightAria: string;
-    cams: [string, string, string, string];
-    lights: {
-      tungsten: string;
-      crimson: string;
-      cool: string;
-    };
-    resetView: string;
-    orbitHint: string;
-    camLabel: string;
-    lightLabel: string;
-    specRigLabel: string;
-    specRigVal: string;
-    specLightLabel: string;
-    specLightVal: string;
-    specRenderLabel: string;
-    specRenderVal: string;
-  };
   dossier: {
     heading: string;
     roleLabel: string;
@@ -310,10 +290,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'web',
           code: '04',
-          tag: 'WEB+3D',
-          title: 'Dhanis Pro & 3D Stage Rig',
-          caption: '1,000+ Events / PostgreSQL / Dhanis AI / Three.js',
-          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Three.js r188',
+          tag: 'WEB',
+          title: 'Dhanis Production Full-Stack',
+          caption: '1,000+ Events / PostgreSQL / Dhanis AI / Vercel',
+          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Dhanis AI',
           evStep: 2,
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
@@ -405,35 +385,34 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
             { title: 'Bukanofficial Concert Archive', role: 'Photographer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
-            { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
+            { title: 'Dhanis Production Web App', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
           ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'Three.js r188'],
-          capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Interactive 3D']
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'GSAP'],
+          capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Motion UI']
         },
         web: {
           label: 'Creative Web Dev',
-          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, Three.js)',
+          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, GSAP)',
           summaryText:
-            'Solo full-stack builder combining frontend UI/UX craftsmanship, PostgreSQL backend systems, AI workflow integration, and real-time Three.js WebGL scenes rooted in broadcast and event production.',
+            'Solo full-stack builder combining frontend UI/UX craftsmanship, PostgreSQL backend systems, AI workflow integration, and responsive editorial web engineering.',
           experience: [
             { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
-            { org: 'Portfolio 2026 & 3D Stage Rig', period: '2026', title: 'React 19 + TypeScript + GSAP + Three.js r188 Engineer' },
+            { org: 'Portfolio 2026 Monograph', period: '2026', title: 'React 19 + TypeScript + GSAP + WebGL Shader Engineer' },
             { org: 'Broadcast Studio Ops (STMM MMTC)', period: '2026', title: 'Live vMix, Streaming & Playback Domain Background' }
           ],
           projects: [
             { title: 'Dhanis Production Web Platform', role: 'Solo Lead Builder', note: 'Real-time rental catalog for 1,000+ DIY & Central Java events' },
             { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Automated event equipment recommendation workflow' },
             { title: 'Internal Operations Portal', role: 'Backend / DB', note: 'PostgreSQL schema & operational tracking dashboard' },
-            { title: 'Interactive 3D Broadcast Stage Rig', role: 'WebGL / Three.js', note: 'Real-time CAM 1-4 switcher, tally LEDs & lighting cues' },
-            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track print CV & 11-page PDF engine' }
+            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track print CV, /studies, /archive & 5 BTS pages' }
           ],
-          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'Three.js r188', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y'],
-          capabilities: ['Frontend UI/UX', 'Real-Time Catalogs', 'AI Integration', 'PostgreSQL Backend', 'Three.js WebGL', 'Motion Choreography', 'Responsive Layouts', 'Performance & A11y']
+          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y', 'WebGL Shaders'],
+          capabilities: ['Frontend UI/UX', 'Real-Time Catalogs', 'AI Integration', 'PostgreSQL Backend', 'Motion Choreography', 'Responsive Layouts', 'Performance & A11y', 'Technical SEO']
         }
       }
     },
     closing: {
-      clientsHeading: 'Clients & Project Experience',
+      clientsHeading: 'Projects & Experience',
       collaborate: 'Ready for the next production.',
       thankYou: 'Thank You.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
@@ -482,26 +461,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       multiviewAria: 'Broadcast multiviewer mode',
       contactSheetLabel: 'Bukanofficial \u00b7 35mm Contact Sheet \u00b7 Sony ILCE-6300'
     },
-    stageRig: {
-      camAria: 'Select active program camera',
-      lightAria: 'Select stage lighting cue',
-      cams: ['CAM 1 WIDE', 'CAM 2 FOH', 'CAM 3 STAGE L', 'CAM 4 CRANE'],
-      lights: {
-        tungsten: 'Tungsten',
-        crimson: 'Crimson Live',
-        cool: 'Broadcast Cool'
-      },
-      resetView: 'Reset View',
-      orbitHint: 'Drag to orbit active camera',
-      camLabel: 'Program Camera Bus',
-      lightLabel: 'Lighting Cue',
-      specRigLabel: 'Camera Rig',
-      specRigVal: '4 broadcast positions (Wide, FOH, Stage Left, Crane) with active vermilion tally',
-      specLightLabel: 'Lighting Cues',
-      specLightVal: '5 moving-head beams with real-time Tungsten, Crimson Live & Broadcast Cool presets',
-      specRenderLabel: 'Renderer',
-      specRenderVal: 'Three.js r188 WebGL, ACES Filmic tone mapping & animated CanvasTexture LED wall'
-    },
     dossier: {
       heading: 'Technical Dossier',
       roleLabel: 'Role & Credits',
@@ -514,13 +473,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     gallery: {
       heading: 'Selected Work',
-      sub: 'Eight verified productions spanning live broadcast switching, narrative film, motion packaging, Bukanofficial concert photography, and full-stack web builds.',
+      sub: 'Nine verified productions spanning live broadcast switching, narrative film, motion packaging, Bukanofficial photography (4 boards), and full-stack web builds.',
       openDossier: 'Technical Dossier',
       viewBoard: 'View Board',
       filterAria: 'Filter selected work by discipline',
-      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 23 unique additional Drive works (zero duplicates) spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, and cultural documentary.',
+      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 13 unique additional Drive works (zero duplicates) spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, and Petak Umpet.',
       openStudiesCta: 'Read 4 Production Studies',
-      openArchiveCta: 'Open Full Archive (23 Works)'
+      openArchiveCta: 'Open Full Archive (13 Works)'
     },
     index: {
       heading: 'Project Index',
@@ -533,11 +492,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       colFormat: 'Format',
       colAction: 'Dossier',
       seeProject: 'See Project',
-      filterAll: 'All (8)',
+      filterAll: 'All (9)',
       filterBroadcast: '01 Broadcast & Film',
       filterMotion: '02 Motion',
       filterPhoto: '03 Photography',
-      filterWeb: '04 Web & 3D',
+      filterWeb: '04 Web',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',
@@ -545,8 +504,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'proj-02a': '16:9 ILM',
         'proj-03a': 'SONY a6300',
         'proj-03b': 'EVENT ARCHIVE',
-        'proj-04a': 'FULL-STACK',
-        'proj-04b': '3D STAGE RIG'
+        'proj-03c': 'CONCERT SETS',
+        'proj-03d': 'SPORTS & DOC',
+        'proj-04a': 'FULL-STACK'
       }
     },
     spotlight: {
@@ -582,9 +542,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           code: '03',
           sectionCode: '03',
           title: 'Bukanofficial Photo',
-          formatTag: '03A-03B \\ SONY ILCE-6300 ARCHIVE',
-          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 The Gardens \u00b7 Showklik \u00b7 Numinous Crew',
-          summary: 'Stage lighting concerts, backstage coverage, editorial portraits, and event posters graded in Lightroom and Photoshop.',
+          formatTag: '03A-03D \\ SONY ILCE-6300 ARCHIVE',
+          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 Gigs Symphonima \u00b7 Futsal 2026 \u00b7 Kirab Budaya \u00b7 Numinous',
+          summary: 'Stage lighting concerts, indoor sports action, cultural ceremonies, editorial portraits, and event posters graded in Lightroom and Photoshop.',
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
           alt: 'M4HAKAL concert stage lighting photography captured by Bukanofficial',
           href: '#section-03'
@@ -592,12 +552,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           code: '04',
           sectionCode: '04',
-          title: 'Web & 3D Stage Rig',
-          formatTag: '04A-04B \\ FULL-STACK & THREE.JS',
-          credits: 'Dhanis Production (1,000+ Events) \u00b7 PostgreSQL \u00b7 Three.js r188',
-          summary: 'Production web apps with Dhanis AI plus an interactive real-time multi-camera broadcast stage rig in WebGL.',
-          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
-          alt: 'Interactive Three.js r188 3D broadcast and concert stage rig lighting preview',
+          title: 'Creative Web',
+          formatTag: '04A \\ FULL-STACK & DHANIS AI',
+          credits: 'Dhanis Production (1,000+ Events) \u00b7 PostgreSQL \u00b7 React 19 \u00b7 Vercel',
+          summary: 'Production full-stack rental platform with Dhanis AI automated package advisor, PostgreSQL inventory backend, and internal operations portal.',
+          src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+          alt: 'Dhanis Production full-stack web application desktop preview showing catalog and Dhanis AI',
           href: '#section-04'
         }
       ]
@@ -660,11 +620,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       photos: [
         {
           id: 'bts-01',
-          tag: 'VISION MIXER',
-          title: 'STMM On Air TV Control',
-          caption: 'Izzul centered at the live studio switcher and lighting desk during multi-cam broadcast ops.',
-          src: '/media/bts/bts-01-fisheye-console.webp',
-          alt: 'Circular fisheye photo of Izzul Fata operating the broadcast switcher and lighting console at STMM'
+          tag: 'VMIX PLAYBACK',
+          title: 'vMix Live Cueing Station',
+          caption: 'Over-the-shoulder view of Izzul in studio headphones operating vMix playback alongside the printed broadcast rundown.',
+          src: '/media/productions/ace-one-radio/01-dscf1909-playback-ots.webp',
+          alt: 'Over-the-shoulder photo of Izzul Fata wearing studio headphones operating vMix playback beside the printed broadcast rundown'
         },
         {
           id: 'bts-02',
@@ -763,10 +723,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'web',
           code: '04',
-          tag: 'WEB+3D',
-          title: 'Dhanis Pro & 3D Stage Rig',
-          caption: '1.000+ Acara / PostgreSQL / Dhanis AI / Three.js',
-          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Three.js r188',
+          tag: 'WEB',
+          title: 'Web Full-Stack Dhanis Production',
+          caption: '1.000+ Acara / PostgreSQL / Dhanis AI / Vercel',
+          exif: 'React 19 \u00b7 PostgreSQL \u00b7 Dhanis AI',
           evStep: 2,
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           href: '#proj-04a',
@@ -858,35 +818,34 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
             { title: 'Arsip Konser Bukanofficial', role: 'Fotografer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
-            { title: 'Dhanis Production & 3D Stage Rig', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI) & Three.js r188' }
+            { title: 'Aplikasi Web Dhanis Production', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
           ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'Three.js r188'],
-          capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', '3D Interaktif']
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'GSAP'],
+          capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', 'Motion UI']
         },
         web: {
           label: 'Creative Web Dev',
-          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, Three.js)',
+          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, GSAP)',
           summaryText:
-            'Pembangun web full-stack mandiri yang memadukan frontend UI/UX, backend PostgreSQL, integrasi AI, dan visualisasi Three.js WebGL real-time yang berakar dari industri broadcast dan event.',
+            'Pembangun web full-stack mandiri yang memadukan frontend UI/UX, backend PostgreSQL, integrasi AI, dan rekayasa web editorial responsif.',
           experience: [
             { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
-            { org: 'Portfolio 2026 & 3D Stage Rig', period: '2026', title: 'React 19 + TypeScript + GSAP + Three.js r188' },
+            { org: 'Monograf Portofolio 2026', period: '2026', title: 'React 19 + TypeScript + GSAP + Shader WebGL' },
             { org: 'Studio Broadcast STMM MMTC', period: '2026', title: 'Pengalaman Langsung vMix, Streaming & Playback' }
           ],
           projects: [
             { title: 'Platform Web Dhanis Production', role: 'Solo Lead Builder', note: 'Katalog sewa alat real-time untuk 1.000+ acara DIY & Jateng' },
             { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Asisten rekomendasi paket alat event otomatis' },
             { title: 'Portal Operasional Internal', role: 'Backend / DB', note: 'Skema PostgreSQL & pelacakan operasional internal' },
-            { title: 'Interactive 3D Broadcast Stage Rig', role: 'WebGL / Three.js', note: 'Switcher CAM 1-4 real-time, tally LED & cue lampu' },
-            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur & ekspor PDF 11 halaman' }
+            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /studies, /archive & 5 halaman BTS' }
           ],
-          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'Three.js r188', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y'],
-          capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Three.js WebGL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y']
+          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y', 'WebGL Shaders'],
+          capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y', 'SEO Teknis']
         }
       }
     },
     closing: {
-      clientsHeading: 'Klien & Pengalaman Proyek',
+      clientsHeading: 'Proyek & Pengalaman',
       collaborate: 'Siap untuk produksi berikutnya.',
       thankYou: 'Terima Kasih.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
@@ -935,26 +894,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       multiviewAria: 'Mode multiviewer siaran',
       contactSheetLabel: 'Bukanofficial \u00b7 Contact Sheet 35mm \u00b7 Sony ILCE-6300'
     },
-    stageRig: {
-      camAria: 'Pilih kamera program aktif',
-      lightAria: 'Pilih cue pencahayaan panggung',
-      cams: ['CAM 1 WIDE', 'CAM 2 FOH', 'CAM 3 STAGE L', 'CAM 4 CRANE'],
-      lights: {
-        tungsten: 'Tungsten',
-        crimson: 'Crimson Live',
-        cool: 'Broadcast Cool'
-      },
-      resetView: 'Reset Kamera',
-      orbitHint: 'Seret untuk menggeser sudut kamera',
-      camLabel: 'Bus Kamera Program',
-      lightLabel: 'Cue Pencahayaan',
-      specRigLabel: 'Rig Kamera',
-      specRigVal: '4 posisi broadcast (Wide, FOH, Stage Left, Crane) dengan indikator tally aktif',
-      specLightLabel: 'Cue Lampu',
-      specLightVal: '5 moving-head beam dengan preset Tungsten, Crimson Live & Broadcast Cool real-time',
-      specRenderLabel: 'Renderer',
-      specRenderVal: 'Three.js r188 WebGL, tone mapping ACES Filmic & dinding LED animasi CanvasTexture'
-    },
     dossier: {
       heading: 'Dossier Teknis',
       roleLabel: 'Peran & Kredit',
@@ -967,13 +906,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     gallery: {
       heading: 'Karya Pilihan',
-      sub: 'Delapan produksi terverifikasi di bidang siaran langsung, film naratif, motion packaging, fotografi panggung Bukanofficial, dan web full-stack.',
+      sub: 'Sembilan produksi terverifikasi di bidang siaran langsung, film naratif, motion packaging, fotografi Bukanofficial (4 board), dan web full-stack.',
       openDossier: 'Dossier Teknis',
       viewBoard: 'Buka Board',
       filterAria: 'Filter karya pilihan berdasarkan disiplin',
-      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 23 karya Drive unik tambahan (tanpa duplikat) mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, futsal, dan kirab budaya.',
+      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 13 karya Drive unik tambahan (tanpa duplikat) mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, dan Petak Umpet.',
       openStudiesCta: 'Baca 4 Studi Produksi',
-      openArchiveCta: 'Buka Arsip Lengkap (23 Karya)'
+      openArchiveCta: 'Buka Arsip Lengkap (13 Karya)'
     },
     index: {
       heading: 'Indeks Proyek',
@@ -986,11 +925,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       colFormat: 'Format',
       colAction: 'Dossier',
       seeProject: 'Lihat Proyek',
-      filterAll: 'Semua (8)',
+      filterAll: 'Semua (9)',
       filterBroadcast: '01 Broadcast & Film',
       filterMotion: '02 Motion',
       filterPhoto: '03 Fotografi',
-      filterWeb: '04 Web & 3D',
+      filterWeb: '04 Web',
       formatBadges: {
         'proj-01a': 'QUAD MV',
         'proj-01b': '9:16 REELS',
@@ -998,8 +937,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'proj-02a': '16:9 ILM',
         'proj-03a': 'SONY a6300',
         'proj-03b': 'ARSIP ACARA',
-        'proj-04a': 'FULL-STACK',
-        'proj-04b': '3D STAGE RIG'
+        'proj-03c': 'SERI KONSER',
+        'proj-03d': 'OLAHRAGA & DOK',
+        'proj-04a': 'FULL-STACK'
       }
     },
     spotlight: {
@@ -1035,9 +975,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           code: '03',
           sectionCode: '03',
           title: 'Foto Bukanofficial',
-          formatTag: '03A-03B \\ ARSIP SONY ILCE-6300',
-          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 The Gardens \u00b7 Showklik \u00b7 Numinous Crew',
-          summary: 'Fotografi konser, dokumentasi backstage, potret editorial, dan poster acara dengan grading Lightroom dan Photoshop.',
+          formatTag: '03A-03D \\ ARSIP SONY ILCE-6300',
+          credits: 'M4HAKAL \u00b7 The Lucy \u00b7 Gigs Symphonima \u00b7 Futsal 2026 \u00b7 Kirab Budaya \u00b7 Numinous',
+          summary: 'Fotografi konser, aksi olahraga indoor, dokumenter budaya, potret editorial, dan poster acara dengan grading Lightroom dan Photoshop.',
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
           alt: 'Foto konser M4HAKAL dengan pencahayaan panggung oleh Bukanofficial',
           href: '#section-03'
@@ -1045,12 +985,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           code: '04',
           sectionCode: '04',
-          title: 'Web & 3D Stage Rig',
-          formatTag: '04A-04B \\ FULL-STACK & THREE.JS',
-          credits: 'Dhanis Production (1.000+ Acara) \u00b7 PostgreSQL \u00b7 Three.js r188',
-          summary: 'Aplikasi web produksi dengan Dhanis AI serta simulator panggung broadcast 3D interaktif berbasis WebGL.',
-          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
-          alt: 'Pratinjau rig panggung siaran dan konser 3D interaktif Three.js r188',
+          title: 'Web Kreatif',
+          formatTag: '04A \\ FULL-STACK & DHANIS AI',
+          credits: 'Dhanis Production (1.000+ Acara) \u00b7 PostgreSQL \u00b7 React 19 \u00b7 Vercel',
+          summary: 'Aplikasi web full-stack sewa alat event dengan asisten paket otomatis Dhanis AI, backend PostgreSQL, dan portal operasional internal.',
+          src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+          alt: 'Pratinjau desktop aplikasi web full-stack Dhanis Production dengan katalog dan Dhanis AI',
           href: '#section-04'
         }
       ]
@@ -1113,11 +1053,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       photos: [
         {
           id: 'bts-01',
-          tag: 'VISION MIXER',
-          title: 'Ruang Kontrol STMM On Air TV',
-          caption: 'Izzul tepat di tengah konsol switcher dan tata cahaya saat siaran multi-kamera berlangsung.',
-          src: '/media/bts/bts-01-fisheye-console.webp',
-          alt: 'Foto fisheye Izzul Fata mengoperasikan konsol switcher dan lighting di STMM'
+          tag: 'PLAYBACK VMIX',
+          title: 'Stasiun Cueing vMix Live',
+          caption: 'Tangkapan dari balik bahu saat Izzul mengenakan headphone studio dan mengoperasikan playback vMix bersama rundown cetak siaran.',
+          src: '/media/productions/ace-one-radio/01-dscf1909-playback-ots.webp',
+          alt: 'Foto balik bahu Izzul Fata memakai headphone studio mengoperasikan playback vMix di samping rundown cetak siaran'
         },
         {
           id: 'bts-02',
@@ -1273,9 +1213,9 @@ const ID_SECTIONS: Record<string, Partial<PortfolioSectionMeta>> = {
   },
   '04': {
     headingLine1: 'Web Kreatif &',
-    headingLine2: '3D Stage Rig',
-    pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'Three.js r188'],
-    subRoleNote: 'Web Produksi Full-Stack & Simulasi Panggung Siaran Real-Time'
+    headingLine2: 'Aplikasi Full-Stack',
+    pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'React & GSAP'],
+    subRoleNote: 'Web Produksi Full-Stack Mandiri & Alur Sewa Berbasis AI'
   }
 };
 
@@ -1406,6 +1346,63 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       ]
     }
   },
+  'proj-03c': {
+    title: 'Konser Live & Seri Band',
+    subtitle: 'THE LUCY, GIGS SYMPHONIMA & M4HAKAL LOTM',
+    clientLabel: 'Arsip Musik Live Bukanofficial',
+    role: 'Fotografer & Retoucher',
+    summary:
+      'Seri enam frame konser mencakup The Lucy (formasi lebar band, solo lantai direct-flash di 25AM, cek setlist backstage), Gigs Symphonima (sudut simbal atas & siluet backlight ungu), serta foto gitaris M4HAKAL LOTM berlatar cahaya biru kehijauan.',
+    contributionHeading: 'Liputan Panggung & Timing Flash',
+    contributionText:
+      'Menyeimbangkan cahaya LED panggung dengan direct-flash pada ruangan sempit. Klik foto mana pun untuk meninjau keenam frame di Lightbox Darkroom.',
+    dossier: {
+      signalFlow: 'Metering soundcheck lokasi -> pemotretan depan panggung dan backstage dengan Sony ILCE-6300 -> kurasi contact sheet -> grading warna Lightroom.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
+      fieldNotes: 'Memadukan komposisi lebar panggung dengan momen intim ruang tunggu serta sudut rendah solo gitar tanpa membuat highlight kulit pecah.',
+      deliverables: [
+        'Galeri live & direct-flash The Lucy 25AM (3 pilihan)',
+        'Seri sudut & siluet Gigs Symphonima (2 pilihan)',
+        'Potret gitaris backlight biru M4HAKAL LOTM (1 pilihan)'
+      ]
+    },
+    galleryImages: [
+      { id: '03c-1', url: '/media/ingested/proj-03c/01-hero-thelucy-wide.webp', caption: 'The Lucy: Formasi Band Penuh' },
+      { id: '03c-2', url: '/media/ingested/proj-03c/05-symphonima-silhouette.webp', caption: 'Gigs Symphonima: Siluet Cahaya Ungu' },
+      { id: '03c-3', url: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp', caption: 'The Lucy di 25AM: Solo Lantai Direct-Flash' },
+      { id: '03c-4', url: '/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp', caption: 'M4HAKAL di LOTM: Gitaris Backlight Biru' },
+      { id: '03c-5', url: '/media/ingested/proj-03c/04-symphonima-cymbal.webp', caption: 'Gigs Symphonima: Sudut Atas Simbal' },
+      { id: '03c-6', url: '/media/ingested/proj-03c/06-thelucy-backstage.webp', caption: 'The Lucy: Cek Setlist Backstage' }
+    ]
+  },
+  'proj-03d': {
+    title: 'Olahraga, Budaya & Editorial',
+    subtitle: 'FUTSAL 2026, KIRAB BUDAYA & NUMINOUS CREW',
+    clientLabel: 'Dokumentasi & Editorial Bukanofficial',
+    role: 'Fotografer & Retoucher',
+    summary:
+      'Seri lima frame dokumenter memadukan aksi Futsal 2026 berkecepatan tinggi melawan UNY dan STMM, prosesi siang Kirab Budaya Jawa (arak-arakan rebana & doa bersama), serta potret vertikal monokrom Numinous Crew.',
+    contributionHeading: 'Shutter Aksi & Ritme Dokumenter',
+    contributionText:
+      'Membekukan duel futsal indoor dengan shutter 1/1000s serta memanfaatkan cahaya jendela alami pada prosesi adat. Klik foto mana pun untuk melihat kelima frame di Lightbox Darkroom.',
+    dossier: {
+      signalFlow: 'Pengaturan burst shutter tinggi untuk olahraga indoor dan framing cahaya alami pada upacara adat -> kurasi -> grading warna & monokrom Lightroom.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Mode Burst Shutter Tinggi', 'Adobe Lightroom', 'Adobe Photoshop'],
+      fieldNotes: 'Menjaga keterpisahan subjek di tengah terik siang jalanan, tirai putih tipis ruang doa, dan kedipan lampu neon lapangan indoor.',
+      deliverables: [
+        'Liputan aksi Futsal 2026 vs UNY & STMM (2 pilihan)',
+        'Dokumentasi budaya Kirab Budaya 2026 (2 pilihan)',
+        'Potret editorial monokrom vertikal Numinous Crew (1 pilihan)'
+      ]
+    },
+    galleryImages: [
+      { id: '03d-1', url: '/media/ingested/proj-03d/01-hero-futsal-finish.webp', caption: 'Futsal 2026: Duel 1v1 Melawan UNY' },
+      { id: '03d-2', url: '/media/ingested/proj-03d/05-numinous-hydrant-bw.webp', caption: 'Numinous Crew: Potret Hydrant Monokrom' },
+      { id: '03d-3', url: '/media/ingested/proj-03d/02-futsal-aerial.webp', caption: 'Futsal 2026: Duel Udara' },
+      { id: '03d-4', url: '/media/ingested/proj-03d/03-kirab-rebana.webp', caption: 'Kirab Budaya 2026: Arak-Arakan Rebana' },
+      { id: '03d-5', url: '/media/ingested/proj-03d/04-kirab-prayer.webp', caption: 'Kirab Budaya 2026: Doa Bersama' }
+    ]
+  },
   'proj-04a': {
     title: 'Dhanis Pro & Web Interaktif',
     subtitle: 'PORTAL SEWA ALAT EVENT FULL-STACK, DHANIS AI & BACKEND OPS',
@@ -1415,7 +1412,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Membangun secara mandiri platform vendor sound system, lighting, dan panggung Yogyakarta untuk 1.000+ acara DIY & Jateng: frontend UI/UX dengan katalog sewa real-time, asisten paket otomatis Dhanis AI, database PostgreSQL, dan portal operasional internal.',
     contributionHeading: 'Stack Produksi, Dhanis AI & Portal Internal',
     contributionText:
-      'Ubah tampilan Pratinjau, Kerangka, dan Kisi di kanan, atau buka aplikasi live Dhanis Production dan repo GitHub langsung di bawah.',
+      'Lihat pratinjau mockup desktop dan mobile di sisi kanan, atau buka aplikasi live Dhanis Production dan repo GitHub langsung di bawah.',
     dossier: {
       signalFlow: 'Antarmuka katalog alat responsif -> asisten paket otomatis Dhanis AI -> backend inventaris PostgreSQL -> portal pelacakan operasional internal di Vercel.',
       gearStack: ['JavaScript & TypeScript', 'React 19 & GSAP', 'PostgreSQL', 'Integrasi Dhanis AI', 'Vercel Hosting'],
@@ -1424,26 +1421,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
         'Katalog alat event real-time (1.000+ acara DIY & Jateng)',
         'Alur rekomendasi paket otomatis Dhanis AI',
         'Database PostgreSQL & portal operasional internal',
-        'Platform portofolio 2026 (React 19 + GSAP + Three.js r188)'
-      ]
-    }
-  },
-  'proj-04b': {
-    title: 'Interactive 3D Broadcast & Stage Rig',
-    subtitle: 'SWITCHER MULTI-KAMERA & KONSOL LAMPU PANGGUNG THREE.JS R188',
-    clientLabel: 'R&D Broadcast & Teknologi Kreatif',
-    role: 'Creative Technologist & 3D Web Developer',
-    summary:
-      'Simulator panggung siaran dan konser Three.js r188 real-time yang menyatukan alur switching kamera dan pencahayaan. Pindahkan kamera program aktif (CAM 1 WIDE, CAM 2 FOH, CAM 3 STAGE L, CAM 4 CRANE), amati indikator tally, dan picu preset lampu Tungsten, Crimson Live, atau Broadcast Cool.',
-    contributionHeading: 'Rig panggung multi-kamera 3D real-time dibangun dengan Three.js r188',
-    dossier: {
-      signalFlow: 'Geometri truss, panggung, 4 rig kamera & dinding LED CanvasTexture -> interpolasi kamera aktif (CAM 1-4) dengan tally PGM -> SpotLight & beam volumetrik real-time.',
-      gearStack: ['Three.js r188', 'WebGL / ACES Filmic', 'TypeScript', 'React 19', 'Dinding LED CanvasTexture'],
-      fieldNotes: 'Dibangun untuk menggantikan demo produk umum dengan konsol interaktif yang selaras dengan peran switching broadcast dan lighting panggung.',
-      deliverables: [
-        '4 posisi kamera broadcast dengan indikator tally aktif',
-        '3 cue lampu real-time (Tungsten, Crimson Live, Broadcast Cool)',
-        'Dinding LED animasi & kontrol orbit seret kursor'
+        'Platform portofolio 2026 (React 19 + TypeScript + GSAP + shader WebGL)'
       ]
     }
   }
@@ -1480,7 +1458,8 @@ export function localizePortfolioState(
       summary: tr.summary ?? proj.summary,
       contributionHeading: tr.contributionHeading ?? proj.contributionHeading,
       contributionText: tr.contributionText ?? proj.contributionText,
-      dossier: tr.dossier ?? proj.dossier
+      dossier: tr.dossier ?? proj.dossier,
+      galleryImages: tr.galleryImages ?? proj.galleryImages
     };
   });
 

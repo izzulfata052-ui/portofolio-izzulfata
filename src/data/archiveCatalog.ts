@@ -69,7 +69,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Back to Monograph',
     folioLine: 'Google Drive Catalog \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Full Works Archive',
-    lead: 'Twenty-three additional unique works from production drives, arranged by category. Zero overlap with the 8-board Monograph or the 5 behind-the-scenes production pages.',
+    lead: 'Thirteen additional unique works from production drives, arranged by category. Zero overlap with the 9-board Monograph or the 5 behind-the-scenes production pages.',
     statTotalLabel: 'Total Works',
     statVideoLabel: 'Video Cuts',
     statPhotoLabel: 'Photo Plates',
@@ -87,8 +87,8 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closeVideoLabel: 'Show Poster',
     emptyVideoHint: 'Photo-only category',
     closingHeading: 'Return to the Curated Monograph',
-    closingBody: 'Browse the 8 primary case-study boards, the interactive Three.js 3D broadcast stage rig, and the 45-second Master Showreel.',
-    closingHomeCta: 'Back to 8-Board Monograph',
+    closingBody: 'Browse the 9 primary case-study boards, behind-the-scenes reels, and the 45-second Master Showreel.',
+    closingHomeCta: 'Back to 9-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Archive...',
     categories: [
@@ -103,7 +103,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Kembali ke Monograf',
     folioLine: 'Katalog Google Drive \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Arsip Karya Lengkap',
-    lead: 'Dua puluh tiga karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 8 board maupun 5 halaman di balik layar.',
+    lead: 'Tiga belas karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 9 board maupun 5 halaman di balik layar.',
     statTotalLabel: 'Total Karya',
     statVideoLabel: 'Potongan Video',
     statPhotoLabel: 'Galeri Foto',
@@ -121,8 +121,8 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closeVideoLabel: 'Tutup Video',
     emptyVideoHint: 'Kategori khusus foto',
     closingHeading: 'Kembali ke Monograf Utama',
-    closingBody: 'Lihat kembali 8 board studi kasus utama, rig panggung broadcast 3D interaktif Three.js, serta Master Showreel 45 detik.',
-    closingHomeCta: 'Kembali ke Monograf 8 Board',
+    closingBody: 'Lihat kembali 9 board studi kasus utama, video di balik layar, serta Master Showreel 45 detik.',
+    closingHomeCta: 'Kembali ke Monograf 9 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Arsip...',
     categories: [
@@ -279,20 +279,20 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     src: '/media/archive/arc-b05-showklik-foh.webp',
     objectPosition: 'center 35%',
     en: {
-      title: 'Showklik 2025: Live FOH Switching Desk',
-      tag: 'LIVE FOH',
+      title: 'Showklik 2025: Live FOH Switching Desk (Doc)',
+      tag: 'DOC PHOTO',
       project: 'Showklik 2025 Technical Production',
-      role: 'Bukanofficial Tech Documentation',
-      caption: 'Wide behind-the-desk frame showing dual multiviewer laptops, comms headsets, and live concert stage monitoring.',
-      alt: 'Wide photo of the live FOH broadcast technical desk with multiviewer laptops and comms headsets facing the stage at Showklik 2025'
+      role: 'Event Documentation Photographer (Bukanofficial)',
+      caption: 'Photographed by Izzul (Bukanofficial): wide documentation behind the live FOH desk showing dual multiviewer laptops, comms headsets, and stage monitoring (documentation credit, not FOH operator).',
+      alt: 'Wide documentation photo by Izzul Fata of the live FOH broadcast technical desk with multiviewer laptops and comms headsets facing the stage at Showklik 2025'
     },
     idText: {
-      title: 'Showklik 2025: Meja Switching FOH Live',
-      tag: 'FOH LIVE',
+      title: 'Showklik 2025: Meja Switching FOH Live (Dok.)',
+      tag: 'FOTO DOKUMENTASI',
       project: 'Produksi Teknis Showklik 2025',
-      role: 'Dokumentasi Teknis Bukanofficial',
-      caption: 'Tangkapan lebar dari belakang meja FOH menampilkan dua laptop multiviewer, headset komunikasi, dan panggung utama.',
-      alt: 'Foto lebar meja teknis FOH siaran langsung dengan laptop multiviewer dan headset komunikasi menghadap panggung Showklik 2025'
+      role: 'Fotografer Dokumentasi (Bukanofficial)',
+      caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): tangkapan lebar dari belakang meja FOH menampilkan dua laptop multiviewer, headset komunikasi, dan panggung utama (peran dokumentasi, bukan operator alat).',
+      alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja teknis FOH siaran langsung dengan laptop multiviewer dan headset komunikasi menghadap panggung Showklik 2025'
     }
   },
   {
@@ -304,25 +304,25 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     aspectLabel: '16:9 ON AIR',
     src: '/media/archive/arc-b06-upnext-control.webp',
     en: {
-      title: 'UPNext On-Air: vMix & Stream Deck Ops',
-      tag: 'CONTROL ROOM',
+      title: 'UPNext On-Air: vMix & Stream Deck Ops (Doc)',
+      tag: 'DOC PHOTO',
       project: 'UPNext Live Broadcast',
-      role: 'Bukanofficial Control Room Doc',
-      caption: 'Live switching station pairing an RGB Stream Deck macro pad, dual monitors for vMix program feeds, and rundown prompter script.',
-      alt: 'Live broadcast control room desk showing an operator using an RGB Stream Deck and dual monitors running vMix and rundown prompter'
+      role: 'Event Documentation Photographer (Bukanofficial)',
+      caption: 'Photographed by Izzul (Bukanofficial): live switching station pairing an RGB Stream Deck macro pad, dual vMix program monitors, and rundown prompter script (documentation credit, not desk operator).',
+      alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk showing an operator at an RGB Stream Deck and dual monitors running vMix and rundown prompter'
     },
     idText: {
-      title: 'UPNext On-Air: Operasi vMix & Stream Deck',
-      tag: 'RUANG KONTROL',
+      title: 'UPNext On-Air: Operasi vMix & Stream Deck (Dok.)',
+      tag: 'FOTO DOKUMENTASI',
       project: 'Siaran Langsung UPNext',
-      role: 'Dokumentasi Kontrol Bukanofficial',
-      caption: 'Stasiun switching siaran memadukan macro pad Stream Deck, dua monitor vMix multiview, dan teks prompter rundown.',
-      alt: 'Meja ruang kontrol siaran langsung memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
+      role: 'Fotografer Dokumentasi (Bukanofficial)',
+      caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): stasiun switching siaran memadukan macro pad Stream Deck, dua monitor vMix multiview, dan teks prompter rundown (peran dokumentasi, bukan operator alat).',
+      alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
     }
   },
 
   // ==========================================================
-  // 02. STAGE & CONCERT (0 videos + 6 photos = 6)
+  // 02. STAGE & CONCERT (0 videos + 2 photos = 2)
   // ==========================================================
   {
     id: 'arc-s01-mahakal-chroma-bw',
@@ -376,239 +376,10 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       alt: 'Foto konser bernuansa film menampilkan vokalis menunjuk ke atas di bawah bola disko'
     }
   },
-  {
-    id: 'arc-s03-symphonima-cymbal',
-    code: 'ST-03',
-    category: 'stage',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '16:9 LIVE',
-    src: '/media/archive/arc-s03-symphonima-cymbal.webp',
-    en: {
-      title: 'Gigs Symphonima: Overhead Cymbal Angle',
-      tag: 'STAGE ANGLE',
-      project: 'Gigs Symphonima 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'High-angle framing peering past a bronze Zildjian cymbal onto the red-bassist and rhythm section mid-song.',
-      alt: 'High-angle concert photo shooting past a drum cymbal toward a bassist playing on stage'
-    },
-    idText: {
-      title: 'Gigs Symphonima: Sudut Atas Simbal',
-      tag: 'SUDUT PANGGUNG',
-      project: 'Gigs Symphonima 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Komposisi sudut tinggi melewati simbal Zildjian mengarah ke pemain bas berbaju gelap dan rekan band.',
-      alt: 'Foto konser sudut atas melewati simbal drum ke arah pemain bas di panggung'
-    }
-  },
-  {
-    id: 'arc-s04-symphonima-silhouette',
-    code: 'ST-04',
-    category: 'stage',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '9:16 STAGE',
-    src: '/media/archive/arc-s04-symphonima-silhouette.webp',
-    fit: 'contain',
-    en: {
-      title: 'Gigs Symphonima: Violet Backlight',
-      tag: 'VERTICAL STAGE',
-      project: 'Gigs Symphonima 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Vertical concert portrait framing the guitarist against a cool blue projection screen with warm overhead rim light.',
-      alt: 'Vertical concert portrait of a guitarist backlit by a blue and violet stage screen'
-    },
-    idText: {
-      title: 'Gigs Symphonima: Siluet Cahaya Ungu',
-      tag: 'PANGGUNG VERTIKAL',
-      project: 'Gigs Symphonima 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Potret vertikal gitaris di depan layar proyeksi biru-ungu dengan rim light hangat dari rig atas.',
-      alt: 'Potret konser vertikal gitaris diterangi layar panggung biru dan ungu'
-    }
-  },
-  {
-    id: 'arc-s05-thelucy-wide',
-    code: 'ST-05',
-    category: 'stage',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 WIDE',
-    src: '/media/archive/arc-s05-thelucy-wide.webp',
-    en: {
-      title: 'The Lucy: Full Band Wide Frame',
-      tag: 'LIVE CONCERT',
-      project: 'The Lucy Live Set',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Balanced wide concert capture covering the full band formation, illuminated LED backdrop, and audience silhouettes.',
-      alt: 'Wide concert photograph of The Lucy performing live in front of a blue LED backdrop and audience'
-    },
-    idText: {
-      title: 'The Lucy: Formasi Band Penuh',
-      tag: 'KONSER LIVE',
-      project: 'Penampilan Live The Lucy',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Bidikan lebar merangkum seluruh formasi band, latar visual LED biru, dan siluet penonton di depan panggung.',
-      alt: 'Foto konser lebar band The Lucy tampil di depan latar LED biru dan penonton'
-    }
-  },
-  {
-    id: 'arc-s06-thelucy-backstage',
-    code: 'ST-06',
-    category: 'stage',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 BACKSTAGE',
-    src: '/media/archive/arc-s06-thelucy-backstage.webp',
-    objectPosition: 'center 25%',
-    en: {
-      title: 'The Lucy: Pre-Show Setlist Check',
-      tag: 'BACKSTAGE',
-      project: 'The Lucy Live Set',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Quiet green-room moment prior to stage call as band members review the printed cue sheet and setlist.',
-      alt: 'Backstage photo of two band members reviewing a printed setlist before going on stage'
-    },
-    idText: {
-      title: 'The Lucy: Cek Setlist Backstage',
-      tag: 'BACKSTAGE',
-      project: 'Penampilan Live The Lucy',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Momen tenang di ruang tunggu menjelang naik panggung saat anggota band memeriksa lembar setlist.',
-      alt: 'Foto backstage dua personel band membaca lembar setlist sebelum naik panggung'
-    }
-  },
-  {
-    id: 'arc-s07-thelucy-25am-flash',
-    code: 'ST-07',
-    category: 'stage',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 FLASH',
-    src: '/media/archive/arc-s07-thelucy-25am-flash.webp',
-    en: {
-      title: 'The Lucy at 25AM: Direct-Flash Floor Solo',
-      tag: 'CONCERT FLASH',
-      project: 'The Lucy at 25AM',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Overhead direct-flash capture of the guitarist leaning back on concrete beside a multi-FX pedal mid-solo.',
-      alt: 'Overhead direct-flash concert photo of a guitarist leaning back on the concrete floor playing a red electric guitar'
-    },
-    idText: {
-      title: 'The Lucy di 25AM: Solo Lantai Direct-Flash',
-      tag: 'FLASH KONSER',
-      project: 'The Lucy di 25AM',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Tangkapan direct-flash dari atas memperlihatkan gitaris bersandar di lantai beton bersama pedal multi-FX saat solo.',
-      alt: 'Foto konser direct-flash dari atas memperlihatkan gitaris bermain gitar listrik merah sambil bersandar di lantai'
-    }
-  },
 
   // ==========================================================
-  // 03. SPORTS, CULTURE & EDITORIAL (0 videos + 7 photos = 7)
+  // 03. SPORTS, CULTURE & EDITORIAL (0 videos + 2 photos = 2)
   // ==========================================================
-  {
-    id: 'arc-c01-futsal-finish',
-    code: 'SC-01',
-    category: 'culture',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 SPORTS',
-    src: '/media/archive/arc-c01-futsal-finish.webp',
-    en: {
-      title: 'Futsal 2026: 1v1 Box Finish vs UNY',
-      tag: 'SPORTS ACTION',
-      project: 'Futsal Coverage 09 Oct 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Dutch-angle action frame freezing a striker lunging inside the penalty box against the diving goalkeeper.',
-      alt: 'Action sports photo of a red-and-black futsal striker shooting 1v1 against the goalkeeper'
-    },
-    idText: {
-      title: 'Futsal 2026: Duel 1v1 Melawan UNY',
-      tag: 'AKSI OLAHRAGA',
-      project: 'Liputan Futsal 09 Okt 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Sudut miring menangkap momen penyerang melompat melepaskan tembakan di depan kiper lawan.',
-      alt: 'Foto aksi olahraga penyerang futsal berjersey merah-hitam berhadapan satu lawan satu dengan kiper'
-    }
-  },
-  {
-    id: 'arc-c02-futsal-aerial',
-    code: 'SC-02',
-    category: 'culture',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '3:2 SPORTS',
-    src: '/media/archive/arc-c02-futsal-aerial.webp',
-    objectPosition: 'center 22%',
-    en: {
-      title: 'Futsal 2026: Mid-Air Challenge',
-      tag: 'SPORTS ACTION',
-      project: 'Futsal Coverage 09 Oct 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'High-shutter sports capture of an airborne challenge between red-black #13 and the STMM defender.',
-      alt: 'High-speed sports photo of two futsal players colliding mid-air during a match'
-    },
-    idText: {
-      title: 'Futsal 2026: Duel Udara',
-      tag: 'AKSI OLAHRAGA',
-      project: 'Liputan Futsal 09 Okt 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Shutter cepat membekukan duel udara intens antara pemain nomor 13 melawan bek STMM.',
-      alt: 'Foto kecepatan tinggi dua pemain futsal berebut bola di udara saat pertandingan'
-    }
-  },
-  {
-    id: 'arc-c03-kirab-rebana',
-    code: 'SC-03',
-    category: 'culture',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '16:9 DOC',
-    src: '/media/archive/arc-c03-kirab-rebana.webp',
-    en: {
-      title: 'Kirab Budaya 2026: Rebana Procession',
-      tag: 'CULTURAL DOC',
-      project: 'Foto Kirab Budaya 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Candid daylight documentary shot of Javanese rebana percussionists dressed in lurik and blangkon walking past the mosque.',
-      alt: 'Daylight cultural documentary photo of Javanese rebana musicians in traditional lurik marching down the street'
-    },
-    idText: {
-      title: 'Kirab Budaya 2026: Arak-Arakan Rebana',
-      tag: 'DOKUMENTER BUDAYA',
-      project: 'Foto Kirab Budaya 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Dokumentasi luar ruang penabuh rebana berpakaian lurik dan blangkon berjalan melintasi halaman masjid.',
-      alt: 'Foto dokumenter siang hari rombongan penabuh rebana berpakaian tradisional lurik berjalan beriringan'
-    }
-  },
-  {
-    id: 'arc-c04-kirab-prayer',
-    code: 'SC-04',
-    category: 'culture',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '16:9 DOC',
-    src: '/media/archive/arc-c04-kirab-prayer.webp',
-    objectPosition: 'center 25%',
-    en: {
-      title: 'Kirab Budaya 2026: Prayer Chamber',
-      tag: 'CULTURAL DOC',
-      project: 'Foto Kirab Budaya 2026',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Ceremonial prayer frame shot through sheer white curtains capturing elders in batik, lurik, and peci beside flower offerings.',
-      alt: 'Ceremonial documentary photo of Javanese elders praying together behind sheer white curtains'
-    },
-    idText: {
-      title: 'Kirab Budaya 2026: Doa Bersama',
-      tag: 'DOKUMENTER BUDAYA',
-      project: 'Foto Kirab Budaya 2026',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Bidikan menembus tirai putih tipis mengabadikan prosesi doa bersama para sesepuh dalam balutan batik dan lurik.',
-      alt: 'Foto dokumenter prosesi doa bersama para sesepuh di balik tirai putih'
-    }
-  },
   {
     id: 'arc-c05-inaugurasi-led',
     code: 'SC-05',
@@ -660,35 +431,9 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       alt: 'Potret editorial empat orang berdiri di bingkai pintu kayu klasik lebar'
     }
   },
-  {
-    id: 'arc-c07-numinous-hydrant-bw',
-    code: 'SC-07',
-    category: 'culture',
-    mediaType: 'photo',
-    year: '2026',
-    aspectLabel: '2:3 B&W',
-    src: '/media/archive/arc-c07-numinous-hydrant-bw.webp',
-    fit: 'contain',
-    en: {
-      title: 'Numinous Crew: Hydrant Monochrome',
-      tag: 'B&W PORTRAIT',
-      project: 'Numinous Crew Lookbook',
-      role: 'Photographer (Bukanofficial)',
-      caption: 'Vertical black-and-white street editorial portrait leaning beside a weathered metal hydrant box.',
-      alt: 'Black and white vertical editorial portrait of a model leaning against a metal hydrant box'
-    },
-    idText: {
-      title: 'Numinous Crew: Potret Hydrant Monokrom',
-      tag: 'POTRET B&W',
-      project: 'Lookbook Numinous Crew',
-      role: 'Fotografer (Bukanofficial)',
-      caption: 'Potret editorial jalanan hitam-putih vertikal bersandar di samping kotak hydrant logam bertekstur.',
-      alt: 'Potret editorial vertikal hitam putih seorang model bersandar di kotak hydrant logam'
-    }
-  },
 
   // ==========================================================
-  // 04. FILM, PODCAST & CREW BTS (1 video + 7 photos = 8)
+  // 04. FILM, PODCAST & CREW BTS (1 video + 1 photo = 2)
   // ==========================================================
   {
     id: 'arc-v04-podcast-16x9',

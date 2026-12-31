@@ -7,12 +7,12 @@ import {
   PHOTO_FRAMES,
   PhotoEditorialBoard,
   PhotoGalleryLightbox,
+  PhotoSeriesBoard,
   ShowreelBroadcastBoard,
   Web3DShowcaseBoard,
   type BoardRenderContext
 } from './boards/HybridPillarBoards';
 import {
-  BroadcastStageRigBoard,
   CreamOrangeBoard,
   CrimsonCampaignBoard,
   MidnightCgiBoard
@@ -24,7 +24,6 @@ interface CaseStudyBoardProps {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['boards'];
-  stageRigCopy: UiCopy['stageRig'];
   onOpenDossier: (project: PortfolioProject) => void;
 }
 
@@ -61,6 +60,11 @@ function getBoardCarouselFrames(project: PortfolioProject): Array<{ src: string;
     frames.push({ src, label });
   };
 
+  if (project.galleryImages && project.galleryImages.length > 0) {
+    for (const item of project.galleryImages) {
+      push(item.url, item.caption);
+    }
+  }
   if (project.coverImageUrl) {
     push(project.coverImageUrl, `${project.title} Cover`);
   }
@@ -78,7 +82,6 @@ export function CaseStudyBoard({
   motionPaused,
   soundEnabled,
   copy,
-  stageRigCopy,
   onOpenDossier
 }: CaseStudyBoardProps) {
   const [lightboxState, setLightboxState] = useState<{
@@ -132,7 +135,6 @@ export function CaseStudyBoard({
     motionPaused,
     soundEnabled,
     copy,
-    stageRigCopy,
     slot,
     openZoom,
     onOpenDossier
@@ -150,10 +152,10 @@ export function CaseStudyBoard({
         return <MidnightCgiBoard ctx={ctx} />;
       case 'photo-editorial':
         return <PhotoEditorialBoard ctx={ctx} onOpenLightbox={setPhotoLightboxIdx} />;
+      case 'photo-series':
+        return <PhotoSeriesBoard ctx={ctx} />;
       case 'web-3d-showcase':
         return <Web3DShowcaseBoard ctx={ctx} />;
-      case 'stage-rig-3d':
-        return <BroadcastStageRigBoard ctx={ctx} />;
       case 'key-visual':
       default:
         return (

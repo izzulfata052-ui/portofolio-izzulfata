@@ -136,8 +136,8 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     videosUnit: 'videos',
     photoOnlyLabel: 'photo set',
     closingHeading: 'Continue Exploring the Portfolio',
-    closingBody: 'Browse the 23 unique archive works (zero duplicates), read 4 production case studies, or return to the 8-board Monograph.',
-    closingArchive: 'Open Full Archive (23 Works)',
+    closingBody: 'Browse the 13 unique archive works (zero duplicates), read 4 production case studies, or return to the 9-board Monograph.',
+    closingArchive: 'Open Full Archive (13 Works)',
     closingStudies: 'Read 4 Production Studies',
     closingHome: 'Back to Monograph',
     closingCv: 'Open 3-Track CV',
@@ -173,8 +173,8 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     videosUnit: 'video',
     photoOnlyLabel: 'khusus foto',
     closingHeading: 'Lanjutkan Menjelajahi Portofolio',
-    closingBody: 'Lihat 23 karya arsip unik (tanpa duplikat), baca 4 studi produksi, atau kembali ke Monograf 8 board.',
-    closingArchive: 'Buka Arsip Lengkap (23 Karya)',
+    closingBody: 'Lihat 13 karya arsip unik (tanpa duplikat), baca 4 studi produksi, atau kembali ke Monograf 9 board.',
+    closingArchive: 'Buka Arsip Lengkap (13 Karya)',
     closingStudies: 'Baca 4 Studi Produksi',
     closingHome: 'Kembali ke Monograf',
     closingCv: 'Buka CV 3 Jalur',
@@ -1401,16 +1401,16 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
         height: 1400,
         objectPosition: 'center 28%',
         en: {
-          title: 'Audio Mixer Console Side Angle',
+          title: 'vMix Playback Desk Side Angle',
           tag: 'IN FRAME',
-          caption: 'Side perspective capturing Izzul and fellow Matekstosi operators managing the fader deck.',
-          alt: 'Vertical side-angle photo of Izzul Fata and crew operating the Native Radio audio mixer'
+          caption: 'Side perspective capturing Izzul and fellow Matekstosi operators running vMix playback during the broadcast session (not the audio mixer).',
+          alt: 'Vertical side-angle photo of Izzul Fata and crew running vMix playback at Native Radio'
         },
         idText: {
-          title: 'Sudut Samping Konsol Mixer',
+          title: 'Sudut Samping Playback vMix',
           tag: 'DALAM FRAME',
-          caption: 'Sudut samping menangkap Izzul dan rekan Matekstosi mengatur fader konsol audio.',
-          alt: 'Foto vertikal sudut samping Izzul Fata dan kru mengoperasikan mixer Native Radio'
+          caption: 'Sudut samping menangkap Izzul dan rekan Matekstosi menjalankan playback dari vMix saat siaran (bukan operator mixer audio).',
+          alt: 'Foto vertikal sudut samping Izzul Fata dan kru menjalankan playback vMix di Native Radio'
         }
       },
       {

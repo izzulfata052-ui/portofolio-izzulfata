@@ -6,14 +6,11 @@ import { playRelayClick } from '../utils/studioSound';
 interface FloatingChapterNavProps {
   route: 'home' | 'studies' | 'archive' | 'production';
   activeId: string;
-  motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['nav'];
   railCopy: UiCopy['rail'];
   closingCopy: UiCopy['closing'];
   onNavigateRoute: (next: 'home' | 'studies' | 'archive', hash?: string, cat?: string) => void;
-  onToggleMotion: () => void;
-  onToggleSound: () => void;
   onToggleLocale: () => void;
   onOpenCv: () => void;
   onPrintPdf: () => void;
@@ -22,14 +19,11 @@ interface FloatingChapterNavProps {
 export function FloatingChapterNav({
   route,
   activeId,
-  motionPaused,
   soundEnabled,
   copy,
   railCopy,
   closingCopy,
   onNavigateRoute,
-  onToggleMotion,
-  onToggleSound,
   onToggleLocale,
   onOpenCv,
   onPrintPdf
@@ -258,8 +252,8 @@ export function FloatingChapterNav({
               ))}
             </nav>
 
-            <div className="nk-drawer-utils">
-              {route === 'home' && (
+            {route === 'home' && (
+              <div className="nk-drawer-utils">
                 <button
                   type="button"
                   className="nk-drawer-util"
@@ -267,26 +261,8 @@ export function FloatingChapterNav({
                 >
                   {closingCopy.pdfDeck}
                 </button>
-              )}
-              <button
-                type="button"
-                className="nk-drawer-util"
-                aria-pressed={motionPaused}
-                onClick={() => closeAndRun(onToggleMotion)}
-              >
-                {motionPaused ? closingCopy.resumeMotion : closingCopy.pauseMotion}
-              </button>
-              <button
-                type="button"
-                className="nk-drawer-util"
-                aria-pressed={soundEnabled}
-                onClick={() => {
-                  onToggleSound();
-                }}
-              >
-                {soundEnabled ? closingCopy.soundOn : closingCopy.soundOff}
-              </button>
-            </div>
+              </div>
+            )}
           </div>,
           document.body
         )}

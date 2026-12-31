@@ -73,8 +73,8 @@ export function App() {
   const [routeState, setRouteState] = useState<AppRouteState>(readInitialRouteState);
   const route = routeState.kind;
   const [filter, setFilter] = useState<FilterId>(readInitialFocus);
-  const [motionPaused, setMotionPaused] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [motionPaused] = useState(false);
+  const [soundEnabled] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [dossierProjectId, setDossierProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
@@ -198,14 +198,6 @@ export function App() {
     window.history.replaceState({}, '', url.toString());
   };
 
-  const handleToggleSound = () => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      if (next) playRelayClick(true);
-      return next;
-    });
-  };
-
   const handleExportPdf = async () => {
     const imgs = Array.from(document.querySelectorAll('#main-content img')) as HTMLImageElement[];
     imgs.forEach((img) => {
@@ -306,14 +298,11 @@ export function App() {
       <FloatingChapterNav
         route={route}
         activeId={activeSectionId}
-        motionPaused={motionPaused}
         soundEnabled={soundEnabled}
         copy={copy.nav}
         railCopy={copy.rail}
         closingCopy={copy.closing}
         onNavigateRoute={handleNavigateRoute}
-        onToggleMotion={() => setMotionPaused((p) => !p)}
-        onToggleSound={handleToggleSound}
         onToggleLocale={handleToggleLocale}
         onOpenCv={() => setCvOpen(true)}
         onPrintPdf={handleExportPdf}
@@ -419,7 +408,6 @@ export function App() {
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.profile}
-              onOpenCv={() => setCvOpen(true)}
             />
 
             <ProductionInActionSection
@@ -445,7 +433,6 @@ export function App() {
                         motionPaused={motionPaused}
                         soundEnabled={soundEnabled}
                         copy={copy.boards}
-                        stageRigCopy={copy.stageRig}
                         onOpenDossier={(proj) => setDossierProjectId(proj.id)}
                       />
                     ))}
@@ -460,10 +447,7 @@ export function App() {
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.closing}
-              soundAria={copy.hero.soundAria}
               onPrintPdf={handleExportPdf}
-              onToggleMotion={() => setMotionPaused((p) => !p)}
-              onToggleSound={handleToggleSound}
               onOpenStudies={() => handleNavigateRoute('studies')}
               onOpenArchive={(cat?: ArchiveCategoryId) => handleNavigateRoute('archive', undefined, cat)}
               onOpenProduction={handleNavigateProduction}

@@ -10,6 +10,7 @@ export interface StudyPlate {
   tag: string;
   caption: string;
   alt: string;
+  fit?: 'cover' | 'contain';
   objectPosition?: string;
 }
 
@@ -87,9 +88,9 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'GitHub Repo',
     plateHint: 'Select any plate for Darkroom Lightbox',
     closingHeading: 'Inspect the Full Drive Catalog',
-    closingBody: 'Jump straight into the 23 unique archive plates and videos (zero duplicates), or return to the 8-board Monograph and 45-second Master Showreel.',
-    closingArchiveCta: 'Open Full Archive (23 Works)',
-    closingHomeCta: 'Back to 8-Board Monograph',
+    closingBody: 'Jump straight into the 13 unique archive plates and videos (zero duplicates), or return to the 9-board Monograph and 45-second Master Showreel.',
+    closingArchiveCta: 'Open Full Archive (13 Works)',
+    closingHomeCta: 'Back to 9-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Production Studies...'
   },
@@ -110,9 +111,9 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'Repo GitHub',
     plateHint: 'Klik foto mana pun untuk Lightbox Darkroom',
     closingHeading: 'Jelajahi Katalog Drive Lengkap',
-    closingBody: 'Buka 23 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 8 board dan Master Showreel 45 detik.',
-    closingArchiveCta: 'Buka Arsip Lengkap (23 Karya)',
-    closingHomeCta: 'Kembali ke Monograf 8 Board',
+    closingBody: 'Buka 13 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 9 board dan Master Showreel 45 detik.',
+    closingArchiveCta: 'Buka Arsip Lengkap (13 Karya)',
+    closingHomeCta: 'Kembali ke Monograf 9 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Studi Produksi...'
   }
@@ -132,8 +133,8 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     en: {
       title: 'Live Broadcast & Multi-Cam Control Room',
       subtitle: 'Real-Time Switching, Camera Operation & Studio Playback',
-      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 UPNext \u00b7 Native Radio \u00b7 Ace One Radio',
-      role: 'vMix Operator, Stream Operator, Camera Person & Playback Operator',
+      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio (Operator) \u00b7 UPNext & Showklik (Doc)',
+      role: 'vMix Operator, Stream Operator, Camera Person, Playback Operator & Event Doc',
       contextHeading: 'Context & Challenge',
       contextBody: 'Live student broadcasts, multi-cam event streams, and radio studio takeovers leave zero margin for late cues, dropped frames, or out-of-sync audio. Each station required switching cleanly between live camera feeds, rundown graphics, and VT playback while tracking stream health.',
       executionHeading: 'Execution & Signal Pipeline',
@@ -151,25 +152,25 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           src: '/media/archive/arc-b06-upnext-control.webp',
           width: 960,
           height: 540,
-          tag: 'UPNEXT CONTROL',
-          caption: 'RGB Stream Deck macro pad paired with dual vMix multiview and rundown prompter monitors.',
-          alt: 'Live broadcast control room desk with operator at Stream Deck and dual vMix monitors during UPNext'
+          tag: 'UPNEXT · DOC BY IZZUL',
+          caption: 'Photographed by Izzul (Bukanofficial): live control-room desk documenting the operator at Stream Deck and dual vMix monitors (documentation credit, not desk operator).',
+          alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk with operator at Stream Deck and dual vMix monitors during UPNext'
         },
         {
           src: '/media/archive/arc-b05-showklik-foh.webp',
           width: 960,
           height: 640,
-          tag: 'SHOWKLIK FOH',
-          caption: 'Front-of-house technical desk running dual multiviewer laptops, wireless intercoms, and live stage checks.',
-          alt: 'Wide FOH broadcast desk with multiviewer laptops and intercom headsets facing Showklik 2025 stage'
+          tag: 'SHOWKLIK FOH · DOC BY IZZUL',
+          caption: 'Photographed by Izzul (Bukanofficial): front-of-house technical desk captured from behind the multiviewer laptops and stage checks (documentation credit, not FOH operator).',
+          alt: 'Wide documentation photo by Izzul Fata of the FOH broadcast desk with multiviewer laptops and intercom headsets facing Showklik 2025 stage'
         }
       ]
     },
     idText: {
       title: 'Ruang Kontrol Live Broadcast & Multi-Kamera',
       subtitle: 'Switching Real-Time, Operasi Kamera & Playback Studio',
-      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 UPNext \u00b7 Native Radio \u00b7 Ace One Radio',
-      role: 'Operator vMix, Operator Stream, Camera Person & Operator Playback',
+      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio (Operator) \u00b7 UPNext & Showklik (Dok.)',
+      role: 'Operator vMix, Operator Stream, Camera Person, Operator Playback & Dokumentasi',
       contextHeading: 'Konteks & Tantangan',
       contextBody: 'Siaran langsung kampus, liputan multi-kamera, dan transisi studio radio menuntut cue grafis tepat waktu serta audio yang sinkron. Setiap produksi membutuhkan pergantian kamera mulus, pemantauan kesehatan stream, dan eksekusi rundown tanpa jeda mati.',
       executionHeading: 'Eksekusi & Alur Sinyal',
@@ -187,17 +188,17 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           src: '/media/archive/arc-b06-upnext-control.webp',
           width: 960,
           height: 540,
-          tag: 'KONTROL UPNEXT',
-          caption: 'Macro pad Stream Deck RGB dipasangkan dengan dua monitor vMix multiview dan teks prompter rundown.',
-          alt: 'Meja ruang kontrol siaran langsung memperlihatkan operator di depan Stream Deck dan dua monitor vMix UPNext'
+          tag: 'UPNEXT · DOK. IZZUL',
+          caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): meja ruang kontrol siaran langsung saat operator mengendalikan Stream Deck dan dua monitor vMix (peran dokumentasi, bukan operator alat).',
+          alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja ruang kontrol siaran langsung di depan Stream Deck dan dua monitor vMix UPNext'
         },
         {
           src: '/media/archive/arc-b05-showklik-foh.webp',
           width: 960,
           height: 640,
-          tag: 'FOH SHOWKLIK',
-          caption: 'Meja teknis FOH dengan dua laptop multiviewer, intercom nirkabel, dan pemantauan panggung langsung.',
-          alt: 'Foto lebar meja teknis FOH dengan laptop multiviewer dan headset intercom menghadap panggung Showklik 2025'
+          tag: 'FOH SHOWKLIK · DOK. IZZUL',
+          caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): meja teknis FOH dengan dua laptop multiviewer dan intercom nirkabel (peran dokumentasi, bukan operator alat).',
+          alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja teknis FOH dengan laptop multiviewer dan headset intercom menghadap panggung Showklik 2025'
         }
       ]
     }
@@ -308,10 +309,10 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Indoor sports action coverage (Futsal 2026 vs UNY & STMM)',
         'Cultural documentary (Kirab Budaya 2026) & Numinous Crew editorial portraits'
       ],
-      actionLabel: 'Open Stage Archive (7 Works)',
+      actionLabel: 'Open Stage Archive (2 Works)',
       plates: [
         {
-          src: '/media/archive/arc-s07-thelucy-25am-flash.webp',
+          src: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
           width: 960,
           height: 640,
           tag: 'THE LUCY 25AM',
@@ -319,7 +320,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           alt: 'Overhead direct-flash concert photo of a guitarist leaning back on concrete playing a red guitar'
         },
         {
-          src: '/media/archive/arc-c01-futsal-finish.webp',
+          src: '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
           width: 960,
           height: 640,
           tag: 'FUTSAL 2026',
@@ -343,10 +344,10 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Liputan aksi olahraga indoor (Futsal 2026 vs UNY & STMM)',
         'Dokumenter budaya (Kirab Budaya 2026) & potret editorial Numinous Crew'
       ],
-      actionLabel: 'Buka Arsip Panggung (7 Karya)',
+      actionLabel: 'Buka Arsip Panggung (2 Karya)',
       plates: [
         {
-          src: '/media/archive/arc-s07-thelucy-25am-flash.webp',
+          src: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
           width: 960,
           height: 640,
           tag: 'THE LUCY 25AM',
@@ -354,7 +355,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           alt: 'Foto konser direct-flash dari atas memperlihatkan gitaris bermain gitar listrik merah sambil bersandar di lantai'
         },
         {
-          src: '/media/archive/arc-c01-futsal-finish.webp',
+          src: '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
           width: 960,
           height: 640,
           tag: 'FUTSAL 2026',
@@ -369,77 +370,79 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     code: '04',
     surface: 'paper',
     year: '2025 - 2026',
-    gear: ['React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI', 'Three.js r188', 'GSAP & Vercel'],
-    homeHash: '#proj-04b',
+    gear: ['React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI', 'GSAP', 'Vercel'],
+    homeHash: '#proj-04a',
     liveDemoUrl: 'https://dhanisproduction.vercel.app',
     repoUrl: 'https://github.com/izzulfata052-ui/dhanisproduction',
     en: {
-      title: 'Dhanis Production Web & 3D Broadcast Stage Rig',
-      subtitle: 'Solo Full-Stack Event Platform & Real-Time WebGL Console',
-      partners: 'Dhanis Production (1,000+ DIY & Central Java Events) \u00b7 Creative Tech R&D',
-      role: 'Solo Full-Stack Lead Builder & Three.js WebGL Developer',
+      title: 'Dhanis Production Full-Stack Web Platform',
+      subtitle: 'Solo Full-Stack Event Rental Catalog, Dhanis AI & Internal Ops Portal',
+      partners: 'Dhanis Production (1,000+ DIY & Central Java Events)',
+      role: 'Solo Full-Stack Lead Builder & Frontend Engineer',
       contextHeading: 'Context & Challenge',
-      contextBody: 'Event sound, lighting, and staging vendors field repetitive package-quoting inquiries while managing fast-changing inventory. Meanwhile, standard creative-dev demos rarely reflect actual broadcast switching and concert lighting workflows.',
+      contextBody: 'Event sound, lighting, and staging vendors field repetitive package-quoting inquiries while tracking fast-changing rental inventory across multiple weekend bookings.',
       executionHeading: 'Architecture & AI Workflow',
-      executionBody: 'Dhanis Production pairs a responsive real-time rental catalog with Dhanis AI (automated package recommendation prompts), a PostgreSQL database, and an internal operations portal deployed on Vercel. In parallel, the Three.js r188 Broadcast Stage Rig models 4 switchable camera positions, live tally LEDs, DMX-inspired lighting cues, and an animated CanvasTexture LED wall.',
+      executionBody: 'Dhanis Production pairs a responsive real-time rental catalog with Dhanis AI (automated package recommendation prompts), a PostgreSQL database, and an internal operations portal deployed on Vercel. The same React 19, TypeScript, and GSAP engineering craft powers this bilingual portfolio monograph.',
       deliverablesHeading: 'Stack & Shipped Deliverables',
       deliverables: [
         'Production web app serving 1,000+ DIY & Central Java event operations',
         'Dhanis AI package recommendation flow & PostgreSQL internal ops portal',
-        'Interactive 3D multi-cam broadcast & concert stage rig (Three.js r188, ACES Filmic)'
+        'Portfolio 2026 bilingual monograph (React 19, TypeScript, GSAP & WebGL shader)'
       ],
-      actionLabel: 'Launch 3D Stage Rig',
+      actionLabel: 'Inspect Board 04A',
       plates: [
         {
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           width: 960,
           height: 600,
-          tag: 'DHANIS PRO APP',
+          tag: 'DHANIS DESKTOP',
           caption: 'Desktop catalog interface connecting live equipment inventory with Dhanis AI recommendations.',
           alt: 'Dhanis Production desktop web interface displaying equipment rental catalog and Dhanis AI'
         },
         {
-          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
-          width: 960,
-          height: 540,
-          tag: '3D STAGE RIG',
-          caption: 'Real-time Three.js r188 concert stage rig featuring CAM 1-4 tally switching and lighting cues.',
-          alt: 'Interactive Three.js r188 3D broadcast and concert stage rig showing warm lighting beams'
+          src: '/media/ingested/proj-04a/02-02-dhanis-mobile.webp',
+          width: 780,
+          height: 1560,
+          fit: 'contain',
+          tag: 'DHANIS MOBILE',
+          caption: 'Mobile-first equipment browsing and quoting flow built for clients checking packages on the move.',
+          alt: 'Dhanis Production mobile responsive web interface preview'
         }
       ]
     },
     idText: {
-      title: 'Web Dhanis Production & 3D Broadcast Stage Rig',
-      subtitle: 'Platform Event Full-Stack Mandiri & Konsol WebGL Real-Time',
-      partners: 'Dhanis Production (1.000+ Acara DIY & Jateng) \u00b7 Riset Creative Tech',
-      role: 'Solo Full-Stack Lead Builder & Developer Three.js WebGL',
+      title: 'Platform Web Full-Stack Dhanis Production',
+      subtitle: 'Katalog Sewa Alat Event Mandiri, Dhanis AI & Portal Operasional',
+      partners: 'Dhanis Production (1.000+ Acara DIY & Jateng)',
+      role: 'Solo Full-Stack Lead Builder & Frontend Engineer',
       contextHeading: 'Konteks & Tantangan',
-      contextBody: 'Vendor tata suara, pencahayaan, dan panggung kerap kewalahan merespons permintaan paket alat berulang di tengah stok yang dinamis. Di sisi lain, demo web 3D umum jarang mencerminkan alur kerja switching broadcast dan tata cahaya konser yang nyata.',
+      contextBody: 'Vendor tata suara, pencahayaan, dan panggung kerap kewalahan merespons permintaan paket alat berulang di tengah stok sewa yang berubah cepat tiap akhir pekan.',
       executionHeading: 'Arsitektur & Alur AI',
-      executionBody: 'Dhanis Production memadukan katalog sewa real-time dengan Dhanis AI (rekomendasi paket otomatis), basis data PostgreSQL, serta portal operasional internal di Vercel. Sebagai pendamping, simulator panggung Three.js r188 menampilkan 4 posisi kamera aktif dengan lampu tally, preset lampu panggung, dan dinding LED CanvasTexture animasi.',
+      executionBody: 'Dhanis Production memadukan katalog sewa real-time dengan Dhanis AI (rekomendasi paket otomatis), basis data PostgreSQL, serta portal operasional internal di Vercel. Disiplin React 19, TypeScript, dan GSAP yang sama juga diterapkan pada monograf portofolio dwibahasa ini.',
       deliverablesHeading: 'Stack & Hasil Rilis',
       deliverables: [
         'Aplikasi web produksi untuk operasional 1.000+ acara di DIY & Jateng',
         'Alur rekomendasi paket Dhanis AI & portal internal berbasis PostgreSQL',
-        'Rig panggung broadcast & konser 3D interaktif (Three.js r188, ACES Filmic)'
+        'Monograf portofolio dwibahasa 2026 (React 19, TypeScript, GSAP & shader WebGL)'
       ],
-      actionLabel: 'Buka 3D Stage Rig',
+      actionLabel: 'Buka Board 04A',
       plates: [
         {
           src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
           width: 960,
           height: 600,
-          tag: 'APLIKASI DHANIS PRO',
+          tag: 'DHANIS DESKTOP',
           caption: 'Antarmuka desktop katalog sewa alat terhubung langsung ke rekomendasi otomatis Dhanis AI.',
           alt: 'Pratinjau desktop aplikasi web Dhanis Production menampilkan katalog sewa alat dan Dhanis AI'
         },
         {
-          src: '/media/ingested/proj-04b/01-01-stage-rig-preview.webp',
-          width: 960,
-          height: 540,
-          tag: '3D STAGE RIG',
-          caption: 'Simulator panggung Three.js r188 dengan perpindahan CAM 1-4, indikator tally, dan cue lampu.',
-          alt: 'Pratinjau rig panggung siaran dan konser 3D interaktif Three.js r188 dengan sorotan lampu hangat'
+          src: '/media/ingested/proj-04a/02-02-dhanis-mobile.webp',
+          width: 780,
+          height: 1560,
+          fit: 'contain',
+          tag: 'DHANIS MOBILE',
+          caption: 'Tampilan mobile untuk memudahkan klien menelusuri katalog alat dan paket langsung dari ponsel.',
+          alt: 'Pratinjau responsif seluler aplikasi web Dhanis Production'
         }
       ]
     }

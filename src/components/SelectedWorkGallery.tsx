@@ -23,8 +23,9 @@ const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
   'proj-02a': '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
   'proj-03a': '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
   'proj-03b': '/media/ingested/proj-03b/01-01-hero-upnext.webp',
-  'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
-  'proj-04b': '/media/ingested/proj-04b/01-01-stage-rig-preview.webp'
+  'proj-03c': '/media/ingested/proj-03c/01-hero-thelucy-wide.webp',
+  'proj-03d': '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
+  'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp'
 };
 
 function resolveCover(project: PortfolioProject): string {
@@ -100,12 +101,20 @@ export function SelectedWorkGallery({
           })}
         </div>
 
-        <div className={filter === 'all' ? 'sw-grid sw-grid--editorial' : 'sw-grid sw-grid--filtered'}>
+        <div
+          className={
+            filter === 'all'
+              ? 'sw-grid sw-grid--editorial'
+              : filtered.length === 4
+                ? 'sw-grid sw-grid--filtered sw-grid--filtered-4'
+                : 'sw-grid sw-grid--filtered'
+          }
+        >
           {filtered.map((project, idx) => {
             const src = resolveCover(project);
             const fmt = indexCopy.formatBadges[project.id] ?? project.section;
             const folioCode = `${String(idx + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
-            const isFeatureSplit = filter === 'all' && project.code === '04B';
+            const isFeatureSplit = filter === 'all' && project.code === '04A';
             return (
               <article
                 key={project.id}

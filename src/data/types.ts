@@ -16,7 +16,7 @@ export type BoardLayoutVariant =
   | 'showreel-broadcast'
   | 'photo-editorial'
   | 'web-3d-showcase'
-  | 'stage-rig-3d';
+  | 'photo-series';
 
 export interface TechnicalDossier {
   signalFlow: string;

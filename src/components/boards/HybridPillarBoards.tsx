@@ -10,7 +10,6 @@ export interface BoardRenderContext {
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['boards'];
-  stageRigCopy: UiCopy['stageRig'];
   slot: (key: string) => string | undefined;
   openZoom: (src: string, label: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
@@ -26,7 +25,6 @@ export const PHOTO_FRAMES = [
 ];
 
 type BroadcastFeed = 'CAM 1' | 'PGM' | 'PVW';
-type WebStageMode = 'preview' | 'wireframe' | 'grid';
 
 function parseTimecodeSeconds(tc: string): number {
   const parts = tc.split(':').map((n) => Number(n));
@@ -34,34 +32,6 @@ function parseTimecodeSeconds(tc: string): number {
     return parts[0] * 60 + parts[1];
   }
   return 0;
-}
-
-function WebLayerDiagram({ mode, mobile = false }: { mode: WebStageMode; mobile?: boolean }) {
-  const vb = mobile ? '0 0 180 360' : '0 0 640 400';
-  const stroke = mode === 'wireframe' ? '#EFECE6' : '#6CA8C8';
-  const bg = mode === 'wireframe' ? '#11100F' : '#14171A';
-  return (
-    <svg viewBox={vb} className="art-svg" role="img" aria-label={mobile ? 'Mobile layout blueprint' : 'Desktop layout blueprint'}>
-      <rect width={mobile ? 180 : 640} height={mobile ? 360 : 400} fill={bg} />
-      {mode === 'grid' && (
-        <g stroke="rgba(108,168,200,0.28)" strokeWidth="1">
-          {(mobile ? [18, 54, 90, 126, 162] : [40, 120, 200, 280, 360, 440, 520, 600]).map((x) => (
-            <line key={x} x1={x} y1={0} x2={x} y2={mobile ? 360 : 400} />
-          ))}
-        </g>
-      )}
-      <rect x={mobile ? 16 : 32} y={mobile ? 20 : 26} width={mobile ? 148 : 576} height={mobile ? 32 : 42} fill="none" stroke={stroke} strokeWidth="1.5" />
-      <rect x={mobile ? 16 : 32} y={mobile ? 68 : 88} width={mobile ? 148 : 340} height={mobile ? 132 : 168} fill="rgba(200,62,43,0.14)" stroke={stroke} strokeWidth="1.5" />
-      {!mobile && (
-        <rect x={392} y={88} width={216} height={168} fill="none" stroke={stroke} strokeWidth="1.5" strokeDasharray="5 4" />
-      )}
-      <rect x={mobile ? 16 : 32} y={mobile ? 220 : 278} width={mobile ? 68 : 178} height={mobile ? 96 : 88} fill="none" stroke={stroke} strokeWidth="1.2" />
-      <rect x={mobile ? 96 : 231} y={mobile ? 220 : 278} width={mobile ? 68 : 178} height={mobile ? 96 : 88} fill="none" stroke={stroke} strokeWidth="1.2" />
-      {!mobile && (
-        <rect x={430} y={278} width={178} height={88} fill="none" stroke={stroke} strokeWidth="1.2" />
-      )}
-    </svg>
-  );
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
@@ -488,14 +458,121 @@ export function PhotoEditorialBoard({
   );
 }
 
+export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const exif = project.exifMeta || ['35mm', 'f/2.0', '1/250s', 'ISO 1600'];
+  const fallbackFrames = [
+    { id: 'f1', url: project.coverImageUrl || slot('hero') || '', caption: `${project.title} 01` },
+    { id: 'f2', url: slot('portrait') || '', caption: `${project.title} 02` },
+    { id: 'f3', url: slot('sub1') || '', caption: `${project.title} 03` },
+    { id: 'f4', url: slot('sub2') || '', caption: `${project.title} 04` },
+    { id: 'f5', url: slot('sub3') || '', caption: `${project.title} 05` },
+    { id: 'f6', url: slot('sub4') || '', caption: `${project.title} 06` }
+  ].filter((f) => Boolean(f.url));
+  const frames = project.galleryImages.length > 0 ? project.galleryImages : fallbackFrames;
+  const heroFrame = frames[0];
+  const portraitFrame = frames[1];
+  const subFrames = frames.slice(2);
+  const subColsClass = subFrames.length === 4 ? 'bphs-sub-grid--4' : 'bphs-sub-grid--3';
+
+  return (
+    <article id={project.id} className="bh-board bh-board--photo-series" aria-labelledby={`${project.id}-h`}>
+      <div className="bph-top">
+        <div className="bph-meta">
+          <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
+          <p className="b01a-sub">{project.subtitle}</p>
+          <div className="bh-kv-lines">
+            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.role}</strong> {project.role}</div>
+          </div>
+          <p className="bh-copy-sm">{project.summary}</p>
+          <div className="board-action-row print-hide">
+            <button
+              type="button"
+              className="btn btn-paper-ink"
+              onClick={() => {
+                playRelayClick(soundEnabled);
+                onOpenDossier(project);
+              }}
+            >
+              {copy.dossierBtn}
+            </button>
+          </div>
+        </div>
+        <div className="bph-exif-wrap">
+          <strong className="bph-exif-head">{project.contributionHeading}</strong>
+          <p className="bph-exif-line" aria-label="Camera EXIF settings">
+            Sony ILCE-6300 &middot; {exif.join(' \u00b7 ')}
+          </p>
+          <p className="bh-copy-sm">{project.contributionText}</p>
+        </div>
+      </div>
+
+      <div className="bphs-top-grid">
+        {heroFrame && (
+          <button
+            type="button"
+            className="bph-frame-btn bphs-frame bphs-hero bh-round-none"
+            aria-label={`01 ${heroFrame.caption}, open fullscreen viewer`}
+            onClick={() => {
+              playRelayClick(soundEnabled);
+              openZoom(heroFrame.url, heroFrame.caption);
+            }}
+          >
+            <span className="bph-frame-media bphs-media-hero">
+              <img src={heroFrame.url} alt={heroFrame.caption} width={1400} height={933} loading="lazy" />
+              <span className="bph-frame-code" aria-hidden="true">01</span>
+            </span>
+          </button>
+        )}
+        {portraitFrame && (
+          <button
+            type="button"
+            className="bph-frame-btn bphs-frame bphs-portrait bh-round-none"
+            aria-label={`02 ${portraitFrame.caption}, open fullscreen viewer`}
+            onClick={() => {
+              playRelayClick(soundEnabled);
+              openZoom(portraitFrame.url, portraitFrame.caption);
+            }}
+          >
+            <span className="bph-frame-media bphs-media-portrait">
+              <img src={portraitFrame.url} alt={portraitFrame.caption} width={787} height={1400} loading="lazy" />
+              <span className="bph-frame-code" aria-hidden="true">02</span>
+            </span>
+          </button>
+        )}
+      </div>
+
+      {subFrames.length > 0 && (
+        <div className={`bphs-sub-grid ${subColsClass}`}>
+          {subFrames.map((frame, i) => {
+            const num = String(i + 3).padStart(2, '0');
+            return (
+              <button
+                key={frame.id}
+                type="button"
+                className="bph-frame-btn bphs-frame bh-round-none"
+                aria-label={`${num} ${frame.caption}, open fullscreen viewer`}
+                onClick={() => {
+                  playRelayClick(soundEnabled);
+                  openZoom(frame.url, frame.caption);
+                }}
+              >
+                <span className="bph-frame-media bphs-media-sub">
+                  <img src={frame.url} alt={frame.caption} width={1400} height={933} loading="lazy" />
+                  <span className="bph-frame-code" aria-hidden="true">{num}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </article>
+  );
+}
+
 export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
-  const [webStageMode, setWebStageMode] = useState<WebStageMode>('preview');
-  const modeOptions: Array<{ id: WebStageMode; label: string }> = [
-    { id: 'preview', label: copy.preview },
-    { id: 'wireframe', label: copy.wireframe },
-    { id: 'grid', label: copy.grid }
-  ];
   const safeDemoUrl = sanitizeHref(project.deliverableUrl);
   const safeRepoUrl = sanitizeHref(project.repoUrl);
 
@@ -537,46 +614,48 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
         </div>
 
-        <div className="bwb-stage screening-room-open" data-depth-stage="web3d">
-          <div className="bwb-mode-bar print-hide" role="group" aria-label={copy.viewportModeAria}>
-            {modeOptions.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                className={`bwb-mode-btn ${webStageMode === opt.id ? 'is-active' : ''}`}
-                aria-pressed={webStageMode === opt.id}
-                onClick={() => {
-                  playRelayClick(soundEnabled);
-                  setWebStageMode(opt.id);
-                }}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-          <div className="bwb-browser theme-dark">
-            <div className="bwb-browser-bar" aria-hidden="true">
-              <span className="bwb-browser-url">dhanisproduction.vercel.app</span>
+        <div className="bwb-stage" data-depth-stage="web-mockups">
+          <figure className="bwb-device-laptop" aria-label="Desktop mockup preview">
+            <div className="bwb-laptop-lid">
+              <div className="bwb-laptop-cam" aria-hidden="true" />
+              <div className="bwb-laptop-screen theme-dark">
+                <div className="bwb-browser-bar" aria-hidden="true">
+                  <span className="bwb-win-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="bwb-browser-url">dhanisproduction.vercel.app</span>
+                </div>
+                <SlotVisual
+                  src={project.coverImageUrl || slot('desktopMock') || slot('hero')}
+                  label="Desktop Preview (16:10)"
+                  ratio="16 / 10"
+                  onZoom={openZoom}
+                  className="bh-round-none"
+                />
+              </div>
             </div>
-            <SlotVisual
-              src={webStageMode === 'preview' ? project.coverImageUrl || slot('desktopMock') || slot('hero') : undefined}
-              label="Desktop Preview (16:10)"
-              ratio="16 / 10"
-              fallbackArt={<WebLayerDiagram mode={webStageMode} />}
-              onZoom={openZoom}
-              className="bh-round-none"
-            />
-          </div>
-          <div className="bwb-mobile theme-dark">
-            <SlotVisual
-              src={webStageMode === 'preview' ? slot('mobileMock') : undefined}
-              label="Mobile Preview (9:18)"
-              ratio="9 / 18"
-              fallbackArt={<WebLayerDiagram mode={webStageMode} mobile />}
-              onZoom={openZoom}
-              className="bh-round-none"
-            />
-          </div>
+            <div className="bwb-laptop-base" aria-hidden="true">
+              <div className="bwb-laptop-lip" />
+            </div>
+          </figure>
+
+          <figure className="bwb-device-phone" aria-label="Mobile mockup preview">
+            <div className="bwb-phone-frame theme-dark">
+              <div className="bwb-phone-island" aria-hidden="true" />
+              <div className="bwb-phone-screen">
+                <SlotVisual
+                  src={slot('mobileMock')}
+                  label="Mobile Preview (9:18)"
+                  ratio="9 / 18"
+                  onZoom={openZoom}
+                  className="bh-round-none"
+                />
+              </div>
+              <div className="bwb-phone-home" aria-hidden="true" />
+            </div>
+          </figure>
         </div>
       </div>
     </article>

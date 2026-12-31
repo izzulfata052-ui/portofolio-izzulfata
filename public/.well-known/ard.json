@@ -11,8 +11,8 @@
       "displayName": "Izzul Fata Portfolio 2026",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://izzulfata.portfolio/llms.txt",
-      "version": "2.6.0",
-      "description": "Hybrid Creative Technologist portfolio of Izzul Fata (STMM MMTC Yogyakarta, Matekstosi): 8-board monograph, 45-second Master Showreel, deep-dive Production Studies (/studies), categorized Full Works Archive (/archive, 32 Drive works), 5 dedicated behind-the-scenes production pages (/production/ace-one-radio, evio-multimedia, flow-media, hows-it-going-to-end, native-radio; 54 assets), Interactive 3D Broadcast Stage Rig (Three.js r188), Dhanis Production web app, and 3-track printable ATS CV.",
+      "version": "2.9.0",
+      "description": "Hybrid Creative Technologist portfolio of Izzul Fata (STMM MMTC Yogyakarta, Matekstosi): 9-board monograph (incl. 4 photography boards 03A-03D), 45-second Master Showreel, deep-dive Production Studies (/studies), categorized Full Works Archive (/archive, 13 unique Drive works), 5 dedicated behind-the-scenes production pages (/production/ace-one-radio, evio-multimedia, flow-media, hows-it-going-to-end, native-radio; 54 assets), Dhanis Production full-stack web app, and 3-track printable ATS CV.",
       "tags": ["broadcast", "vmix", "cinematography", "photography", "bukanofficial", "fullstack-web", "threejs"],
       "representativeQueries": [
         "Who is Izzul Fata and what broadcast, film, photo, or web roles is he ready for?",

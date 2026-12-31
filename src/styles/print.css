@@ -51,7 +51,6 @@
   .bh-frame-ruler,
   .bh-reel-stop,
   .board-action-row,
-  .bwb-mode-bar,
   .bh-toolkit-readout,
   .three-accent-canvas,
   .skip-link,
@@ -60,7 +59,6 @@
   }
 
   .print-only-art { display: block !important; width: 100% !important; height: 100% !important; }
-  .stage-rig-canvas-wrap { display: none !important; }
 
   /* Prevent blank/faded sections from content-visibility & normalize darkroom to paper for print */
   .bh-section-block,
@@ -113,6 +111,7 @@
   .bh-section-block--darkroom .bh-board--crimson,
   .bh-section-block--darkroom .bh-board--cream,
   .bh-section-block--darkroom .bh-board--photo,
+  .bh-section-block--darkroom .bh-board--photo-series,
   .bh-section-block--darkroom .bh-board--kv {
     background: #F5F2EB !important;
     color: #111110 !important;
@@ -343,17 +342,18 @@
   .b01a-mosaic-c .slot-visual,
   .b01a-mosaic-banner .slot-visual { max-height: 115px !important; }
 
+  /* 03C / 03D Photo Series compact print fit */
+  .bphs-top-grid { grid-template-columns: 1.62fr 0.94fr !important; gap: 8px !important; }
+  .bphs-sub-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .bphs-sub-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .bphs-frame .bph-frame-media { max-height: 240px !important; }
+
   /* 04A compact fit */
   .bwb-top { grid-template-columns: 0.9fr 1.3fr !important; gap: 18px !important; }
-  .bwb-mobile { width: 26% !important; max-width: 115px !important; margin: -95px 10px 0 auto !important; }
+  .bwb-device-laptop { padding-right: 12% !important; }
+  .bwb-device-phone { position: absolute !important; right: 0 !important; bottom: 4px !important; width: 25% !important; max-width: 115px !important; margin: 0 !important; }
 
-  /* 04B compact fit */
-  .sr-header { padding-bottom: 10px !important; }
-  .stage-rig-viewport { max-height: 360px !important; }
-  .b03a-spec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .b03a-spec-cell { padding: 10px 12px !important; }
-
-  /* Page 11: Clients & Contact Finale */
+  /* Page 11: Projects & Contact Finale */
   .bh-closing {
     padding: 18px 0 8px !important;
     border-top: 0 !important;
