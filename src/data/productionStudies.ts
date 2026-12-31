@@ -88,9 +88,9 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'GitHub Repo',
     plateHint: 'Select any plate for Darkroom Lightbox',
     closingHeading: 'Inspect the Full Drive Catalog',
-    closingBody: 'Jump straight into the 17 unique archive plates and videos (zero duplicates), or return to the 9-board Monograph and 45-second Master Showreel.',
+    closingBody: 'Jump straight into the 17 unique archive plates and videos (zero duplicates), or return to the 12-board Monograph and 45-second Master Showreel.',
     closingArchiveCta: 'Open Full Archive (17 Works)',
-    closingHomeCta: 'Back to 9-Board Monograph',
+    closingHomeCta: 'Back to 12-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Production Studies...'
   },
@@ -111,9 +111,9 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'Repo GitHub',
     plateHint: 'Klik foto mana pun untuk Lightbox Darkroom',
     closingHeading: 'Jelajahi Katalog Drive Lengkap',
-    closingBody: 'Buka 17 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 9 board dan Master Showreel 45 detik.',
+    closingBody: 'Buka 17 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 12 board dan Master Showreel 45 detik.',
     closingArchiveCta: 'Buka Arsip Lengkap (17 Karya)',
-    closingHomeCta: 'Kembali ke Monograf 9 Board',
+    closingHomeCta: 'Kembali ke Monograf 12 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Studi Produksi...'
   }

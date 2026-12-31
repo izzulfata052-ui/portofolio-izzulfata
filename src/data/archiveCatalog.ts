@@ -71,7 +71,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Back to Monograph',
     folioLine: 'Google Drive Catalog \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Full Works Archive',
-    lead: 'Seventeen additional unique works from production drives, arranged by category. Zero overlap with the 9-board Monograph or the 5 behind-the-scenes production pages.',
+    lead: 'Seventeen additional unique works from production drives, arranged by category. Zero overlap with the 12-board Monograph or the 5 behind-the-scenes production pages.',
     statTotalLabel: 'Total Works',
     statVideoLabel: 'Video Cuts',
     statPhotoLabel: 'Photo Plates',
@@ -89,8 +89,8 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closeVideoLabel: 'Show Poster',
     emptyVideoHint: 'Photo-only category',
     closingHeading: 'Return to the Curated Monograph',
-    closingBody: 'Browse the 9 primary case-study boards, behind-the-scenes reels, and the 45-second Master Showreel.',
-    closingHomeCta: 'Back to 9-Board Monograph',
+    closingBody: 'Browse the 12 primary case-study boards, behind-the-scenes reels, and the 45-second Master Showreel.',
+    closingHomeCta: 'Back to 12-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Archive...',
     categories: [
@@ -105,7 +105,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Kembali ke Monograf',
     folioLine: 'Katalog Google Drive \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Arsip Karya Lengkap',
-    lead: 'Tujuh belas karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 9 board maupun 5 halaman di balik layar.',
+    lead: 'Tujuh belas karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 12 board maupun 5 halaman di balik layar.',
     statTotalLabel: 'Total Karya',
     statVideoLabel: 'Potongan Video',
     statPhotoLabel: 'Galeri Foto',
@@ -123,8 +123,8 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closeVideoLabel: 'Tutup Video',
     emptyVideoHint: 'Kategori khusus foto',
     closingHeading: 'Kembali ke Monograf Utama',
-    closingBody: 'Lihat kembali 9 board studi kasus utama, video di balik layar, serta Master Showreel 45 detik.',
-    closingHomeCta: 'Kembali ke Monograf 9 Board',
+    closingBody: 'Lihat kembali 12 board studi kasus utama, video di balik layar, serta Master Showreel 45 detik.',
+    closingHomeCta: 'Kembali ke Monograf 12 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Arsip...',
     categories: [
@@ -736,15 +736,69 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         url: 'https://drive.google.com/drive/folders/1GVf8aXpJeF4r5R9EC6koTfQPlR4CdxXs',
         noteEn: 'Radio broadcast stills archive',
         noteId: 'Arsip foto siaran radio'
+      },
+      {
+        name: 'ON AIR 6 (TV)',
+        url: 'https://drive.google.com/drive/folders/1OcqGqnuGK7er6bmm43_iNy0bKIp2nOGx',
+        noteEn: 'TV control room session 6',
+        noteId: 'Sesi ruang kontrol TV 6'
+      },
+      {
+        name: 'ON AIR RADIO SEMESTER 4 / RADIO',
+        url: 'https://drive.google.com/drive/folders/1xdI6S3LGLcxQfyEsczffwtkQaxI38Bp6',
+        noteEn: 'Semester 4 radio documentation',
+        noteId: 'Dokumentasi radio Semester 4'
+      },
+      {
+        name: 'MATEKS X MANARITA KELOMPOK 2 SEM. 5',
+        url: 'https://drive.google.com/drive/folders/1rpn0x8BsgdHyBU3AjhQh4-JyGSMv0Uw6',
+        noteEn: '4-camera TV studio practice',
+        noteId: 'Praktik studio TV 4 kamera'
+      },
+      {
+        name: 'BBC NEWS VISIT',
+        url: 'https://drive.google.com/drive/folders/1GzyzBihaQFVl8i2itADZel6qgQgf-aAO',
+        noteEn: 'BBC News guest studio coverage',
+        noteId: 'Dokumentasi kunjungan tamu BBC News'
       }
     ]
   },
   {
     id: 'stage',
     code: '02',
-    titleEn: 'Stage & Concert',
-    titleId: 'Panggung & Konser',
+    titleEn: 'Band, Stage & Gigs',
+    titleId: 'Band, Stage & Gigs',
     folders: [
+      {
+        name: 'M4HAKAL',
+        url: 'https://drive.google.com/drive/folders/1PUWjflLECsiL8NrQi1badqIdquMd1rRm',
+        noteEn: 'Band performance set',
+        noteId: 'Set penampilan band'
+      },
+      {
+        name: 'M4HAKAL AXPO 2026',
+        url: 'https://drive.google.com/drive/folders/1KMcegnZN87miHZHma6m-Rrxu2-Il-EmR',
+        noteEn: 'WIDE & PERFORM subfolders',
+        noteId: 'Subfolder WIDE & PERFORM'
+      },
+      {
+        name: 'MAHAKAL AT LOTM 2026',
+        url: 'https://drive.google.com/drive/folders/18O9dtc4Ex93CtmdtatlXpYrJRBZDai-D',
+        noteEn: 'Stage lighting JPG originals',
+        noteId: 'JPG asli tata cahaya panggung'
+      },
+      {
+        name: 'mahakal at chroma 2026',
+        url: 'https://drive.google.com/drive/folders/1F35O0H9uiwGcuRpL8JTZQa1QV1LHDooJ',
+        noteEn: 'Color & B&W subfolders',
+        noteId: 'Subfolder Warna & b&w'
+      },
+      {
+        name: 'SHOWKLIK 2025',
+        url: 'https://drive.google.com/drive/folders/1nC6OT4i3XwsNwwdo0jJIYCFG0EvY2hlH',
+        noteEn: 'Band A-D & TEKNIK subfolders',
+        noteId: 'Subfolder Band A-D & TEKNIK'
+      },
       {
         name: 'THE GARDENS',
         url: 'https://drive.google.com/drive/folders/19gP12JeSSyMQvuGJLVsQ4GkXRg18qfJt',
@@ -770,6 +824,24 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         noteId: 'Galeri live Chroma 2026'
       },
       {
+        name: 'GIGS SYMPHONIMA 2026',
+        url: 'https://drive.google.com/drive/folders/1lLxyK3nP8VZsXBm5v1H-Gn8tGEtBTwgZ',
+        noteEn: 'Intimate club gig photos',
+        noteId: 'Foto gigs klub intim'
+      },
+      {
+        name: 'APKRIND / FOTO',
+        url: 'https://drive.google.com/drive/folders/1wW9T5QrCKPzp8E5pEAIuyXUHtHpAGupP',
+        noteEn: 'APKRIND live gig stills',
+        noteId: 'Foto panggung live APKRIND'
+      },
+      {
+        name: 'APKRIND / MP4',
+        url: 'https://drive.google.com/drive/folders/1WvDH8YK2bS-Fe4ViV6B8p1cASp578N33',
+        noteEn: 'Original MP4 footage folder',
+        noteId: 'Folder rekaman MP4 asli'
+      },
+      {
         name: 'UPNext',
         url: 'https://drive.google.com/drive/folders/1BCp5QjfCqPLiiJsUrv-yLYFGNHqsYT6j',
         noteEn: 'Control and stage stills',
@@ -786,53 +858,75 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         url: 'https://drive.google.com/drive/folders/1X8Vu0pDEak-E9YUJfHmgtXsTXceQEby7',
         noteEn: 'Original unedited RAW files',
         noteId: 'Berkas RAW asli belum edit'
-      },
-      {
-        name: 'MAHAKAL AT LOTM 2026',
-        url: 'https://drive.google.com/drive/folders/18O9dtc4Ex93CtmdtatlXpYrJRBZDai-D',
-        noteEn: 'Stage lighting JPG originals',
-        noteId: 'JPG asli tata cahaya panggung'
       }
     ]
   },
   {
-    id: 'culture',
+    id: 'sports',
     code: '03',
-    titleEn: 'Sports, Culture & Editorial',
-    titleId: 'Olahraga, Budaya & Editorial',
+    titleEn: 'Sports Photography',
+    titleId: 'Foto Olahraga',
     folders: [
       {
         name: 'Futsal 09102026',
         url: 'https://drive.google.com/drive/folders/1yfBDhVlVhWfPK6n_k_-Ed15dNvwnahno',
         noteEn: 'Full 50-frame match set',
         noteId: 'Set lengkap 50 foto pertandingan'
-      },
+      }
+    ]
+  },
+  {
+    id: 'culture',
+    code: '04',
+    titleEn: 'Cultural Documentary',
+    titleId: 'Foto Budaya',
+    folders: [
       {
-        name: 'APKRIND / FOTO',
-        url: 'https://drive.google.com/drive/folders/1wW9T5QrCKPzp8E5pEAIuyXUHtHpAGupP',
-        noteEn: 'Editorial still frames',
-        noteId: 'Foto dokumentasi editorial'
-      },
-      {
-        name: 'APKRIND / MP4',
-        url: 'https://drive.google.com/drive/folders/1WvDH8YK2bS-Fe4ViV6B8p1cASp578N33',
-        noteEn: 'Original MP4 footage folder',
-        noteId: 'Folder rekaman MP4 asli'
-      },
+        name: 'FOTO KIRAB 2026',
+        url: 'https://drive.google.com/drive/folders/1jEeX6WfZ88NSnDZMRswJtp0CsLGqD7-q',
+        noteEn: 'Menuju makam & Foto bersama subfolders',
+        noteId: 'Subfolder Menuju makam & Foto bersama'
+      }
+    ]
+  },
+  {
+    id: 'portraits',
+    code: '05',
+    titleEn: 'Portraits & Profile',
+    titleId: 'Foto Profil & Potret',
+    folders: [
       {
         name: 'PROFILE SAYA',
         url: 'https://drive.google.com/drive/folders/1VWGAtpYvhxuRENsTgIWrBOqF-vdQf1bv',
         noteEn: 'Portraits and profile assets',
         noteId: 'Foto potret dan profil'
+      },
+      {
+        name: 'PHOTOSHOOT NUMINOUS CREW',
+        url: 'https://drive.google.com/drive/folders/1HQFt8Np8ODFh64tiyJs1tJ8CLlKA7-oY',
+        noteEn: 'Studio crew portrait session',
+        noteId: 'Sesi potret studio kru'
+      },
+      {
+        name: 'PETAK UMPET / poster',
+        url: 'https://drive.google.com/drive/folders/1SASFfVk4lAg2ay1rI3pSsmRcvy_kOexV',
+        noteEn: 'Visual session portrait plates',
+        noteId: 'Foto sesi potret visual'
       }
     ]
   },
   {
     id: 'crew',
-    code: '04',
+    code: '06',
     titleEn: 'Film, Podcast & Crew',
     titleId: 'Film, Podcast & Kru',
     folders: [
+      {
+        name: 'KARYA YANG SAYA HASILKAN / FOTO',
+        url: 'https://drive.google.com/drive/folders/1zz8b8tRGDWwxg9Enx59XW2g9zvj6WWR5',
+        noteEn: 'Parent folder across 31 photo sets',
+        noteId: 'Folder induk 31 subfolder foto'
+      },
       {
         name: 'JUDUL FILM PENDEK (HORIZONTAL)',
         url: 'https://drive.google.com/drive/folders/1n5VWa5xvB38jXsAhHp4b3E66_lyghu-T',
@@ -844,12 +938,6 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         url: 'https://drive.google.com/drive/folders/108oXQ25LpDFS6Jm7vqBQNKVyEW51tM1R',
         noteEn: 'Short film documentation',
         noteId: 'Dokumentasi film pendek'
-      },
-      {
-        name: 'PHOTOSHOOT NUMINOUS CREW',
-        url: 'https://drive.google.com/drive/folders/1HQFt8Np8ODFh64tiyJs1tJ8CLlKA7-oY',
-        noteEn: 'Studio crew portrait session',
-        noteId: 'Sesi potret studio kru'
       },
       {
         name: 'NAMA STASIUN',

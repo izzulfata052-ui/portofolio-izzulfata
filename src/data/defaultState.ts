@@ -181,32 +181,28 @@ const baseProjects: PortfolioState['projects'] = [
     code: '03A',
     section: '03',
     layout: 'photo-editorial',
-    title: 'Bukanofficial: Stage & Editorial',
-    subtitle: 'CONCERT, EDITORIAL & BACKSTAGE PHOTOGRAPHY',
-    clientLabel: 'Bukanofficial (M4HAKAL, The Lucy, Numinous Crew, Showklik)',
+    photographySlug: 'band',
+    title: 'Band Photography',
+    subtitle: 'M4HAKAL & THE LUCY PERFORMANCE ARCHIVE',
+    clientLabel: 'M4HAKAL & The Lucy (Bukanofficial)',
     role: 'Photographer & Retoucher',
     summary:
-      'Personal photography archive under Bukanofficial covering concert sets (M4HAKAL at LOTM/AXPO/Chroma, The Lucy at 25AM/Chroma, The Gardens, Showklik 2025), Numinous Crew editorial portraits, and backstage frames.',
-    contributionHeading: 'Camera & Lighting Notes',
+      'Pure band performance and musician portraiture with zero mixing of other genres: M4HAKAL full-band halo & monitor frames (AXPO), LOTM guitar duo & crowd curtain call, plus The Lucy Chroma red Stratocaster and fisheye drum perspective.',
+    contributionHeading: 'Musician Framing & Performance Energy',
     contributionText:
-      'Click any frame to open the fullscreen 35mm contact sheet viewer with keyboard navigation. Real EXIF tags are read directly from the Sony ILCE-6300 original files.',
-    paletteHexes: ['#181715', '#575148', '#E6DDD0', '#C83E2B'],
-    exifMeta: ['35mm', 'f/2.2', '1/320s', 'ISO 1600'],
+      'Click any frame to open the fullscreen 35mm contact sheet viewer, or jump straight into all 13 curated Band frames.',
+    paletteHexes: ['#0B0A09', '#C83E2B', '#E6DDD0', '#575148'],
+    exifMeta: ['35mm', 'f/1.8', '1/250s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'Stage metering under shifting concert beams -> burst RAW/JPG capture on Sony ILCE-6300 -> contact sheet culling -> Lightroom tonal grading -> Photoshop cleanup & export.',
-      gearStack: [
-        'Sony ILCE-6300 (a6300)',
-        'Adobe Lightroom',
-        'Adobe Photoshop',
-        'High-ISO Concert Metering'
-      ],
+        'Pit and side-wing position check -> burst capture on Sony ILCE-6300 -> contact sheet culling -> Lightroom tonal grading -> Photoshop cleanup & export.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Adobe Photoshop', 'Fisheye & Fast Prime'],
       fieldNotes:
-        'Preserved natural skin tones and highlight roll-off under dense LED washes and back-lit haze without flattening stage contrast.',
+        'Prioritized clean instrument silhouettes, eye contact, and natural skin tones under deep red washes and tungsten spotlights.',
       deliverables: [
-        'Concert sets: M4HAKAL, The Lucy, The Gardens, Showklik 2025',
-        'Editorial portrait series: Numinous Crew',
-        'Backstage documentary & 35mm contact sheet selects'
+        'M4HAKAL AXPO, LOTM & Chroma band selects',
+        'The Lucy Chroma & backstage drum fisheye series',
+        'Full 13-frame pure Band archive at /photography/band'
       ]
     },
     slotImages: {},
@@ -218,34 +214,40 @@ const baseProjects: PortfolioState['projects'] = [
     id: 'proj-03b',
     code: '03B',
     section: '03',
-    layout: 'key-visual',
-    title: 'Event Coverage',
-    subtitle: 'STMM ON AIR, PETAK UMPET, UPNEXT & INAUGURASI 2026',
-    clientLabel: 'STMM MMTC Events & Independent Productions',
-    role: 'Event Photographer & Visual Designer',
+    layout: 'photo-series',
+    photographySlug: 'stage',
+    title: 'Stage & Concert Lighting',
+    subtitle: 'SHOWKLIK 2025 & M4HAKAL AXPO 2026 LIGHTING ARCHITECTURE',
+    clientLabel: 'Showklik 2025 & M4HAKAL AXPO (Bukanofficial)',
+    role: 'Stage Photographer & Colorist',
     summary:
-      'Multi-day event documentation and campaign key visuals covering STMM On Air TV/Radio, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026, and film poster layouts such as Sebab Akibat.',
-    contributionHeading: 'Visual Direction & Delivery',
+      'Dedicated wide stage architecture and truss-beam series capturing four distinct lighting moods across Showklik 2025 (Band A teal, Band B amber, Band C wide arena, Band D crimson) paired with M4HAKAL AXPO vertical and horizontal stage frames.',
+    contributionHeading: 'Lighting Architecture & Contrast Control',
     contributionText:
-      'Delivered color-graded photo sets, monochrome variants, and print/social poster frames ready for stage and event promotion.',
-    paletteHexes: ['#C83E2B', '#C69C53', '#181715', '#E6DDD0'],
+      'Balanced smoke haze, truss spotlights, and LED backdrops without crushing shadows. Click any frame to inspect full-screen, or open all 8 Stage frames.',
+    paletteHexes: ['#0B0A09', '#2E6A7C', '#D18229', '#B83928'],
+    exifMeta: ['35mm', 'f/2.2', '1/320s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'Shot list planning -> daylight & dark-room coverage -> rapid selects culling -> Lightroom cohesive grade -> Photoshop poster compositing & print/social export.',
-      gearStack: [
-        'Sony ILCE-6300 (a6300)',
-        'Adobe Lightroom',
-        'Adobe Photoshop'
-      ],
+        'FOH wide metering across lighting cues -> high-contrast RAW/JPG capture on Sony ILCE-6300 -> highlight recovery & color separation in Lightroom.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Wide-Angle Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes:
-        'Kept visual tone consistent across mixed campus daylight ceremonies, crowd flashes, and low-light indoor broadcasts.',
+        'Framed full stage geometry so beams, truss rigs, and performer silhouettes read clearly before individual close-ups.',
       deliverables: [
-        'Event galleries: STMM On Air, Petak Umpet, UPNext, Inaugurasi 2026, Kirab 2026',
-        'Film poster & key visual adaptations (incl. Sebab Akibat)'
+        'Showklik 2025 lighting sets (Band A teal, B amber, C wide, D crimson)',
+        'M4HAKAL AXPO wide red vertical & stage truss studies',
+        'Full 8-frame pure Stage archive at /photography/stage'
       ]
     },
     slotImages: {},
-    galleryImages: [],
+    galleryImages: [
+      { id: '03b-1', url: '/media/photography/stage/st-05-showklik-bandc-wide.webp', caption: 'Showklik 2025: Band C Full Wide Stage' },
+      { id: '03b-2', url: '/media/photography/stage/st-07-axpo-wide-red-vert.webp', caption: 'M4HAKAL AXPO: Vertical Red Stage Beams' },
+      { id: '03b-3', url: '/media/photography/stage/st-08-axpo-wide-stage.webp', caption: 'M4HAKAL AXPO: Wide Arena Stage Rig' },
+      { id: '03b-4', url: '/media/photography/stage/st-03-showklik-banda-teal.webp', caption: 'Showklik 2025: Band A Teal Backlight' },
+      { id: '03b-5', url: '/media/photography/stage/st-04-showklik-bandb-amber.webp', caption: 'Showklik 2025: Band B Amber Wash' },
+      { id: '03b-6', url: '/media/photography/stage/st-06-showklik-bandd-crimson.webp', caption: 'Showklik 2025: Band D Crimson Silhouettes' }
+    ],
     isTemplateSlot: false,
     createdAt: '2026-01-08'
   },
@@ -254,66 +256,38 @@ const baseProjects: PortfolioState['projects'] = [
     code: '03C',
     section: '03',
     layout: 'photo-series',
-    title: 'Live Gigs & Band Sets',
-    subtitle: 'THE LUCY, GIGS SYMPHONIMA & M4HAKAL LOTM',
-    clientLabel: 'Bukanofficial Live Music Archive',
+    photographySlug: 'gigs',
+    title: 'Gigs & Club Sets',
+    subtitle: 'THE GARDENS, THE LUCY 25AM, GIGS SYMPHONIMA & APKRIND',
+    clientLabel: 'Independent Gigs Archive (Bukanofficial)',
     role: 'Photographer & Retoucher',
     summary:
-      'Six-frame concert series covering The Lucy (full band wide, 25AM direct-flash floor solo, backstage setlist check), Gigs Symphonima (cymbal overhead & violet backlight portrait), and an unpublished teal backlit M4HAKAL LOTM guitar frame.',
-    contributionHeading: 'Stage Coverage & Flash Timing',
+      'Pure intimate venue and club gig photography: The Gardens neon trio, The Lucy at 25AM monochrome vocal & direct-flash floor solo, Gigs Symphonima overhead drum kit & cymbal angle, and APKRIND film-toned Night in 2000.',
+    contributionHeading: 'Small-Room Flash & Crowd Proximity',
     contributionText:
-      'Balanced ambient LED washes against direct on-camera flash in tight rooms. Select any plate to step through all six frames in the Darkroom Lightbox.',
+      'Adapted quickly between neon club washes, direct strobe flash, and monochrome grain in tight rooms. Open all 9 Gigs frames via the gallery link.',
     paletteHexes: ['#0B0A09', '#2E5B78', '#B83928', '#EFECE6'],
     exifMeta: ['35mm', 'f/2.0', '1/250s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'Venue soundcheck metering -> front-row & backstage RAW/JPG capture on Sony ILCE-6300 -> contact-sheet culling -> Lightroom color grade & highlight recovery.',
-      gearStack: [
-        'Sony ILCE-6300 (a6300)',
-        'Direct-Flash Strobe',
-        'Adobe Lightroom',
-        'Adobe Photoshop'
-      ],
+        'Venue soundcheck metering -> floor-level & drum-riser capture on Sony ILCE-6300 -> strobe & ambient mix -> Lightroom film-tone grading.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes:
-        'Paired wide stage blocking with intimate green-room pacing and low-angle floor solos without clipping tungsten skin highlights.',
+        'Worked close to performers and amplifiers inside low-ceiling venues while keeping crowd energy and stage texture intact.',
       deliverables: [
-        'The Lucy live & 25AM direct-flash gallery (3 selects)',
-        'Gigs Symphonima angle & silhouette series (2 selects)',
-        'M4HAKAL LOTM teal backlit guitarist plate (1 select)'
+        'The Gardens neon trio & APKRIND film-toned gig sets',
+        'The Lucy at 25AM flash floor & monochrome vocal selects',
+        'Gigs Symphonima overhead drum angles (9 total at /photography/gigs)'
       ]
     },
     slotImages: {},
     galleryImages: [
-      {
-        id: '03c-1',
-        url: '/media/ingested/proj-03c/01-hero-thelucy-wide.webp',
-        caption: 'The Lucy: Full Band Wide Frame'
-      },
-      {
-        id: '03c-2',
-        url: '/media/ingested/proj-03c/05-symphonima-silhouette.webp',
-        caption: 'Gigs Symphonima: Violet Backlight Silhouette'
-      },
-      {
-        id: '03c-3',
-        url: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
-        caption: 'The Lucy at 25AM: Direct-Flash Floor Solo'
-      },
-      {
-        id: '03c-4',
-        url: '/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp',
-        caption: 'M4HAKAL at LOTM: Teal Backlit Guitarist'
-      },
-      {
-        id: '03c-5',
-        url: '/media/ingested/proj-03c/04-symphonima-cymbal.webp',
-        caption: 'Gigs Symphonima: Overhead Cymbal Angle'
-      },
-      {
-        id: '03c-6',
-        url: '/media/ingested/proj-03c/06-thelucy-backstage.webp',
-        caption: 'The Lucy: Pre-Show Setlist Check'
-      }
+      { id: '03c-1', url: '/media/photography/gigs/gg-08-gardens-neon-trio.webp', caption: 'The Gardens: Neon Club Trio' },
+      { id: '03c-2', url: '/media/photography/gigs/gg-10-25am-vocal-bw.webp', caption: 'The Lucy at 25AM: Monochrome Vocalist' },
+      { id: '03c-3', url: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp', caption: 'The Lucy at 25AM: Direct-Flash Floor Solo' },
+      { id: '03c-4', url: '/media/photography/gigs/gg-07-symphonima-overhead-kit.webp', caption: 'Gigs Symphonima: Overhead Drum Kit' },
+      { id: '03c-5', url: '/media/archive/arc-s02-apkrind-film.webp', caption: 'APKRIND: Night in 2000 Film Tone' },
+      { id: '03c-6', url: '/media/ingested/proj-03c/04-symphonima-cymbal.webp', caption: 'Gigs Symphonima: Overhead Cymbal Angle' }
     ],
     isTemplateSlot: false,
     createdAt: '2026-01-08'
@@ -323,61 +297,159 @@ const baseProjects: PortfolioState['projects'] = [
     code: '03D',
     section: '03',
     layout: 'photo-series',
-    title: 'Sports, Cultural & Editorial',
-    subtitle: 'FUTSAL 2026, KIRAB BUDAYA & NUMINOUS CREW',
-    clientLabel: 'Bukanofficial Documentary & Editorial',
-    role: 'Photographer & Retoucher',
+    photographySlug: 'sports',
+    title: 'Sports Photography',
+    subtitle: 'FUTSAL 2026: UNY, STMM & TOURNAMENT COVERAGE',
+    clientLabel: 'Futsal 2026 Match Coverage (Bukanofficial)',
+    role: 'Sports Photographer',
     summary:
-      'Five-frame documentary set bridging high-shutter indoor Futsal 2026 action against UNY and STMM, daylight Javanese Kirab Budaya processions (rebana march & prayer chamber), and a vertical monochrome Numinous Crew street portrait.',
-    contributionHeading: 'Action Shutter & Documentary Pacing',
+      'Pure indoor court action with zero mixed genres: 1v1 box finish vs UNY, full-stride sprint duel, mid-air challenge, goalkeeper net framing, #99 strike follow-through, and #16 dribble drive frozen at 1/1000s.',
+    contributionHeading: 'High-Shutter Burst & Court Anticipation',
     contributionText:
-      'Captured fast indoor court bursts at 1/1000s alongside natural window-lit cultural rituals. Select any plate to step through all five frames in the Darkroom Lightbox.',
-    paletteHexes: ['#141413', '#B83928', '#D7C4A2', '#EFECE6'],
+      'Positioned low along the goal line and corner arcs to freeze ball impact and duels cleanly under indoor arena lighting.',
+    paletteHexes: ['#141413', '#B83928', '#2E5B78', '#EFECE6'],
     exifMeta: ['50mm', 'f/2.8', '1/1000s', 'ISO 800'],
     dossier: {
       signalFlow:
-        'High-shutter burst setup for indoor sports & natural-light framing for cultural ceremonies -> selects culling -> cohesive Lightroom tone & monochrome grading.',
-      gearStack: [
-        'Sony ILCE-6300 (a6300)',
-        'High-Shutter Burst Mode',
-        'Adobe Lightroom',
-        'Adobe Photoshop'
-      ],
+        'Goal-line positioning -> 1/1000s continuous burst on Sony ILCE-6300 -> action peak culling -> Lightroom flicker white-balance & contrast grade.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'High-Shutter Burst Mode', 'Adobe Lightroom'],
       fieldNotes:
-        'Maintained crisp subject separation across harsh midday street glare, sheer white prayer curtains, and flickering indoor gym fluorescents.',
+        'Anticipated keeper dives and touchline tackles early to freeze crisp limb separation and clean net geometry.',
       deliverables: [
-        'Futsal 2026 action coverage vs UNY & STMM (2 selects)',
-        'Kirab Budaya 2026 cultural documentary (2 selects)',
-        'Numinous Crew vertical B&W editorial portrait (1 select)'
+        'Futsal 2026 vs UNY & STMM action series',
+        '6 highlighted court frames on Home; 7 total at /photography/sports'
       ]
     },
     slotImages: {},
     galleryImages: [
-      {
-        id: '03d-1',
-        url: '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
-        caption: 'Futsal 2026: 1v1 Box Finish vs UNY'
-      },
-      {
-        id: '03d-2',
-        url: '/media/ingested/proj-03d/05-numinous-hydrant-bw.webp',
-        caption: 'Numinous Crew: Hydrant Monochrome Portrait'
-      },
-      {
-        id: '03d-3',
-        url: '/media/ingested/proj-03d/02-futsal-aerial.webp',
-        caption: 'Futsal 2026: Mid-Air Challenge'
-      },
-      {
-        id: '03d-4',
-        url: '/media/ingested/proj-03d/03-kirab-rebana.webp',
-        caption: 'Kirab Budaya 2026: Rebana Procession'
-      },
-      {
-        id: '03d-5',
-        url: '/media/ingested/proj-03d/04-kirab-prayer.webp',
-        caption: 'Kirab Budaya 2026: Prayer Chamber'
-      }
+      { id: '03d-1', url: '/media/ingested/proj-03d/01-hero-futsal-finish.webp', caption: 'Futsal 2026: 1v1 Box Finish vs UNY' },
+      { id: '03d-2', url: '/media/photography/sports/sp-05-futsal-sprint-duel.webp', caption: 'Futsal 2026: Touchline Sprint Duel' },
+      { id: '03d-3', url: '/media/ingested/proj-03d/02-futsal-aerial.webp', caption: 'Futsal 2026: Mid-Air Challenge' },
+      { id: '03d-4', url: '/media/photography/sports/sp-03-futsal-keeper-net.webp', caption: 'Futsal 2026: Goalkeeper Net Frame' },
+      { id: '03d-5', url: '/media/photography/sports/sp-04-futsal-strike-99.webp', caption: 'Futsal 2026: #99 Strike Follow-Through' },
+      { id: '03d-6', url: '/media/photography/sports/sp-07-futsal-dribble-16.webp', caption: 'Futsal 2026: #16 Dribble Drive' }
+    ],
+    isTemplateSlot: false,
+    createdAt: '2026-01-09'
+  },
+  {
+    id: 'proj-03e',
+    code: '03E',
+    section: '03',
+    layout: 'photo-series',
+    photographySlug: 'culture',
+    title: 'Cultural Documentary',
+    subtitle: 'KIRAB BUDAYA 2026: PROCESSION, RITUAL & COMMUNITY',
+    clientLabel: 'Kirab Budaya 2026 (Bukanofficial)',
+    role: 'Documentary Photographer',
+    summary:
+      'Pure Javanese cultural documentary: street procession march, incense smoke vertical portrait, close-up rebana rhythm, sunlit prayer chamber, traditional ensemble portrait, and community umbrella gathering.',
+    contributionHeading: 'Natural Light & Ritual Pacing',
+    contributionText:
+      'Documented procession rhythm respectfully from street level to quiet interior prayer rooms using only ambient daylight.',
+    paletteHexes: ['#1A1714', '#D7C4A2', '#8B4A2B', '#EFECE6'],
+    exifMeta: ['35mm', 'f/2.8', '1/500s', 'ISO 400'],
+    dossier: {
+      signalFlow:
+        'Route walk ahead of procession -> natural-light editorial capture on Sony ILCE-6300 -> sequence pacing -> cohesive warm Lightroom grade.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Ambient Daylight Metering', 'Adobe Lightroom'],
+      fieldNotes:
+        'Retained authentic skin tones and textile weaves across harsh midday sun, drifting incense, and sheer window-lit interiors.',
+      deliverables: [
+        'Kirab Budaya 2026 procession, ritual & ensemble plates',
+        '6 highlighted documentary frames on Home; 8 total at /photography/culture'
+      ]
+    },
+    slotImages: {},
+    galleryImages: [
+      { id: '03e-1', url: '/media/photography/culture/cu-04-kirab-street-march.webp', caption: 'Kirab Budaya 2026: Street Procession March' },
+      { id: '03e-2', url: '/media/photography/culture/cu-03-kirab-incense.webp', caption: 'Kirab Budaya 2026: Incense Smoke Portrait' },
+      { id: '03e-3', url: '/media/photography/culture/cu-05-kirab-rebana-close.webp', caption: 'Kirab Budaya 2026: Rebana Close-Up' },
+      { id: '03e-4', url: '/media/ingested/proj-03d/04-kirab-prayer.webp', caption: 'Kirab Budaya 2026: Prayer Chamber' },
+      { id: '03e-5', url: '/media/photography/culture/cu-07-kirab-ensemble-group.webp', caption: 'Kirab Budaya 2026: Traditional Ensemble' },
+      { id: '03e-6', url: '/media/photography/culture/cu-08-kirab-community-umbrellas.webp', caption: 'Kirab Budaya 2026: Community Umbrellas' }
+    ],
+    isTemplateSlot: false,
+    createdAt: '2026-01-09'
+  },
+  {
+    id: 'proj-03f',
+    code: '03F',
+    section: '03',
+    layout: 'photo-series',
+    photographySlug: 'portraits',
+    title: 'Portraits & Profile',
+    subtitle: 'NUMINOUS CREW & PETAK UMPET EDITORIAL SESSIONS',
+    clientLabel: 'Numinous Crew & Petak Umpet (Bukanofficial)',
+    role: 'Portrait Photographer & Retoucher',
+    summary:
+      'Pure portrait and profile direction framed at native vertical proportions: Petak Umpet group visual session paired with Numinous Crew street portraits in color and monochrome around campus steps, concrete walls, and red hydrants.',
+    contributionHeading: 'Vertical Framing & Editorial Styling',
+    contributionText:
+      'Directed clean posture, color accents, and architectural lines with zero head cropping across full-length profile plates.',
+    paletteHexes: ['#141413', '#B83928', '#C9B9A2', '#EFECE6'],
+    exifMeta: ['50mm', 'f/2.0', '1/400s', 'ISO 200'],
+    dossier: {
+      signalFlow:
+        'Location scouting & wardrobe color check -> posed/candid framing on Sony ILCE-6300 -> color & B&W look matching in Lightroom/Photoshop.',
+      gearStack: ['Sony ILCE-6300 (a6300)', '50mm Portrait Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
+      fieldNotes:
+        'Balanced crisp sunlight shadow lines against urban concrete and brick textures to keep subjects separated and effortless.',
+      deliverables: [
+        'Petak Umpet visual portrait set',
+        'Numinous Crew color & monochrome profile plates',
+        'Full 7-frame pure Portraits archive at /photography/portraits'
+      ]
+    },
+    slotImages: {},
+    galleryImages: [
+      { id: '03f-1', url: '/media/ingested/proj-03b/02-02-mockup-petakumpet.webp', caption: 'Petak Umpet: Group Visual Portrait' },
+      { id: '03f-2', url: '/media/photography/portraits/pt-06-numinous-hydrant-color.webp', caption: 'Numinous Crew: Red Hydrant Color Portrait' },
+      { id: '03f-3', url: '/media/archive/arc-k09-numinous-cone.webp', caption: 'Numinous Crew: Campus Steps & Cone' },
+      { id: '03f-4', url: '/media/photography/portraits/pt-07-numinous-concrete-color.webp', caption: 'Numinous Crew: Concrete Wall Portrait' },
+      { id: '03f-5', url: '/media/ingested/proj-03a/05-05-portrait-numinous.webp', caption: 'Numinous Crew: Editorial Street Profile' },
+      { id: '03f-6', url: '/media/ingested/proj-03d/05-numinous-hydrant-bw.webp', caption: 'Numinous Crew: Hydrant Monochrome' }
+    ],
+    isTemplateSlot: false,
+    createdAt: '2026-01-09'
+  },
+  {
+    id: 'proj-03g',
+    code: '03G',
+    section: '03',
+    layout: 'photo-series',
+    photographySlug: 'documentation',
+    title: 'Event & Broadcast Documentation',
+    subtitle: 'UPNEXT, SHOWKLIK FOH, INAUGURASI 2026 & BBC NEWS VISIT',
+    clientLabel: 'STMM MMTC Campus & Broadcast Documentation',
+    role: 'Documentation Photographer (Bukanofficial)',
+    summary:
+      'Pure event and broadcast control-room documentation photographed by Izzulfata (documentation credit, separate from desk operator roles): UPNext stage and switcher room, Showklik FOH station, Inaugurasi 2026 ceremonies, and BBC News studio visit.',
+    contributionHeading: 'Honest Documentary Crediting',
+    contributionText:
+      'FOH, switcher, and intercom frames here document crews at work through Izzul\'s camera lens. Open all 13 documentation frames in the full gallery.',
+    paletteHexes: ['#0B0A09', '#6CA8C8', '#C69C53', '#EFECE6'],
+    exifMeta: ['35mm', 'f/2.5', '1/160s', 'ISO 1600'],
+    dossier: {
+      signalFlow:
+        'Control-room and stage-wing documentation -> silent shutter capture -> accurate crew-vs-photographer crediting -> Lightroom delivery sets.',
+      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Low-Light Event Coverage'],
+      fieldNotes:
+        'Maintained transparent crediting separating Izzul\'s photography documentation from live switcher/FOH desk operator assignments.',
+      deliverables: [
+        'UPNext stage & vMix control-room documentation',
+        'Showklik 2025 FOH desk documentation',
+        'Inaugurasi 2026 ceremonies & BBC News studio visit (13 total at /photography/documentation)'
+      ]
+    },
+    slotImages: {},
+    galleryImages: [
+      { id: '03g-1', url: '/media/ingested/proj-03b/01-01-hero-upnext.webp', caption: 'UPNext: Live Broadcast Control Room (Doc)' },
+      { id: '03g-2', url: '/media/ingested/proj-03b/05-05-c-inaugurasi-flag.webp', caption: 'Inaugurasi 2026: Switcher & Hollyland Crew (Doc)' },
+      { id: '03g-3', url: '/media/archive/arc-b05-showklik-foh.webp', caption: 'Showklik 2025: Live FOH Desk (Doc)' },
+      { id: '03g-4', url: '/media/archive/arc-b06-upnext-control.webp', caption: 'UPNext On-Air: vMix & Stream Deck (Doc)' },
+      { id: '03g-5', url: '/media/photography/documentation/dc-15-bbc-guest-phone.webp', caption: 'BBC News Visit: Studio Walkthrough (Doc)' },
+      { id: '03g-6', url: '/media/archive/arc-c07-inaugurasi-bem-flag.webp', caption: 'Inaugurasi 2026: BEM STMM MMTC Flag Ceremony' }
     ],
     isTemplateSlot: false,
     createdAt: '2026-01-09'

@@ -1,3 +1,5 @@
+import type { PhotographyCollectionSlug } from './photographyCatalog';
+
 export type SectionCode = '01' | '02' | '03' | '04';
 export type FilterId = 'all' | SectionCode;
 export type CvTrackId = 'kp' | 'hybrid' | 'web';
@@ -122,6 +124,7 @@ export interface PortfolioProject {
   techStack?: string[];
   chapters?: { time: string; label: string }[];
   exifMeta?: string[];
+  photographySlug?: PhotographyCollectionSlug;
   dossier?: TechnicalDossier;
   autoMatchedReason?: string;
   isTemplateSlot: boolean;

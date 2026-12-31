@@ -657,7 +657,7 @@
 }
 @media (min-width: 780px) {
   .bph-sub-extra {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
   }
 }
@@ -1006,10 +1006,17 @@
     grid-template-columns: 1.62fr 0.94fr;
     align-items: stretch;
   }
+  .bphs-top-grid--landscape {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .bphs-media-hero { aspect-ratio: 4 / 3; }
+.bphs-media-top-wide { aspect-ratio: 16 / 10; }
+.bphs-media-top-wide img { object-position: center 26%; }
 .bphs-media-portrait { aspect-ratio: 3 / 4; }
 .bphs-media-portrait img { object-position: center 20%; }
+.bphs-media-portrait-sub { aspect-ratio: 3 / 4; }
+.bphs-media-portrait-sub img { object-position: center 16%; }
 .bphs-sub-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1019,6 +1026,10 @@
 @media (min-width: 640px) {
   .bphs-sub-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bphs-sub-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bphs-sub-grid--portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 820px) {
+  .bphs-sub-grid--portraits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .bphs-media-sub { aspect-ratio: 16 / 10; }
 .bphs-media-sub img { object-position: center 28%; }

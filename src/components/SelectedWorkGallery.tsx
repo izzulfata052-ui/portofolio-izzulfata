@@ -22,10 +22,13 @@ const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
   'proj-01b': '/media/ingested/proj-01b/01-01-hero-podcast-host.webp',
   'proj-01c': '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
   'proj-02a': '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
-  'proj-03a': '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
-  'proj-03b': '/media/ingested/proj-03b/01-01-hero-upnext.webp',
-  'proj-03c': '/media/ingested/proj-03c/01-hero-thelucy-wide.webp',
+  'proj-03a': '/media/photography/band/bd-09-axpo-halo-fullband.webp',
+  'proj-03b': '/media/photography/stage/st-05-showklik-bandc-wide.webp',
+  'proj-03c': '/media/photography/gigs/gg-08-gardens-neon-trio.webp',
   'proj-03d': '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
+  'proj-03e': '/media/photography/culture/cu-04-kirab-street-march.webp',
+  'proj-03f': '/media/ingested/proj-03b/02-02-mockup-petakumpet.webp',
+  'proj-03g': '/media/ingested/proj-03b/01-01-hero-upnext.webp',
   'proj-04a': '/media/ingested/proj-04a/01-01-dhanis-desktop.webp'
 };
 
@@ -107,9 +110,11 @@ export function SelectedWorkGallery({
           className={
             filter === 'all'
               ? 'sw-grid sw-grid--editorial'
-              : filtered.length === 4
-                ? 'sw-grid sw-grid--filtered sw-grid--filtered-4'
-                : 'sw-grid sw-grid--filtered'
+              : filtered.length === 7
+                ? 'sw-grid sw-grid--filtered sw-grid--filtered-7'
+                : filtered.length === 4
+                  ? 'sw-grid sw-grid--filtered sw-grid--filtered-4'
+                  : 'sw-grid sw-grid--filtered'
           }
         >
           {filtered.map((project, idx) => {

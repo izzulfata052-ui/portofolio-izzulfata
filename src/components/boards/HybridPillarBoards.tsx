@@ -1,4 +1,5 @@
 import { useRef, useState, type RefObject } from 'react';
+import type { PhotographyCollectionSlug } from '../../data/photographyCatalog';
 import type { PortfolioProject } from '../../data/types';
 import type { UiCopy } from '../../i18n/translations';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
@@ -13,15 +14,16 @@ export interface BoardRenderContext {
   slot: (key: string) => string | undefined;
   openZoom: (src: string, label: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
+  onOpenPhotography?: (slug?: PhotographyCollectionSlug) => void;
 }
 
 export const PHOTO_FRAMES = [
-  { key: 'photo1', code: '01A', label: 'M4HAKAL LOTM Stage' },
-  { key: 'photo2', code: '02A', label: 'M4HAKAL AXPO Bassist' },
-  { key: 'photo3', code: '03A', label: 'M4HAKAL AXPO Drum Fisheye' },
-  { key: 'photo4', code: '04A', label: 'Showklik 2025 Crimson Stage' },
-  { key: 'photo5', code: '05A', label: 'Numinous Editorial Portrait' },
-  { key: 'photo6', code: '06A', label: 'The Gardens Live LED' },
+  { key: 'photo1', code: '01A', label: 'M4HAKAL AXPO Full-Band Halo' },
+  { key: 'photo2', code: '02A', label: 'M4HAKAL AXPO Bassist Portrait' },
+  { key: 'photo3', code: '03A', label: 'M4HAKAL LOTM Guitar & Bass Duo' },
+  { key: 'photo4', code: '04A', label: 'M4HAKAL AXPO Camera Monitor Crimson' },
+  { key: 'photo5', code: '05A', label: 'The Lucy Chroma Red Stratocaster' },
+  { key: 'photo6', code: '06A', label: 'The Lucy Behind-the-Kit Drum Fisheye' },
   { key: 'photo7', code: '07A', label: 'M4HAKAL LOTM Band & Crowd' }
 ];
 
@@ -201,7 +203,7 @@ export function PhotoEditorialBoard({
   ctx: BoardRenderContext;
   onOpenLightbox: (idx: number) => void;
 }) {
-  const { project, soundEnabled, copy, slot, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, onOpenDossier, onOpenPhotography } = ctx;
 
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
     const item = PHOTO_FRAMES[idx];
@@ -258,6 +260,22 @@ export function PhotoEditorialBoard({
             >
               {copy.dossierBtn}
             </button>
+            {project.photographySlug && (
+              <a
+                href={`/photography/${project.photographySlug}`}
+                className="btn btn-ghost-dark"
+                data-board-photo-link={project.photographySlug}
+                onClick={(e) => {
+                  if (onOpenPhotography && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    playRelayClick(soundEnabled);
+                    onOpenPhotography(project.photographySlug);
+                  }
+                }}
+              >
+                {copy.openPhotoCategory} &rarr;
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -272,7 +290,7 @@ export function PhotoEditorialBoard({
       </div>
 
       <div className="bph-sub-extra">
-        {renderPhotoCell(4, '4 / 5', true)}
+        {renderPhotoCell(4, '16 / 10', true)}
         {renderPhotoCell(5, '16 / 10', true)}
         {renderPhotoCell(6, '16 / 10', true)}
       </div>
@@ -281,7 +299,7 @@ export function PhotoEditorialBoard({
 }
 
 export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier, onOpenPhotography } = ctx;
   const fallbackFrames = [
     { id: 'f1', url: project.coverImageUrl || slot('hero') || '', caption: `${project.title} 01` },
     { id: 'f2', url: slot('portrait') || '', caption: `${project.title} 02` },
@@ -294,7 +312,13 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
   const heroFrame = frames[0];
   const portraitFrame = frames[1];
   const subFrames = frames.slice(2);
-  const subColsClass = subFrames.length === 4 ? 'bphs-sub-grid--4' : 'bphs-sub-grid--3';
+  const isLandscapeSeries = project.photographySlug === 'sports' || project.photographySlug === 'documentation';
+  const isPortraitSeries = project.photographySlug === 'portraits';
+  const subColsClass = isPortraitSeries
+    ? 'bphs-sub-grid--portraits'
+    : subFrames.length === 4
+      ? 'bphs-sub-grid--4'
+      : 'bphs-sub-grid--3';
 
   return (
     <article id={project.id} className="bh-board bh-board--photo-series" aria-labelledby={`${project.id}-h`}>
@@ -322,11 +346,27 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
             >
               {copy.dossierBtn}
             </button>
+            {project.photographySlug && (
+              <a
+                href={`/photography/${project.photographySlug}`}
+                className="btn btn-ghost-dark"
+                data-board-photo-link={project.photographySlug}
+                onClick={(e) => {
+                  if (onOpenPhotography && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    playRelayClick(soundEnabled);
+                    onOpenPhotography(project.photographySlug);
+                  }
+                }}
+              >
+                {copy.openPhotoCategory} &rarr;
+              </a>
+            )}
           </div>
         </div>
       </div>
 
-      <div className="bphs-top-grid">
+      <div className={`bphs-top-grid${isLandscapeSeries ? ' bphs-top-grid--landscape' : ''}`}>
         {heroFrame && (
           <button
             type="button"
@@ -337,7 +377,7 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
               openZoom(heroFrame.url, heroFrame.caption);
             }}
           >
-            <span className="bph-frame-media bphs-media-hero">
+            <span className={`bph-frame-media ${isLandscapeSeries ? 'bphs-media-top-wide' : 'bphs-media-hero'}`}>
               <img src={heroFrame.url} alt={heroFrame.caption} width={1400} height={933} loading="lazy" />
               <span className="bph-frame-code" aria-hidden="true">01</span>
             </span>
@@ -353,8 +393,14 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
               openZoom(portraitFrame.url, portraitFrame.caption);
             }}
           >
-            <span className="bph-frame-media bphs-media-portrait">
-              <img src={portraitFrame.url} alt={portraitFrame.caption} width={787} height={1400} loading="lazy" />
+            <span className={`bph-frame-media ${isLandscapeSeries ? 'bphs-media-top-wide' : 'bphs-media-portrait'}`}>
+              <img
+                src={portraitFrame.url}
+                alt={portraitFrame.caption}
+                width={isLandscapeSeries ? 1400 : 787}
+                height={isLandscapeSeries ? 933 : 1400}
+                loading="lazy"
+              />
               <span className="bph-frame-code" aria-hidden="true">02</span>
             </span>
           </button>
@@ -376,8 +422,14 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
                   openZoom(frame.url, frame.caption);
                 }}
               >
-                <span className="bph-frame-media bphs-media-sub">
-                  <img src={frame.url} alt={frame.caption} width={1400} height={933} loading="lazy" />
+                <span className={`bph-frame-media ${isPortraitSeries ? 'bphs-media-portrait-sub' : 'bphs-media-sub'}`}>
+                  <img
+                    src={frame.url}
+                    alt={frame.caption}
+                    width={isPortraitSeries ? 933 : 1400}
+                    height={isPortraitSeries ? 1400 : 933}
+                    loading="lazy"
+                  />
                   <span className="bph-frame-code" aria-hidden="true">{num}</span>
                 </span>
               </button>

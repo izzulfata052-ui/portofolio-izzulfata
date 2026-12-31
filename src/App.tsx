@@ -507,6 +507,7 @@ export function App() {
                         soundEnabled={soundEnabled}
                         copy={copy.boards}
                         onOpenDossier={(proj) => setDossierProjectId(proj.id)}
+                        onOpenPhotography={handleNavigatePhotography}
                       />
                     ))}
                   </div>

@@ -57,49 +57,50 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
   },
   "proj-03a": {
     "slotImages": {
-      "hero": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
-      "photo1": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
+      "hero": "/media/photography/band/bd-09-axpo-halo-fullband.webp",
+      "photo1": "/media/photography/band/bd-09-axpo-halo-fullband.webp",
       "photo2": "/media/ingested/proj-03a/02-02-portrait-bassist.webp",
-      "photo3": "/media/ingested/proj-03a/03-03-stage-drum-fisheye.webp",
-      "photo4": "/media/ingested/proj-03a/04-04-stage-showklik.webp",
-      "photo5": "/media/ingested/proj-03a/05-05-portrait-numinous.webp",
-      "photo6": "/media/ingested/proj-03a/06-06-stage-gardens.webp",
+      "photo3": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
+      "photo4": "/media/photography/band/bd-08-axpo-monitor-crimson.webp",
+      "photo5": "/media/photography/band/bd-12-thelucy-chroma-guitar.webp",
+      "photo6": "/media/ingested/proj-03a/03-03-stage-drum-fisheye.webp",
       "photo7": "/media/ingested/proj-03a/07-07-stage-mahakal-crowd.webp"
     },
-    "coverImageUrl": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
+    "coverImageUrl": "/media/photography/band/bd-09-axpo-halo-fullband.webp",
     "exifMeta": [
       "35mm",
       "f/1.8",
-      "1/40s",
-      "ISO 320"
+      "1/250s",
+      "ISO 1600"
     ]
   },
   "proj-03b": {
     "slotImages": {
-      "hero": "/media/ingested/proj-03b/01-01-hero-upnext.webp",
-      "mockup": "/media/ingested/proj-03b/02-02-mockup-petakumpet.webp",
-      "sketchA": "/media/ingested/proj-03b/03-03-a-cinema-dp.webp",
-      "sketchB": "/media/ingested/proj-03b/04-04-b-inaugurasi-crowd.webp",
-      "sketchC": "/media/ingested/proj-03b/05-05-c-inaugurasi-flag.webp",
-      "bannerTop": "/media/ingested/proj-03b/06-06-banner-mahakal-beam.webp",
-      "bannerBottom": "/media/ingested/proj-03b/07-07-banner-bottom-thelucy.webp"
+      "hero": "/media/photography/stage/st-05-showklik-bandc-wide.webp",
+      "portrait": "/media/photography/stage/st-07-axpo-wide-red-vert.webp",
+      "sub1": "/media/photography/stage/st-08-axpo-wide-stage.webp",
+      "sub2": "/media/photography/stage/st-03-showklik-banda-teal.webp",
+      "sub3": "/media/photography/stage/st-04-showklik-bandb-amber.webp",
+      "sub4": "/media/photography/stage/st-06-showklik-bandd-crimson.webp"
     },
-    "coverImageUrl": "/media/ingested/proj-03b/01-01-hero-upnext.webp",
+    "coverImageUrl": "/media/photography/stage/st-05-showklik-bandc-wide.webp",
     "exifMeta": [
-      "1/160s",
-      "ISO 2500"
+      "35mm",
+      "f/2.2",
+      "1/320s",
+      "ISO 1600"
     ]
   },
   "proj-03c": {
     "slotImages": {
-      "hero": "/media/ingested/proj-03c/01-hero-thelucy-wide.webp",
-      "portrait": "/media/ingested/proj-03c/05-symphonima-silhouette.webp",
+      "hero": "/media/photography/gigs/gg-08-gardens-neon-trio.webp",
+      "portrait": "/media/photography/gigs/gg-10-25am-vocal-bw.webp",
       "sub1": "/media/ingested/proj-03c/02-thelucy-25am-flash.webp",
-      "sub2": "/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp",
-      "sub3": "/media/ingested/proj-03c/04-symphonima-cymbal.webp",
-      "sub4": "/media/ingested/proj-03c/06-thelucy-backstage.webp"
+      "sub2": "/media/photography/gigs/gg-07-symphonima-overhead-kit.webp",
+      "sub3": "/media/archive/arc-s02-apkrind-film.webp",
+      "sub4": "/media/ingested/proj-03c/04-symphonima-cymbal.webp"
     },
-    "coverImageUrl": "/media/ingested/proj-03c/01-hero-thelucy-wide.webp",
+    "coverImageUrl": "/media/photography/gigs/gg-08-gardens-neon-trio.webp",
     "exifMeta": [
       "35mm",
       "f/2.0",
@@ -110,10 +111,11 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
   "proj-03d": {
     "slotImages": {
       "hero": "/media/ingested/proj-03d/01-hero-futsal-finish.webp",
-      "portrait": "/media/ingested/proj-03d/05-numinous-hydrant-bw.webp",
+      "portrait": "/media/photography/sports/sp-05-futsal-sprint-duel.webp",
       "sub1": "/media/ingested/proj-03d/02-futsal-aerial.webp",
-      "sub2": "/media/ingested/proj-03d/03-kirab-rebana.webp",
-      "sub3": "/media/ingested/proj-03d/04-kirab-prayer.webp"
+      "sub2": "/media/photography/sports/sp-03-futsal-keeper-net.webp",
+      "sub3": "/media/photography/sports/sp-04-futsal-strike-99.webp",
+      "sub4": "/media/photography/sports/sp-07-futsal-dribble-16.webp"
     },
     "coverImageUrl": "/media/ingested/proj-03d/01-hero-futsal-finish.webp",
     "exifMeta": [
@@ -121,6 +123,57 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
       "f/2.8",
       "1/1000s",
       "ISO 800"
+    ]
+  },
+  "proj-03e": {
+    "slotImages": {
+      "hero": "/media/photography/culture/cu-04-kirab-street-march.webp",
+      "portrait": "/media/photography/culture/cu-03-kirab-incense.webp",
+      "sub1": "/media/photography/culture/cu-05-kirab-rebana-close.webp",
+      "sub2": "/media/ingested/proj-03d/04-kirab-prayer.webp",
+      "sub3": "/media/photography/culture/cu-07-kirab-ensemble-group.webp",
+      "sub4": "/media/photography/culture/cu-08-kirab-community-umbrellas.webp"
+    },
+    "coverImageUrl": "/media/photography/culture/cu-04-kirab-street-march.webp",
+    "exifMeta": [
+      "35mm",
+      "f/2.8",
+      "1/500s",
+      "ISO 400"
+    ]
+  },
+  "proj-03f": {
+    "slotImages": {
+      "hero": "/media/ingested/proj-03b/02-02-mockup-petakumpet.webp",
+      "portrait": "/media/photography/portraits/pt-06-numinous-hydrant-color.webp",
+      "sub1": "/media/archive/arc-k09-numinous-cone.webp",
+      "sub2": "/media/photography/portraits/pt-07-numinous-concrete-color.webp",
+      "sub3": "/media/ingested/proj-03a/05-05-portrait-numinous.webp",
+      "sub4": "/media/ingested/proj-03d/05-numinous-hydrant-bw.webp"
+    },
+    "coverImageUrl": "/media/ingested/proj-03b/02-02-mockup-petakumpet.webp",
+    "exifMeta": [
+      "50mm",
+      "f/2.0",
+      "1/400s",
+      "ISO 200"
+    ]
+  },
+  "proj-03g": {
+    "slotImages": {
+      "hero": "/media/ingested/proj-03b/01-01-hero-upnext.webp",
+      "portrait": "/media/ingested/proj-03b/05-05-c-inaugurasi-flag.webp",
+      "sub1": "/media/archive/arc-b05-showklik-foh.webp",
+      "sub2": "/media/archive/arc-b06-upnext-control.webp",
+      "sub3": "/media/photography/documentation/dc-15-bbc-guest-phone.webp",
+      "sub4": "/media/archive/arc-c07-inaugurasi-bem-flag.webp"
+    },
+    "coverImageUrl": "/media/ingested/proj-03b/01-01-hero-upnext.webp",
+    "exifMeta": [
+      "35mm",
+      "f/2.5",
+      "1/160s",
+      "ISO 1600"
     ]
   },
   "proj-04a": {

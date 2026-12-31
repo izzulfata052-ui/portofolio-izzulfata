@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import type { PhotographyCollectionSlug } from '../data/photographyCatalog';
 import type { PortfolioProject } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
@@ -25,6 +26,7 @@ interface CaseStudyBoardProps {
   soundEnabled: boolean;
   copy: UiCopy['boards'];
   onOpenDossier: (project: PortfolioProject) => void;
+  onOpenPhotography?: (slug?: PhotographyCollectionSlug) => void;
 }
 
 function getBoardCarouselFrames(project: PortfolioProject): Array<{ src: string; label: string }> {
@@ -82,7 +84,8 @@ export function CaseStudyBoard({
   motionPaused,
   soundEnabled,
   copy,
-  onOpenDossier
+  onOpenDossier,
+  onOpenPhotography
 }: CaseStudyBoardProps) {
   const [lightboxState, setLightboxState] = useState<{
     frames: Array<{ src: string; label: string }>;
@@ -137,7 +140,8 @@ export function CaseStudyBoard({
     copy,
     slot,
     openZoom,
-    onOpenDossier
+    onOpenDossier,
+    onOpenPhotography
   };
 
   const renderBoard = () => {

@@ -162,7 +162,7 @@ export function PhotographyPage({
             )}
             <span className="arc-folio">
               {activeCollection
-                ? `BUKANOFFICIAL PHOTOGRAPH \u00b7 ${activeCollection.code} / 04`
+                ? `BUKANOFFICIAL PHOTOGRAPH \u00b7 ${activeCollection.code} / ${String(PHOTOGRAPHY_COLLECTIONS.length).padStart(2, '0')}`
                 : copy.folioLine}
             </span>
           </div>
