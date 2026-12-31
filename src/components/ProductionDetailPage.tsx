@@ -6,6 +6,7 @@ import {
   type ProductionSlug
 } from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
+import { sanitizeHref, sanitizeVideoEmbedUrl } from '../utils/security';
 import { playRelayClick } from '../utils/studioSound';
 
 export interface ProductionDetailPageProps {
@@ -43,12 +44,14 @@ export function ProductionDetailPage({
   const loc = locale === 'id' ? page.idText : page.en;
 
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [playingOutput, setPlayingOutput] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setPlayingId(null);
+    setPlayingOutput(false);
     setLightboxIdx(null);
   }, [slug]);
 
@@ -211,6 +214,111 @@ export function ProductionDetailPage({
           })}
         </div>
       </nav>
+
+      {page.programOutput && (() => {
+        const out = page.programOutput;
+        const outLoc = locale === 'id' ? out.idText : out.en;
+        const safeEmbed = sanitizeVideoEmbedUrl(out.embedUrl);
+        const safeDrive = sanitizeHref(out.driveUrl);
+        return (
+          <section
+            className="prd-output theme-dark"
+            data-prd-output="true"
+            aria-labelledby="prd-output-heading"
+          >
+            <div className="ed-container">
+              <div className="arc-sec-head">
+                <h2 id="prd-output-heading" className="arc-sec-h2">
+                  {copy.outputHeading}{' '}
+                  <span className="arc-count-tag">({copy.outputBadgeLabel})</span>
+                </h2>
+                <p className="arc-sec-sub">{copy.outputSub}</p>
+              </div>
+
+              <article className="prd-output-card">
+                <div className="prd-output-stage">
+                  {playingOutput && safeEmbed ? (
+                    <iframe
+                      key={safeEmbed}
+                      src={safeEmbed}
+                      title={outLoc.title}
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      className="prd-embed-iframe"
+                    />
+                  ) : (
+                    <>
+                      <img
+                        src={out.poster}
+                        alt={outLoc.alt}
+                        width={out.width}
+                        height={out.height}
+                        loading="lazy"
+                        className="prd-output-poster"
+                      />
+                      <button
+                        type="button"
+                        className="reel-play-overlay"
+                        data-prd-output-play="true"
+                        aria-label={`${copy.watchFullLabel} ${out.duration}, ${outLoc.title}`}
+                        onClick={() => {
+                          playRelayClick(soundEnabled);
+                          setPlayingId(null);
+                          setPlayingOutput(true);
+                        }}
+                      >
+                        <span className="reel-play-circle" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                          </svg>
+                        </span>
+                        <span className="reel-play-label">
+                          {copy.watchFullLabel} &bull; {out.duration}
+                        </span>
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <div className="arc-card-meta">
+                  <div className="arc-card-top">
+                    <span className="arc-card-code">{page.code}-OUT</span>
+                    <span className="arc-card-tag">
+                      {outLoc.tag} &middot; {out.duration}
+                    </span>
+                  </div>
+                  <h3 className="arc-card-title">{outLoc.title}</h3>
+                  <p className="arc-card-credit">{outLoc.role}</p>
+                  <p className="arc-card-cap">{outLoc.caption}</p>
+                  <div className="prd-output-actions">
+                    {safeDrive && (
+                      <a
+                        href={safeDrive}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-prd-output-drive={out.id}
+                        className="btn btn-paper-ink"
+                      >
+                        {copy.openDriveFullLabel} &#8599;
+                      </a>
+                    )}
+                    {playingOutput && (
+                      <button
+                        type="button"
+                        className="reel-close-btn arc-close-btn"
+                        data-prd-output-close="true"
+                        onClick={() => setPlayingOutput(false)}
+                      >
+                        {copy.closeVideo}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        );
+      })()}
 
       {page.videos.length > 0 && (
         <section className="prd-videos theme-dark" aria-labelledby="prd-videos-heading">

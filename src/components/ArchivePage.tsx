@@ -13,6 +13,7 @@ import {
   type ProductionSlug
 } from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
+import { sanitizeHref, sanitizeVideoEmbedUrl } from '../utils/security';
 import { playRelayClick } from '../utils/studioSound';
 
 export interface ArchivePageProps {
@@ -21,6 +22,7 @@ export interface ArchivePageProps {
   boardCopy: UiCopy['boards'];
   onNavigateHome: (hash?: string) => void;
   onNavigateStudies: () => void;
+  onNavigatePhotography: () => void;
   onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
 }
@@ -41,6 +43,7 @@ export function ArchivePage({
   boardCopy,
   onNavigateHome,
   onNavigateStudies,
+  onNavigatePhotography,
   onNavigateProduction,
   onOpenCv
 }: ArchivePageProps) {
@@ -309,10 +312,21 @@ export function ArchivePage({
               {filteredVideos.map((item, idx) => {
                 const loc = getLocalized(item);
                 const isPlaying = playingId === item.id;
+                const safeEmbed = sanitizeVideoEmbedUrl(item.embedUrl);
+                const safeDrive = sanitizeHref(item.driveUrl);
                 return (
                   <article key={item.id} className="arc-video-card" data-arc-item="video">
                     <div className="arc-video-stage">
-                      {isPlaying && item.videoSrc ? (
+                      {isPlaying && safeEmbed ? (
+                        <iframe
+                          key={safeEmbed}
+                          src={safeEmbed}
+                          title={loc.title}
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          className="arc-embed-iframe"
+                        />
+                      ) : isPlaying && item.videoSrc ? (
                         <video
                           key={item.videoSrc}
                           src={item.videoSrc}
@@ -368,14 +382,28 @@ export function ArchivePage({
                         {loc.project} &middot; {loc.role}
                       </p>
                       <p className="arc-card-cap">{loc.caption}</p>
-                      {isPlaying && (
-                        <button
-                          type="button"
-                          className="reel-close-btn arc-close-btn"
-                          onClick={() => setPlayingId(null)}
-                        >
-                          {copy.closeVideoLabel}
-                        </button>
+                      {(safeDrive || isPlaying) && (
+                        <div className="arc-video-actions">
+                          {safeDrive && (
+                            <a
+                              href={safeDrive}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="arc-drive-inline"
+                            >
+                              {boardCopy.openDriveFull} &#8599;
+                            </a>
+                          )}
+                          {isPlaying && (
+                            <button
+                              type="button"
+                              className="reel-close-btn arc-close-btn"
+                              onClick={() => setPlayingId(null)}
+                            >
+                              {copy.closeVideoLabel}
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
                   </article>
@@ -398,6 +426,21 @@ export function ArchivePage({
                   </span>
                 </h2>
                 <p className="arc-sec-sub arc-sec-sub--paper">{copy.platesSub}</p>
+                <a
+                  href="/photography"
+                  className="arc-vault-photo-link"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      playRelayClick(soundEnabled);
+                      onNavigatePhotography();
+                    }
+                  }}
+                >
+                  {locale === 'id'
+                    ? 'Buka Bukanofficial Photograph (35 Foto) \u2192'
+                    : 'Open Bukanofficial Photograph (35 Frames) \u2192'}
+                </a>
               </div>
               <div
                 className="arc-view-toggle"

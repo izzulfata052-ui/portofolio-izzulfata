@@ -6,6 +6,7 @@ import {
   type ProductionSlug
 } from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
+import { sanitizeHref, sanitizeVideoEmbedUrl } from '../utils/security';
 import { playRelayClick } from '../utils/studioSound';
 
 interface ProductionInActionSectionProps {
@@ -98,7 +99,19 @@ export function ProductionInActionSection({
 
           <div className="pia-monitor-wrap">
             <div className="pia-monitor screening-room theme-dark">
-              {isPlaying ? (
+              {isPlaying && activeReel.embedUrl ? (() => {
+                const safeEmbed = sanitizeVideoEmbedUrl(activeReel.embedUrl);
+                return safeEmbed ? (
+                  <iframe
+                    key={safeEmbed}
+                    src={safeEmbed}
+                    title={activeReel.label}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    className={`pia-embed-iframe ${activeReel.vertical ? 'is-vertical' : ''}`}
+                  />
+                ) : null;
+              })() : isPlaying ? (
                 <video
                   key={activeReel.videoSrc}
                   src={activeReel.videoSrc}
@@ -146,15 +159,30 @@ export function ProductionInActionSection({
                 <strong className="pia-monitor-title">{activeReel.label}</strong>
                 <span className="pia-monitor-note">{activeReel.note}</span>
               </div>
-              {isPlaying && (
-                <button
-                  type="button"
-                  className="reel-close-btn pia-close-btn"
-                  onClick={() => setIsPlaying(false)}
-                >
-                  {boardCopy.closePlayer}
-                </button>
-              )}
+              <div className="pia-monitor-actions">
+                {activeReel.driveUrl && (() => {
+                  const safeDrive = sanitizeHref(activeReel.driveUrl);
+                  return safeDrive ? (
+                    <a
+                      href={safeDrive}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost-dark pia-drive-btn"
+                    >
+                      {boardCopy.openDriveFull} &#8599;
+                    </a>
+                  ) : null;
+                })()}
+                {isPlaying && (
+                  <button
+                    type="button"
+                    className="reel-close-btn pia-close-btn"
+                    onClick={() => setIsPlaying(false)}
+                  >
+                    {boardCopy.closePlayer}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -206,10 +234,11 @@ export function ProductionInActionSection({
           <div className="pia-pages-grid">
             {PRODUCTION_PAGES.map((item) => {
               const itemLoc = locale === 'id' ? item.idText : item.en;
+              const outPart = item.programOutput ? `1 ${prodCopy.outputUnit} \u00b7 ` : '';
               const countsLabel =
                 item.videos.length > 0
-                  ? `${item.photos.length} ${prodCopy.photosUnit} \u00b7 ${item.videos.length} ${item.videos.length === 1 ? prodCopy.videoSingular : prodCopy.videosUnit}`
-                  : `${item.photos.length} ${prodCopy.photosUnit} \u00b7 ${prodCopy.photoOnlyLabel}`;
+                  ? `${outPart}${item.photos.length} ${prodCopy.photosUnit} \u00b7 ${item.videos.length} BTS`
+                  : `${outPart}${item.photos.length} ${prodCopy.photosUnit}`;
               return (
                 <a
                   key={item.slug}

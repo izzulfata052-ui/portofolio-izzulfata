@@ -23,7 +23,8 @@ interface RoleScopeItem {
   target:
     | { kind: 'production'; slug: ProductionSlug }
     | { kind: 'archive'; cat: ArchiveCategoryId }
-    | { kind: 'studies' };
+    | { kind: 'studies' }
+    | { kind: 'photography' };
 }
 
 const ROLE_SCOPES: RoleScopeItem[] = [
@@ -71,9 +72,9 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     bodyId:
       'Dokumentasi pencahayaan konser, panggung musik live, aksi olahraga indoor, persiapan backstage, dan foto editorial dengan warna natural yang siap pakai.',
     gear: ['Sony ILCE-6300', 'Concert Stills', 'Sports Action', 'Lightroom Grade'],
-    linkLabelEn: 'Browse Stage Archive',
-    linkLabelId: 'Lihat Arsip Panggung',
-    target: { kind: 'archive', cat: 'stage' }
+    linkLabelEn: 'Open Bukanofficial Photograph',
+    linkLabelId: 'Buka Bukanofficial Photograph',
+    target: { kind: 'photography' }
   },
   {
     id: 'web',
@@ -102,6 +103,7 @@ interface BehanceClosingBoardProps {
   onPrintPdf: () => void;
   onOpenStudies: () => void;
   onOpenArchive: (cat?: ArchiveCategoryId) => void;
+  onOpenPhotography: () => void;
   onOpenProduction: (slug: ProductionSlug) => void;
 }
 
@@ -127,6 +129,7 @@ export function BehanceClosingBoard({
   onPrintPdf,
   onOpenStudies,
   onOpenArchive,
+  onOpenPhotography,
   onOpenProduction
 }: BehanceClosingBoardProps) {
   const [openScopeId, setOpenScopeId] = useState<string>('broadcast');
@@ -181,7 +184,9 @@ export function BehanceClosingBoard({
                   ? `/production/${scope.target.slug}`
                   : scope.target.kind === 'archive'
                     ? `/archive?cat=${scope.target.cat}`
-                    : '/studies';
+                    : scope.target.kind === 'photography'
+                      ? '/photography'
+                      : '/studies';
               return (
                 <div key={scope.id} className={`bh-scope-item ${isOpen ? 'is-open' : ''}`}>
                   <button
@@ -236,6 +241,8 @@ export function BehanceClosingBoard({
                               onOpenProduction(scope.target.slug);
                             } else if (scope.target.kind === 'archive') {
                               onOpenArchive(scope.target.cat);
+                            } else if (scope.target.kind === 'photography') {
+                              onOpenPhotography();
                             } else {
                               onOpenStudies();
                             }
@@ -313,6 +320,17 @@ export function BehanceClosingBoard({
               {copy.pdfDeck}
             </button>
             <a href="#selected-work">{copy.works}</a>
+            <a
+              href="/photography"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onOpenPhotography();
+                }
+              }}
+            >
+              {copy.photo}
+            </a>
             <a
               href="/studies"
               onClick={(e) => {

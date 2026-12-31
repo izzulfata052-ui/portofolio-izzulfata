@@ -56,6 +56,8 @@ export interface ProductionReelCopy {
   role: string;
   note: string;
   videoSrc: string;
+  embedUrl?: string;
+  driveUrl?: string;
   poster: string;
   alt: string;
   vertical?: boolean;
@@ -100,6 +102,7 @@ export interface UiCopy {
   nav: {
     workLabel: string;
     indexLabel: string;
+    photoLabel: string;
     studiesLabel: string;
     profile: string;
     archiveLabel: string;
@@ -155,6 +158,7 @@ export interface UiCopy {
     top: string;
     profile: string;
     works: string;
+    photo: string;
     studies: string;
     archive: string;
     pdfDeck: string;
@@ -165,6 +169,7 @@ export interface UiCopy {
   };
   boards: {
     client: string;
+    eventLabel: string;
     role: string;
     dossierBtn: string;
     liveDemo: string;
@@ -187,6 +192,7 @@ export interface UiCopy {
     liveBtsBtn: string;
     watchReel: string;
     watchDocReel: string;
+    openDriveFull: string;
     watchConcertReel: string;
     closePlayer: string;
     selectReelAria: string;
@@ -304,6 +310,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     nav: {
       workLabel: 'Work',
       indexLabel: 'Index',
+      photoLabel: 'Photo',
       studiesLabel: 'Studies',
       profile: 'Profile',
       archiveLabel: 'Archive',
@@ -422,6 +429,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Top',
       profile: 'Profile',
       works: 'Works',
+      photo: 'Photo',
       studies: 'Studies',
       archive: 'Full Archive',
       pdfDeck: 'Export PDF Deck',
@@ -432,6 +440,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     boards: {
       client: 'Client:',
+      eventLabel: 'Event:',
       role: 'Role:',
       dossierBtn: 'Technical Dossier',
       liveDemo: 'Live Demo',
@@ -454,7 +463,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       quadView: 'QUAD MV',
       liveBtsBtn: 'LIVE BTS',
       watchReel: 'Watch Reel',
-      watchDocReel: 'Watch Documentary Highlight',
+      watchDocReel: 'Watch Full Film',
+      openDriveFull: 'Open Full Video in Drive',
       watchConcertReel: 'Live Stage Cut',
       closePlayer: 'Show Poster',
       selectReelAria: 'Select video reel',
@@ -477,9 +487,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Technical Dossier',
       viewBoard: 'View Board',
       filterAria: 'Filter selected work by discipline',
-      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 13 unique additional Drive works (zero duplicates) spanning BBC News, Drama Radio KISMIS, UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, and Petak Umpet.',
+      openArchiveNote: 'Read 4 end-to-end production breakdowns or browse 17 unique additional Drive works (zero duplicates) spanning BBC News, Drama Radio KISMIS (Full), Ngobrol Film (Full), Podcast Ningkost (Full), UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, Petak Umpet, and Numinous Crew.',
       openStudiesCta: 'Read 4 Production Studies',
-      openArchiveCta: 'Open Full Archive (13 Works)'
+      openArchiveCta: 'Open Full Archive (17 Works)'
     },
     index: {
       heading: 'Project Index',
@@ -585,11 +595,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'doc-pengrajin',
           code: '02',
-          duration: '0:18',
-          label: 'Garis Tangan Pengrajin (Doc Cut)',
+          duration: '08:39 FULL',
+          label: 'Garis Tangan Pengrajin (Full Doc)',
           role: 'Camera Person & Online Editor',
-          note: 'Selected wood-carving, batik painting, and mask sequences from the completed 8-minute documentary.',
+          note: 'Complete uncut 8:39 documentary streamed directly from Google Drive.',
           videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
+          embedUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/preview',
+          driveUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/view',
           poster: '/media/bts/poster-doc-pengrajin.webp',
           alt: 'Artisan carving wood inside Sanggar Peni during Garis Tangan Pengrajin documentary'
         },
@@ -607,11 +619,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'wrap-lagi',
           code: '04',
-          duration: '0:16',
-          label: 'Kenapa Wrap Lagi (9:16 Film)',
+          duration: '03:31 FULL',
+          label: 'Kenapa Wrap Lagi (9:16 Full)',
           role: 'Director of Photography',
-          note: 'Vertical narrative framing and natural daylight pacing from the completed 3:31 short fiction film.',
+          note: 'Complete uncut 3:31 vertical short fiction film streamed directly from Google Drive.',
           videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+          embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
+          driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
           poster: '/media/bts/poster-wrap-lagi.webp',
           alt: 'Two actors walking across a sunlit boardwalk overlooking a lake in Kenapa Wrap Lagi',
           vertical: true
@@ -737,6 +751,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     nav: {
       workLabel: 'Karya',
       indexLabel: 'Indeks',
+      photoLabel: 'Foto',
       studiesLabel: 'Studi',
       profile: 'Profil',
       archiveLabel: 'Arsip',
@@ -855,6 +870,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       top: 'Atas',
       profile: 'Profil',
       works: 'Karya',
+      photo: 'Foto',
       studies: 'Studi Produksi',
       archive: 'Arsip Karya',
       pdfDeck: 'Ekspor Deck PDF',
@@ -865,6 +881,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     boards: {
       client: 'Klien:',
+      eventLabel: 'Acara:',
       role: 'Peran:',
       dossierBtn: 'Dossier Teknis',
       liveDemo: 'Demo Langsung',
@@ -887,7 +904,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       quadView: 'QUAD MV',
       liveBtsBtn: 'BTS LIVE',
       watchReel: 'Putar Reel',
-      watchDocReel: 'Putar Cuplikan Dokumenter',
+      watchDocReel: 'Tonton Film Penuh',
+      openDriveFull: 'Buka Video Penuh di Drive',
       watchConcertReel: 'Video Panggung Live',
       closePlayer: 'Tutup Video',
       selectReelAria: 'Pilih reel video',
@@ -910,9 +928,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDossier: 'Dossier Teknis',
       viewBoard: 'Buka Board',
       filterAria: 'Filter karya pilihan berdasarkan disiplin',
-      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 13 karya Drive unik tambahan (tanpa duplikat) mencakup BBC News, Drama Radio KISMIS, UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, dan Petak Umpet.',
+      openArchiveNote: 'Baca 4 studi produksi mendalam atau telusuri 17 karya Drive unik tambahan (tanpa duplikat) mencakup BBC News, Drama Radio KISMIS (Full), Ngobrol Film (Full), Podcast Ningkost (Full), UPNext, Showklik, M4HAKAL Chroma B&W, APKRIND, Inaugurasi, Petak Umpet, dan Numinous Crew.',
       openStudiesCta: 'Baca 4 Studi Produksi',
-      openArchiveCta: 'Buka Arsip Lengkap (13 Karya)'
+      openArchiveCta: 'Buka Arsip Lengkap (17 Karya)'
     },
     index: {
       heading: 'Indeks Proyek',
@@ -1018,11 +1036,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'doc-pengrajin',
           code: '02',
-          duration: '0:18',
-          label: 'Garis Tangan Pengrajin (Dokumenter)',
+          duration: '08:39 FULL',
+          label: 'Garis Tangan Pengrajin (Full)',
           role: 'Camera Person & Editor Online',
-          note: 'Rangkaian ukiran kayu, pewarnaan batik, dan topeng Jawa dari dokumenter 8 menit yang telah rampung.',
+          note: 'Dokumenter utuh 8:39 tanpa potongan langsung dari Google Drive.',
           videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
+          embedUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/preview',
+          driveUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/view',
           poster: '/media/bts/poster-doc-pengrajin.webp',
           alt: 'Pengrajin mengukir kayu di Sanggar Peni dalam dokumenter Garis Tangan Pengrajin'
         },
@@ -1040,11 +1060,13 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         {
           id: 'wrap-lagi',
           code: '04',
-          duration: '0:16',
-          label: 'Kenapa Wrap Lagi (Film 9:16)',
+          duration: '03:31 FULL',
+          label: 'Kenapa Wrap Lagi (9:16 Full)',
           role: 'Director of Photography',
-          note: 'Komposisi vertikal dan ritme cahaya alami dari film fiksi pendek berdurasi 3:31.',
+          note: 'Film pendek vertikal utuh 3:31 tanpa potongan langsung dari Google Drive.',
           videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+          embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
+          driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
           poster: '/media/bts/poster-wrap-lagi.webp',
           alt: 'Dua pemeran berjalan di jembatan kayu menghadap danau pada film Kenapa Wrap Lagi',
           vertical: true
@@ -1265,23 +1287,24 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
   },
   'proj-01c': {
     title: 'Film Pendek & Dokumenter',
-    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END, KENAPA WRAP LAGI & GARIS TANGAN',
+    subtitle: 'GARIS TANGAN, WRAP LAGI, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
     clientLabel: 'STMM MMTC & Produksi Film Independen',
     role: 'DOP, Asisten Kamera, Camera Person & Editor Online',
     summary:
-      'Pengambilan gambar naratif dan dokumenter pada empat produksi: "Sebab Akibat" (DOP), "How\'s It Going to End" (Asisten Kamera), film pendek vertikal "Kenapa Wrap Lagi" (DOP), serta "Dokumenter Garis Tangan Pengrajin" (Camera Person & Editor Online).',
-    contributionHeading: 'Sinematografi & Editing Online',
+      'Lima karya film dan dokumenter utuh tanpa potongan: "Dokumenter Garis Tangan Pengrajin" (08:39, Kamera & Editor Online), film pendek vertikal "Kenapa Wrap Lagi" (03:31, DOP), "Sebab Akibat" (DOP), film pendek bisu "Harga Sebuah Mimpi", dan "How\'s It Going to End" (Asisten Kamera).',
+    contributionHeading: 'Sinematografi & Pemutaran Penuh',
     contributionText:
-      'Menyusun komposisi naratif, dukungan operasional kamera di lokasi syuting, dan editing online dokumenter pada produksi film mahasiswa serta independen di Yogyakarta.',
+      'Pilih salah satu dari lima film di bawah untuk menonton tayangan utuh tanpa potongan langsung dari Google Drive.',
     dossier: {
       signalFlow: 'Blocking & tata cahaya -> pengambilan gambar tripod/gimbal -> ingest & proxy -> perakitan offline -> conform & finishing online.',
       gearStack: ['Rig Kamera Mirrorless', 'Tripod & Gimbal', 'Setup Monitor Nirkabel', 'Adobe Premiere Pro', 'DaVinci Resolve'],
       fieldNotes: 'Menyeimbangkan tata cahaya terarah di set studio naratif sekaligus bergerak gesit saat mengikuti subjek dokumenter di bengkel pengrajin.',
       deliverables: [
-        'Film pendek "Sebab Akibat" (Director of Photography)',
-        'Film pendek "How\'s It Going to End" (Asisten Kamera)',
-        'Film pendek vertikal 9:16 "Kenapa Wrap Lagi" (DOP)',
-        '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor)'
+        '"Dokumenter Garis Tangan Pengrajin" - versi penuh 08:39 (Kamera & Editor Online)',
+        '"Kenapa Wrap Lagi" vertikal 9:16 - versi penuh 03:31 (DOP)',
+        'Film pendek "Sebab Akibat" - versi penuh (Director of Photography)',
+        'Film pendek bisu "Harga Sebuah Mimpi" - versi penuh',
+        'Film pendek "How\'s It Going to End" - versi penuh (Asisten Kamera)'
       ]
     }
   },

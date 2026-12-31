@@ -188,23 +188,18 @@ try {
   await rulerKeys.first().click();
   console.log(`CHECK 3 PASS: Hero numbered frame ruler 01-04 + Master Showreel MP4 HTTP 200 + SMPTE (${smpteText?.trim()})`);
 
-  // CHECK 4: Broadcast Showreel (#proj-01a) live PGM switching + QUAD MV
+  // CHECK 4: Broadcast Showreel (#proj-01a) chapter & feed switching (PGM / QUAD MV / LIVE BTS jargon bar removed)
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#proj-01a .bbr-spec-bar, #proj-01a .bbr-mv-switch').count(), 0, 'PGM/QUAD MV/LIVE BTS switcher bar must be removed from 01A');
   const chBtn = page.locator('#proj-01a .bbr-ch-btn', { hasText: '01:30' });
   await chBtn.click();
   assert.equal(await chBtn.getAttribute('aria-selected'), 'true');
   const pgmAfterCh = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
-  assert.ok(pgmAfterCh?.includes('aceone-playback'), `Expected PGM to switch to aceone-playback, got ${pgmAfterCh}`);
+  assert.ok(pgmAfterCh?.includes('aceone-playback'), `Expected monitor to switch to aceone-playback, got ${pgmAfterCh}`);
   await page.locator('#proj-01a .bbr-feed-btn').first().click();
   const pgmAfterFeed = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
-  assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected PGM to switch to flow-camera, got ${pgmAfterFeed}`);
-  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'QUAD MV' }).click();
-  const quadCells = page.locator('#proj-01a .bbr-quad-cell');
-  assert.equal(await quadCells.count(), 4, 'Expected 4 cells in QUAD MV multiviewer');
-  await quadCells.nth(2).click();
-  assert.equal(await quadCells.nth(2).getAttribute('aria-pressed'), 'true');
-  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'PGM' }).click();
-  console.log('CHECK 4 PASS: Broadcast showreel live PGM switcher + QUAD MV multiviewer');
+  assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected monitor to switch to flow-camera, got ${pgmAfterFeed}`);
+  console.log('CHECK 4 PASS: Broadcast showreel chapter + feed switching verified; PGM/QUAD MV/LIVE BTS chrome removed');
 
   // CHECK 5: Web (#proj-04a Dhanis Pro desktop + mobile device mockups) & confirm Wireframe/Grid and #proj-04b removed
   await page.locator('#proj-04a').scrollIntoViewIfNeeded();
@@ -214,8 +209,11 @@ try {
   assert.equal(await page.locator('#proj-04b').count(), 0, '#proj-04b must not exist after removal');
   console.log('CHECK 5 PASS: 04A Dhanis Pro desktop+mobile device mockups verified; Wireframe/Grid & 04B removed');
 
-  // CHECK 6: 35mm Contact Sheet Lightbox on 03A (6 frames) + carousel on 01C
+  // CHECK 6: 35mm Contact Sheet Lightbox on 03A (6 frames), Event: label & Camera & Lighting Notes removed + carousel on 01C
   await page.locator('#proj-03a').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#proj-03a .bph-exif-wrap, #proj-03c .bph-exif-wrap, #proj-03d .bph-exif-wrap').count(), 0, 'Camera & Lighting Notes EXIF block must be removed from 03A/03C/03D');
+  const photo3aKv = (await page.locator('#proj-03a .bh-kv-lines').textContent()) || '';
+  assert.ok(photo3aKv.includes('Event:') && !photo3aKv.includes('Client:'), `Expected Event: label in 03A, got ${photo3aKv}`);
   await page.locator('#proj-03a .bph-frame-btn').first().click();
   await page.waitForSelector('.cs-film-strip');
   assert.equal(await page.locator('.cs-film-strip .cs-thumb').count(), 6, 'Expected 6 frames in 35mm Contact Sheet strip');
@@ -308,10 +306,10 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.sh-menu-trigger').click();
   await page.waitForSelector('#mobile-nav-drawer[role="dialog"]');
-  assert.equal(await page.locator('.nk-drawer-link').count(), 6, 'Expected 6 numbered links in mobile drawer');
+  assert.equal(await page.locator('.nk-drawer-link').count(), 7, 'Expected 7 numbered links in mobile drawer');
   await page.locator('.nk-drawer-close').click();
   assert.equal(await page.locator('#mobile-nav-drawer').count(), 0);
-  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (6 links) open/close');
+  console.log('CHECK 9 PASS: Responsive zero-overflow sweep + Noah Kessler mobile drawer (7 links) open/close');
 
   // CHECK 10: Bilingual EN/ID toggle & print media sanity (#selected-work & #index hidden in print)
   await page.setViewportSize({ width: 1360, height: 1000 });
@@ -411,16 +409,18 @@ try {
     assert.equal(r.status, 200, `${urlPath} returned HTTP ${r.status}`);
   }
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
-  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'LIVE BTS' }).click();
-  await page.waitForSelector('#proj-01a video.bbr-video');
-  await page.locator('#proj-01a .bbr-mv-btn', { hasText: 'PGM' }).click();
+  await page.locator('#proj-01a .bbr-ch-btn').nth(2).click();
+  await page.waitForTimeout(100);
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#proj-01b .reel-pill-btn').count(), 3, 'Expected 3 Ningkost reels in 01B (Wrap Lagi moved to 01C)');
   await page.locator('#proj-01c').scrollIntoViewIfNeeded();
-  assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 2, 'Expected 2 films in 01C (Garis Tangan & Wrap Lagi)');
+  assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 5, 'Expected 5 full films in 01C (Garis Tangan, Wrap Lagi, Sebab Akibat, Harga Sebuah Mimpi, Hows It Going to End)');
   await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Wrap Lagi' }).click();
   await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
-  await page.waitForSelector('#proj-01c .b02d-doc-bay video');
+  await page.waitForSelector('#proj-01c iframe.b02d-embed-iframe');
+  const wrapEmbedSrc = (await page.locator('#proj-01c iframe.b02d-embed-iframe').getAttribute('src')) || '';
+  assert.ok(wrapEmbedSrc.includes('1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview'), `Unexpected 01C Wrap Lagi embed src: ${wrapEmbedSrc}`);
+  await page.locator('#proj-01c .b02d-doc-close').click();
   const avatarFilter = await page.locator('.ly-card-photo-frame img').evaluate((el) => getComputedStyle(el).filter);
   assert.equal(avatarFilter.includes('grayscale'), false, `Profile photo must be full color, got filter=${avatarFilter}`);
   const tkLogos = await page.locator('.bh-keycap-3d .tk-logo-img').evaluateAll((els) =>
@@ -501,13 +501,15 @@ try {
   assert.deepEqual(pageErrors, [], `Page errors after Check 17: ${pageErrors.join(' | ')}`);
   console.log('CHECK 17 PASS: Spotlight 4 tabs & Signal Flow / KP Kit / Clean View removal verified');
 
-  // CHECK 19: Dedicated /archive Full Drive Catalog Page (13 unique unseen works, zero duplicates vs / or BTS pages)
+  // CHECK 19: Dedicated /archive Full Drive Catalog Page (17 unique unseen works: 4 videos + 13 photos, zero duplicates vs / or BTS pages)
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('.studio-header .sh-nav a[href="/archive"]').click();
   await page.waitForSelector('h1.arc-h1');
   assert.equal(new URL(page.url()).pathname, '/archive', 'Expected /archive pathname after clicking Archive nav link');
-  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 3 && document.querySelectorAll('[data-arc-item="photo"]').length === 10);
+  await page.waitForFunction(() => document.querySelectorAll('[data-arc-item="video"]').length === 4 && document.querySelectorAll('[data-arc-item="photo"]').length === 13);
+  const vaultHeading = (await page.locator('#arc-photos-heading').textContent()) || '';
+  assert.ok(vaultHeading.includes('Vault of Creations'), `Expected Vault of Creations heading on /archive, got ${vaultHeading}`);
 
   // Scroll through archive so lazy images decode
   await page.evaluate(async () => {
@@ -532,33 +534,36 @@ try {
   );
   assert.deepEqual(arcBroken, [], `Broken archive images: ${arcBroken.join(', ')}`);
 
-  // Category filter counts (broadcast: 2v+5p, stage: 0v+2p, culture: 0v+2p, crew: 1v+1p, all: 3v+10p)
+  // Category filter counts (broadcast: 2v+6p, stage: 0v+2p, culture: 0v+3p, crew: 2v+2p, all: 4v+13p)
   const expectCounts = async (v, p) => {
     assert.equal(await page.locator('[data-arc-item="video"]').count(), v, `Expected ${v} videos`);
     assert.equal(await page.locator('[data-arc-item="photo"]').count(), p, `Expected ${p} photos`);
   };
   await page.locator('[data-arc-cat="broadcast"]').click();
-  await expectCounts(2, 5);
+  await expectCounts(2, 6);
   await page.locator('[data-arc-cat="stage"]').click();
   await expectCounts(0, 2);
   await page.locator('[data-arc-cat="culture"]').click();
-  await expectCounts(0, 2);
+  await expectCounts(0, 3);
   await page.locator('[data-arc-cat="crew"]').click();
-  await expectCounts(1, 1);
+  await expectCounts(2, 2);
   await page.locator('[data-arc-cat="all"]').click();
-  await expectCounts(3, 10);
+  await expectCounts(4, 13);
 
   // Media filter toggles
   await page.locator('[data-arc-media="video"]').click();
-  await expectCounts(3, 0);
+  await expectCounts(4, 0);
   await page.locator('[data-arc-media="photo"]').click();
-  await expectCounts(0, 10);
+  await expectCounts(0, 13);
   await page.locator('[data-arc-media="all"]').click();
-  await expectCounts(3, 10);
+  await expectCounts(4, 13);
 
-  // Play Drama Radio KISMIS + HEAD check all 3 unique archive MP4 files
+  // Confirm Ngobrol Film full card exists + Play Drama Radio KISMIS full Drive /preview iframe + HEAD check 3 local MP4s
+  assert.equal(await page.locator('.arc-video-card', { hasText: 'Ngobrol Film' }).count(), 1, 'Expected Ngobrol Film video card in /archive');
   await page.locator('.arc-video-card', { hasText: 'KISMIS' }).locator('.reel-play-overlay').click();
-  await page.waitForSelector('.arc-video-stage video.arc-video-el');
+  await page.waitForSelector('.arc-video-stage iframe.arc-embed-iframe');
+  const kismisEmbedSrc = (await page.locator('.arc-video-stage iframe.arc-embed-iframe').getAttribute('src')) || '';
+  assert.ok(kismisEmbedSrc.includes('1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview'), `Unexpected KISMIS embed src: ${kismisEmbedSrc}`);
   for (const urlPath of [
     '/media/reels/arc-drama-radio-kismis.mp4',
     '/media/reels/arc-bbc-studio-visit.mp4',
@@ -572,11 +577,11 @@ try {
   // Archive Grid | Index view switcher check
   await page.locator('[data-arc-view="index"]').click();
   await page.waitForSelector('[data-arc-index-layout="true"]');
-  assert.equal(await page.locator('.arc-idx-row').count(), 10, 'Expected 10 rows in /archive Index view');
+  assert.equal(await page.locator('.arc-idx-row').count(), 13, 'Expected 13 rows in /archive Index view');
   await page.locator('.arc-idx-row').nth(2).hover();
   await page.waitForTimeout(100);
   const idxCounter = await page.locator('.arc-idx-counter').textContent();
-  assert.ok(idxCounter?.includes('03 / 10'), `Expected 03 / 10 in archive index preview, got ${idxCounter}`);
+  assert.ok(idxCounter?.includes('03 / 13'), `Expected 03 / 13 in archive index preview, got ${idxCounter}`);
   await page.locator('[data-arc-view="grid"]').click();
   await page.waitForSelector('.arc-photo-grid');
 
@@ -586,7 +591,7 @@ try {
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const arcLbTitle = await page.locator('#arc-lb-title').textContent();
-  assert.ok(arcLbTitle?.includes('2 / 10'), `Expected archive lightbox 2 / 10, got ${arcLbTitle}`);
+  assert.ok(arcLbTitle?.includes('2 / 13'), `Expected archive lightbox 2 / 13, got ${arcLbTitle}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#arc-lb-title').count(), 0);
 
@@ -623,7 +628,7 @@ try {
   assert.equal(await page.locator('article.bh-board').count(), 9, 'Expected 9 boards after returning from /archive');
   assert.deepEqual(consoleErrors, [], `Console errors after Check 19: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 19: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 19 PASS: /archive route (13 unique works, 0 dupes, 0 broken imgs, filters, 3 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+  console.log('CHECK 19 PASS: /archive route (17 unique works: 4v+13p, Ngobrol Film, KISMIS Drive preview, 0 dupes, 0 broken imgs, filters, lightbox, EN/ID, zero overflow, direct load & return)');
 
   // CHECK 20: Dedicated /studies Production Case Studies page (4 spreads, explicit img dimensions, filters, video, lightbox, /archive?cat=broadcast deep-link, 820px header, direct load)
   await page.setViewportSize({ width: 1360, height: 900 });
@@ -666,9 +671,12 @@ try {
   await page.locator('[data-std-filter="all"]').click();
   assert.equal(await page.locator('article.std-spread').count(), 4);
 
-  // Study 01 documentation credit check + inline video + supporting plate lightbox
+  // Study 01 operator BTS plate check (no UPNext/Showklik docs) + Study 03 4 curated Bukanofficial photos (no video)
   const study01Text = (await page.locator('#study-01').textContent()) || '';
-  assert.ok(study01Text.includes('DOC BY IZZUL'), 'Expected UPNext/Showklik DOC BY IZZUL attribution in Study 01');
+  assert.ok(study01Text.includes('NATIVE RADIO') && study01Text.includes('ACE ONE'), `Expected Native Radio & Ace One operator plates in Study 01, got ${study01Text.slice(0, 200)}`);
+  assert.ok(!/UPNext|Showklik|DOC BY IZZUL/i.test(study01Text), 'UPNext/Showklik doc plates must be removed from Study 01');
+  assert.equal(await page.locator('#study-03 .std-media-duo .std-plate-btn').count(), 4, 'Expected 4 curated Bukanofficial photo plates in Study 03');
+  assert.equal(await page.locator('#study-03 video, #study-03 .std-video-bay').count(), 0, 'Study 03 must be photo-only');
   await page.locator('#study-01 .reel-play-overlay').click();
   await page.waitForSelector('#study-01 video.std-video-el');
   await page.locator('#study-01 .reel-close-btn').click();
@@ -682,7 +690,7 @@ try {
   await page.waitForSelector('h1.arc-h1');
   assert.equal(new URL(page.url()).pathname, '/archive');
   assert.equal(new URL(page.url()).searchParams.get('cat'), 'broadcast');
-  await expectCounts(2, 5);
+  await expectCounts(2, 6);
 
   // Direct load /studies + EN/ID toggle + multi-viewport sweep incl. 820px header height
   await page.goto(new URL('/studies', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
@@ -753,11 +761,12 @@ try {
   assert.equal(await page.locator('#prd-lb-title').count(), 0);
 
   const prodMatrix = [
-    { slug: 'ace-one-radio', photos: 9, videos: 1, mp4s: ['/media/reels/bts-aceone-playback-ops.mp4'] },
+    { slug: 'ace-one-radio', photos: 9, videos: 1, outputId: '1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1', mp4s: ['/media/reels/bts-aceone-playback-ops.mp4'] },
     {
       slug: 'evio-multimedia',
       photos: 10,
       videos: 5,
+      outputId: '1lQgRouk71DUlgsyud2N5EdG55MshysT8',
       mp4s: [
         '/media/reels/bts-evio-01-switcher.mp4',
         '/media/reels/bts-evio-02-multiview.mp4',
@@ -766,12 +775,13 @@ try {
         '/media/reels/bts-evio-05-audio-bus.mp4'
       ]
     },
-    { slug: 'flow-media', photos: 8, videos: 0, mp4s: [] },
-    { slug: 'hows-it-going-to-end', photos: 14, videos: 0, mp4s: [] },
+    { slug: 'flow-media', photos: 8, videos: 0, outputId: '1wdHTa09Yqn9qfONiamMKQPPQkB5ET_RC', mp4s: [] },
+    { slug: 'hows-it-going-to-end', photos: 14, videos: 0, outputId: '1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4', mp4s: [] },
     {
       slug: 'native-radio',
       photos: 4,
       videos: 3,
+      outputId: '1NU8wonDcxeK08zF17DWQm4S7AO84t_Yk',
       mp4s: [
         '/media/reels/bts-native-01-mixer-crew.mp4',
         '/media/reels/bts-native-02-onair-monitor.mp4',
@@ -789,6 +799,16 @@ try {
         document.querySelectorAll('[data-prd-video]').length === v,
       [spec.slug, spec.photos, spec.videos]
     );
+    assert.equal(await page.locator('[data-prd-output="true"]').count(), 1, `${spec.slug} missing full program output block`);
+    const outDriveHref = (await page.locator('[data-prd-output-drive]').getAttribute('href')) || '';
+    assert.ok(outDriveHref.includes(spec.outputId), `${spec.slug} unexpected output Drive URL: ${outDriveHref}`);
+    if (spec.slug === 'evio-multimedia') {
+      await page.locator('[data-prd-output-play="true"]').click();
+      await page.waitForSelector('iframe.prd-embed-iframe');
+      const evioEmbedSrc = (await page.locator('iframe.prd-embed-iframe').getAttribute('src')) || '';
+      assert.ok(evioEmbedSrc.includes(`${spec.outputId}/preview`), `Unexpected Evio output embed src: ${evioEmbedSrc}`);
+      await page.locator('[data-prd-output-close="true"]').click();
+    }
     if (spec.videos === 0) {
       assert.equal(await page.locator('.prd-videos').count(), 0, `${spec.slug} must omit video section when 0 videos`);
       assert.equal(await page.locator('[data-prd-drive="video"]').count(), 0, `${spec.slug} must omit Drive video button when 0 videos`);
@@ -861,7 +881,7 @@ try {
   assert.equal(await page.locator('article.bh-board').count(), 9, 'Expected 9 boards after returning from /production');
   assert.deepEqual(consoleErrors, [], `Console errors after Check 21: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 21: ${pageErrors.join(' | ')}`);
-  console.log('CHECK 21 PASS: 5 /production/:slug pages (54/54 assets, 0 broken/unsized imgs, 9 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
+  console.log('CHECK 21 PASS: 5 /production/:slug pages (54 BTS assets + 5 full outputs, Evio Drive preview, 0 broken/unsized imgs, 9 MP4 HTTP 200, lightbox, EN/ID, zero overflow, direct load & return)');
 
   // CHECK 22: v27 Creative Upgrades (Role Scope single-open accordion, Halftone SVG Wordmark, 2 WebGL canvases)
   await page.locator('.bh-scope-wrap').scrollIntoViewIfNeeded();
@@ -878,7 +898,115 @@ try {
   assert.deepEqual(consoleErrors, [], `Console errors after Check 22: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 22: ${pageErrors.join(' | ')}`);
   console.log('CHECK 22 PASS: v27 Role Scope accordion, SVG halftone wordmark (1 WebGL), and /archive Index switcher verified');
-  console.log('E2E VERIFICATION COMPLETE: 22/22 CHECKS PASSED');
+
+  // CHECK 23: Dedicated Bukanofficial Photograph Monograph (/photography + 4 collection pages, 35 verified frames)
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.studio-header .sh-nav a[href="/photography"]').click();
+  await page.waitForSelector('h1.pht-h1');
+  assert.equal(new URL(page.url()).pathname, '/photography', 'Expected /photography pathname');
+  assert.equal((await page.locator('h1.pht-h1').textContent())?.trim(), 'Bukanofficial Photograph');
+  assert.equal(await page.locator('[data-pht-frame]').count(), 35, 'Expected 35 verified frames on /photography hub');
+
+  await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img'));
+    imgs.forEach((img) => { img.loading = 'eager'; });
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            })
+      )
+    );
+  });
+  const phtHubAudit = await page.evaluate(() => {
+    const imgs = Array.from(document.querySelectorAll('#main-content img'));
+    return {
+      broken: imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+      unsized: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src'))
+    };
+  });
+  assert.deepEqual(phtHubAudit.broken, [], `Broken /photography images: ${phtHubAudit.broken.join(', ')}`);
+  assert.deepEqual(phtHubAudit.unsized, [], `Unsized /photography images: ${phtHubAudit.unsized.join(', ')}`);
+
+  const phtMatrix = [
+    { slug: 'stage-concerts', count: 12 },
+    { slug: 'sports-culture', count: 4 },
+    { slug: 'event-documentation', count: 14 },
+    { slug: 'editorial-portraits', count: 5 }
+  ];
+  for (const col of phtMatrix) {
+    await page.locator(`[data-pht-switch="${col.slug}"]`).click();
+    await page.waitForFunction(
+      ([s, c]) =>
+        window.location.pathname === `/photography/${s}` &&
+        document.querySelectorAll('[data-pht-frame]').length === c,
+      [col.slug, col.count]
+    );
+    assert.ok((await page.locator('[data-pht-drive="true"]').count()) >= 1, `${col.slug} missing Drive link`);
+    if (col.slug === 'stage-concerts') {
+      await page.locator('[data-pht-frame]').first().click();
+      await page.waitForSelector('#pht-lb-title');
+      assert.ok((await page.locator('.cs-film-strip .cs-thumb').count()) >= 2, 'Expected contact sheet film strip in /photography lightbox');
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(100);
+      const lbTxt = (await page.locator('#pht-lb-title').textContent()) || '';
+      assert.ok(lbTxt.includes('(2 /'), `Expected /photography lightbox to advance to frame 2, got ${lbTxt}`);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#pht-lb-title').count(), 0);
+    }
+  }
+
+  // Direct load + EN/ID + 820px header height (52px, zero wrap) + zero overflow sweep
+  await page.goto(new URL('/photography/stage-concerts', BASE_URL).href, { waitUntil: 'networkidle', timeout: 30000 });
+  await page.waitForSelector('h1.prd-h1');
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+  assert.ok((await page.locator('h1.prd-h1').textContent())?.includes('Panggung'));
+  await page.locator('.rail-desktop .rail-btn--lang').click();
+  await page.waitForTimeout(150);
+
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.waitForTimeout(150);
+  const phtHdr820 = await page.evaluate(() => {
+    const links = Array.from(document.querySelectorAll('.studio-header a, .studio-header button'))
+      .filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0);
+    return {
+      h: Math.round(document.querySelector('.studio-header')?.getBoundingClientRect().height || 0),
+      ov: document.documentElement.scrollWidth > window.innerWidth + 1,
+      wrapped: links.filter((el) => el.getClientRects().length > 1).map((el) => el.textContent?.trim())
+    };
+  });
+  assert.equal(phtHdr820.h, 52, `Expected 52px header at 820px on /photography, got ${phtHdr820.h}px`);
+  assert.equal(phtHdr820.ov, false, 'Horizontal overflow at 820px on /photography');
+  assert.deepEqual(phtHdr820.wrapped, [], `Header wrapped at 820px on /photography: ${phtHdr820.wrapped.join(', ')}`);
+
+  for (const vp of [
+    { width: 1360, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 }
+  ]) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(120);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert.equal(ov, false, `Horizontal overflow on /photography at ${vp.width}x${vp.height}`);
+  }
+
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.locator('[data-pht-switch="all"]').click();
+  await page.waitForSelector('h1.pht-h1');
+  await page.locator('.arc-back-link').click();
+  await page.waitForSelector('h1.bh-morph-h1');
+  assert.equal(await page.locator('article.bh-board').count(), 9, 'Expected 9 boards after returning from /photography');
+  assert.deepEqual(consoleErrors, [], `Console errors after Check 23: ${consoleErrors.join(' | ')}`);
+  assert.deepEqual(pageErrors, [], `Page errors after Check 23: ${pageErrors.join(' | ')}`);
+  console.log('CHECK 23 PASS: Bukanofficial Photograph (/photography + 4 collections, 35/35 frames, lightbox, Drive links, EN/ID, 820px header 52px, zero overflow, direct load & return)');
+  console.log('E2E VERIFICATION COMPLETE: 23/23 CHECKS PASSED');
 } finally {
   await browser.close();
 }

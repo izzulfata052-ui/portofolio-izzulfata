@@ -88,8 +88,8 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'GitHub Repo',
     plateHint: 'Select any plate for Darkroom Lightbox',
     closingHeading: 'Inspect the Full Drive Catalog',
-    closingBody: 'Jump straight into the 13 unique archive plates and videos (zero duplicates), or return to the 9-board Monograph and 45-second Master Showreel.',
-    closingArchiveCta: 'Open Full Archive (13 Works)',
+    closingBody: 'Jump straight into the 17 unique archive plates and videos (zero duplicates), or return to the 9-board Monograph and 45-second Master Showreel.',
+    closingArchiveCta: 'Open Full Archive (17 Works)',
     closingHomeCta: 'Back to 9-Board Monograph',
     closingCvCta: 'Open 3-Track CV',
     loadingLabel: 'Loading Production Studies...'
@@ -111,8 +111,8 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     githubLabel: 'Repo GitHub',
     plateHint: 'Klik foto mana pun untuk Lightbox Darkroom',
     closingHeading: 'Jelajahi Katalog Drive Lengkap',
-    closingBody: 'Buka 13 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 9 board dan Master Showreel 45 detik.',
-    closingArchiveCta: 'Buka Arsip Lengkap (13 Karya)',
+    closingBody: 'Buka 17 foto dan potongan video arsip unik (tanpa duplikat), atau kembali ke Monograf 9 board dan Master Showreel 45 detik.',
+    closingArchiveCta: 'Buka Arsip Lengkap (17 Karya)',
     closingHomeCta: 'Kembali ke Monograf 9 Board',
     closingCvCta: 'Buka CV 3 Jalur',
     loadingLabel: 'Memuat Studi Produksi...'
@@ -133,8 +133,8 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     en: {
       title: 'Live Broadcast & Multi-Cam Control Room',
       subtitle: 'Real-Time Switching, Camera Operation & Studio Playback',
-      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio (Operator) \u00b7 UPNext & Showklik (Doc)',
-      role: 'vMix Operator, Stream Operator, Camera Person, Playback Operator & Event Doc',
+      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio',
+      role: 'vMix Operator, Stream Operator, Camera Person & Playback Operator',
       contextHeading: 'Context & Challenge',
       contextBody: 'Live student broadcasts, multi-cam event streams, and radio studio takeovers leave zero margin for late cues, dropped frames, or out-of-sync audio. Each station required switching cleanly between live camera feeds, rundown graphics, and VT playback while tracking stream health.',
       executionHeading: 'Execution & Signal Pipeline',
@@ -144,33 +144,33 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         '1080p60 program switching & SRT/RTMP stream monitoring (Evio Multimedia Batch #4, Native Radio)',
         'Multi-angle Grass Valley pedestal camera coverage (Flow Media)',
         'Queued VT, bumper & stinger playback cues (Ace One Radio)',
-        'Live FOH & control-room production documentation (Showklik 2025, UPNext)'
+        'Live FOH & control-room documentation available in /archive'
       ],
-      actionLabel: 'Open Broadcast Archive (7 Works)',
+      actionLabel: 'Open Broadcast Archive (8 Works)',
       plates: [
         {
-          src: '/media/archive/arc-b06-upnext-control.webp',
-          width: 960,
-          height: 540,
-          tag: 'UPNEXT · DOC BY IZZUL',
-          caption: 'Photographed by Izzul (Bukanofficial): live control-room desk documenting the operator at Stream Deck and dual vMix monitors (documentation credit, not desk operator).',
-          alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk with operator at Stream Deck and dual vMix monitors during UPNext'
+          src: '/media/productions/native-radio/01-wa0128-onair-control-wide.webp',
+          width: 1400,
+          height: 788,
+          tag: 'NATIVE RADIO · ON AIR',
+          caption: 'Izzul seated inside the Native Radio acoustic control room beneath the active red ON AIR tally sign.',
+          alt: 'Wide control room view of Izzul Fata and Native Radio broadcast crew beneath the red ON AIR sign'
         },
         {
-          src: '/media/archive/arc-b05-showklik-foh.webp',
-          width: 960,
-          height: 640,
-          tag: 'SHOWKLIK FOH · DOC BY IZZUL',
-          caption: 'Photographed by Izzul (Bukanofficial): front-of-house technical desk captured from behind the multiviewer laptops and stage checks (documentation credit, not FOH operator).',
-          alt: 'Wide documentation photo by Izzul Fata of the FOH broadcast desk with multiviewer laptops and intercom headsets facing Showklik 2025 stage'
+          src: '/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp',
+          width: 1400,
+          height: 788,
+          tag: 'ACE ONE · PLAYBACK OPS',
+          caption: 'Izzul wearing studio headphones cueing live VT, bumper, and audio playback tracks on the Ace One Radio desk.',
+          alt: 'Izzul Fata wearing Matekstosi uniform and headphones operating the Ace One Radio playback laptop'
         }
       ]
     },
     idText: {
       title: 'Ruang Kontrol Live Broadcast & Multi-Kamera',
       subtitle: 'Switching Real-Time, Operasi Kamera & Playback Studio',
-      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio (Operator) \u00b7 UPNext & Showklik (Dok.)',
-      role: 'Operator vMix, Operator Stream, Camera Person, Operator Playback & Dokumentasi',
+      partners: 'Evio Multimedia Batch #4 \u00b7 Flow Media \u00b7 Native Radio \u00b7 Ace One Radio',
+      role: 'Operator vMix, Operator Stream, Camera Person & Operator Playback',
       contextHeading: 'Konteks & Tantangan',
       contextBody: 'Siaran langsung kampus, liputan multi-kamera, dan transisi studio radio menuntut cue grafis tepat waktu serta audio yang sinkron. Setiap produksi membutuhkan pergantian kamera mulus, pemantauan kesehatan stream, dan eksekusi rundown tanpa jeda mati.',
       executionHeading: 'Eksekusi & Alur Sinyal',
@@ -180,25 +180,25 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Switching program 1080p60 & pantauan stream SRT/RTMP (Evio Batch #4, Native Radio)',
         'Operasi kamera pedestal Grass Valley multi-angle (Flow Media)',
         'Cueing VT, bumper, dan stinger playback (Ace One Radio)',
-        'Dokumentasi teknis FOH & ruang kontrol (Showklik 2025, UPNext)'
+        'Dokumentasi ruang kontrol & FOH tersedia di halaman /archive'
       ],
-      actionLabel: 'Buka Arsip Broadcast (7 Karya)',
+      actionLabel: 'Buka Arsip Broadcast (8 Karya)',
       plates: [
         {
-          src: '/media/archive/arc-b06-upnext-control.webp',
-          width: 960,
-          height: 540,
-          tag: 'UPNEXT · DOK. IZZUL',
-          caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): meja ruang kontrol siaran langsung saat operator mengendalikan Stream Deck dan dua monitor vMix (peran dokumentasi, bukan operator alat).',
-          alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja ruang kontrol siaran langsung di depan Stream Deck dan dua monitor vMix UPNext'
+          src: '/media/productions/native-radio/01-wa0128-onair-control-wide.webp',
+          width: 1400,
+          height: 788,
+          tag: 'NATIVE RADIO · ON AIR',
+          caption: 'Izzul di meja operator ruang kontrol akustik Native Radio tepat di bawah lampu tally ON AIR merah aktif.',
+          alt: 'Pandangan lebar ruang kontrol Native Radio menampilkan Izzul Fata dan kru di bawah lampu ON AIR merah'
         },
         {
-          src: '/media/archive/arc-b05-showklik-foh.webp',
-          width: 960,
-          height: 640,
-          tag: 'FOH SHOWKLIK · DOK. IZZUL',
-          caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): meja teknis FOH dengan dua laptop multiviewer dan intercom nirkabel (peran dokumentasi, bukan operator alat).',
-          alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja teknis FOH dengan laptop multiviewer dan headset intercom menghadap panggung Showklik 2025'
+          src: '/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp',
+          width: 1400,
+          height: 788,
+          tag: 'ACE ONE · PLAYBACK OPS',
+          caption: 'Izzul mengenakan headphone studio saat menjalankan cue VT, bumper, dan audio di meja playback Ace One Radio.',
+          alt: 'Izzul Fata berseragam Matekstosi memakai headphone mengoperasikan laptop playback Ace One Radio'
         }
       ]
     }
@@ -228,7 +228,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Completed 8-minute documentary: Garis Tangan Pengrajin (Camera & Online Editor)',
         'Full 16:9 grade + 3 vertical Shorts cuts for Podcast Ningkost Eps 1 "Gacoan"'
       ],
-      actionLabel: 'Open Film & Crew Archive (2 Works)',
+      actionLabel: 'Open Film & Crew Archive (4 Works)',
       plates: [
         {
           src: '/media/productions/hows-it-going-to-end/03-dsc05921-clapperboard-14b.webp',
@@ -263,7 +263,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Dokumenter 8 menit: Garis Tangan Pengrajin (Kamera & Editor Online)',
         'Grading penuh 16:9 + 3 klip Shorts vertikal Podcast Ningkost Eps 1 "Gacoan"'
       ],
-      actionLabel: 'Buka Arsip Film & Kru (2 Karya)',
+      actionLabel: 'Buka Arsip Film & Kru (4 Karya)',
       plates: [
         {
           src: '/media/productions/hows-it-going-to-end/03-dsc05921-clapperboard-14b.webp',
@@ -289,9 +289,6 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     code: '03',
     surface: 'dark',
     year: '2025 - 2026',
-    videoSrc: '/media/reels/concert-mahakal-lotm.mp4',
-    videoPoster: '/media/bts/poster-mahakal-live.webp',
-    videoDuration: '0:14',
     gear: ['Sony ILCE-6300 (a6300)', 'Direct-Flash & Fisheye', 'High-ISO Stage Metering', 'Adobe Lightroom', 'Adobe Photoshop'],
     archiveCat: 'stage',
     en: {
@@ -309,8 +306,17 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Indoor sports action coverage (Futsal 2026 vs UNY & STMM)',
         'Cultural documentary (Kirab Budaya 2026) & Numinous Crew editorial portraits'
       ],
-      actionLabel: 'Open Stage Archive (2 Works)',
+      actionLabel: 'Open Bukanofficial Photograph (35 Frames)',
       plates: [
+        {
+          src: '/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp',
+          width: 1400,
+          height: 933,
+          tag: 'M4HAKAL LOTM',
+          caption: 'Teal LED backlight cutting through stage haze on denim texture and guitar headstock during M4HAKAL Live at LOTM.',
+          alt: 'Concert photo of a guitarist wearing a denim jacket lit from behind by blue LED stage bars at LOTM 2026',
+          objectPosition: 'center 28%'
+        },
         {
           src: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
           width: 960,
@@ -326,6 +332,15 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           tag: 'FUTSAL 2026',
           caption: 'High-shutter Dutch-angle burst freezing a 1v1 penalty-box finish inside the indoor court.',
           alt: 'Action sports photo of a red-and-black futsal striker shooting 1v1 against the goalkeeper'
+        },
+        {
+          src: '/media/ingested/proj-03d/03-kirab-rebana.webp',
+          width: 1400,
+          height: 788,
+          tag: 'KIRAB BUDAYA 2026',
+          caption: 'Hard-daylight documentary frame tracking Javanese lurik ensembles playing rebana drums along the street procession.',
+          alt: 'Cultural procession photo of Javanese musicians wearing striped lurik shirts playing rebana drums outdoors',
+          objectPosition: 'center 28%'
         }
       ]
     },
@@ -344,8 +359,17 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
         'Liputan aksi olahraga indoor (Futsal 2026 vs UNY & STMM)',
         'Dokumenter budaya (Kirab Budaya 2026) & potret editorial Numinous Crew'
       ],
-      actionLabel: 'Buka Arsip Panggung (2 Karya)',
+      actionLabel: 'Buka Bukanofficial Photograph (35 Foto)',
       plates: [
+        {
+          src: '/media/ingested/proj-03c/03-mahakal-lotm-guitar.webp',
+          width: 1400,
+          height: 933,
+          tag: 'M4HAKAL LOTM',
+          caption: 'Backlight LED teal menembus kabut panggung menonjolkan tekstur jaket denim dan headstock gitar pada M4HAKAL LOTM.',
+          alt: 'Foto konser gitaris berjaket denim dengan cahaya balik lampu LED biru di panggung LOTM 2026',
+          objectPosition: 'center 28%'
+        },
         {
           src: '/media/ingested/proj-03c/02-thelucy-25am-flash.webp',
           width: 960,
@@ -361,6 +385,15 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           tag: 'FUTSAL 2026',
           caption: 'Burst shutter tinggi bersudut miring membekukan duel 1v1 di depan gawang futsal.',
           alt: 'Foto aksi olahraga penyerang futsal berjersey merah-hitam berhadapan satu lawan satu dengan kiper'
+        },
+        {
+          src: '/media/ingested/proj-03d/03-kirab-rebana.webp',
+          width: 1400,
+          height: 788,
+          tag: 'KIRAB BUDAYA 2026',
+          caption: 'Dokumentasi cahaya siang tajam menampilkan barisan penabuh rebana berbaju lurik Jawa dalam arak-arakan kirab budaya.',
+          alt: 'Foto kirab budaya barisan musisi Jawa berbaju lurik garis-garis menabuh rebana di jalan desa',
+          objectPosition: 'center 28%'
         }
       ]
     }

@@ -14,6 +14,7 @@ interface SelectedWorkGalleryProps {
   onOpenDossier: (project: PortfolioProject) => void;
   onOpenStudies: () => void;
   onOpenArchive: () => void;
+  onOpenPhotography: () => void;
 }
 
 const VERIFIED_FALLBACK_MEDIA: Record<string, string> = {
@@ -52,7 +53,8 @@ export function SelectedWorkGallery({
   onSelectProject,
   onOpenDossier,
   onOpenStudies,
-  onOpenArchive
+  onOpenArchive,
+  onOpenPhotography
 }: SelectedWorkGalleryProps) {
   const filtered = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.section === filter)),
@@ -183,6 +185,19 @@ export function SelectedWorkGallery({
         <div className="sw-archive-banner print-hide">
           <p className="sw-archive-note">{copy.openArchiveNote}</p>
           <div className="sw-archive-actions">
+            <a
+              href="/photography"
+              className="sw-studies-btn"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  playRelayClick(soundEnabled);
+                  onOpenPhotography();
+                }
+              }}
+            >
+              <span>Bukanofficial Photograph</span>
+            </a>
             <a
               href="/studies"
               className="sw-studies-btn"

@@ -55,6 +55,18 @@ export interface ProductionPhotoItem {
   idText: { title: string; tag: string; caption: string; alt: string };
 }
 
+export interface ProductionProgramOutput {
+  id: string;
+  duration: string;
+  embedUrl: string;
+  driveUrl: string;
+  poster: string;
+  width: number;
+  height: number;
+  en: { title: string; tag: string; role: string; caption: string; alt: string };
+  idText: { title: string; tag: string; role: string; caption: string; alt: string };
+}
+
 export interface ProductionPageData {
   slug: ProductionSlug;
   code: string;
@@ -67,6 +79,7 @@ export interface ProductionPageData {
   gear: string[];
   en: ProductionLocalizedMeta;
   idText: ProductionLocalizedMeta;
+  programOutput?: ProductionProgramOutput;
   videos: ProductionVideoItem[];
   photos: ProductionPhotoItem[];
 }
@@ -107,6 +120,12 @@ export interface ProductionPageUiCopy {
   drivePhotoBtn: string;
   driveVideoBtn: string;
   driveRootBtn: string;
+  outputHeading: string;
+  outputSub: string;
+  watchFullLabel: string;
+  openDriveFullLabel: string;
+  outputBadgeLabel: string;
+  outputUnit: string;
 }
 
 export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
@@ -136,8 +155,8 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     videosUnit: 'videos',
     photoOnlyLabel: 'photo set',
     closingHeading: 'Continue Exploring the Portfolio',
-    closingBody: 'Browse the 13 unique archive works (zero duplicates), read 4 production case studies, or return to the 9-board Monograph.',
-    closingArchive: 'Open Full Archive (13 Works)',
+    closingBody: 'Browse the 17 unique archive works (zero duplicates), read 4 production case studies, or return to the 9-board Monograph.',
+    closingArchive: 'Open Full Archive (17 Works)',
     closingStudies: 'Read 4 Production Studies',
     closingHome: 'Back to Monograph',
     closingCv: 'Open 3-Track CV',
@@ -145,7 +164,13 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     folderLabel: 'Drive Folder',
     drivePhotoBtn: 'Open Photo Folder (Drive)',
     driveVideoBtn: 'Open Video Folder (Drive)',
-    driveRootBtn: 'All Drive Folders'
+    driveRootBtn: 'All Drive Folders',
+    outputHeading: 'Full Program Output',
+    outputSub: 'Watch the complete uncut broadcast stream or finished film directly from Google Drive before inspecting the behind-the-scenes assets below.',
+    watchFullLabel: 'Watch Full Output',
+    openDriveFullLabel: 'Open Full Video in Drive',
+    outputBadgeLabel: 'FULL UNCUT',
+    outputUnit: 'full output'
   },
   id: {
     backToMonograph: 'Kembali ke Monograf',
@@ -173,8 +198,8 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     videosUnit: 'video',
     photoOnlyLabel: 'khusus foto',
     closingHeading: 'Lanjutkan Menjelajahi Portofolio',
-    closingBody: 'Lihat 13 karya arsip unik (tanpa duplikat), baca 4 studi produksi, atau kembali ke Monograf 9 board.',
-    closingArchive: 'Buka Arsip Lengkap (13 Karya)',
+    closingBody: 'Lihat 17 karya arsip unik (tanpa duplikat), baca 4 studi produksi, atau kembali ke Monograf 9 board.',
+    closingArchive: 'Buka Arsip Lengkap (17 Karya)',
     closingStudies: 'Baca 4 Studi Produksi',
     closingHome: 'Kembali ke Monograf',
     closingCv: 'Buka CV 3 Jalur',
@@ -182,7 +207,13 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     folderLabel: 'Folder Drive',
     drivePhotoBtn: 'Buka Folder Foto (Drive)',
     driveVideoBtn: 'Buka Folder Video (Drive)',
-    driveRootBtn: 'Semua Folder Drive'
+    driveRootBtn: 'Semua Folder Drive',
+    outputHeading: 'Hasil Tayangan Penuh',
+    outputSub: 'Tonton hasil siaran langsung atau film utuh tanpa potongan langsung dari Google Drive sebelum menelusuri dokumentasi di balik layar di bawah.',
+    watchFullLabel: 'Tonton Tayangan Penuh',
+    openDriveFullLabel: 'Buka Video Penuh di Drive',
+    outputBadgeLabel: 'FULL UTUH',
+    outputUnit: 'tayangan penuh'
   }
 };
 
@@ -217,6 +248,29 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       summary: 'Dokumentasi lengkap di balik layar produksi siaran Ace One Radio, mencakup pengoperasian laptop playback, cek audio lewat headset, koordinasi kru, serta poster kru resmi.',
       fieldNote: 'Fokus pada ketepatan waktu cue audio, transisi bumper dan stinger yang rapi, serta komunikasi cepat bersama pengarah acara di ruang kontrol.',
       folderSource: 'SAYA DIBALIK LAYAR / ACE ONE RADIO'
+    },
+    programOutput: {
+      id: 'ace-out-kismis',
+      duration: '20:55 FULL',
+      embedUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview',
+      driveUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/view',
+      poster: '/media/productions/ace-one-radio/output-kismis-poster.webp',
+      width: 1280,
+      height: 720,
+      en: {
+        title: 'Drama Radio "KISMIS": Episode Bagandang Nyiru',
+        tag: 'AUDIO DRAMA · FULL',
+        role: 'Playback Operator (VT, Bumper & Audio Cueing)',
+        caption: 'Complete 20:55 joint practice broadcast (Manaprodsi x Matekstosi) served straight from KARYA YANG SAYA HASILKAN / VIDEO with no cuts.',
+        alt: 'Moonlit road visual scene with audio spectrum from Drama Radio KISMIS Episode Bagandang Nyiru'
+      },
+      idText: {
+        title: 'Drama Radio "KISMIS": Episode Bagandang Nyiru',
+        tag: 'DRAMA RADIO · FULL',
+        role: 'Operator Playback (Cueing VT, Bumper & Audio)',
+        caption: 'Tayangan penuh 20:55 praktik gabungan Manaprodsi x Matekstosi langsung dari folder KARYA YANG SAYA HASILKAN / VIDEO tanpa potongan.',
+        alt: 'Adegan visual jalan diterangi lentera dengan spektrum audio dari Drama Radio KISMIS Episode Bagandang Nyiru'
+      }
     },
     videos: [
       {
@@ -454,6 +508,29 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       summary: 'Seluruh 15 aset di balik layar pelatihan dan simulasi siaran Evio Multimedia Batch #4, memadukan 10 foto lapangan/ruang kontrol (termasuk foto lebar aula simulasi 4K) dengan 5 video vertikal.',
       fieldNote: 'Meliputi operasi meja switcher, pantauan multiview, rigging kamera, kerapian kabel, dan verifikasi siaran langsung dalam simulasi produksi skala penuh.',
       folderSource: 'SAYA DIBALIK LAYAR / EVIO MULTIMEDIA'
+    },
+    programOutput: {
+      id: 'evio-out-simpro',
+      duration: 'FULL STREAM',
+      embedUrl: 'https://drive.google.com/file/d/1lQgRouk71DUlgsyud2N5EdG55MshysT8/preview',
+      driveUrl: 'https://drive.google.com/file/d/1lQgRouk71DUlgsyud2N5EdG55MshysT8/view',
+      poster: '/media/productions/evio-multimedia/01-img2589-simulation-hall.webp',
+      width: 1400,
+      height: 788,
+      en: {
+        title: 'SIMPRO Evio Multimedia Batch #4 (Kelompok B)',
+        tag: 'LIVESTREAM · FULL',
+        role: 'vMix Operator & Stream Operator',
+        caption: 'Complete uncut livestream output recorded during the Evio Multimedia Batch #4 simulation production (1.01 GB master stored on Google Drive).',
+        alt: 'Wide simulation hall production view from Evio Multimedia Batch 4 livestream setup'
+      },
+      idText: {
+        title: 'SIMPRO Evio Multimedia Batch #4 (Kelompok B)',
+        tag: 'LIVESTREAM · FULL',
+        role: 'Operator vMix & Operator Stream',
+        caption: 'Hasil siaran langsung penuh tanpa potongan dari simulasi produksi Evio Multimedia Batch #4 (master 1,01 GB di Google Drive).',
+        alt: 'Foto lebar aula simulasi produksi siaran langsung Evio Multimedia Batch 4'
+      }
     },
     videos: [
       {
@@ -800,6 +877,29 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       fieldNote: 'Folder khusus foto (tanpa video). Menjaga framing pedestal tetap halus dan headroom stabil mengikuti arahan director lewat headset intercom.',
       folderSource: 'SAYA DIBALIK LAYAR / FL0W MEDIA'
     },
+    programOutput: {
+      id: 'flow-out-onair',
+      duration: 'FULL STREAM',
+      embedUrl: 'https://drive.google.com/file/d/1wdHTa09Yqn9qfONiamMKQPPQkB5ET_RC/preview',
+      driveUrl: 'https://drive.google.com/file/d/1wdHTa09Yqn9qfONiamMKQPPQkB5ET_RC/view',
+      poster: '/media/productions/flow-media/06-dsc01527-stage-drama.webp',
+      width: 1400,
+      height: 933,
+      en: {
+        title: 'ON AIR Flow Media: TKP - Tawa Kejadian Perkara',
+        tag: 'ON AIR · FULL',
+        role: 'Camera Person (Grass Valley Pedestal)',
+        caption: 'Full uncut broadcast recording from the joint practice ON AIR Flow Media (Manaprodsi x Matekstosi 2), 1.63 GB master on Google Drive.',
+        alt: 'Live studio comedy drama stage set during ON AIR Flow Media broadcast production'
+      },
+      idText: {
+        title: 'ON AIR Flow Media: TKP - Tawa Kejadian Perkara',
+        tag: 'ON AIR · FULL',
+        role: 'Camera Person (Pedestal Grass Valley)',
+        caption: 'Rekaman penuh tanpa potongan dari praktik gabungan ON AIR Flow Media (Manaprodsi x Matekstosi 2), master 1,63 GB di Google Drive.',
+        alt: 'Panggung drama komedi studio saat siaran langsung ON AIR Flow Media'
+      }
+    },
     videos: [],
     photos: [
       {
@@ -991,6 +1091,29 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       summary: 'Seluruh 14 foto di balik layar produksi film pendek ini, mendokumentasikan tata cahaya studio merah, perakitan rig kamera nirkabel, slate Roll 14B, penyetelan fokus, dan foto wrap kru.',
       fieldNote: 'Folder khusus foto (tanpa video). Mendukung perakitan rig kamera, pemasangan pemancar video nirkabel, pergantian lensa, serta reset cepat antar set.',
       folderSource: "SAYA DIBALIK LAYAR / HOW'S IT GOING TO END"
+    },
+    programOutput: {
+      id: 'higte-out-film',
+      duration: 'FULL FILM',
+      embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
+      driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view',
+      poster: '/media/productions/hows-it-going-to-end/01-dsc05005-crimson-studio.webp',
+      width: 1400,
+      height: 788,
+      en: {
+        title: "HOW'S IT GOING TO END: Finale",
+        tag: 'SHORT FILM · FULL',
+        role: 'Assistant Camera (Rigging, Focus & Slate)',
+        caption: 'Full uncut short film finale (2.52 GB master on Google Drive) from the Numinous Production crew.',
+        alt: "Crimson-lit cinema studio frame during production of How's It Going to End"
+      },
+      idText: {
+        title: "HOW'S IT GOING TO END: Finale",
+        tag: 'FILM PENDEK · FULL',
+        role: 'Asisten Kamera (Rigging, Fokus & Slate)',
+        caption: 'Film pendek utuh tanpa potongan (master 2,52 GB di Google Drive) karya tim Numinous Production.',
+        alt: "Set studio cahaya merah saat produksi film pendek How's It Going to End"
+      }
     },
     videos: [],
     photos: [
@@ -1304,6 +1427,29 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       summary: 'Seluruh 7 aset dari sesi siaran langsung Native Radio, menggabungkan 4 foto ruang kontrol dengan 3 video vertikal yang merekam tombol switcher fisik, kerja tim mixer, dan transmisi dual-box.',
       fieldNote: 'Menyeimbangkan perpindahan kamera vMix dengan pemantauan level konsol audio di ruang kontrol akustik selama lampu tally ON AIR menyala.',
       folderSource: 'SAYA DIBALIK LAYAR / NATIVE RADIO'
+    },
+    programOutput: {
+      id: 'nat-out-onair',
+      duration: 'FULL STREAM',
+      embedUrl: 'https://drive.google.com/file/d/1NU8wonDcxeK08zF17DWQm4S7AO84t_Yk/preview',
+      driveUrl: 'https://drive.google.com/file/d/1NU8wonDcxeK08zF17DWQm4S7AO84t_Yk/view',
+      poster: '/media/productions/native-radio/01-wa0128-onair-control-wide.webp',
+      width: 1400,
+      height: 788,
+      en: {
+        title: 'ON AIR Kelompok 2: News Bulletin Radio',
+        tag: 'NEWS BULLETIN · FULL',
+        role: 'vMix Operator & Control Room Playback',
+        caption: 'Complete uncut broadcast stream from Native Radio Kelompok 2 News Bulletin Radio (511 MB master on Google Drive).',
+        alt: 'Wide ON AIR control room view at Native Radio during live broadcast session'
+      },
+      idText: {
+        title: 'ON AIR Kelompok 2: News Bulletin Radio',
+        tag: 'BULETIN BERITA · FULL',
+        role: 'Operator vMix & Playback Ruang Kontrol',
+        caption: 'Hasil siaran penuh tanpa potongan dari program News Bulletin Radio Kelompok 2 Native Radio (master 511 MB di Google Drive).',
+        alt: 'Pandangan lebar ruang kontrol ON AIR Native Radio saat siaran langsung'
+      }
     },
     videos: [
       {

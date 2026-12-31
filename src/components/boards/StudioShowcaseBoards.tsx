@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { QrCodeSvg } from '../BehanceIcons';
-import { sanitizeHref } from '../../utils/security';
+import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
 import { SlotVisual } from '../SlotVisual';
 import type { BoardRenderContext } from './HybridPillarBoards';
@@ -379,32 +379,67 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
     title: string;
     duration: string;
     poster: string;
-    videoSrc: string;
+    embedUrl: string;
+    driveUrl: string;
     vertical?: boolean;
   }> = [
     {
       id: 'pengrajin',
       code: '01',
       shortLabel: 'Garis Tangan',
-      title: 'Dokumenter Garis Tangan Pengrajin (16:9)',
-      duration: '0:18',
+      title: 'Dokumenter Garis Tangan Pengrajin (Full Uncut)',
+      duration: '08:39 FULL',
       poster: '/media/bts/poster-doc-pengrajin.webp',
-      videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/preview',
+      driveUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/view'
     },
     {
       id: 'wrap',
       code: '02',
       shortLabel: 'Wrap Lagi',
-      title: 'Kenapa Wrap Lagi (9:16 DOP)',
-      duration: '0:16',
+      title: 'Kenapa Wrap Lagi (9:16 DOP Full)',
+      duration: '03:31 FULL',
       poster: '/media/bts/poster-wrap-lagi.webp',
-      videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
+      embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
+      driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
       vertical: true
+    },
+    {
+      id: 'sebab-akibat',
+      code: '03',
+      shortLabel: 'Sebab Akibat',
+      title: 'Sebab Akibat (Short Film · DOP Full)',
+      duration: 'FULL FILM',
+      poster: '/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp',
+      embedUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/preview',
+      driveUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/view'
+    },
+    {
+      id: 'harga-mimpi',
+      code: '04',
+      shortLabel: 'Harga Sebuah Mimpi',
+      title: 'Harga Sebuah Mimpi (Silent Short Film Full)',
+      duration: 'FULL FILM',
+      poster: '/media/ingested/proj-01c/06-harga-sebuah-mimpi.webp',
+      embedUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/preview',
+      driveUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/view'
+    },
+    {
+      id: 'higte',
+      code: '05',
+      shortLabel: "How's It Going to End",
+      title: "How's It Going to End: Finale (AC Full)",
+      duration: 'FULL FILM',
+      poster: '/media/productions/hows-it-going-to-end/01-dsc05005-crimson-studio.webp',
+      embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
+      driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view'
     }
   ];
   const [activeFilmIdx, setActiveFilmIdx] = useState(0);
   const [playingDoc, setPlayingDoc] = useState(false);
   const activeFilm = films[activeFilmIdx] ?? films[0];
+  const safeFilmEmbed = sanitizeVideoEmbedUrl(activeFilm.embedUrl);
+  const safeFilmDrive = sanitizeHref(activeFilm.driveUrl);
   return (
     <article id={project.id} className="bh-board bh-board--cream" aria-labelledby={`${project.id}-h`}>
       <div className="b02d-top">
@@ -483,25 +518,35 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               </button>
             ))}
           </div>
-          {playingDoc ? (
+          {playingDoc && safeFilmEmbed ? (
             <div className="b02d-doc-playing">
-              <video
-                key={activeFilm.videoSrc}
-                src={activeFilm.videoSrc}
-                poster={activeFilm.poster}
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                className={`reel-video-el ${activeFilm.vertical ? 'is-vertical' : ''}`}
+              <iframe
+                key={safeFilmEmbed}
+                src={safeFilmEmbed}
+                title={activeFilm.title}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className={`b02d-embed-iframe ${activeFilm.vertical ? 'is-vertical' : ''}`}
               />
-              <button
-                type="button"
-                className="reel-close-btn b02d-doc-close"
-                onClick={() => setPlayingDoc(false)}
-              >
-                {copy.closePlayer}
-              </button>
+              <div className="b02d-doc-actions">
+                {safeFilmDrive && (
+                  <a
+                    href={safeFilmDrive}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost-dark b02d-drive-link"
+                  >
+                    {copy.openDriveFull} &#8599;
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="reel-close-btn b02d-doc-close"
+                  onClick={() => setPlayingDoc(false)}
+                >
+                  {copy.closePlayer}
+                </button>
+              </div>
             </div>
           ) : (
             <div className="b02d-doc-poster">
@@ -531,6 +576,19 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                   {copy.watchDocReel} &bull; {activeFilm.duration}
                 </span>
               </button>
+            </div>
+          )}
+          {!playingDoc && safeFilmDrive && (
+            <div className="b02d-doc-footer">
+              <span className="b02d-doc-caption">{activeFilm.title}</span>
+              <a
+                href={safeFilmDrive}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="b02d-drive-inline"
+              >
+                {copy.openDriveFull} &#8599;
+              </a>
             </div>
           )}
         </div>

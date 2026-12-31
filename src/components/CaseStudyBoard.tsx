@@ -184,7 +184,7 @@ export function CaseStudyBoard({
                   <p className="b01a-sub">{project.subtitle}</p>
                 </div>
                 <div className="bh-kv-lines b01a-client-gap">
-                  <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+                  <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
                   <div><strong>{copy.role}</strong> {project.role}</div>
                 </div>
                 <p className="bh-copy-sm">{project.summary}</p>

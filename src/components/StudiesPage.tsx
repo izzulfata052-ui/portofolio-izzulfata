@@ -20,6 +20,7 @@ export interface StudiesPageProps {
   boardCopy: UiCopy['boards'];
   onNavigateHome: (hash?: string) => void;
   onNavigateArchive: (cat?: ArchiveCategoryId) => void;
+  onNavigatePhotography: () => void;
   onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
 }
@@ -30,6 +31,7 @@ export function StudiesPage({
   boardCopy,
   onNavigateHome,
   onNavigateArchive,
+  onNavigatePhotography,
   onNavigateProduction,
   onOpenCv
 }: StudiesPageProps) {
@@ -127,7 +129,7 @@ export function StudiesPage({
             </div>
             <div className="arc-stat-cell">
               <dt>{copy.statCutsLabel}</dt>
-              <dd>03</dd>
+              <dd>02</dd>
             </div>
             <div className="arc-stat-cell">
               <dt>{copy.statPartnersLabel}</dt>
@@ -135,7 +137,7 @@ export function StudiesPage({
             </div>
             <div className="arc-stat-cell">
               <dt>{copy.statPlatesLabel}</dt>
-              <dd>13</dd>
+              <dd>17</dd>
             </div>
           </dl>
         </div>
@@ -369,10 +371,20 @@ export function StudiesPage({
                   )}
                   {study.archiveCat && (
                     <a
-                      href={`/archive?cat=${study.archiveCat}`}
+                      href={study.code === '03' ? '/photography' : `/archive?cat=${study.archiveCat}`}
                       className={`btn ${isDark ? 'btn-paper-ink' : 'btn-dark'}`}
-                      data-std-archive-link={study.archiveCat}
-                      onClick={(e) => handleArchiveLink(e, study.archiveCat)}
+                      data-std-archive-link={study.code === '03' ? 'photography' : study.archiveCat}
+                      onClick={(e) => {
+                        if (study.code === '03') {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                            e.preventDefault();
+                            playRelayClick(soundEnabled);
+                            onNavigatePhotography();
+                          }
+                        } else {
+                          handleArchiveLink(e, study.archiveCat);
+                        }
+                      }}
                     >
                       {loc.actionLabel} &rarr;
                     </a>

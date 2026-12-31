@@ -4,13 +4,13 @@ import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
 
 interface FloatingChapterNavProps {
-  route: 'home' | 'studies' | 'archive' | 'production';
+  route: 'home' | 'studies' | 'archive' | 'production' | 'photography';
   activeId: string;
   soundEnabled: boolean;
   copy: UiCopy['nav'];
   railCopy: UiCopy['rail'];
   closingCopy: UiCopy['closing'];
-  onNavigateRoute: (next: 'home' | 'studies' | 'archive', hash?: string, cat?: string) => void;
+  onNavigateRoute: (next: 'home' | 'studies' | 'archive' | 'photography', hash?: string, cat?: string) => void;
   onToggleLocale: () => void;
   onOpenCv: () => void;
   onPrintPdf: () => void;
@@ -56,7 +56,7 @@ export function FloatingChapterNav({
 
   const handleRouteClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    target: 'studies' | 'archive'
+    target: 'studies' | 'archive' | 'photography'
   ) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
@@ -69,14 +69,15 @@ export function FloatingChapterNav({
     num: string;
     label: string;
     href: string;
-    routeTarget?: 'studies' | 'archive';
+    routeTarget?: 'studies' | 'archive' | 'photography';
   }> = [
     { num: '01', label: copy.workLabel, href: '#selected-work' },
     { num: '02', label: copy.indexLabel, href: '#index' },
-    { num: '03', label: copy.profile, href: '#behind-the-visuals' },
-    { num: '04', label: copy.studiesLabel, href: '/studies', routeTarget: 'studies' },
-    { num: '05', label: copy.archiveLabel, href: '/archive', routeTarget: 'archive' },
-    { num: '06', label: copy.contact, href: '#contact' }
+    { num: '03', label: 'Bukanofficial Photograph', href: '/photography', routeTarget: 'photography' },
+    { num: '04', label: copy.profile, href: '#behind-the-visuals' },
+    { num: '05', label: copy.studiesLabel, href: '/studies', routeTarget: 'studies' },
+    { num: '06', label: copy.archiveLabel, href: '/archive', routeTarget: 'archive' },
+    { num: '07', label: copy.contact, href: '#contact' }
   ];
 
   const closeAndRun = (fn: () => void) => {
@@ -115,6 +116,14 @@ export function FloatingChapterNav({
                 onClick={(e) => handleHomeAnchor(e, '#index')}
               >
                 {copy.indexLabel}
+              </a>
+              <a
+                href="/photography"
+                className={`sh-link ${route === 'photography' ? 'is-active' : ''}`}
+                aria-current={route === 'photography' ? 'page' : undefined}
+                onClick={(e) => handleRouteClick(e, 'photography')}
+              >
+                {copy.photoLabel}
               </a>
               <a
                 href="/studies"

@@ -25,7 +25,7 @@
 .sh-left {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.8vw, 34px);
+  gap: clamp(14px, 2vw, 30px);
   min-width: 0;
 }
 .sh-brand {
@@ -46,7 +46,7 @@
 .sh-nav {
   display: none;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(11px, 1.6vw, 24px);
 }
 @media (min-width: 820px) {
   .sh-nav { display: flex; }

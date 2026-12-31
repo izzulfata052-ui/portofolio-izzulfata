@@ -104,6 +104,12 @@ export function sanitizeVideoEmbedUrl(raw?: string): string | undefined {
     if (host === 'player.vimeo.com' && parsed.pathname.startsWith('/video/')) {
       return parsed.toString();
     }
+    if (
+      host === 'drive.google.com' &&
+      /^\/file\/d\/[A-Za-z0-9_-]{10,}\/preview$/.test(parsed.pathname)
+    ) {
+      return parsed.toString();
+    }
     return undefined;
   } catch {
     return undefined;

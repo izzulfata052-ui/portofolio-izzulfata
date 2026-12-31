@@ -103,14 +103,14 @@ const baseProjects: PortfolioState['projects'] = [
     section: '01',
     layout: 'cream-orange',
     title: 'Short Films & Documentary',
-    subtitle: 'SEBAB AKIBAT, HOWS IT GOING TO END, KENAPA WRAP LAGI & GARIS TANGAN',
+    subtitle: 'GARIS TANGAN, WRAP LAGI, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
     clientLabel: 'STMM MMTC & Independent Film Productions',
     role: 'DOP, Assistant Camera, Camera Person & Online Editor',
     summary:
-      'Narrative and documentary camera work across four productions: "Sebab Akibat" (DOP), "How\'s It Going to End" (AC), vertical short fiction "Kenapa Wrap Lagi" (DOP), and "Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor).',
-    contributionHeading: 'Cinematography & Online Edit',
+      'Five full uncut narrative and documentary films: "Dokumenter Garis Tangan Pengrajin" (08:39, Camera & Online Editor), vertical short "Kenapa Wrap Lagi" (03:31, DOP), "Sebab Akibat" (DOP), silent short "Harga Sebuah Mimpi", and "How\'s It Going to End" (AC).',
+    contributionHeading: 'Cinematography & Full Uncut Screening',
     contributionText:
-      'Narrative framing, on-set camera assistance, and documentary online editing across student and independent film productions in Yogyakarta.',
+      'Select any of the five films below to watch the complete uncut cut straight from Google Drive with zero trimming.',
     paletteHexes: ['#F2ECE1', '#C83E2B', '#181715', '#C69C53'],
     dossier: {
       signalFlow:
@@ -125,10 +125,11 @@ const baseProjects: PortfolioState['projects'] = [
       fieldNotes:
         'Balanced motivated lighting on tight narrative studio sets while staying agile for unscripted documentary subjects inside craft workshops.',
       deliverables: [
-        '"Sebab Akibat" short film (Director of Photography)',
-        '"How\'s It Going to End" short film (Assistant Camera)',
-        '"Kenapa Wrap Lagi" 9:16 vertical short film (DOP)',
-        '"Dokumenter Garis Tangan Pengrajin" (Camera Person & Online Editor)'
+        '"Dokumenter Garis Tangan Pengrajin" - 08:39 full cut (Camera & Online Editor)',
+        '"Kenapa Wrap Lagi" - 03:31 vertical 9:16 full cut (DOP)',
+        '"Sebab Akibat" short film - full cut (Director of Photography)',
+        '"Harga Sebuah Mimpi" silent short film - full cut',
+        '"How\'s It Going to End" finale - full cut (Assistant Camera)'
       ]
     },
     deliverableUrl: 'https://instagram.com/izzulft',

@@ -41,6 +41,18 @@ assert.equal(
   sanitizeVideoEmbedUrl('https://player.vimeo.com/video/123456'),
   'https://player.vimeo.com/video/123456'
 );
+assert.equal(
+  sanitizeVideoEmbedUrl('https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview'),
+  'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview'
+);
+assert.equal(
+  sanitizeVideoEmbedUrl('https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/view'),
+  undefined
+);
+assert.equal(
+  sanitizeVideoEmbedUrl('http://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview'),
+  undefined
+);
 
 // 4. stripDangerousKeys
 const polluted = JSON.parse('{"safe":1,"__proto__":{"polluted":true},"nested":{"constructor":"bad","ok":"yes"}}');

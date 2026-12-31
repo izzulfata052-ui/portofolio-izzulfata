@@ -35,33 +35,15 @@ function parseTimecodeSeconds(tc: string): number {
 }
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, motionPaused, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
   const [activeChapter, setActiveChapter] = useState(0);
-  const [activeFeed, setActiveFeed] = useState<BroadcastFeed>('PGM');
   const [selectedMonitorKey, setSelectedMonitorKey] = useState<'hero' | 'frame1' | 'frame2' | 'frame3'>('hero');
-  const [viewMode, setViewMode] = useState<'pgm' | 'quad' | 'bts'>('pgm');
   const [wipeKey, setWipeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const chapters = project.chapters || [];
-  const currentTimecode = chapters[activeChapter]?.time || '00:00';
   const safeEmbedUrl = sanitizeVideoEmbedUrl(project.videoEmbedUrl);
   const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
-  const quadSources: Array<{
-    key: 'hero' | 'frame1' | 'frame2' | 'frame3';
-    code: string;
-    label: string;
-    src: string | undefined;
-    chapterIdx: number;
-    feed: BroadcastFeed;
-  }> = [
-    { key: 'hero', code: 'CAM 01', label: 'STMM ON AIR CTRL', src: project.coverImageUrl || slot('hero'), chapterIdx: 0, feed: 'PGM' },
-    { key: 'frame1', code: 'CAM 02', label: 'FLOW MEDIA CAM', src: slot('frame1'), chapterIdx: 1, feed: 'CAM 1' },
-    { key: 'frame2', code: 'CAM 03', label: 'ACE ONE PLAYBACK', src: slot('frame2'), chapterIdx: 2, feed: 'PGM' },
-    { key: 'frame3', code: 'CAM 04', label: 'NATIVE RADIO ON AIR', src: slot('frame3'), chapterIdx: 3, feed: 'PVW' }
-  ];
-  const activeQuadIdx = Math.max(0, quadSources.findIndex((q) => q.key === selectedMonitorKey));
-  const previewQuadIdx = (activeQuadIdx + 1) % quadSources.length;
   const feedOptions: Array<{
     id: BroadcastFeed;
     slotKey: 'frame1' | 'frame2' | 'frame3';
@@ -74,7 +56,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   ];
 
   const chapterKeys: Array<'hero' | 'frame1' | 'frame2' | 'frame3'> = ['hero', 'frame1', 'frame2', 'frame3'];
-  const chapterFeeds: BroadcastFeed[] = ['PGM', 'CAM 1', 'PGM', 'PVW'];
   const activeMonitorSrc =
     selectedMonitorKey === 'hero'
       ? project.coverImageUrl || slot('hero')
@@ -92,7 +73,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
     playRelayClick(soundEnabled);
     setActiveChapter(idx);
     setSelectedMonitorKey(chapterKeys[idx] ?? 'hero');
-    setActiveFeed(chapterFeeds[idx] ?? 'PGM');
     setWipeKey((k) => k + 1);
     if (videoRef.current) {
       videoRef.current.currentTime = parseTimecodeSeconds(tc);
@@ -103,49 +83,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
     <article id={project.id} className="bh-board bh-board--broadcast" aria-labelledby={`${project.id}-h`}>
       <div className="bbr-header">
         <div className="bbr-meta">
-          <div className="bbr-spec-bar">
-            <span className="bbr-spec-readout">
-              <span className="bbr-spec-live">{activeFeed}</span>
-              <span> &middot; {currentTimecode} &middot; 1080p60</span>
-            </span>
-            {!safeEmbedUrl && !project.videoFileUrl && (
-              <div className="bbr-mv-switch print-hide" role="group" aria-label={copy.multiviewAria}>
-                <button
-                  type="button"
-                  className={`bbr-mv-btn ${viewMode === 'pgm' ? 'is-active' : ''}`}
-                  aria-pressed={viewMode === 'pgm'}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setViewMode('pgm');
-                  }}
-                >
-                  {copy.pgmView}
-                </button>
-                <button
-                  type="button"
-                  className={`bbr-mv-btn ${viewMode === 'quad' ? 'is-active' : ''}`}
-                  aria-pressed={viewMode === 'quad'}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setViewMode('quad');
-                  }}
-                >
-                  {copy.quadView}
-                </button>
-                <button
-                  type="button"
-                  className={`bbr-mv-btn ${viewMode === 'bts' ? 'is-active' : ''}`}
-                  aria-pressed={viewMode === 'bts'}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setViewMode('bts');
-                  }}
-                >
-                  {copy.liveBtsBtn}
-                </button>
-              </div>
-            )}
-          </div>
           <h3 id={`${project.id}-h`} className="bbr-title">{project.title}</h3>
           <p className="bbr-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
@@ -178,51 +115,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               preload="metadata"
               className="bbr-video"
             />
-          ) : viewMode === 'bts' ? (
-            <video
-              src="/media/reels/bts-evio-vmix-ops.mp4"
-              poster="/media/bts/poster-evio-vmix.webp"
-              controls
-              autoPlay
-              playsInline
-              preload="metadata"
-              className="bbr-video print-hide"
-            />
-          ) : viewMode === 'quad' ? (
-            <div className="bbr-quad-grid" role="group" aria-label={copy.multiviewAria}>
-              {quadSources.map((q, qIdx) => {
-                const isPgm = qIdx === activeQuadIdx;
-                const isPvw = qIdx === previewQuadIdx;
-                return (
-                  <button
-                    key={q.key}
-                    type="button"
-                    className={`bbr-quad-cell ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}
-                    aria-pressed={isPgm}
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      setSelectedMonitorKey(q.key);
-                      setActiveChapter(q.chapterIdx);
-                      setActiveFeed(q.feed);
-                      setWipeKey((k) => k + 1);
-                    }}
-                  >
-                    {q.src && <img src={q.src} alt={`${q.code} ${q.label}`} width={480} height={270} loading="lazy" />}
-                    <span className="bbr-quad-scrim" aria-hidden="true" />
-                    <span className="bbr-quad-umd">
-                      <span className={`bbr-quad-tally ${isPgm ? 'is-pgm' : isPvw ? 'is-pvw' : ''}`}>
-                        {isPgm ? 'PGM' : isPvw ? 'PVW' : q.code}
-                      </span>
-                      <span className="bbr-quad-label">{q.label}</span>
-                    </span>
-                    <span className={`bbr-vu-wrap ${motionPaused ? 'is-paused' : ''}`} aria-hidden="true">
-                      <span className="bbr-vu-bar bbr-vu-bar--l" />
-                      <span className="bbr-vu-bar bbr-vu-bar--r" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           ) : (
             <div className="bbr-stage-relative">
               <SlotVisual
@@ -274,7 +166,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
                 onClick={() => {
                   playRelayClick(soundEnabled);
                   setSelectedMonitorKey(feed.slotKey);
-                  setActiveFeed(feed.id);
                   if (fIdx + 1 < chapters.length) setActiveChapter(fIdx + 1);
                   setWipeKey((k) => k + 1);
                 }}
@@ -325,7 +216,6 @@ export function PhotoEditorialBoard({
   onOpenLightbox: (idx: number) => void;
 }) {
   const { project, soundEnabled, copy, slot, onOpenDossier } = ctx;
-  const exif = project.exifMeta || ['35mm', 'f/2.2', '1/320s', 'ISO 1600'];
   const [playingConcert, setPlayingConcert] = useState(false);
 
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
@@ -364,7 +254,7 @@ export function PhotoEditorialBoard({
           <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
           <p className="b01a-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm">{project.summary}</p>
@@ -380,13 +270,6 @@ export function PhotoEditorialBoard({
               {copy.dossierBtn}
             </button>
           </div>
-        </div>
-        <div className="bph-exif-wrap">
-          <strong className="bph-exif-head">{project.contributionHeading}</strong>
-          <p className="bph-exif-line" aria-label="Camera EXIF settings">
-            Sony ILCE-6300 &middot; {exif.join(' \u00b7 ')}
-          </p>
-          <p className="bh-copy-sm">{project.contributionText}</p>
         </div>
       </div>
 
@@ -460,7 +343,6 @@ export function PhotoEditorialBoard({
 
 export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
-  const exif = project.exifMeta || ['35mm', 'f/2.0', '1/250s', 'ISO 1600'];
   const fallbackFrames = [
     { id: 'f1', url: project.coverImageUrl || slot('hero') || '', caption: `${project.title} 01` },
     { id: 'f2', url: slot('portrait') || '', caption: `${project.title} 02` },
@@ -482,7 +364,7 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
           <p className="b01a-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm">{project.summary}</p>
@@ -498,13 +380,6 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
               {copy.dossierBtn}
             </button>
           </div>
-        </div>
-        <div className="bph-exif-wrap">
-          <strong className="bph-exif-head">{project.contributionHeading}</strong>
-          <p className="bph-exif-line" aria-label="Camera EXIF settings">
-            Sony ILCE-6300 &middot; {exif.join(' \u00b7 ')}
-          </p>
-          <p className="bh-copy-sm">{project.contributionText}</p>
         </div>
       </div>
 

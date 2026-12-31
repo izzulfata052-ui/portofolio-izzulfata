@@ -21,6 +21,8 @@ export interface ArchiveItem {
   aspectLabel: string;
   src: string;
   videoSrc?: string;
+  embedUrl?: string;
+  driveUrl?: string;
   vertical?: boolean;
   duration?: string;
   fit?: 'cover' | 'contain';
@@ -69,7 +71,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Back to Monograph',
     folioLine: 'Google Drive Catalog \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Full Works Archive',
-    lead: 'Thirteen additional unique works from production drives, arranged by category. Zero overlap with the 9-board Monograph or the 5 behind-the-scenes production pages.',
+    lead: 'Seventeen additional unique works from production drives, arranged by category. Zero overlap with the 9-board Monograph or the 5 behind-the-scenes production pages.',
     statTotalLabel: 'Total Works',
     statVideoLabel: 'Video Cuts',
     statPhotoLabel: 'Photo Plates',
@@ -80,9 +82,9 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     mediaVideo: 'Videos',
     mediaPhoto: 'Photos',
     screeningHeading: 'Screening Room',
-    screeningSub: 'Click any frame to play the highlight cut with synced audio.',
-    platesHeading: 'Curated Plates',
-    platesSub: 'Select any plate to inspect the uncropped image in the Darkroom Lightbox.',
+    screeningSub: 'Click any frame to watch the full uncut broadcast, program, or highlight cut.',
+    platesHeading: 'Vault of Creations',
+    platesSub: 'Additional unique plates outside the main Monograph. Select any frame for the uncropped Darkroom Lightbox, or open Bukanofficial Photograph for grouped shoots.',
     playVideoLabel: 'Play Highlight',
     closeVideoLabel: 'Show Poster',
     emptyVideoHint: 'Photo-only category',
@@ -103,7 +105,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     backToMonograph: 'Kembali ke Monograf',
     folioLine: 'Katalog Google Drive \u00b7 Yogyakarta \u00b7 2025 - 2026',
     heading: 'Arsip Karya Lengkap',
-    lead: 'Tiga belas karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 9 board maupun 5 halaman di balik layar.',
+    lead: 'Tujuh belas karya tambahan unik dari arsip Drive produksi, dikelompokkan sesuai kategori tanpa mengulang satu pun foto atau video di Monograf 9 board maupun 5 halaman di balik layar.',
     statTotalLabel: 'Total Karya',
     statVideoLabel: 'Potongan Video',
     statPhotoLabel: 'Galeri Foto',
@@ -114,9 +116,9 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     mediaVideo: 'Video',
     mediaPhoto: 'Foto',
     screeningHeading: 'Ruang Pemutaran',
-    screeningSub: 'Klik bingkai mana pun untuk memutar potongan video lengkap dengan audio seimbang.',
-    platesHeading: 'Galeri Foto Pilihan',
-    platesSub: 'Klik foto mana pun untuk melihat gambar utuh tanpa crop di Lightbox Darkroom.',
+    screeningSub: 'Klik bingkai mana pun untuk menonton siaran, program penuh tanpa potongan, atau cuplikan highlight.',
+    platesHeading: 'Vault of Creations',
+    platesSub: 'Foto tambahan unik di luar Monograf utama. Klik bingkai mana pun untuk melihat gambar utuh di Lightbox Darkroom, atau buka Bukanofficial Photograph untuk galeri per sesi.',
     playVideoLabel: 'Putar Cuplikan',
     closeVideoLabel: 'Tutup Video',
     emptyVideoHint: 'Kategori khusus foto',
@@ -137,7 +139,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
 
 export const ARCHIVE_ITEMS: ArchiveItem[] = [
   // ==========================================================
-  // 01. BROADCAST & RADIO (2 videos + 5 photos = 7)
+  // 01. BROADCAST & RADIO (2 videos + 6 photos = 8)
   // ==========================================================
   {
     id: 'arc-v02-kismis',
@@ -145,24 +147,26 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     category: 'broadcast',
     mediaType: 'video',
     year: '2026',
-    aspectLabel: '16:9 CUT',
+    aspectLabel: '16:9 FULL',
     src: '/media/archive/arc-v02-kismis.webp',
     videoSrc: '/media/reels/arc-drama-radio-kismis.mp4',
-    duration: '0:18',
+    embedUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview',
+    driveUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/view',
+    duration: '20:55 FULL',
     en: {
       title: 'Drama Radio "KISMIS": Bagandang Nyiru',
-      tag: 'AUDIO DRAMA CUT',
+      tag: 'AUDIO DRAMA · FULL',
       project: 'Manaprodsi x Matekstosi Joint Practice',
       role: 'Broadcast Production Credit',
-      caption: 'Three-beat highlight reel featuring the glass-shatter opener, ON AIR announcer desk with live audio spectrum, and bedroom drama scene.',
+      caption: 'Complete uncut 20:55 broadcast episode streamed directly from Google Drive (Ace One Radio joint production).',
       alt: 'Title card frame from Drama Radio KISMIS Episode Bagandang Nyiru'
     },
     idText: {
       title: 'Drama Radio "KISMIS": Bagandang Nyiru',
-      tag: 'CUPLIKAN DRAMA AUDIO',
+      tag: 'DRAMA AUDIO · FULL',
       project: 'Praktik Gabungan Manaprodsi x Matekstosi',
       role: 'Kredit Produksi Broadcast',
-      caption: 'Rangkuman tiga babak menampilkan pembuka kaca pecah, meja penyiar ON AIR dengan spektrum audio, dan adegan drama suara.',
+      caption: 'Episode penuh 20:55 tanpa potongan langsung dari Google Drive (produksi gabungan Ace One Radio).',
       alt: 'Frame judul Drama Radio KISMIS Episode Bagandang Nyiru'
     }
   },
@@ -226,7 +230,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     year: '2026',
     aspectLabel: '16:9 STILL',
     src: '/media/archive/arc-b02-bbc-newsroom.webp',
-    objectPosition: 'center 25%',
+    objectPosition: 'center 22%',
     en: {
       title: 'BBC News Guest Studio Brief',
       tag: 'STUDIO DOC',
@@ -311,13 +315,39 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       caption: 'Photographed by Izzul (Bukanofficial): live switching station pairing an RGB Stream Deck macro pad, dual vMix program monitors, and rundown prompter script (documentation credit, not desk operator).',
       alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk showing an operator at an RGB Stream Deck and dual monitors running vMix and rundown prompter'
     },
-    idText: {
+      idText: {
       title: 'UPNext On-Air: Operasi vMix & Stream Deck (Dok.)',
       tag: 'FOTO DOKUMENTASI',
       project: 'Siaran Langsung UPNext',
       role: 'Fotografer Dokumentasi (Bukanofficial)',
       caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): stasiun switching siaran memadukan macro pad Stream Deck, dua monitor vMix multiview, dan teks prompter rundown (peran dokumentasi, bukan operator alat).',
       alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
+    }
+  },
+  {
+    id: 'arc-b07-bbc-studio-walk',
+    code: 'BR-07',
+    category: 'broadcast',
+    mediaType: 'photo',
+    year: '2026',
+    aspectLabel: '16:9 STILL',
+    src: '/media/archive/arc-b07-bbc-studio-walk.webp',
+    objectPosition: 'center 20%',
+    en: {
+      title: 'BBC News Guest Studio Walkthrough',
+      tag: 'STUDIO DOC',
+      project: 'BBC News Visit at STMM MMTC',
+      role: 'Broadcast Documentation',
+      caption: 'Alternate studio-floor angle capturing the BBC News guest briefed beside the jib crane and Matekstosi crew.',
+      alt: 'BBC News visiting guest walking through the STMM MMTC studio beside a Matekstosi crew member and camera crane'
+    },
+    idText: {
+      title: 'Tur Studio Tamu BBC News',
+      tag: 'DOKUMENTASI STUDIO',
+      project: 'Kunjungan BBC News di STMM MMTC',
+      role: 'Dokumentasi Broadcast',
+      caption: 'Sudut pandang tambahan di lantai studio saat tamu BBC News mendapat penjelasan di samping crane kamera dan kru Matekstosi.',
+      alt: 'Tamu BBC News berjalan di lantai studio STMM MMTC didampingi kru Matekstosi di samping crane kamera'
     }
   },
 
@@ -358,7 +388,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     year: '2026',
     aspectLabel: '3:2 FILM',
     src: '/media/archive/arc-s02-apkrind-film.webp',
-    objectPosition: 'center 28%',
+    objectPosition: 'center 22%',
     en: {
       title: 'APKRIND Tone Film: Night in 2000',
       tag: 'FILM GRADE',
@@ -378,7 +408,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
   },
 
   // ==========================================================
-  // 03. SPORTS, CULTURE & EDITORIAL (0 videos + 2 photos = 2)
+  // 03. SPORTS, CULTURE & EDITORIAL (0 videos + 3 photos = 3)
   // ==========================================================
   {
     id: 'arc-c05-inaugurasi-led',
@@ -413,7 +443,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     year: '2026',
     aspectLabel: '3:2 EDITORIAL',
     src: '/media/archive/arc-c06-petakumpet-doorway.webp',
-    objectPosition: 'center 30%',
+    objectPosition: 'center 25%',
     en: {
       title: 'Petak Umpet: Heritage Doorway Frame',
       tag: 'EDITORIAL SERIES',
@@ -431,9 +461,35 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       alt: 'Potret editorial empat orang berdiri di bingkai pintu kayu klasik lebar'
     }
   },
+  {
+    id: 'arc-c07-inaugurasi-bem-flag',
+    code: 'SC-07',
+    category: 'culture',
+    mediaType: 'photo',
+    year: '2026',
+    aspectLabel: '16:9 EVENT',
+    src: '/media/archive/arc-c07-inaugurasi-bem-flag.webp',
+    objectPosition: 'center 20%',
+    en: {
+      title: 'Inaugurasi 2026: BEM STMM MMTC Flag Ceremony',
+      tag: 'EVENT COVERAGE',
+      project: 'Inaugurasi STMM MMTC 2026',
+      role: 'Event Photographer',
+      caption: 'Stage inauguration moment documenting student officers holding the official BEM STMM MMTC Yogyakarta banner.',
+      alt: 'Stage ceremony frame showing STMM MMTC Yogyakarta student representatives holding the BEM banner'
+    },
+    idText: {
+      title: 'Inaugurasi 2026: Prosesi Bendera BEM STMM MMTC',
+      tag: 'LIPUTAN ACARA',
+      project: 'Inaugurasi STMM MMTC 2026',
+      role: 'Fotografer Acara',
+      caption: 'Momen pelantikan panggung mendokumentasikan perwakilan mahasiswa memegang bendera resmi BEM STMM MMTC Yogyakarta.',
+      alt: 'Foto prosesi panggung perwakilan mahasiswa STMM MMTC Yogyakarta memegang bendera resmi BEM'
+    }
+  },
 
   // ==========================================================
-  // 04. FILM, PODCAST & CREW BTS (1 video + 1 photo = 2)
+  // 04. FILM, PODCAST & CREW BTS (2 videos + 2 photos = 4)
   // ==========================================================
   {
     id: 'arc-v04-podcast-16x9',
@@ -441,25 +497,55 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     category: 'crew',
     mediaType: 'video',
     year: '2026',
-    aspectLabel: '16:9 GRADED',
+    aspectLabel: '16:9 FULL',
     src: '/media/archive/arc-v04-podcast-16x9.webp',
     videoSrc: '/media/reels/arc-podcast-ningkost-16x9.mp4',
-    duration: '0:18',
+    embedUrl: 'https://drive.google.com/file/d/1Ob7XLO6VmWuDs9iJGO9gMgzwJHWFN5rm/preview',
+    driveUrl: 'https://drive.google.com/file/d/1Ob7XLO6VmWuDs9iJGO9gMgzwJHWFN5rm/view',
+    duration: '11:45 FULL',
     en: {
-      title: 'Podcast Ningkost Eps 1: Rooftop Cut',
-      tag: 'GRADED HIGHLIGHT',
+      title: 'Podcast Ningkost Eps 1: Rooftop Full Episode',
+      tag: 'GRADED · FULL',
       project: 'Podcast Ningkost Eps 1 "Gacoan"',
       role: 'Video Editor & Colorist',
-      caption: 'Three-angle sunset rooftop highlight pulled from the full graded 16:9 episode, balancing warm sky highlights across cameras.',
+      caption: 'Complete uncut 11:45 graded 16:9 rooftop episode streamed directly from Google Drive.',
       alt: 'Wide sunset rooftop frame of two hosts recording Podcast Ningkost with audio mixer on the table'
     },
     idText: {
-      title: 'Podcast Ningkost Eps 1: Cut Rooftop',
-      tag: 'HIGHLIGHT GRADED',
+      title: 'Podcast Ningkost Eps 1: Episode Penuh Rooftop',
+      tag: 'GRADED · FULL',
       project: 'Podcast Ningkost Eps 1 "Gacoan"',
       role: 'Editor Video & Colorist',
-      caption: 'Cuplikan tiga sudut kamera saat senja di rooftop dari episode penuh 16:9 yang telah melalui proses color grading.',
+      caption: 'Episode penuh 11:45 tanpa potongan dalam rasio 16:9 hasil color grading langsung dari Google Drive.',
       alt: 'Frame lebar senja di rooftop dua pembawa acara merekam Podcast Ningkost dengan mixer audio'
+    }
+  },
+  {
+    id: 'arc-v05-ngobrol-film',
+    code: 'CR-V2',
+    category: 'crew',
+    mediaType: 'video',
+    year: '2025',
+    aspectLabel: '16:9 FULL',
+    src: '/media/archive/arc-v05-ngobrol-film.webp',
+    embedUrl: 'https://drive.google.com/file/d/18dLYAAamx_ngoYDL5KoBkHcN_XVBvun4/preview',
+    driveUrl: 'https://drive.google.com/file/d/18dLYAAamx_ngoYDL5KoBkHcN_XVBvun4/view',
+    duration: 'FULL',
+    en: {
+      title: 'Ngobrol Film (18 March 2025)',
+      tag: 'TALKSHOW · FULL',
+      project: 'STMM MMTC Broadcast Talkshow',
+      role: 'Broadcast & Video Production Crew',
+      caption: 'Complete uncut broadcast talkshow master (596.3 MB on Google Drive) recorded 18 March 2025.',
+      alt: 'Title card slate for Ngobrol Film STMM MMTC broadcast talkshow 18 March 2025'
+    },
+    idText: {
+      title: 'Ngobrol Film (18 Maret 2025)',
+      tag: 'TALKSHOW · FULL',
+      project: 'Program Talkshow Broadcast STMM MMTC',
+      role: 'Kru Produksi Broadcast & Video',
+      caption: 'Master program talkshow utuh tanpa potongan (596,3 MB di Google Drive) rekaman 18 Maret 2025.',
+      alt: 'Slate judul program talkshow broadcast STMM MMTC Ngobrol Film 18 Maret 2025'
     }
   },
   {
@@ -470,7 +556,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       year: '2025',
       aspectLabel: '3:2 RIGGING',
       src: '/media/archive/arc-k08-showklik-lighting-rig.webp',
-      objectPosition: 'center 25%',
+      objectPosition: 'center 22%',
       en: {
         title: 'Showklik 2025: Stage Lighting Rigging Crew',
         tag: 'TECH CREW',
@@ -487,7 +573,33 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
         caption: 'Momen persiapan panggung saat teknisi tata cahaya memasang dan merapikan lampu PAR sebelum acara dimulai.',
         alt: 'Foto backstage teknisi tata cahaya memasang lampu PAR di bar rigging panggung Showklik 2025'
       }
+    },
+  {
+    id: 'arc-k09-numinous-cone',
+    code: 'CR-09',
+    category: 'crew',
+    mediaType: 'photo',
+    year: '2026',
+    aspectLabel: '2:3 EDITORIAL',
+    src: '/media/archive/arc-k09-numinous-cone.webp',
+    fit: 'contain',
+    en: {
+      title: 'Numinous Crew: Campus Steps & Orange Cone',
+      tag: 'CREW EDITORIAL',
+      project: 'Photoshoot Numinous Crew',
+      role: 'Photographer (Bukanofficial)',
+      caption: 'Full-length candid editorial frame of a Matekstosi crew member carrying a traffic cone across outdoor campus stairs.',
+      alt: 'Editorial vertical portrait of a Matekstosi crew member carrying an orange traffic cone up outdoor steps'
+    },
+    idText: {
+      title: 'Numinous Crew: Tangga Kampus & Cone Oranye',
+      tag: 'EDITORIAL KRU',
+      project: 'Photoshoot Numinous Crew',
+      role: 'Fotografer (Bukanofficial)',
+      caption: 'Potret editorial utuh menampilkan anggota kru Matekstosi berjalan membawa traffic cone oranye di tangga luar kampus.',
+      alt: 'Potret vertikal editorial anggota kru Matekstosi membawa traffic cone oranye menaiki tangga luar ruangan'
     }
+  }
   ];
 
 export interface DriveFolderLink {
@@ -532,6 +644,48 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         url: 'https://drive.google.com/drive/folders/1tzNz6BO5ZKTjYcLCVKNEgqliw_aWWviD',
         noteEn: '9 original BTS video clips',
         noteId: '9 klip video asli BTS'
+      },
+      {
+        name: 'KARYA YANG SAYA HASILKAN / VIDEO',
+        url: 'https://drive.google.com/drive/folders/1rvaIg7euWj5P48FiSFgRIa41iPLcrUds',
+        noteEn: 'Full uncut broadcast streams & films',
+        noteId: 'Video penuh siaran & film tanpa potongan'
+      },
+      {
+        name: 'LIVESTREAM EVIO BATCH #4 (FULL)',
+        url: 'https://drive.google.com/drive/folders/1Cw_cvoz7wnG-875YeNk5kWRh_DAt7PZh',
+        noteEn: 'SIMPRO Evio Multimedia full stream',
+        noteId: 'Rekaman penuh SIMPRO Evio Multimedia'
+      },
+      {
+        name: 'NGOBROL FILM (FULL)',
+        url: 'https://drive.google.com/drive/folders/18teErc-gO0Z5DGIYZUAXPNH8__mbRnoU',
+        noteEn: 'Full broadcast talkshow archive',
+        noteId: 'Arsip penuh talkshow Ngobrol Film'
+      },
+      {
+        name: 'DOKUMENTER GARIS TANGAN PENGRAJIN',
+        url: 'https://drive.google.com/drive/folders/1LlnGq1T6DDSjfOg3oc5OvNVmjWAJnPpL',
+        noteEn: 'Full 08:39 documentary master',
+        noteId: 'Master dokumenter penuh 08:39'
+      },
+      {
+        name: 'PODCAST NINGKOST EPS 1 "GACOAN"',
+        url: 'https://drive.google.com/drive/folders/1Z34WQe2Z0Ec3ZMKXSGc0J0QkFMbAUtW3',
+        noteEn: 'Full 11:45 graded episode + Shorts',
+        noteId: 'Episode penuh 11:45 + klip Shorts'
+      },
+      {
+        name: "HOW'S IT GOING TO END (720)",
+        url: 'https://drive.google.com/drive/folders/1f-S1rXbjDD3psxAevyxnaCVEe5gvNrpq',
+        noteEn: 'Full short film finale (2.52 GB)',
+        noteId: 'Film pendek penuh (2,52 GB)'
+      },
+      {
+        name: 'FILM VERTIKAL (KENAPA WRAP LAGI)',
+        url: 'https://drive.google.com/drive/folders/1MQfkithTvBFUzpyX6cb6trFtAUt_LGay',
+        noteEn: 'Full 03:31 vertical 9:16 film',
+        noteId: 'Film vertikal penuh 03:31'
       }
     ]
   },
