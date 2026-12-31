@@ -108,8 +108,8 @@ export function App() {
       const label = prod ? (locale === 'id' ? prod.idText.title : prod.en.title) : 'Production';
       document.title =
         locale === 'id'
-          ? `${label} (Di Balik Layar) | Izzul Fata 2026`
-          : `${label} (Behind the Scenes) | Izzul Fata 2026`;
+          ? `${label} (Di Balik Layar) | Izzulfata 2026`
+          : `${label} (Behind the Scenes) | Izzulfata 2026`;
       return;
     }
     if (routeState.kind === 'photography') {
@@ -118,20 +118,20 @@ export function App() {
         const label = col ? (locale === 'id' ? col.idText.title : col.en.title) : 'Photography';
         document.title = `${label} | Bukanofficial Photograph`;
       } else {
-        document.title = 'Bukanofficial Photograph | Izzul Fata 2026';
+        document.title = 'Bukanofficial Photograph | Izzulfata 2026';
       }
       return;
     }
     document.title =
       routeState.kind === 'archive'
         ? locale === 'id'
-          ? 'Arsip Karya Lengkap | Izzul Fata 2026'
-          : 'Full Works Archive | Izzul Fata 2026'
+          ? 'Arsip Karya Lengkap | Izzulfata 2026'
+          : 'Full Works Archive | Izzulfata 2026'
         : routeState.kind === 'studies'
           ? locale === 'id'
-            ? 'Studi Produksi | Izzul Fata 2026'
-            : 'Production Studies | Izzul Fata 2026'
-          : 'Izzul Fata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
+            ? 'Studi Produksi | Izzulfata 2026'
+            : 'Production Studies | Izzulfata 2026'
+          : 'Izzulfata | Hybrid Creative Technologist & Broadcast Portfolio 2026';
   }, [routeState, locale]);
 
   useEffect(() => {
@@ -446,7 +446,6 @@ export function App() {
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.hero}
-              onOpenCv={() => setCvOpen(true)}
             />
 
             <DisciplineSpotlight
@@ -489,7 +488,6 @@ export function App() {
               locale={locale}
               soundEnabled={soundEnabled}
               copy={copy.inProduction}
-              boardCopy={copy.boards}
               onOpenProduction={handleNavigateProduction}
             />
 

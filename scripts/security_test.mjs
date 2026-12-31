@@ -74,7 +74,7 @@ assert.doesNotThrow(() => validateImageUpload({ name: 'ok.webp', type: 'image/we
 const fallback = {
   version: 6,
   profile: {
-    displayName: 'Izzul Fata',
+    displayName: 'Izzulfata',
     roleLine: 'Dev',
     location: 'Yogyakarta',
     year: '2026',

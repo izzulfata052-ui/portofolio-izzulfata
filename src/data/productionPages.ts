@@ -285,13 +285,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Live Playback Operations (4K Source Cut)',
           tag: 'CONTROL ROOM CUT',
           caption: 'Two continuous moments trimmed from the 147-second DCI 4K session (DSCF2389.MOV) showing Izzul cueing playback alongside director briefing and headset audio monitoring.',
-          alt: 'Ace One Radio control room video showing Izzul Fata operating the playback laptop with crew briefing'
+          alt: 'Ace One Radio control room video showing Izzulfata operating the playback laptop with crew briefing'
         },
         idText: {
           title: 'Operasi Playback Live (Potongan Sumber 4K)',
           tag: 'CUPLIKAN KONTROL',
           caption: 'Dua segmen aktif dari rekaman DCI 4K berdurasi 147 detik (DSCF2389.MOV) saat Izzul menjalankan cueing laptop playback bersama pengarahan sutradara dan cek audio headset.',
-          alt: 'Video ruang kontrol Ace One Radio menampilkan Izzul Fata mengoperasikan laptop playback bersama kru'
+          alt: 'Video ruang kontrol Ace One Radio menampilkan Izzulfata mengoperasikan laptop playback bersama kru'
         }
       }
     ],
@@ -326,13 +326,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Izzul at the Playback Laptop',
           tag: 'IN FRAME',
           caption: 'Izzul wearing Matekstosi uniform and studio headphones preparing live audio cues.',
-          alt: 'Izzul Fata wearing studio headphones operating the Ace One Radio playback laptop'
+          alt: 'Izzulfata wearing studio headphones operating the Ace One Radio playback laptop'
         },
         idText: {
           title: 'Izzul di Meja Laptop Playback',
           tag: 'DALAM FRAME',
           caption: 'Izzul berseragam Matekstosi mengenakan headphone studio saat menyiapkan cue audio siaran.',
-          alt: 'Izzul Fata memakai headphone studio saat mengoperasikan laptop playback Ace One Radio'
+          alt: 'Izzulfata memakai headphone studio saat mengoperasikan laptop playback Ace One Radio'
         }
       },
       {
@@ -386,13 +386,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Live Segment Focus',
           tag: 'IN FRAME',
           caption: 'Close frame of Izzul and co-operator tracking incoming cues during an active broadcast block.',
-          alt: 'Close frame of Izzul Fata and a colleague focused on the Ace One Radio playback desk'
+          alt: 'Close frame of Izzulfata and a colleague focused on the Ace One Radio playback desk'
         },
         idText: {
           title: 'Fokus Segmen Siaran Langsung',
           tag: 'DALAM FRAME',
           caption: 'Tangkapan dekat Izzul bersama rekan operator memantau antrean cue saat blok siaran berlangsung.',
-          alt: 'Foto dekat Izzul Fata dan rekan operator fokus pada meja playback Ace One Radio'
+          alt: 'Foto dekat Izzulfata dan rekan operator fokus pada meja playback Ace One Radio'
         }
       },
       {
@@ -546,13 +546,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'vMix Switcher Desk (IMG_2523)',
           tag: 'SWITCHER BTS',
           caption: 'Close vertical clip of Izzul checking preview cuts and headset comms at the vMix switching desk.',
-          alt: 'Vertical video of Izzul Fata operating the vMix switcher desk during Evio Multimedia training'
+          alt: 'Vertical video of Izzulfata operating the vMix switcher desk during Evio Multimedia training'
         },
         idText: {
           title: 'Meja Switcher vMix (IMG_2523)',
           tag: 'BTS SWITCHER',
           caption: 'Klip vertikal dekat saat Izzul memeriksa preview kamera dan intercom di meja switcher vMix.',
-          alt: 'Video vertikal Izzul Fata mengoperasikan meja switcher vMix saat latihan Evio Multimedia'
+          alt: 'Video vertikal Izzulfata mengoperasikan meja switcher vMix saat latihan Evio Multimedia'
         }
       },
       {
@@ -568,13 +568,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Quad Multiview Monitoring (IMG_2524)',
           tag: 'MULTIVIEW BTS',
           caption: 'Side-profile recording tracking multi-camera tiles across stacked broadcast displays.',
-          alt: 'Vertical video of Izzul Fata monitoring stacked quad multiview screens at Evio Multimedia'
+          alt: 'Vertical video of Izzulfata monitoring stacked quad multiview screens at Evio Multimedia'
         },
         idText: {
           title: 'Pemantauan Quad Multiview (IMG_2524)',
           tag: 'BTS MULTIVIEW',
           caption: 'Rekaman samping saat memantau tampilan multi-kamera pada susunan monitor siaran.',
-          alt: 'Video vertikal Izzul Fata memantau susunan monitor multiview di Evio Multimedia'
+          alt: 'Video vertikal Izzulfata memantau susunan monitor multiview di Evio Multimedia'
         }
       },
       {
@@ -590,13 +590,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Dark Workstation Ops (IMG_2535)',
           tag: 'WORKSTATION',
           caption: 'Front view of Izzul managing graphics and stream checks inside the darkened booth.',
-          alt: 'Vertical video of Izzul Fata working at a darkened broadcast workstation inside Evio Multimedia'
+          alt: 'Vertical video of Izzulfata working at a darkened broadcast workstation inside Evio Multimedia'
         },
         idText: {
           title: 'Operasi Workstation Gelap (IMG_2535)',
           tag: 'WORKSTATION',
           caption: 'Tampak depan Izzul menjalankan grafis dan cek stream di ruang kontrol redup.',
-          alt: 'Video vertikal Izzul Fata bekerja di workstation siaran ruang gelap Evio Multimedia'
+          alt: 'Video vertikal Izzulfata bekerja di workstation siaran ruang gelap Evio Multimedia'
         }
       },
       {
@@ -675,13 +675,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Dark Booth Workstation',
           tag: 'IN FRAME',
           caption: 'Izzul focused on live production cues inside the low-light monitoring room.',
-          alt: 'Vertical portrait of Izzul Fata working at a broadcast desk inside a dark control room'
+          alt: 'Vertical portrait of Izzulfata working at a broadcast desk inside a dark control room'
         },
         idText: {
           title: 'Meja Kontrol Ruang Gelap',
           tag: 'DALAM FRAME',
           caption: 'Izzul fokus memantau cue produksi di dalam ruang kontrol minim cahaya.',
-          alt: 'Foto vertikal Izzul Fata bekerja di meja kontrol ruang gelap Evio Multimedia'
+          alt: 'Foto vertikal Izzulfata bekerja di meja kontrol ruang gelap Evio Multimedia'
         }
       },
       {
@@ -835,13 +835,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Control Room Shift Crew',
           tag: 'IN FRAME',
           caption: 'Team check-in inside the live broadcast booth with Izzul in the foreground wearing comms headset.',
-          alt: 'Control room crew portrait with Izzul Fata wearing a comms headset in the foreground'
+          alt: 'Control room crew portrait with Izzulfata wearing a comms headset in the foreground'
         },
         idText: {
           title: 'Kru Shift Ruang Kontrol',
           tag: 'DALAM FRAME',
           caption: 'Momen bersama kru di ruang siaran dengan Izzul di depan mengenakan headset intercom.',
-          alt: 'Foto kru ruang kontrol dengan Izzul Fata mengenakan headset intercom di latar depan'
+          alt: 'Foto kru ruang kontrol dengan Izzulfata mengenakan headset intercom di latar depan'
         }
       }
     ]
@@ -913,13 +913,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Pedestal Camera Silhouette',
           tag: 'IN FRAME',
           caption: 'Side silhouette of Izzul operating the studio broadcast camera facing the lit stage set.',
-          alt: 'Side silhouette of Izzul Fata operating a broadcast pedestal camera inside the Flow Media studio'
+          alt: 'Side silhouette of Izzulfata operating a broadcast pedestal camera inside the Flow Media studio'
         },
         idText: {
           title: 'Siluet Operator Kamera Pedestal',
           tag: 'DALAM FRAME',
           caption: 'Siluet samping Izzul mengoperasikan kamera pedestal studio menghadap set panggung utama.',
-          alt: 'Siluet samping Izzul Fata mengoperasikan kamera pedestal broadcast di studio Flow Media'
+          alt: 'Siluet samping Izzulfata mengoperasikan kamera pedestal broadcast di studio Flow Media'
         }
       },
       {
@@ -932,13 +932,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Over-the-Shoulder Viewfinder',
           tag: 'VIEWFINDER',
           caption: 'Framing check directly past Izzul headset onto the live talent feed inside the camera monitor.',
-          alt: 'Over-the-shoulder view past Izzul Fata checking live talent framing in the studio camera monitor'
+          alt: 'Over-the-shoulder view past Izzulfata checking live talent framing in the studio camera monitor'
         },
         idText: {
           title: 'Pantauan Viewfinder Belakang Bahu',
           tag: 'VIEWFINDER',
           caption: 'Cek komposisi langsung dari belakang bahu Izzul menuju feed narasumber di monitor kamera.',
-          alt: 'Foto dari belakang bahu Izzul Fata mengecek framing narasumber pada monitor kamera studio'
+          alt: 'Foto dari belakang bahu Izzulfata mengecek framing narasumber pada monitor kamera studio'
         }
       },
       {
@@ -952,13 +952,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Front Pedestal Control',
           tag: 'IN FRAME',
           caption: 'Izzul dialing focus and zoom grip controls on the Grass Valley studio rig.',
-          alt: 'Front-side view of Izzul Fata adjusting controls on a Grass Valley pedestal camera'
+          alt: 'Front-side view of Izzulfata adjusting controls on a Grass Valley pedestal camera'
         },
         idText: {
           title: 'Kendali Fokus Kamera Pedestal',
           tag: 'DALAM FRAME',
           caption: 'Izzul menyesuaikan fokus dan zoom pada kamera studio Grass Valley di lantai produksi.',
-          alt: 'Tampak depan-samping Izzul Fata mengatur kendali kamera pedestal Grass Valley'
+          alt: 'Tampak depan-samping Izzulfata mengatur kendali kamera pedestal Grass Valley'
         }
       },
       {
@@ -1097,22 +1097,22 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
       duration: 'FULL FILM',
       embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
       driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view',
-      poster: '/media/productions/hows-it-going-to-end/01-dsc05005-crimson-studio.webp',
-      width: 1400,
-      height: 788,
+      poster: '/media/ingested/proj-01c/07-poster-hows-it-going-to-end.webp',
+      width: 960,
+      height: 1440,
       en: {
         title: "HOW'S IT GOING TO END: Finale",
         tag: 'SHORT FILM · FULL',
         role: 'Assistant Camera (Rigging, Focus & Slate)',
         caption: 'Full uncut short film finale (2.52 GB master on Google Drive) from the Numinous Production crew.',
-        alt: "Crimson-lit cinema studio frame during production of How's It Going to End"
+        alt: "Official poster for How's It Going to End (2026) by Numinous Production"
       },
       idText: {
         title: "HOW'S IT GOING TO END: Finale",
         tag: 'FILM PENDEK · FULL',
         role: 'Asisten Kamera (Rigging, Fokus & Slate)',
         caption: 'Film pendek utuh tanpa potongan (master 2,52 GB di Google Drive) karya tim Numinous Production.',
-        alt: "Set studio cahaya merah saat produksi film pendek How's It Going to End"
+        alt: "Poster resmi film How's It Going to End (2026) karya Numinous Production"
       }
     },
     videos: [],
@@ -1147,13 +1147,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Cinema Rig & Overhead Boom',
           tag: 'IN FRAME',
           caption: 'Izzul framing a rigged cinema camera while boom operator tracks dialogue above.',
-          alt: 'Izzul Fata operating a rigged cinema camera under an overhead boom microphone on set'
+          alt: 'Izzulfata operating a rigged cinema camera under an overhead boom microphone on set'
         },
         idText: {
           title: 'Rig Sinema & Boom Atas',
           tag: 'DALAM FRAME',
           caption: 'Izzul membidik dengan rig kamera sinema sementara operator boom mengikuti dialog di atas.',
-          alt: 'Izzul Fata mengoperasikan rig kamera sinema di bawah mikrofon boom saat syuting'
+          alt: 'Izzulfata mengoperasikan rig kamera sinema di bawah mikrofon boom saat syuting'
         }
       },
       {
@@ -1186,13 +1186,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Dual-Monitor Wireless Rig',
           tag: 'IN FRAME',
           caption: 'Izzul carrying the rigged cinema package fitted with side monitor and coiled SDI cable.',
-          alt: 'Izzul Fata holding a rigged cinema camera with dual side monitors and wireless SDI cable'
+          alt: 'Izzulfata holding a rigged cinema camera with dual side monitors and wireless SDI cable'
         },
         idText: {
           title: 'Rig Kamera Monitor Ganda',
           tag: 'DALAM FRAME',
           caption: 'Izzul memegang rig kamera sinema lengkap dengan monitor samping dan kabel SDI.',
-          alt: 'Izzul Fata memegang rig kamera sinema dengan monitor samping dan kabel SDI'
+          alt: 'Izzulfata memegang rig kamera sinema dengan monitor samping dan kabel SDI'
         }
       },
       {
@@ -1226,13 +1226,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Side-Profile Exposure Check',
           tag: 'IN FRAME',
           caption: 'Checking window backlighting on the bright rig monitor before rolling.',
-          alt: 'Side profile of Izzul Fata checking exposure on the cinema camera monitor near a window'
+          alt: 'Side profile of Izzulfata checking exposure on the cinema camera monitor near a window'
         },
         idText: {
           title: 'Cek Eksposur Profil Samping',
           tag: 'DALAM FRAME',
           caption: 'Memeriksa cahaya balik jendela pada monitor rig sebelum kamera merekam.',
-          alt: 'Profil samping Izzul Fata mengecek eksposur pada monitor kamera dekat jendela'
+          alt: 'Profil samping Izzulfata mengecek eksposur pada monitor kamera dekat jendela'
         }
       },
       {
@@ -1265,13 +1265,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Two-Person Rig Calibration',
           tag: 'IN FRAME',
           caption: 'Assistant camera and DOP calibrating cage balance, focus ring, and battery mount.',
-          alt: 'Two camera crew members including Izzul Fata adjusting a tripod-mounted cinema rig'
+          alt: 'Two camera crew members including Izzulfata adjusting a tripod-mounted cinema rig'
         },
         idText: {
           title: 'Kalibrasi Rig Berdua',
           tag: 'DALAM FRAME',
           caption: 'Asisten kamera dan DOP menyetel keseimbangan cage, cincin fokus, dan baterai rig.',
-          alt: 'Dua kru kamera termasuk Izzul Fata menyetel rig kamera sinema di atas tripod'
+          alt: 'Dua kru kamera termasuk Izzulfata menyetel rig kamera sinema di atas tripod'
         }
       },
       {
@@ -1285,13 +1285,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Low-Key Camera Portrait',
           tag: 'PORTRAIT',
           caption: 'Vertical moody on-set portrait beside the rigged matte box between takes.',
-          alt: 'Moody vertical portrait of Izzul Fata standing beside the cinema rig between takes'
+          alt: 'Moody vertical portrait of Izzulfata standing beside the cinema rig between takes'
         },
         idText: {
           title: 'Potret Lokasi Low-Key',
           tag: 'POTRET',
           caption: 'Potret vertikal bernuansa gelap di samping matte box kamera saat jeda take.',
-          alt: 'Potret vertikal Izzul Fata di samping rig kamera sinema saat jeda syuting'
+          alt: 'Potret vertikal Izzulfata di samping rig kamera sinema saat jeda syuting'
         }
       },
       {
@@ -1305,13 +1305,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Tripod Lock & Focus Check A',
           tag: 'CAMERA OPS',
           caption: 'Vertical frame inspecting front optics and wireless transmitter position.',
-          alt: 'Vertical photo of Izzul Fata inspecting the front lens and rig balance on tripod'
+          alt: 'Vertical photo of Izzulfata inspecting the front lens and rig balance on tripod'
         },
         idText: {
           title: 'Cek Kunci Tripod & Fokus A',
           tag: 'OPERASI KAMERA',
           caption: 'Tangkapan vertikal memeriksa optik depan dan posisi pemancar nirkabel.',
-          alt: 'Foto vertikal Izzul Fata memeriksa lensa depan dan keseimbangan rig di tripod'
+          alt: 'Foto vertikal Izzulfata memeriksa lensa depan dan keseimbangan rig di tripod'
         }
       },
       {
@@ -1325,13 +1325,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'Tripod Lock & Focus Check B',
           tag: 'CAMERA OPS',
           caption: 'Alternate vertical angle dialing lens focus before action call.',
-          alt: 'Vertical photo of Izzul Fata adjusting focus on the rigged tripod camera'
+          alt: 'Vertical photo of Izzulfata adjusting focus on the rigged tripod camera'
         },
         idText: {
           title: 'Cek Kunci Tripod & Fokus B',
           tag: 'OPERASI KAMERA',
           caption: 'Sudut vertikal alternatif saat menyetel fokus lensa sebelum aba-aba mulai.',
-          alt: 'Foto vertikal Izzul Fata menyetel fokus pada rig kamera di atas tripod'
+          alt: 'Foto vertikal Izzulfata menyetel fokus pada rig kamera di atas tripod'
         }
       },
       {
@@ -1550,13 +1550,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
           title: 'vMix Playback Desk Side Angle',
           tag: 'IN FRAME',
           caption: 'Side perspective capturing Izzul and fellow Matekstosi operators running vMix playback during the broadcast session (not the audio mixer).',
-          alt: 'Vertical side-angle photo of Izzul Fata and crew running vMix playback at Native Radio'
+          alt: 'Vertical side-angle photo of Izzulfata and crew running vMix playback at Native Radio'
         },
         idText: {
           title: 'Sudut Samping Playback vMix',
           tag: 'DALAM FRAME',
           caption: 'Sudut samping menangkap Izzul dan rekan Matekstosi menjalankan playback dari vMix saat siaran (bukan operator mixer audio).',
-          alt: 'Foto vertikal sudut samping Izzul Fata dan kru menjalankan playback vMix di Native Radio'
+          alt: 'Foto vertikal sudut samping Izzulfata dan kru menjalankan playback vMix di Native Radio'
         }
       },
       {

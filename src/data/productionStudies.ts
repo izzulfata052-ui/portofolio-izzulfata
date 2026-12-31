@@ -154,7 +154,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           height: 788,
           tag: 'NATIVE RADIO · ON AIR',
           caption: 'Izzul seated inside the Native Radio acoustic control room beneath the active red ON AIR tally sign.',
-          alt: 'Wide control room view of Izzul Fata and Native Radio broadcast crew beneath the red ON AIR sign'
+          alt: 'Wide control room view of Izzulfata and Native Radio broadcast crew beneath the red ON AIR sign'
         },
         {
           src: '/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp',
@@ -162,7 +162,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           height: 788,
           tag: 'ACE ONE · PLAYBACK OPS',
           caption: 'Izzul wearing studio headphones cueing live VT, bumper, and audio playback tracks on the Ace One Radio desk.',
-          alt: 'Izzul Fata wearing Matekstosi uniform and headphones operating the Ace One Radio playback laptop'
+          alt: 'Izzulfata wearing Matekstosi uniform and headphones operating the Ace One Radio playback laptop'
         }
       ]
     },
@@ -190,7 +190,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           height: 788,
           tag: 'NATIVE RADIO · ON AIR',
           caption: 'Izzul di meja operator ruang kontrol akustik Native Radio tepat di bawah lampu tally ON AIR merah aktif.',
-          alt: 'Pandangan lebar ruang kontrol Native Radio menampilkan Izzul Fata dan kru di bawah lampu ON AIR merah'
+          alt: 'Pandangan lebar ruang kontrol Native Radio menampilkan Izzulfata dan kru di bawah lampu ON AIR merah'
         },
         {
           src: '/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp',
@@ -198,7 +198,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
           height: 788,
           tag: 'ACE ONE · PLAYBACK OPS',
           caption: 'Izzul mengenakan headphone studio saat menjalankan cue VT, bumper, dan audio di meja playback Ace One Radio.',
-          alt: 'Izzul Fata berseragam Matekstosi memakai headphone mengoperasikan laptop playback Ace One Radio'
+          alt: 'Izzulfata berseragam Matekstosi memakai headphone mengoperasikan laptop playback Ace One Radio'
         }
       ]
     }
@@ -224,7 +224,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
       executionBody: 'For narrative sets, blocking and motivated key lights anchor camera rigging and clean slate logging before ingest. In documentary coverage, lightweight camera movement follows artisan hands inside dim rooms. Post workflows handle multi-track sync, offline cuts, DaVinci color matching across sky shifts, and vertical 9:16 reframing for Shorts.',
       deliverablesHeading: 'Role, Gear & Deliverables',
       deliverables: [
-        'Short films: Sebab Akibat (DOP), How\'s It Going to End (AC), Kenapa Wrap Lagi (9:16 DOP)',
+        'Short films: Sebab Akibat (DOP), How\'s It Going to End (AC), Short Movie: Kenapa? (9:16 DOP)',
         'Completed 8-minute documentary: Garis Tangan Pengrajin (Camera & Online Editor)',
         'Full 16:9 grade + 3 vertical Shorts cuts for Podcast Ningkost Eps 1 "Gacoan"'
       ],
@@ -259,7 +259,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
       executionBody: 'Di set fiksi, blocking aktor dan lampu kunci terarah mendahului perakitan rig serta pencatatan clapperboard sebelum ingest. Di ruang pengrajin, kamera bergerak ringkas menangkap detail tangan dan tekstur kayu. Tahap pasca mencakup sinkronisasi audio multi-track, pemotongan offline, penyamaan warna DaVinci, hingga reframe 9:16 untuk Shorts.',
       deliverablesHeading: 'Peran, Perangkat & Hasil',
       deliverables: [
-        'Film pendek: Sebab Akibat (DOP), How\'s It Going to End (AC), Kenapa Wrap Lagi (DOP 9:16)',
+        'Film pendek: Sebab Akibat (DOP), How\'s It Going to End (AC), Short Movie: Kenapa? (DOP 9:16)',
         'Dokumenter 8 menit: Garis Tangan Pengrajin (Kamera & Editor Online)',
         'Grading penuh 16:9 + 3 klip Shorts vertikal Podcast Ningkost Eps 1 "Gacoan"'
       ],

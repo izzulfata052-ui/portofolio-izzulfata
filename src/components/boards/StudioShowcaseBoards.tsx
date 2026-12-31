@@ -371,7 +371,6 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 
 export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
-  const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   const films: Array<{
     id: string;
     code: string;
@@ -382,6 +381,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
     embedUrl: string;
     driveUrl: string;
     vertical?: boolean;
+    posterContain?: boolean;
   }> = [
     {
       id: 'pengrajin',
@@ -396,8 +396,8 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
     {
       id: 'wrap',
       code: '02',
-      shortLabel: 'Wrap Lagi',
-      title: 'Kenapa Wrap Lagi (9:16 DOP Full)',
+      shortLabel: 'Short Movie: Kenapa?',
+      title: 'Short Movie: Kenapa? (9:16 DOP Full)',
       duration: '03:31 FULL',
       poster: '/media/bts/poster-wrap-lagi.webp',
       embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
@@ -430,9 +430,10 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       shortLabel: "How's It Going to End",
       title: "How's It Going to End: Finale (AC Full)",
       duration: 'FULL FILM',
-      poster: '/media/productions/hows-it-going-to-end/01-dsc05005-crimson-studio.webp',
+      poster: '/media/ingested/proj-01c/07-poster-hows-it-going-to-end.webp',
       embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
-      driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view'
+      driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view',
+      posterContain: true
     }
   ];
   const [activeFilmIdx, setActiveFilmIdx] = useState(0);
@@ -481,42 +482,41 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="stack-grid" style={{ gap: 12 }}>
             <h4 className="b02d-h4">{project.contributionHeading}</h4>
             <p className="bh-copy-sm">{project.contributionText}</p>
-            <div className="bh-qr-row">
-              <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
-              <div>
-                <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
-                <a
-                  href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bh-qr-link"
-                >
-                  {safeDeliverableUrl || 'instagram.com/izzulft'}
-                </a>
-              </div>
-            </div>
           </div>
           <SlotVisual src={slot('keyPack')} label="On-Set Cinema Rig & Boom" ratio="16 / 9.5" onZoom={openZoom} className="bh-round-none" />
         </div>
 
         <div className="b02d-doc-bay screening-room theme-dark print-hide">
-          <div className="b02d-film-pills reel-pill-row" role="group" aria-label={copy.selectReelAria}>
-            {films.map((film, idx) => (
-              <button
-                key={film.id}
-                type="button"
-                className={`reel-pill-btn ${idx === activeFilmIdx ? 'is-active' : ''}`}
-                aria-pressed={idx === activeFilmIdx}
-                onClick={() => {
-                  playRelayClick(soundEnabled);
-                  setActiveFilmIdx(idx);
-                  setPlayingDoc(false);
-                }}
-              >
-                <span className="reel-pill-code">{film.code}</span>
-                <span>{film.shortLabel}</span>
-              </button>
-            ))}
+          <div className="b02d-film-grid" role="group" aria-label={copy.selectReelAria}>
+            {films.map((film, idx) => {
+              const isActive = idx === activeFilmIdx;
+              return (
+                <button
+                  key={film.id}
+                  type="button"
+                  className={`b02d-film-card reel-pill-btn ${isActive ? 'is-active' : ''}`}
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setActiveFilmIdx(idx);
+                    setPlayingDoc(false);
+                  }}
+                >
+                  <span className="b02d-film-thumb">
+                    <img
+                      src={film.poster}
+                      alt={film.title}
+                      width={film.vertical || film.posterContain ? 360 : 480}
+                      height={film.vertical || film.posterContain ? 540 : 270}
+                      loading="lazy"
+                      className={film.vertical || film.posterContain ? 'art-img-contain' : 'art-img-cover'}
+                    />
+                    <span className="b02d-film-code">{film.code}</span>
+                  </span>
+                  <span className="b02d-film-label">{film.shortLabel}</span>
+                </button>
+              );
+            })}
           </div>
           {playingDoc && safeFilmEmbed ? (
             <div className="b02d-doc-playing">
@@ -553,10 +553,10 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               <img
                 src={activeFilm.poster}
                 alt={activeFilm.title}
-                width={activeFilm.vertical ? 540 : 960}
-                height={activeFilm.vertical ? 960 : 540}
+                width={activeFilm.vertical || activeFilm.posterContain ? 640 : 960}
+                height={activeFilm.vertical || activeFilm.posterContain ? 960 : 540}
                 loading="lazy"
-                className={activeFilm.vertical ? 'art-img-contain' : 'art-img-cover'}
+                className={activeFilm.vertical || activeFilm.posterContain ? 'art-img-contain' : 'art-img-cover'}
               />
               <button
                 type="button"
@@ -596,7 +596,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="b02d-strip-bleed">
           <SlotVisual src={slot('strip1')} label="Production Monitor Frame" ratio="4 / 3" onZoom={openZoom} className="bh-round-none" />
           <SlotVisual src={slot('strip2')} label="Rigging & Camera Support" ratio="4 / 3" onZoom={openZoom} className="bh-round-none" />
-          <SlotVisual src={slot('strip3')} label="Sebab Akibat Poster" ratio="4 / 3" onZoom={openZoom} className="bh-round-none" />
+          <SlotVisual src={slot('strip3')} label="Cinema Rig Operation" ratio="4 / 3" onZoom={openZoom} className="bh-round-none" />
         </div>
       </div>
     </article>

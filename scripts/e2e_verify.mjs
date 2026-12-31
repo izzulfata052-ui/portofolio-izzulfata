@@ -86,7 +86,7 @@ try {
   await page.waitForTimeout(200);
   await page.locator('#in-production').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
-  await page.locator('#in-production .pia-pages-block').scrollIntoViewIfNeeded();
+  await page.locator('#in-production .pia-photo-grid').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(300);
@@ -166,18 +166,14 @@ try {
   assert.equal(closingHeadingText, 'Projects & Experience', `Expected Projects & Experience heading, got ${closingHeadingText}`);
   console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
-  // CHECK 3: Hero numbered frame ruler (01-04) + Master Showreel MP4 + SMPTE timecode
-  const smpteText = await page.locator('.hero-tc-readout').textContent();
-  assert.match(smpteText?.trim() || '', /^01:\d{2}:\d{2}:\d{2}$/, `Unexpected SMPTE format: ${smpteText}`);
-  const expectedHeroSrcs = ['onair-control', 'red-studio', 'stage-mahakal', 'dhanis-desktop'];
-  const rulerKeys = page.locator('.bh-frame-ruler .bh-ruler-key');
-  assert.equal(await rulerKeys.count(), 4, 'Expected 4 numbered frame ruler keys');
-  for (let i = 0; i < 4; i++) {
-    await rulerKeys.nth(i).click();
-    assert.equal(await rulerKeys.nth(i).getAttribute('aria-pressed'), 'true');
-    const src = await page.locator('.bh-pgm-img').first().getAttribute('src');
-    assert.ok(src?.includes(expectedHeroSrcs[i]), `Hero ruler ${i} expected ${expectedHeroSrcs[i]}, got ${src}`);
-  }
+  // CHECK 3: Auto-crossfade Hero slideshow (4 frames, clean chrome) + Bukanofficial Photograph + Master Showreel MP4
+  assert.equal(await page.locator('.hero-tc-readout').count(), 0, 'SMPTE timer next to 2026 must be removed');
+  assert.equal(await page.locator('.bh-ev-meter, .bh-hud-exif, .bh-sillage-tag, .bh-frame-ruler').count(), 0, 'Cluttered Hero meter/EXIF/tag/01-04 ruler must be removed');
+  const heroText = (await page.locator('.bh-hero').textContent()) || '';
+  assert.ok(!/CV \(3 Tracks\)/i.test(heroText), 'Redundant CV (3 Tracks) CTA must be removed from Hero');
+  assert.ok(heroText.includes('Bukanofficial Photograph') && !/stage photography/i.test(heroText), `Expected Bukanofficial Photograph in Hero statement, got ${heroText}`);
+  assert.equal(await page.locator('.bh-hero-slide').count(), 4, 'Expected 4 stacked auto-crossfade hero slides');
+  assert.equal(await page.locator('.bh-hero-slide.is-active').count(), 1, 'Expected 1 active hero slide');
   await page.locator('.bh-stmt-btn--primary').click();
   await page.waitForSelector('.bh-pgm-video');
   const masterSrc = await page.locator('.bh-pgm-video').getAttribute('src');
@@ -185,21 +181,33 @@ try {
   const masterResp = await fetch(new URL(masterSrc, BASE_URL).href, { method: 'HEAD' });
   assert.equal(masterResp.status, 200, `Master Showreel returned HTTP ${masterResp.status}`);
   await page.locator('.bh-reel-stop').click();
-  await rulerKeys.first().click();
-  console.log(`CHECK 3 PASS: Hero numbered frame ruler 01-04 + Master Showreel MP4 HTTP 200 + SMPTE (${smpteText?.trim()})`);
+  await page.waitForSelector('.bh-hero-slide.is-active');
+  console.log('CHECK 3 PASS: Clean Hero auto-crossfade slideshow (4 frames, timer/EV/01-04/CV3T removed) + Master Showreel MP4 HTTP 200');
 
-  // CHECK 4: Broadcast Showreel (#proj-01a) chapter & feed switching (PGM / QUAD MV / LIVE BTS jargon bar removed)
+  // CHECK 4: Broadcast Showreel (#proj-01a) real Evio Batch #4 + Izzul Native Radio vMix + clean pill labels + jargon stack removed + Production: label
   await page.locator('#proj-01a').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#proj-01a .bbr-spec-bar, #proj-01a .bbr-mv-switch').count(), 0, 'PGM/QUAD MV/LIVE BTS switcher bar must be removed from 01A');
-  const chBtn = page.locator('#proj-01a .bbr-ch-btn', { hasText: '01:30' });
+  assert.equal(await page.locator('#proj-01a .bbr-ch-time').count(), 0, 'Chapter pill numbers/timestamps must be removed from 01A');
+  assert.equal(await page.locator('#proj-01a .bbr-stack-line').count(), 0, 'Technical jargon stack line must be removed from 01A footer');
+  const initial01aSrc = (await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src')) || '';
+  assert.ok(initial01aSrc.includes('poster-evio-vmix.webp'), `Expected Evio Batch #4 triptych on 01A hero, got ${initial01aSrc}`);
+  const chText01a = (await page.locator('#proj-01a .bbr-chapters').textContent()) || '';
+  assert.ok(!/(00:00|00:45|01:30|02:15)/.test(chText01a), `Misleading timestamps leaked in 01A chapters: ${chText01a}`);
+  const kv01a = (await page.locator('#proj-01a .bh-kv-lines').textContent()) || '';
+  assert.ok(kv01a.includes('Production:') && !kv01a.includes('Client:'), `Expected Production: label in 01A, got ${kv01a}`);
+  const chBtn = page.locator('#proj-01a .bbr-ch-btn', { hasText: 'Ace One Playback' });
   await chBtn.click();
   assert.equal(await chBtn.getAttribute('aria-selected'), 'true');
   const pgmAfterCh = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
   assert.ok(pgmAfterCh?.includes('aceone-playback'), `Expected monitor to switch to aceone-playback, got ${pgmAfterCh}`);
+  await page.locator('#proj-01a .bbr-ch-btn', { hasText: 'Native Radio vMix' }).click();
+  const nativeAfterCh = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
+  assert.ok(nativeAfterCh?.includes('04-04-frame3-native-izzul.webp'), `Expected Izzul Native Radio crop, got ${nativeAfterCh}`);
   await page.locator('#proj-01a .bbr-feed-btn').first().click();
   const pgmAfterFeed = await page.locator('#proj-01a .bbr-player-wrap img').getAttribute('src');
   assert.ok(pgmAfterFeed?.includes('flow-camera'), `Expected monitor to switch to flow-camera, got ${pgmAfterFeed}`);
-  console.log('CHECK 4 PASS: Broadcast showreel chapter + feed switching verified; PGM/QUAD MV/LIVE BTS chrome removed');
+  await page.locator('#proj-01a .bbr-ch-btn', { hasText: 'Evio Batch #4 Live' }).click();
+  console.log('CHECK 4 PASS: 01A real Evio Batch #4 + Izzul Native Radio vMix + clean pill labels + jargon stack removed + Production: label verified');
 
   // CHECK 5: Web (#proj-04a Dhanis Pro desktop + mobile device mockups) & confirm Wireframe/Grid and #proj-04b removed
   await page.locator('#proj-04a').scrollIntoViewIfNeeded();
@@ -209,18 +217,21 @@ try {
   assert.equal(await page.locator('#proj-04b').count(), 0, '#proj-04b must not exist after removal');
   console.log('CHECK 5 PASS: 04A Dhanis Pro desktop+mobile device mockups verified; Wireframe/Grid & 04B removed');
 
-  // CHECK 6: 35mm Contact Sheet Lightbox on 03A (6 frames), Event: label & Camera & Lighting Notes removed + carousel on 01C
+  // CHECK 6: 35mm Contact Sheet Lightbox on 03A (7 frames incl. M4HAKAL band & crowd, no video), Event: label & Camera & Lighting Notes removed + carousel on 01C
   await page.locator('#proj-03a').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#proj-03a .bph-exif-wrap, #proj-03c .bph-exif-wrap, #proj-03d .bph-exif-wrap').count(), 0, 'Camera & Lighting Notes EXIF block must be removed from 03A/03C/03D');
+  assert.equal(await page.locator('#proj-03a .bph-live-card, #proj-03a video').count(), 0, 'Live Stage Cut video must be replaced with M4HAKAL band & crowd photo in 03A');
+  const crowd03aOk = await page.locator('#proj-03a img[src*="07-07-stage-mahakal-crowd.webp"]').evaluate((img) => img.complete && img.naturalWidth > 0);
+  assert.equal(crowd03aOk, true, 'M4HAKAL band & crowd photo failed to load in 03A');
   const photo3aKv = (await page.locator('#proj-03a .bh-kv-lines').textContent()) || '';
   assert.ok(photo3aKv.includes('Event:') && !photo3aKv.includes('Client:'), `Expected Event: label in 03A, got ${photo3aKv}`);
   await page.locator('#proj-03a .bph-frame-btn').first().click();
   await page.waitForSelector('.cs-film-strip');
-  assert.equal(await page.locator('.cs-film-strip .cs-thumb').count(), 6, 'Expected 6 frames in 35mm Contact Sheet strip');
+  assert.equal(await page.locator('.cs-film-strip .cs-thumb').count(), 7, 'Expected 7 frames in 35mm Contact Sheet strip');
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(120);
   const lbTitle3a = await page.locator('#photo-lb-title').textContent();
-  assert.ok(lbTitle3a?.includes('2 / 6'), `Expected 03A contact sheet to advance to 2 / 6, got ${lbTitle3a}`);
+  assert.ok(lbTitle3a?.includes('2 / 7'), `Expected 03A contact sheet to advance to 2 / 7, got ${lbTitle3a}`);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.lightbox-box[role="dialog"]').count(), 0);
 
@@ -383,22 +394,21 @@ try {
   await page.locator('#proj-02a .reel-close-btn').click();
   console.log('CHECK 12 PASS: 01B & 02A playable MP4 reels verified (HTTP 200)');
 
-  // CHECK 18: v23 In Production gallery + playable BTS/Doc/Wrap/Concert videos + 0:45 Hero Showreel
+  // CHECK 18: Unified #in-production (5 clickable production cards only, zero redundant video bay or duplicate pages block) + 0:45 Hero Showreel
   const heroReelText = await page.locator('.bh-stmt-btn--primary').textContent();
   assert.ok(heroReelText?.includes('0:45'), `Expected 0:45 showreel duration label, got ${heroReelText}`);
   await page.locator('#in-production').scrollIntoViewIfNeeded();
-  const piaImgs = await page.locator('#in-production .pia-photo-card img').evaluateAll((els) =>
-    els.map((img) => ({ ok: img.complete && img.naturalWidth > 0, src: img.getAttribute('src') }))
+  assert.equal(await page.locator('#in-production .pia-video-bay').count(), 0, 'Redundant .pia-video-bay must be removed from #in-production');
+  assert.equal(await page.locator('#in-production .pia-pages-block').count(), 0, 'Duplicate .pia-pages-block must be consolidated into #in-production grid');
+  const piaImgs = await page.locator('#in-production [data-pia-page] img').evaluateAll((els) =>
+    els.map((img) => ({
+      ok: img.complete && img.naturalWidth > 0,
+      sized: Boolean(img.getAttribute('width') && img.getAttribute('height')),
+      src: img.getAttribute('src')
+    }))
   );
-  assert.equal(piaImgs.length, 6, `Expected 6 BTS photos in #in-production, got ${piaImgs.length}`);
-  assert.ok(piaImgs.every((i) => i.ok), `Broken BTS photos: ${JSON.stringify(piaImgs)}`);
-  const bts01Text = (await page.locator('#in-production .pia-photo-card').first().textContent()) || '';
-  assert.ok(/vMix Live Cueing Station/i.test(bts01Text) && !/STMM On Air TV Control/i.test(bts01Text), `Expected bts-01 replaced with vMix operator photo, got ${bts01Text}`);
-  await page.locator('#in-production .pia-photo-card').first().click();
-  await page.waitForSelector('#pia-lb-title');
-  await page.keyboard.press('Escape');
-  await page.locator('#in-production .reel-play-overlay').click();
-  await page.waitForSelector('#in-production video.pia-video-el');
+  assert.equal(piaImgs.length, 5, `Expected 5 unified production cards in #in-production, got ${piaImgs.length}`);
+  assert.ok(piaImgs.every((i) => i.ok && i.sized), `Broken or unsized #in-production cards: ${JSON.stringify(piaImgs)}`);
   for (const urlPath of [
     '/media/reels/bts-evio-vmix-ops.mp4',
     '/media/reels/doc-garis-tangan-pengrajin.mp4',
@@ -414,12 +424,24 @@ try {
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#proj-01b .reel-pill-btn').count(), 3, 'Expected 3 Ningkost reels in 01B (Wrap Lagi moved to 01C)');
   await page.locator('#proj-01c').scrollIntoViewIfNeeded();
-  assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 5, 'Expected 5 full films in 01C (Garis Tangan, Wrap Lagi, Sebab Akibat, Harga Sebuah Mimpi, Hows It Going to End)');
-  await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Wrap Lagi' }).click();
+  assert.equal(await page.locator('#proj-01c .bh-qr-row').count(), 0, 'QR code, Final Artwork & Instagram row must be removed from 01C');
+  assert.equal(await page.locator('#proj-01c .b02d-film-card').count(), 5, 'Expected 5 visible film poster cards in 01C');
+  const higPosterOk = await page.locator('#proj-01c .b02d-film-card img[src*="07-poster-hows-it-going-to-end.webp"]').evaluate((img) => img.complete && img.naturalWidth > 0);
+  assert.equal(higPosterOk, true, 'Official Hows It Going to End poster failed to load in 01C');
+  const b03bTitle = (await page.locator('#proj-03b-h').textContent())?.trim() || '';
+  assert.equal(b03bTitle, 'Event Coverage', `Expected 03B title Event Coverage, got ${b03bTitle}`);
+  await page.locator('#behind-the-visuals').scrollIntoViewIfNeeded();
+  await page.locator('.ly-card-photo-btn').click({ force: true });
+  await page.waitForSelector('#ly-lb-title');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#ly-lb-title').count(), 0, 'Lanyard portrait lightbox must close on Escape');
+  await page.locator('#proj-01c').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 5, 'Expected 5 full films in 01C (Garis Tangan, Short Movie: Kenapa?, Sebab Akibat, Harga Sebuah Mimpi, Hows It Going to End)');
+  await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Short Movie: Kenapa?' }).click();
   await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
   await page.waitForSelector('#proj-01c iframe.b02d-embed-iframe');
   const wrapEmbedSrc = (await page.locator('#proj-01c iframe.b02d-embed-iframe').getAttribute('src')) || '';
-  assert.ok(wrapEmbedSrc.includes('1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview'), `Unexpected 01C Wrap Lagi embed src: ${wrapEmbedSrc}`);
+  assert.ok(wrapEmbedSrc.includes('1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview'), `Unexpected 01C Short Movie: Kenapa? embed src: ${wrapEmbedSrc}`);
   await page.locator('#proj-01c .b02d-doc-close').click();
   const avatarFilter = await page.locator('.ly-card-photo-frame img').evaluate((el) => getComputedStyle(el).filter);
   assert.equal(avatarFilter.includes('grayscale'), false, `Profile photo must be full color, got filter=${avatarFilter}`);
@@ -429,9 +451,8 @@ try {
   assert.equal(tkLogos.length, 6, 'Expected 6 official toolkit logo images');
   assert.ok(tkLogos.every((l) => l.ok), `Broken toolkit logos: ${JSON.stringify(tkLogos)}`);
   await page.locator('#proj-03a').scrollIntoViewIfNeeded();
-  await page.locator('#proj-03a .bph-live-card .reel-play-overlay').click();
-  await page.waitForSelector('#proj-03a .bph-live-card video');
-  console.log('CHECK 18 PASS: v23 In Production (6 BTS photos + 4 playable videos), 01A/01B/01C/03A players & 0:45 Hero');
+  assert.equal(await page.locator('#proj-03a .bph-frame-btn').count(), 7, 'Expected 7 photography frames in 03A after replacing Live Stage Cut video');
+  console.log('CHECK 18 PASS: Unified #in-production (5 clickable production cards), 4 MP4 HEAD 200, 01A/01B/01C players, 03A 7 frames & 0:45 Hero');
 
   // CHECK 13: Sillage Hero fits cleanly above the fold at 1360x900
   await page.setViewportSize({ width: 1360, height: 900 });
@@ -739,8 +760,8 @@ try {
 
   // CHECK 21: Five Dedicated Behind-the-Scenes Production Pages (/production/:slug, 54 total verified assets)
   await page.setViewportSize({ width: 1360, height: 900 });
-  await page.locator('#in-production .pia-pages-block').scrollIntoViewIfNeeded();
-  assert.equal(await page.locator('#in-production .pia-page-card').count(), 5, 'Expected 5 production page cards in #in-production');
+  await page.locator('#in-production .pia-photo-grid').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#in-production [data-pia-page]').count(), 5, 'Expected 5 unified production page cards in #in-production');
 
   // Click Ace One Radio -> 9 photos + 1 video (DSCF2389)
   await page.locator('#in-production [data-pia-page="ace-one-radio"]').click();
@@ -893,7 +914,7 @@ try {
   await page.locator('[data-scope-toggle="broadcast"]').click();
   const scopeWebText = (await page.locator('[data-scope-toggle="web"]').textContent()) || '';
   assert.ok(scopeWebText.includes('Creative Web') && !/3D Production Tools/i.test(scopeWebText), `Expected Role Scope row 04 = Creative Web, got ${scopeWebText}`);
-  assert.equal(await page.locator('.bh-halftone-svg').count(), 1, 'Expected SVG halftone IZZUL FATA wordmark');
+  assert.equal(await page.locator('.bh-halftone-svg').count(), 1, 'Expected SVG halftone IZZULFATA wordmark');
   assert.equal(await page.locator('canvas').count(), 1, 'Expected exact 1 WebGL canvas (closing GLSL grain)');
   assert.deepEqual(consoleErrors, [], `Console errors after Check 22: ${consoleErrors.join(' | ')}`);
   assert.deepEqual(pageErrors, [], `Page errors after Check 22: ${pageErrors.join(' | ')}`);

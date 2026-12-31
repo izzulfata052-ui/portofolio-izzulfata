@@ -824,14 +824,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
               shoot: 'Showklik 2025 Production Doc',
               role: 'Event Documentation Photographer (not FOH operator)',
               caption: 'Wide documentation behind dual multiviewer laptops and comms headsets facing the main stage.',
-              alt: 'Wide documentation photo by Izzul Fata of the live FOH broadcast technical desk at Showklik 2025'
+              alt: 'Wide documentation photo by Izzulfata of the live FOH broadcast technical desk at Showklik 2025'
             },
             idText: {
               title: 'Showklik 2025: Meja Switching FOH (Dok.)',
               shoot: 'Showklik 2025 Production Doc',
               role: 'Fotografer Dokumentasi (bukan operator FOH)',
               caption: 'Dokumentasi lebar dari belakang dua laptop multiviewer dan headset komunikasi menghadap panggung.',
-              alt: 'Foto dokumentasi meja teknis FOH siaran langsung Showklik 2025 karya Izzul Fata'
+              alt: 'Foto dokumentasi meja teknis FOH siaran langsung Showklik 2025 karya Izzulfata'
             }
           },
           {
@@ -938,14 +938,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
               shoot: 'UPNext, Studio Broadcast & BBC News Visit',
               role: 'Event Documentation Photographer (not desk operator)',
               caption: 'Control-room switching desk pairing RGB Stream Deck macros with dual vMix multiview monitors.',
-              alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk running vMix and Stream Deck'
+              alt: 'Documentation photograph by Izzulfata of the live broadcast control room desk running vMix and Stream Deck'
             },
             idText: {
               title: 'UPNext On-Air: vMix & Stream Deck (Dok.)',
               shoot: 'UPNext, Studio Broadcast & BBC News Visit',
               role: 'Fotografer Dokumentasi (bukan operator alat)',
               caption: 'Stasiun switching memadukan macro pad Stream Deck RGB dan dua monitor multiview vMix.',
-              alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja kontrol siaran vMix dan Stream Deck'
+              alt: 'Foto dokumentasi karya Izzulfata memperlihatkan meja kontrol siaran vMix dan Stream Deck'
             }
           },
           {
@@ -986,14 +986,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
               shoot: 'UPNext, Studio Broadcast & BBC News Visit',
               role: 'Crew Operator (In Frame)',
               caption: 'Circular fisheye frame inside the radio control room showing Izzul beside console and booth glass.',
-              alt: 'Circular fisheye photo of Izzul Fata and radio crew inside the control room overlooking the ON AIR booth'
+              alt: 'Circular fisheye photo of Izzulfata and radio crew inside the control room overlooking the ON AIR booth'
             },
             idText: {
               title: 'Fisheye Ruang Kontrol Radio',
               shoot: 'UPNext, Studio Broadcast & BBC News Visit',
               role: 'Operator Kru (Dalam Frame)',
               caption: 'Lensa fisheye melingkar menampilkan Izzul bersama kru di dekat konsol audio dan jendela ruang siar.',
-              alt: 'Foto fisheye melingkar Izzul Fata dan kru radio di ruang kontrol menghadap bilik ON AIR'
+              alt: 'Foto fisheye melingkar Izzulfata dan kru radio di ruang kontrol menghadap bilik ON AIR'
             }
           },
           {

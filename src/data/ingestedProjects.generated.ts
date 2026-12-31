@@ -9,7 +9,7 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
       "hero": "/media/ingested/proj-01a/01-01-hero-onair-control.webp",
       "frame1": "/media/ingested/proj-01a/02-02-frame1-flow-camera.webp",
       "frame2": "/media/ingested/proj-01a/03-03-frame2-aceone-playback.webp",
-      "frame3": "/media/ingested/proj-01a/04-04-frame3-evio-vmix.webp"
+      "frame3": "/media/ingested/proj-01a/04-04-frame3-native-izzul.webp"
     },
     "coverImageUrl": "/media/ingested/proj-01a/01-01-hero-onair-control.webp",
     "exifMeta": [
@@ -35,7 +35,7 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
       "keyPack": "/media/ingested/proj-01c/02-02-keypack-clapper.webp",
       "strip1": "/media/ingested/proj-01c/03-03-strip1-monitor.webp",
       "strip2": "/media/ingested/proj-01c/04-04-strip2-rigging.webp",
-      "strip3": "/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp"
+      "strip3": "/media/productions/hows-it-going-to-end/04-dsc05323-wireless-rig.webp"
     },
     "coverImageUrl": "/media/ingested/proj-01c/01-01-hero-red-studio.webp",
     "exifMeta": [
@@ -63,7 +63,8 @@ export const ingestedBoardPatches: Record<string, Partial<PortfolioProject>> = {
       "photo3": "/media/ingested/proj-03a/03-03-stage-drum-fisheye.webp",
       "photo4": "/media/ingested/proj-03a/04-04-stage-showklik.webp",
       "photo5": "/media/ingested/proj-03a/05-05-portrait-numinous.webp",
-      "photo6": "/media/ingested/proj-03a/06-06-stage-gardens.webp"
+      "photo6": "/media/ingested/proj-03a/06-06-stage-gardens.webp",
+      "photo7": "/media/ingested/proj-03a/07-07-stage-mahakal-crowd.webp"
     },
     "coverImageUrl": "/media/ingested/proj-03a/01-01-stage-mahakal.webp",
     "exifMeta": [

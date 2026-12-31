@@ -762,7 +762,7 @@ export function ArchivePage({
           </div>
         </div>
         <footer className="ed-container arc-footer">
-          <span>Izzul Fata (2026) &middot; Yogyakarta, Indonesia</span>
+          <span>Izzulfata (2026) &middot; Yogyakarta, Indonesia</span>
           <div className="arc-footer-links">
             <a href="mailto:izzulfata052@gmail.com">izzulfata052@gmail.com</a>
             <a

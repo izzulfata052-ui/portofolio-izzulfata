@@ -21,18 +21,11 @@ export const PHOTO_FRAMES = [
   { key: 'photo3', code: '03A', label: 'M4HAKAL AXPO Drum Fisheye' },
   { key: 'photo4', code: '04A', label: 'Showklik 2025 Crimson Stage' },
   { key: 'photo5', code: '05A', label: 'Numinous Editorial Portrait' },
-  { key: 'photo6', code: '06A', label: 'The Gardens Live LED' }
+  { key: 'photo6', code: '06A', label: 'The Gardens Live LED' },
+  { key: 'photo7', code: '07A', label: 'M4HAKAL LOTM Band & Crowd' }
 ];
 
 type BroadcastFeed = 'CAM 1' | 'PGM' | 'PVW';
-
-function parseTimecodeSeconds(tc: string): number {
-  const parts = tc.split(':').map((n) => Number(n));
-  if (parts.length === 2 && parts.every((n) => Number.isFinite(n))) {
-    return parts[0] * 60 + parts[1];
-  }
-  return 0;
-}
 
 export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
@@ -58,25 +51,22 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
   const chapterKeys: Array<'hero' | 'frame1' | 'frame2' | 'frame3'> = ['hero', 'frame1', 'frame2', 'frame3'];
   const activeMonitorSrc =
     selectedMonitorKey === 'hero'
-      ? project.coverImageUrl || slot('hero')
-      : slot(selectedMonitorKey) || project.coverImageUrl || slot('hero');
+      ? '/media/bts/poster-evio-vmix.webp'
+      : slot(selectedMonitorKey) || '/media/bts/poster-evio-vmix.webp';
   const activeMonitorLabel =
     selectedMonitorKey === 'hero'
-      ? 'Live Control Room (16:9)'
+      ? 'Evio Multimedia Batch #4 Live (vMix & Multiview)'
       : selectedMonitorKey === 'frame1'
         ? 'Flow Media Camera Feed'
         : selectedMonitorKey === 'frame2'
           ? 'Ace One Playback Feed'
-          : 'Native Radio ON AIR Control';
+          : 'Native Radio vMix Playback (Izzul in Frame)';
 
-  const handleSelectChapter = (idx: number, tc: string) => {
+  const handleSelectChapter = (idx: number) => {
     playRelayClick(soundEnabled);
     setActiveChapter(idx);
     setSelectedMonitorKey(chapterKeys[idx] ?? 'hero');
     setWipeKey((k) => k + 1);
-    if (videoRef.current) {
-      videoRef.current.currentTime = parseTimecodeSeconds(tc);
-    }
   };
 
   return (
@@ -139,9 +129,8 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
               role="tab"
               aria-selected={activeChapter === idx}
               className={`bbr-ch-btn ${activeChapter === idx ? 'is-active' : ''}`}
-              onClick={() => handleSelectChapter(idx, ch.time)}
+              onClick={() => handleSelectChapter(idx)}
             >
-              <span className="bbr-ch-time">{ch.time}</span>
               <span>{ch.label}</span>
             </button>
           ))}
@@ -183,9 +172,6 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
       </div>
 
       <div className="bbr-footer">
-        <p className="bbr-stack-line">
-          {(project.techStack || ['vMix Live', 'NDI / SDI', 'Multi-Cam']).join(' \u00b7 ')}
-        </p>
         <div className="board-action-row print-hide">
           <button
             type="button"
@@ -216,7 +202,6 @@ export function PhotoEditorialBoard({
   onOpenLightbox: (idx: number) => void;
 }) {
   const { project, soundEnabled, copy, slot, onOpenDossier } = ctx;
-  const [playingConcert, setPlayingConcert] = useState(false);
 
   const renderPhotoCell = (idx: number, ratio: string, fill = false) => {
     const item = PHOTO_FRAMES[idx];
@@ -285,57 +270,7 @@ export function PhotoEditorialBoard({
       <div className="bph-sub-extra">
         {renderPhotoCell(4, '4 / 5', true)}
         {renderPhotoCell(5, '16 / 10', true)}
-        <div className="bph-live-card screening-room theme-dark print-hide">
-          {playingConcert ? (
-            <>
-              <video
-                src="/media/reels/concert-mahakal-lotm.mp4"
-                poster="/media/bts/poster-mahakal-live.webp"
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                className="reel-video-el"
-              />
-              <button
-                type="button"
-                className="bph-live-close"
-                onClick={() => setPlayingConcert(false)}
-              >
-                {copy.closePlayer}
-              </button>
-            </>
-          ) : (
-            <>
-              <img
-                src="/media/bts/poster-mahakal-live.webp"
-                alt="M4HAKAL LOTM live stage video capture"
-                width={960}
-                height={540}
-                loading="lazy"
-                className="art-img-cover"
-              />
-              <button
-                type="button"
-                className="reel-play-overlay"
-                aria-label={`${copy.watchConcertReel} 0:14`}
-                onClick={() => {
-                  playRelayClick(soundEnabled);
-                  setPlayingConcert(true);
-                }}
-              >
-                <span className="reel-play-circle" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
-                    <polygon points="8 5 19 12 8 19 8 5" />
-                  </svg>
-                </span>
-                <span className="reel-play-label">
-                  {copy.watchConcertReel} &bull; 0:14
-                </span>
-              </button>
-            </>
-          )}
-        </div>
+        {renderPhotoCell(6, '16 / 10', true)}
       </div>
     </article>
   );
@@ -458,7 +393,7 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
           <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
           <p className="bwb-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">
-            <div><strong>{copy.client}</strong> {project.clientLabel}</div>
+            <div><strong>{copy.partnerLabel}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm">{project.summary}</p>

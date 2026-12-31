@@ -361,7 +361,7 @@ export function BehanceClosingBoard({
 
       <div className="bh-halftone-band print-hide" aria-hidden="true">
         <div className="ed-container bh-halftone-meta">
-          <span>IZZUL FATA &middot; MATEKSTOSI STMM MMTC</span>
+          <span>IZZULFATA &middot; MATEKSTOSI STMM MMTC</span>
           <span>YOGYAKARTA &middot; 2026</span>
         </div>
         <svg
@@ -390,7 +390,7 @@ export function BehanceClosingBoard({
                 letterSpacing="-8"
                 fill="#FFFFFF"
               >
-                IZZUL FATA
+                IZZULFATA
               </text>
             </mask>
           </defs>

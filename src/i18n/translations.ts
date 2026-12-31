@@ -170,6 +170,7 @@ export interface UiCopy {
   boards: {
     client: string;
     eventLabel: string;
+    partnerLabel: string;
     role: string;
     dossierBtn: string;
     liveDemo: string;
@@ -248,7 +249,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
       tagline: 'Every Frame, Engineered.',
       statement:
-        'Live vMix switching, multi-cam film, Bukanofficial stage photography, and full-stack web tools built in Yogyakarta.',
+        'Live vMix switching, multi-cam film, Bukanofficial Photograph, and full-stack web tools built in Yogyakarta.',
       seeWork: 'See the Work',
       cvCta: 'CV (3 Tracks)',
       playReel: 'Play Showreel (0:45)',
@@ -345,7 +346,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       dialogLabel: '1-Page Printable ATS CV of Izzulfata Ahsan As Sidqy',
       printBtn: 'Print / Save 1-Page CV (PDF)',
       close: 'Close',
-      fullNameSub: 'Known as Izzul Fata  |  Yogyakarta, Indonesia',
+      fullNameSub: 'Known as Izzulfata  |  Yogyakarta, Indonesia',
       summaryHeading: 'Profile Summary',
       experienceHeading: 'Experience',
       projectsHeading: 'Selected Projects',
@@ -380,7 +381,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           label: 'Hybrid General',
           roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Photo & Web',
           summaryText:
-            'Matekstosi student at STMM "MMTC" Yogyakarta bridging live broadcast production (vMix, streaming, playback, camera), short film & documentary cinematography, motion graphics, Bukanofficial stage photography (Sony ILCE-6300), and solo full-stack web engineering.',
+            'Matekstosi student at STMM "MMTC" Yogyakarta bridging live broadcast production (vMix, streaming, playback, camera), short film & documentary cinematography, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), and solo full-stack web engineering.',
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator' },
             { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & vMix Operator' },
@@ -388,7 +389,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
           ],
           projects: [
-            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Kenapa Wrap Lagi, Garis Tangan Pengrajin' },
+            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Garis Tangan Pengrajin' },
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
             { title: 'Bukanofficial Concert Archive', role: 'Photographer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
@@ -439,8 +440,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       soundOn: 'Sound On'
     },
     boards: {
-      client: 'Client:',
+      client: 'Production:',
       eventLabel: 'Event:',
+      partnerLabel: 'Partner:',
       role: 'Role:',
       dossierBtn: 'Technical Dossier',
       liveDemo: 'Live Demo',
@@ -498,7 +500,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       jumpLabel: 'View',
       specBtn: 'Spec',
       colProject: 'Project',
-      colClient: 'Client',
+      colClient: 'Production / Event',
       colFormat: 'Format',
       colAction: 'Dossier',
       seeProject: 'See Project',
@@ -575,7 +577,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     inProduction: {
       kicker: 'On Set & Control Room',
       heading: 'In Production',
-      sub: 'Direct behind-the-scenes proof from live broadcast desks, camera pedestals, cinema sets, and concert stages in Yogyakarta. Both playable video cuts and verified on-set frames.',
+      sub: 'Open any production frame below to watch the full uncut broadcast output or film and inspect every behind-the-scenes photo and video from that shoot.',
       reelTablistAria: 'Select production highlight reel',
       photoHeading: 'Behind the Scenes Frames',
       photoHint: 'Select any frame for fullscreen lightbox',
@@ -638,7 +640,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'vMix Live Cueing Station',
           caption: 'Over-the-shoulder view of Izzul in studio headphones operating vMix playback alongside the printed broadcast rundown.',
           src: '/media/productions/ace-one-radio/01-dscf1909-playback-ots.webp',
-          alt: 'Over-the-shoulder photo of Izzul Fata wearing studio headphones operating vMix playback beside the printed broadcast rundown'
+          alt: 'Over-the-shoulder photo of Izzulfata wearing studio headphones operating vMix playback beside the printed broadcast rundown'
         },
         {
           id: 'bts-02',
@@ -646,7 +648,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Flow Media Broadcast Camera',
           caption: 'Izzul wearing comms headset operating a Grass Valley studio camera on pedestal.',
           src: '/media/bts/bts-02-flow-pedestal.webp',
-          alt: 'Backlit side profile of Izzul Fata operating a Grass Valley broadcast pedestal camera at Flow Media'
+          alt: 'Backlit side profile of Izzulfata operating a Grass Valley broadcast pedestal camera at Flow Media'
         },
         {
           id: 'bts-03',
@@ -654,7 +656,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: "How's It Going to End Set",
           caption: 'Izzul framing a rigged cinema camera alongside the boom operator on set.',
           src: '/media/bts/bts-03-cinema-rig.webp',
-          alt: 'Izzul Fata operating a rigged cinema camera with overhead boom mic on a narrative film set'
+          alt: 'Izzulfata operating a rigged cinema camera with overhead boom mic on a narrative film set'
         },
         {
           id: 'bts-04',
@@ -662,7 +664,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Ace One Radio Playback Desk',
           caption: 'Izzul in Matekstosi uniform cueing live VT, bumper, and audio playback tracks.',
           src: '/media/bts/bts-04-aceone-playback.webp',
-          alt: 'Izzul Fata wearing studio headphones operating the Ace One Radio playback laptop'
+          alt: 'Izzulfata wearing studio headphones operating the Ace One Radio playback laptop'
         },
         {
           id: 'bts-05',
@@ -678,7 +680,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Short Film Cast & Crew Wrap',
           caption: 'Full production wrap portrait on set with Izzul seated front-left by the clapperboard.',
           src: '/media/bts/bts-06-set-wrap-crew.webp',
-          alt: 'Full cast and crew group photo holding a clapperboard with Izzul Fata seated front-left'
+          alt: 'Full cast and crew group photo holding a clapperboard with Izzulfata seated front-left'
         }
       ]
     }
@@ -689,7 +691,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       folioLeft: 'Yogyakarta, ID \u00b7 STMM MMTC',
       tagline: 'Setiap Frame, Terukur.',
       statement:
-        'Switching vMix live, sinematografi film, fotografi panggung Bukanofficial, dan web full-stack dari Yogyakarta.',
+        'Switching vMix live, sinematografi film, Bukanofficial Photograph, dan web full-stack dari Yogyakarta.',
       seeWork: 'Lihat Karya',
       cvCta: 'CV (3 Jalur)',
       playReel: 'Putar Showreel (0:45)',
@@ -786,7 +788,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       dialogLabel: 'CV ATS 1 Halaman Izzulfata Ahsan As Sidqy',
       printBtn: 'Cetak / Simpan CV 1 Halaman (PDF)',
       close: 'Tutup',
-      fullNameSub: 'Izzul Fata  |  Yogyakarta, Indonesia',
+      fullNameSub: 'Izzulfata  |  Yogyakarta, Indonesia',
       summaryHeading: 'Ringkasan Profil',
       experienceHeading: 'Pengalaman',
       projectsHeading: 'Proyek Pilihan',
@@ -821,7 +823,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           label: 'Hybrid Umum',
           roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Foto & Web',
           summaryText:
-            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang menggabungkan produksi live broadcast (vMix, streaming, playback, kamera), sinematografi film & dokumenter, motion graphics, fotografi panggung Bukanofficial (Sony ILCE-6300), serta rekayasa web full-stack mandiri.',
+            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang menggabungkan produksi live broadcast (vMix, streaming, playback, kamera), sinematografi film & dokumenter, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), serta rekayasa web full-stack mandiri.',
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream' },
             { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & Operator vMix' },
@@ -829,7 +831,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
           ],
           projects: [
-            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Kenapa Wrap Lagi, Garis Tangan Pengrajin' },
+            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Garis Tangan Pengrajin' },
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
             { title: 'Arsip Konser Bukanofficial', role: 'Fotografer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
@@ -880,8 +882,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       soundOn: 'Suara On'
     },
     boards: {
-      client: 'Klien:',
+      client: 'Produksi:',
       eventLabel: 'Acara:',
+      partnerLabel: 'Mitra:',
       role: 'Peran:',
       dossierBtn: 'Dossier Teknis',
       liveDemo: 'Demo Langsung',
@@ -939,7 +942,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       jumpLabel: 'Lihat',
       specBtn: 'Spec',
       colProject: 'Proyek',
-      colClient: 'Klien',
+      colClient: 'Produksi / Acara',
       colFormat: 'Format',
       colAction: 'Dossier',
       seeProject: 'Lihat Proyek',
@@ -1016,7 +1019,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     inProduction: {
       kicker: 'Di Lokasi & Ruang Kontrol',
       heading: 'Di Lokasi Produksi',
-      sub: 'Dokumentasi langsung keterlibatan Izzul di ruang kontrol broadcast, kamera pedestal, set film naratif, dan panggung konser di Yogyakarta. Tersedia dalam video putar langsung dan galeri foto.',
+      sub: 'Buka kartu produksi mana pun di bawah untuk menonton hasil tayangan utuh tanpa potongan beserta seluruh foto dan video di balik layar dari produksi tersebut.',
       reelTablistAria: 'Pilih reel produksi',
       photoHeading: 'Foto Di Balik Layar',
       photoHint: 'Klik foto mana pun untuk layar penuh',
@@ -1079,7 +1082,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Stasiun Cueing vMix Live',
           caption: 'Tangkapan dari balik bahu saat Izzul mengenakan headphone studio dan mengoperasikan playback vMix bersama rundown cetak siaran.',
           src: '/media/productions/ace-one-radio/01-dscf1909-playback-ots.webp',
-          alt: 'Foto balik bahu Izzul Fata memakai headphone studio mengoperasikan playback vMix di samping rundown cetak siaran'
+          alt: 'Foto balik bahu Izzulfata memakai headphone studio mengoperasikan playback vMix di samping rundown cetak siaran'
         },
         {
           id: 'bts-02',
@@ -1087,7 +1090,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Kamera Broadcast Flow Media',
           caption: 'Izzul mengenakan headset komunikasi saat mengoperasikan kamera studio Grass Valley.',
           src: '/media/bts/bts-02-flow-pedestal.webp',
-          alt: 'Siluet cahaya belakang Izzul Fata mengoperasikan kamera pedestal Grass Valley di Flow Media'
+          alt: 'Siluet cahaya belakang Izzulfata mengoperasikan kamera pedestal Grass Valley di Flow Media'
         },
         {
           id: 'bts-03',
@@ -1095,7 +1098,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: "Set How's It Going to End",
           caption: 'Izzul membidik dengan rig kamera sinema bersama operator boom di lokasi syuting.',
           src: '/media/bts/bts-03-cinema-rig.webp',
-          alt: 'Izzul Fata mengoperasikan rig kamera sinema bersama mikrofon boom di set film naratif'
+          alt: 'Izzulfata mengoperasikan rig kamera sinema bersama mikrofon boom di set film naratif'
         },
         {
           id: 'bts-04',
@@ -1103,7 +1106,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Meja Playback Ace One Radio',
           caption: 'Izzul berseragam Matekstosi menjalankan cueing VT, bumper, dan audio siaran.',
           src: '/media/bts/bts-04-aceone-playback.webp',
-          alt: 'Izzul Fata memakai headphone studio saat mengoperasikan laptop playback Ace One Radio'
+          alt: 'Izzulfata memakai headphone studio saat mengoperasikan laptop playback Ace One Radio'
         },
         {
           id: 'bts-05',
@@ -1119,7 +1122,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Foto Kru Film Pendek',
           caption: 'Foto bersama seluruh pemain dan kru saat wrap produksi; Izzul duduk di depan kiri.',
           src: '/media/bts/bts-06-set-wrap-crew.webp',
-          alt: 'Foto bersama pemain dan kru memegang clapperboard dengan Izzul Fata duduk di depan kiri'
+          alt: 'Foto bersama pemain dan kru memegang clapperboard dengan Izzulfata duduk di depan kiri'
         }
       ]
     }
@@ -1149,7 +1152,7 @@ export function persistLocale(locale: Locale): void {
 const ID_PROFILE_TRANSLATIONS = {
   roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Foto & Web',
   bio: [
-    'Mahasiswa Matekstosi di STMM "MMTC" Yogyakarta yang aktif di produksi live broadcast (operator vMix, operator stream, playback, camera person), film pendek, editing video, motion graphics, dan fotografi panggung lewat sub-brand Bukanofficial.',
+    'Mahasiswa Matekstosi di STMM "MMTC" Yogyakarta yang aktif di produksi live broadcast (operator vMix, operator stream, playback, camera person), film pendek, editing video, motion graphics, dan Bukanofficial Photograph.',
     'Saya juga merancang dan membangun aplikasi web produksi secara mandiri memakai JavaScript, PostgreSQL, React, TypeScript, GSAP, dan Three.js, termasuk Dhanis Production (1.000+ acara DIY & Jateng).'
   ],
   capabilities: [
@@ -1287,11 +1290,11 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
   },
   'proj-01c': {
     title: 'Film Pendek & Dokumenter',
-    subtitle: 'GARIS TANGAN, WRAP LAGI, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
+    subtitle: 'GARIS TANGAN, SHORT MOVIE: KENAPA?, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
     clientLabel: 'STMM MMTC & Produksi Film Independen',
     role: 'DOP, Asisten Kamera, Camera Person & Editor Online',
     summary:
-      'Lima karya film dan dokumenter utuh tanpa potongan: "Dokumenter Garis Tangan Pengrajin" (08:39, Kamera & Editor Online), film pendek vertikal "Kenapa Wrap Lagi" (03:31, DOP), "Sebab Akibat" (DOP), film pendek bisu "Harga Sebuah Mimpi", dan "How\'s It Going to End" (Asisten Kamera).',
+      'Lima karya film dan dokumenter utuh tanpa potongan: "Dokumenter Garis Tangan Pengrajin" (08:39, Kamera & Editor Online), film pendek vertikal "Short Movie: Kenapa?" (03:31, DOP), "Sebab Akibat" (DOP), film pendek bisu "Harga Sebuah Mimpi", dan "How\'s It Going to End" (Asisten Kamera).',
     contributionHeading: 'Sinematografi & Pemutaran Penuh',
     contributionText:
       'Pilih salah satu dari lima film di bawah untuk menonton tayangan utuh tanpa potongan langsung dari Google Drive.',
@@ -1301,7 +1304,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       fieldNotes: 'Menyeimbangkan tata cahaya terarah di set studio naratif sekaligus bergerak gesit saat mengikuti subjek dokumenter di bengkel pengrajin.',
       deliverables: [
         '"Dokumenter Garis Tangan Pengrajin" - versi penuh 08:39 (Kamera & Editor Online)',
-        '"Kenapa Wrap Lagi" vertikal 9:16 - versi penuh 03:31 (DOP)',
+        '"Short Movie: Kenapa?" vertikal 9:16 - versi penuh 03:31 (DOP)',
         'Film pendek "Sebab Akibat" - versi penuh (Director of Photography)',
         'Film pendek bisu "Harga Sebuah Mimpi" - versi penuh',
         'Film pendek "How\'s It Going to End" - versi penuh (Asisten Kamera)'
@@ -1350,7 +1353,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     }
   },
   'proj-03b': {
-    title: 'Dokumentasi Event & Poster Visual',
+    title: 'Dokumentasi Event',
     subtitle: 'STMM ON AIR, PETAK UMPET, UPNEXT & INAUGURASI 2026',
     clientLabel: 'Event STMM MMTC & Produksi Independen',
     role: 'Fotografer Event & Visual Designer',

@@ -6,7 +6,7 @@ import {
 import type { PortfolioState } from './types';
 
 /**
- * v16 Authentic 4-Pillar Hybrid Portfolio State for Izzul Fata (STMM "MMTC" Yogyakarta).
+ * v16 Authentic 4-Pillar Hybrid Portfolio State for Izzulfata (STMM "MMTC" Yogyakarta).
  * Tactile Broadcast & Darkroom Atelier edition. All credits are verified.
  * Zero Unit Studio M4hakal, zero testimonials, zero Studio Mode.
  */
@@ -28,10 +28,10 @@ const baseProjects: PortfolioState['projects'] = [
     paletteHexes: ['#11100F', '#C83E2B', '#1F6E47', '#6CA8C8', '#C69C53'],
     techStack: ['vMix Live', 'NDI / SDI', 'Playback', 'Multi-Cam', '1080p60', 'RTMP Stream'],
     chapters: [
-      { time: '00:00', label: 'Evio Batch #4 Live' },
-      { time: '00:45', label: 'Flow Media Cam' },
-      { time: '01:30', label: 'Ace One Playback' },
-      { time: '02:15', label: 'Native Radio vMix' }
+      { time: '01', label: 'Evio Batch #4 Live' },
+      { time: '02', label: 'Flow Media Cam' },
+      { time: '03', label: 'Ace One Playback' },
+      { time: '04', label: 'Native Radio vMix' }
     ],
     dossier: {
       signalFlow:
@@ -103,11 +103,11 @@ const baseProjects: PortfolioState['projects'] = [
     section: '01',
     layout: 'cream-orange',
     title: 'Short Films & Documentary',
-    subtitle: 'GARIS TANGAN, WRAP LAGI, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
+    subtitle: 'GARIS TANGAN, SHORT MOVIE: KENAPA?, SEBAB AKIBAT, HARGA SEBUAH MIMPI & HOWS IT GOING TO END',
     clientLabel: 'STMM MMTC & Independent Film Productions',
     role: 'DOP, Assistant Camera, Camera Person & Online Editor',
     summary:
-      'Five full uncut narrative and documentary films: "Dokumenter Garis Tangan Pengrajin" (08:39, Camera & Online Editor), vertical short "Kenapa Wrap Lagi" (03:31, DOP), "Sebab Akibat" (DOP), silent short "Harga Sebuah Mimpi", and "How\'s It Going to End" (AC).',
+      'Five full uncut narrative and documentary films: "Dokumenter Garis Tangan Pengrajin" (08:39, Camera & Online Editor), vertical short "Short Movie: Kenapa?" (03:31, DOP), "Sebab Akibat" (DOP), silent short "Harga Sebuah Mimpi", and "How\'s It Going to End" (AC).',
     contributionHeading: 'Cinematography & Full Uncut Screening',
     contributionText:
       'Select any of the five films below to watch the complete uncut cut straight from Google Drive with zero trimming.',
@@ -126,7 +126,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Balanced motivated lighting on tight narrative studio sets while staying agile for unscripted documentary subjects inside craft workshops.',
       deliverables: [
         '"Dokumenter Garis Tangan Pengrajin" - 08:39 full cut (Camera & Online Editor)',
-        '"Kenapa Wrap Lagi" - 03:31 vertical 9:16 full cut (DOP)',
+        '"Short Movie: Kenapa?" - 03:31 vertical 9:16 full cut (DOP)',
         '"Sebab Akibat" short film - full cut (Director of Photography)',
         '"Harga Sebuah Mimpi" silent short film - full cut',
         '"How\'s It Going to End" finale - full cut (Assistant Camera)'
@@ -219,7 +219,7 @@ const baseProjects: PortfolioState['projects'] = [
     code: '03B',
     section: '03',
     layout: 'key-visual',
-    title: 'Event Coverage & Visual Posters',
+    title: 'Event Coverage',
     subtitle: 'STMM ON AIR, PETAK UMPET, UPNEXT & INAUGURASI 2026',
     clientLabel: 'STMM MMTC Events & Independent Productions',
     role: 'Event Photographer & Visual Designer',
@@ -442,7 +442,7 @@ const patchedBaseProjects: PortfolioState['projects'] = baseProjects.map((projec
 export const defaultPortfolioState: PortfolioState = {
   version: 7,
   profile: {
-    displayName: 'Izzul Fata',
+    displayName: 'Izzulfata',
     roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Photo & Web',
     location: 'Yogyakarta, Indonesia',
     year: '2026',
@@ -450,7 +450,7 @@ export const defaultPortfolioState: PortfolioState = {
     showTemplateBadges: false,
     avatarUrl: ingestedAvatarUrl,
     bio: [
-      'Matekstosi student at STMM "MMTC" Yogyakarta working across live broadcast production (vMix operator, stream operator, playback, camera person), short films, video editing, motion graphics, and stage photography under Bukanofficial.',
+      'Matekstosi student at STMM "MMTC" Yogyakarta working across live broadcast production (vMix operator, stream operator, playback, camera person), short films, video editing, motion graphics, and Bukanofficial Photograph.',
       'I also architect and ship production web apps as a solo full-stack builder using JavaScript, PostgreSQL, React, TypeScript, GSAP, and Three.js, including Dhanis Production (1,000+ DIY & Central Java events).'
     ],
     contacts: [

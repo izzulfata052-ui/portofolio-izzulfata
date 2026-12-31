@@ -262,7 +262,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'STMM On Air Radio Production',
       role: 'Crew Operator (In Frame)',
       caption: 'Circular fisheye frame inside the radio control room showing Izzul at center-left beside the console, KRK monitor, and booth glass.',
-      alt: 'Circular fisheye photo of Izzul Fata and radio crew inside the control room overlooking the ON AIR booth'
+      alt: 'Circular fisheye photo of Izzulfata and radio crew inside the control room overlooking the ON AIR booth'
     },
     idText: {
       title: 'Fisheye Ruang Kontrol Radio',
@@ -270,7 +270,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'Produksi Radio STMM On Air',
       role: 'Operator Kru (Dalam Frame)',
       caption: 'Lensa fisheye melingkar menampilkan Izzul di sisi tengah-kiri bersama kru di dekat konsol audio, monitor KRK, dan jendela ruang siar.',
-      alt: 'Foto fisheye melingkar Izzul Fata dan kru radio di ruang kontrol menghadap bilik ON AIR'
+      alt: 'Foto fisheye melingkar Izzulfata dan kru radio di ruang kontrol menghadap bilik ON AIR'
     }
   },
   {
@@ -288,7 +288,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'Showklik 2025 Technical Production',
       role: 'Event Documentation Photographer (Bukanofficial)',
       caption: 'Photographed by Izzul (Bukanofficial): wide documentation behind the live FOH desk showing dual multiviewer laptops, comms headsets, and stage monitoring (documentation credit, not FOH operator).',
-      alt: 'Wide documentation photo by Izzul Fata of the live FOH broadcast technical desk with multiviewer laptops and comms headsets facing the stage at Showklik 2025'
+      alt: 'Wide documentation photo by Izzulfata of the live FOH broadcast technical desk with multiviewer laptops and comms headsets facing the stage at Showklik 2025'
     },
     idText: {
       title: 'Showklik 2025: Meja Switching FOH Live (Dok.)',
@@ -296,7 +296,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'Produksi Teknis Showklik 2025',
       role: 'Fotografer Dokumentasi (Bukanofficial)',
       caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): tangkapan lebar dari belakang meja FOH menampilkan dua laptop multiviewer, headset komunikasi, dan panggung utama (peran dokumentasi, bukan operator alat).',
-      alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan meja teknis FOH siaran langsung dengan laptop multiviewer dan headset komunikasi menghadap panggung Showklik 2025'
+      alt: 'Foto dokumentasi karya Izzulfata memperlihatkan meja teknis FOH siaran langsung dengan laptop multiviewer dan headset komunikasi menghadap panggung Showklik 2025'
     }
   },
   {
@@ -313,7 +313,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'UPNext Live Broadcast',
       role: 'Event Documentation Photographer (Bukanofficial)',
       caption: 'Photographed by Izzul (Bukanofficial): live switching station pairing an RGB Stream Deck macro pad, dual vMix program monitors, and rundown prompter script (documentation credit, not desk operator).',
-      alt: 'Documentation photograph by Izzul Fata of the live broadcast control room desk showing an operator at an RGB Stream Deck and dual monitors running vMix and rundown prompter'
+      alt: 'Documentation photograph by Izzulfata of the live broadcast control room desk showing an operator at an RGB Stream Deck and dual monitors running vMix and rundown prompter'
     },
       idText: {
       title: 'UPNext On-Air: Operasi vMix & Stream Deck (Dok.)',
@@ -321,7 +321,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       project: 'Siaran Langsung UPNext',
       role: 'Fotografer Dokumentasi (Bukanofficial)',
       caption: 'Hasil dokumentasi foto oleh Izzul (Bukanofficial): stasiun switching siaran memadukan macro pad Stream Deck, dua monitor vMix multiview, dan teks prompter rundown (peran dokumentasi, bukan operator alat).',
-      alt: 'Foto dokumentasi karya Izzul Fata memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
+      alt: 'Foto dokumentasi karya Izzulfata memperlihatkan operator memakai Stream Deck RGB serta dua monitor vMix dan prompter rundown'
     }
   },
   {
@@ -682,7 +682,7 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         noteId: 'Film pendek penuh (2,52 GB)'
       },
       {
-        name: 'FILM VERTIKAL (KENAPA WRAP LAGI)',
+        name: 'SHORT MOVIE: KENAPA? (9:16)',
         url: 'https://drive.google.com/drive/folders/1MQfkithTvBFUzpyX6cb6trFtAUt_LGay',
         noteEn: 'Full 03:31 vertical 9:16 film',
         noteId: 'Film vertikal penuh 03:31'

@@ -93,11 +93,11 @@ export function FloatingChapterNav({
             <a
               href="#top"
               className="sh-brand"
-              aria-label={`Izzul Fata, ${copy.backToTop}`}
+              aria-label={`Izzulfata, ${copy.backToTop}`}
               aria-current={route === 'home' && activeId === 'top' ? 'location' : undefined}
               onClick={(e) => handleHomeAnchor(e, '#top')}
             >
-              Izzul Fata
+              Izzulfata
             </a>
 
             <nav className="sh-nav" aria-label={copy.ariaLabel}>
@@ -229,7 +229,7 @@ export function FloatingChapterNav({
             aria-label={copy.drawerAria}
           >
             <div className="nk-drawer-head">
-              <span className="nk-drawer-brand">Izzul Fata</span>
+              <span className="nk-drawer-brand">Izzulfata</span>
               <button
                 ref={closeBtnRef}
                 type="button"

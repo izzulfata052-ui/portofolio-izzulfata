@@ -255,6 +255,7 @@ export function ProductionDetailPage({
                         height={out.height}
                         loading="lazy"
                         className="prd-output-poster"
+                        style={out.height > out.width ? { objectFit: 'contain', background: '#070706' } : undefined}
                       />
                       <button
                         type="button"
@@ -546,7 +547,7 @@ export function ProductionDetailPage({
           </div>
         </div>
         <footer className="ed-container arc-footer">
-          <span>Izzul Fata (2026) &middot; Yogyakarta, Indonesia</span>
+          <span>Izzulfata (2026) &middot; Yogyakarta, Indonesia</span>
           <div className="arc-footer-links">
             <a href="mailto:izzulfata052@gmail.com">izzulfata052@gmail.com</a>
             <a href="https://wa.me/6288233790806" target="_blank" rel="noopener noreferrer">
