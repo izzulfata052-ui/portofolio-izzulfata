@@ -85,7 +85,7 @@ const baseProjects: PortfolioState['projects'] = [
         '1080x1920 Vertical Master'
       ],
       fieldNotes:
-        'Condensed long conversational podcast beats into sharp 16-second vertical cuts with readable timing and matched skin tones across camera angles.',
+        'Condensed long conversational podcast beats into punchy vertical Shorts (0:55 to 1:40) with readable timing and matched skin tones across camera angles.',
       deliverables: [
         'Full episode edit & color grade: Podcast Ningkost Eps 1 "Gacoan"',
         '3 vertical Shorts clips (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)'

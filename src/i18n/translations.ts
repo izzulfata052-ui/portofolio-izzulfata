@@ -1281,7 +1281,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     dossier: {
       signalFlow: 'Sinkronisasi kamera & audio multi-track -> pemotongan alur cerita -> penyamaan warna & grading -> reframe vertikal 9:16, takarir & ekspor master sosial.',
       gearStack: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut', 'Rig Kamera Mirrorless', 'Master Vertikal 1080x1920'],
-      fieldNotes: 'Memadatkan percakapan podcast panjang menjadi potongan vertikal 16 detik dengan ritme tajam dan warna kulit seragam antar kamera.',
+      fieldNotes: 'Memadatkan percakapan podcast panjang menjadi klip vertikal penuh (0:55 hingga 1:40) dengan ritme tajam dan warna kulit seragam antar kamera.',
       deliverables: [
         'Editing & grading episode penuh: Podcast Ningkost Eps 1 "Gacoan"',
         '3 klip Shorts vertikal (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)'

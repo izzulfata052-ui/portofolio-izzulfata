@@ -164,7 +164,7 @@ export function BehanceProfileBoard({
       <div className="ed-container">
         <article className="bh-profile-board matted-card">
           <div className="bh-profile-top">
-            <div className="stack-grid" style={{ gap: 16 }}>
+            <div className="stack-grid" style={{ gap: 18 }}>
               <h2 id="profile-heading" className="bh-ed-h2">
                 {copy.behindVisuals}
               </h2>
@@ -175,8 +175,8 @@ export function BehanceProfileBoard({
                 </p>
               ))}
 
-              <div className="stack-grid" style={{ gap: 6, marginTop: 14 }}>
-                <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem)', marginBottom: 4 }}>
+              <div className="stack-grid" style={{ gap: 10, marginTop: 22 }}>
+                <h3 className="bh-ed-h2" style={{ fontSize: 'clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem)', marginBottom: 8 }}>
                   {copy.letsConnect}
                 </h3>
 

@@ -397,9 +397,6 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
             <div><strong>{copy.role}</strong> {project.role}</div>
           </div>
           <p className="bh-copy-sm">{project.summary}</p>
-          <p className="bwb-stack-line">
-            {(project.techStack || ['JavaScript', 'PostgreSQL', 'Dhanis AI', 'React 19']).join(' \u00b7 ')}
-          </p>
           <div className="bwb-actions print-hide">
             {safeDemoUrl && (
               <a href={safeDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cobalt">

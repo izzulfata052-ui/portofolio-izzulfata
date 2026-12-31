@@ -73,9 +73,9 @@
   --text-h3: clamp(1.35rem, 1.15rem + 0.75vw, 2rem);
   --text-h2: clamp(1.65rem, 1.32rem + 1.2vw, 2.4rem);
 
-  /* Editorial Artboard Proportions */
-  --board-max: 1360px;
-  --board-pad: clamp(18px, 3.6vw, 52px);
+  /* Editorial Artboard Proportions (16:9 widescreen optimized) */
+  --board-max: 1840px;
+  --board-pad: clamp(20px, 4vw, 72px);
   --bezel-w: 0px;
   --card-radius: 0px;
   --inner-radius: 0px;

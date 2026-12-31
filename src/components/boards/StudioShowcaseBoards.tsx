@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { QrCodeSvg } from '../BehanceIcons';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
 import { SlotVisual } from '../SlotVisual';
@@ -7,28 +6,31 @@ import type { BoardRenderContext } from './HybridPillarBoards';
 
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
-  const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   const motionReels = [
     {
       id: 'ilm',
       code: '01',
       label: 'ILM Balik Botolnya (1080p25)',
-      duration: '0:20',
+      duration: '01:35 FULL',
       poster: slot('sceneMain') || '/media/ingested/proj-02a/02-02-scene-ilm-sajian.webp',
-      videoSrc: '/media/reels/motion-ilm-balik-botol.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1i2c1JZXxVsY8hv-8Myw4fBciIENc-a2l/preview',
+      driveUrl: 'https://drive.google.com/file/d/1i2c1JZXxVsY8hv-8Myw4fBciIENc-a2l/view'
     },
     {
       id: 'algo',
       code: '02',
       label: 'Algoritma Scroll (16:9)',
-      duration: '0:20',
+      duration: '01:09 FULL',
       poster: project.coverImageUrl || slot('hero') || '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
-      videoSrc: '/media/reels/motion-algoritma-scroll.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1nOiXnP8gOYmiUlwiY2SChXx_C77X_-6P/preview',
+      driveUrl: 'https://drive.google.com/file/d/1nOiXnP8gOYmiUlwiY2SChXx_C77X_-6P/view'
     }
   ];
   const [activeMotionIdx, setActiveMotionIdx] = useState(0);
   const [playingMotion, setPlayingMotion] = useState(false);
   const activeMotion = motionReels[activeMotionIdx] ?? motionReels[0];
+  const safeMotionEmbed = sanitizeVideoEmbedUrl(activeMotion.embedUrl);
+  const safeMotionDrive = sanitizeHref(activeMotion.driveUrl);
 
   return (
     <article id={project.id} className="bh-board bh-board--navy" aria-labelledby={`${project.id}-h`}>
@@ -56,20 +58,6 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
                 {copy.dossierBtn}
               </button>
             </div>
-            <div className="bh-qr-row">
-              <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
-              <div>
-                <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
-                <a
-                  href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bh-qr-link"
-                >
-                  {safeDeliverableUrl || 'instagram.com/izzulft'}
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -94,17 +82,15 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
 
           <div className="b02a-monitor-frame screening-room theme-dark">
-            {playingMotion ? (
+            {playingMotion && safeMotionEmbed ? (
               <>
-                <video
-                  key={activeMotion.videoSrc}
-                  src={activeMotion.videoSrc}
-                  poster={activeMotion.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  preload="metadata"
-                  className="reel-video-el print-hide"
+                <iframe
+                  key={safeMotionEmbed}
+                  src={safeMotionEmbed}
+                  title={activeMotion.label}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="b02d-embed-iframe reel-embed-frame print-hide"
                 />
                 <img src={activeMotion.poster} alt={activeMotion.label} width={960} height={540} className="print-only-art reel-print-poster" />
               </>
@@ -139,15 +125,27 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
               </>
             )}
           </div>
-          {playingMotion && (
-            <button
-              type="button"
-              className="reel-close-btn print-hide"
-              onClick={() => setPlayingMotion(false)}
-            >
-              {copy.closePlayer}
-            </button>
-          )}
+          <div className="b02a-drive-row print-hide">
+            {safeMotionDrive && (
+              <a
+                href={safeMotionDrive}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="b02d-drive-inline b02a-drive-link"
+              >
+                {copy.openDriveFull} &#8599;
+              </a>
+            )}
+            {playingMotion && (
+              <button
+                type="button"
+                className="reel-close-btn"
+                onClick={() => setPlayingMotion(false)}
+              >
+                {copy.closePlayer}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -157,9 +155,6 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           <SlotVisual src={slot('still3')} label="ILM Daily Limit Graphic" ratio="16 / 10" onZoom={openZoom} className="bh-round-none" />
           <SlotVisual src={slot('still2')} label="Algoritma Scroll Frame" ratio="16 / 10" onZoom={openZoom} className="bh-round-none" />
         </div>
-        <p className="b02a-credit-line">
-          After Effects &middot; Premiere Pro &middot; EffectCraft &middot; 1080p25 / 16:9 Master
-        </p>
       </div>
     </article>
   );
@@ -167,7 +162,6 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
 
 export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
-  const safeDeliverableUrl = sanitizeHref(project.deliverableUrl);
   const reels: Array<{
     id: string;
     code: string;
@@ -177,7 +171,8 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
     duration: string;
     posterKey?: string;
     posterUrl?: string;
-    videoSrc: string;
+    embedUrl: string;
+    driveUrl: string;
   }> = [
     {
       id: 'fomo',
@@ -185,9 +180,10 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       badge: '01 FOMO',
       shortLabel: 'Fomo Gelisah',
       title: 'Fomo Bikin Gelisah (9:16)',
-      duration: '0:16',
+      duration: '01:26 FULL',
       posterKey: 'reelVertical',
-      videoSrc: '/media/reels/ningkost-01-fomo.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1dK2PgKGY-qNeicOC1QR3gisWgn4VtZB2/preview',
+      driveUrl: 'https://drive.google.com/file/d/1dK2PgKGY-qNeicOC1QR3gisWgn4VtZB2/view'
     },
     {
       id: 'klitih',
@@ -195,9 +191,10 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       badge: '02 KLITIH',
       shortLabel: 'Remaja Klitih',
       title: 'Remaja Ikut Klitih (9:16)',
-      duration: '0:16',
+      duration: '01:40 FULL',
       posterKey: 'still1',
-      videoSrc: '/media/reels/ningkost-02-klitih.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1jVBmmWecIx3sNRqfVsAYjMqAJFQcTyJM/preview',
+      driveUrl: 'https://drive.google.com/file/d/1jVBmmWecIx3sNRqfVsAYjMqAJFQcTyJM/view'
     },
     {
       id: 'zul',
@@ -205,15 +202,18 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       badge: '03 ZUL',
       shortLabel: 'Fomo Zul',
       title: 'Fomo Bukan Salah Zul (9:16)',
-      duration: '0:16',
+      duration: '00:55 FULL',
       posterKey: 'still3',
-      videoSrc: '/media/reels/ningkost-03-zul.mp4'
+      embedUrl: 'https://drive.google.com/file/d/1M-M-JgiKSbL7Hk2d-Sh6rHgaOo9Ipehd/preview',
+      driveUrl: 'https://drive.google.com/file/d/1M-M-JgiKSbL7Hk2d-Sh6rHgaOo9Ipehd/view'
     }
   ];
   const [activeReelIdx, setActiveReelIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const activeReel = reels[activeReelIdx] ?? reels[0];
   const activePoster = activeReel.posterUrl || (activeReel.posterKey ? slot(activeReel.posterKey) : undefined) || slot('reelVertical') || project.coverImageUrl;
+  const safeReelEmbed = sanitizeVideoEmbedUrl(activeReel.embedUrl);
+  const safeReelDrive = sanitizeHref(activeReel.driveUrl);
 
   return (
     <article id={project.id} className="bh-board bh-board--crimson" aria-labelledby={`${project.id}-h`}>
@@ -270,17 +270,15 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       <div className="b02c-bottom">
         <div className="b02c-reel-player-wrap">
           <div className="b02c-reel-player screening-room theme-dark">
-            {isPlaying ? (
+            {isPlaying && safeReelEmbed ? (
               <>
-                <video
-                  key={activeReel.videoSrc}
-                  src={activeReel.videoSrc}
-                  poster={activePoster}
-                  controls
-                  autoPlay
-                  playsInline
-                  preload="metadata"
-                  className="reel-video-el print-hide"
+                <iframe
+                  key={safeReelEmbed}
+                  src={safeReelEmbed}
+                  title={activeReel.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="b02d-embed-iframe reel-embed-frame print-hide"
                 />
                 {activePoster && (
                   <img src={activePoster} alt={activeReel.title} width={540} height={960} className="print-only-art reel-print-poster" />
@@ -310,19 +308,31 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
               </>
             ) : null}
           </div>
-          {isPlaying && (
-            <button
-              type="button"
-              className="reel-close-btn print-hide"
-              onClick={() => setIsPlaying(false)}
-            >
-              {copy.closePlayer}
-            </button>
-          )}
+          <div className="b02c-drive-row print-hide">
+            {safeReelDrive && (
+              <a
+                href={safeReelDrive}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="b02d-drive-inline b02c-drive-link"
+              >
+                {copy.openDriveFull} &#8599;
+              </a>
+            )}
+            {isPlaying && (
+              <button
+                type="button"
+                className="reel-close-btn"
+                onClick={() => setIsPlaying(false)}
+              >
+                {copy.closePlayer}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="b02c-bot-right">
-          <div className="stack-grid" style={{ gap: 10 }}>
+          <div className="stack-grid" style={{ gap: 14 }}>
             <h4 className="b02c-h4">{project.contributionHeading}</h4>
             <p className="bh-copy-sm">{project.contributionText}</p>
           </div>
@@ -343,20 +353,6 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                 <span>{r.shortLabel}</span>
               </button>
             ))}
-          </div>
-          <div className="bh-qr-row">
-            <QrCodeSvg value={safeDeliverableUrl || 'https://instagram.com/izzulft'} size={48} />
-            <div>
-              <div className="mono-tag bh-qr-caption">{copy.finalArtwork}</div>
-              <a
-                href={safeDeliverableUrl || 'https://instagram.com/izzulft'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bh-qr-link"
-              >
-                {safeDeliverableUrl || 'instagram.com/izzulft'}
-              </a>
-            </div>
           </div>
           <div className="bh-grid-3 b02c-stills">
             <SlotVisual src={slot('still1')} label="Reel 01" ratio="3 / 4" onZoom={openZoom} className="bh-round-none" />
@@ -479,7 +475,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
 
       <div className="b02d-bottom">
         <div className="b02d-mid">
-          <div className="stack-grid" style={{ gap: 12 }}>
+          <div className="stack-grid" style={{ gap: 18, paddingTop: 6 }}>
             <h4 className="b02d-h4">{project.contributionHeading}</h4>
             <p className="bh-copy-sm">{project.contributionText}</p>
           </div>
