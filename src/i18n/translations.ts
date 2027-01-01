@@ -38,14 +38,20 @@ export interface DisciplineSpotlightCopy {
   items: SpotlightItemCopy[];
 }
 
-export interface CvTrackCopy {
-  label: string;
+export interface CvDocumentCopy {
   roleLine: string;
   summaryText: string;
-  experience: Array<{ org: string; period: string; title: string }>;
-  projects: Array<{ title: string; role: string; note: string }>;
-  tools: string[];
+  proofHighlights: Array<{ metric: string; label: string; detail: string }>;
+  experience: Array<{ org: string; period: string; title: string; bullets: string[] }>;
+  toolGroups: Array<{ label: string; items: string[] }>;
   capabilities: string[];
+  languages: Array<{ name: string; level: string }>;
+  visualStrip: Array<{ code: string; caption: string; src: string; alt: string }>;
+  projectGroups: Array<{
+    code: string;
+    heading: string;
+    items: Array<{ title: string; role: string; note: string }>;
+  }>;
 }
 
 export interface ProductionReelCopy {
@@ -140,12 +146,18 @@ export interface UiCopy {
     fullNameSub: string;
     summaryHeading: string;
     experienceHeading: string;
-    projectsHeading: string;
     educationHeading: string;
     toolsHeading: string;
     capabilitiesHeading: string;
+    languagesHeading: string;
+    pageTwoTitle: string;
+    visualStripHeading: string;
+    partnersHeading: string;
+    directContactHeading: string;
     qrCaption: string;
-    main: CvTrackCopy;
+    page1Tag: string;
+    page2Tag: string;
+    main: CvDocumentCopy;
   };
   closing: {
     clientsHeading: string;
@@ -324,7 +336,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     rail: {
       cv: 'CV',
-      cvAria: 'CV, open 1-page printable resume',
+      cvAria: 'CV, open 2-page A4 printable resume',
       langButton: 'EN',
       langAria: 'EN, switch language to Bahasa Indonesia'
     },
@@ -343,39 +355,164 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openCv: 'CV'
     },
     cv: {
-      dialogLabel: '1-Page CV of Izzulfata Ahsan As Sidqy',
-      printBtn: 'Print / Save 1-Page CV (PDF)',
+      dialogLabel: 'Full CV of Izzulfata Ahsan As Sidqy (2-Page A4)',
+      printBtn: 'Print / Save CV (A4 PDF)',
       close: 'Close',
-      fullNameSub: 'Izzulfata \u00b7 Yogyakarta, Indonesia \u00b7 STMM "MMTC"',
+      fullNameSub: 'Yogyakarta, Indonesia',
       summaryHeading: 'Profile Summary',
       experienceHeading: 'Experience',
-      projectsHeading: 'Selected Projects',
       educationHeading: 'Education',
       toolsHeading: 'Production Toolkit',
       capabilitiesHeading: 'Capabilities',
+      languagesHeading: 'Languages',
+      pageTwoTitle: 'Selected Works & Production Record',
+      visualStripHeading: 'Production Stills',
+      partnersHeading: 'Productions, Stations & Collaborators',
+      directContactHeading: 'Direct Contact',
       qrCaption: 'Scan for WhatsApp',
+      page1Tag: '01 / 02',
+      page2Tag: '02 / 02',
       main: {
-        label: 'Full CV',
         roleLine: 'Broadcast, Film, Photography & Full-Stack Web',
         summaryText:
-          'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) working across live broadcast ops (vMix, streaming, playback, camera), five short films and documentaries, motion graphics, Bukanofficial Photograph, and solo full-stack web development.',
+          'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) working across live broadcast operations (vMix switching, streaming, playback, studio camera), five completed short films and documentaries, motion graphics, Bukanofficial Photograph (65 curated frames), and solo full-stack web applications including Dhanis Production.',
+        proofHighlights: [
+          { metric: '05', label: 'Live Stations & Shows', detail: 'Evio, Flow, Ace One, Native, STMM' },
+          { metric: '05', label: 'Short Films & Docs', detail: 'DOP, AC & Online Editor' },
+          { metric: '65', label: 'Photos / 07 Genres', detail: 'Bukanofficial Personal Brand' },
+          { metric: '1,000+', label: 'Events / Web App', detail: 'Dhanis Production & Dhanis AI' }
+        ],
         experience: [
-          { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator (live multi-cam)' },
-          { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback Operator & vMix Operator' },
-          { org: 'STMM On Air TV / Radio', period: '2026', title: 'Production Documentation & Studio Support' },
-          { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Band, Stage, Gigs, Sports, Culture & Portraits (65 frames)' },
-          { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
+          {
+            org: 'Evio Multimedia (Batch #4)',
+            period: '2026',
+            title: 'vMix Operator & Stream Operator',
+            bullets: [
+              'Operated live 1080p60 multi-cam switching (HDMI/SDI & NDI) with real-time graphics overlays and lower-thirds.',
+              'Monitored RTMP/SRT stream stability and local program recording throughout live broadcast runs.'
+            ]
+          },
+          {
+            org: 'Flow Media',
+            period: '2026',
+            title: 'Camera Person (Multi-Cam)',
+            bullets: [
+              'Operated a broadcast studio camera on pedestal with intercom comms during ON AIR TKP live production.',
+              'Maintained framing, focus pulls, and shot transitions following director cues in real time.'
+            ]
+          },
+          {
+            org: 'Ace One Radio & Native Radio',
+            period: '2026',
+            title: 'Playback Operator & vMix Operator',
+            bullets: [
+              'Cued VT, bumpers, stingers, and audio tracks on schedule, including Drama Radio KISMIS at Ace One Radio.',
+              'Ran the vMix control desk for the live News Bulletin Radio broadcast at Native Radio.'
+            ]
+          },
+          {
+            org: 'Bukanofficial (Personal Brand)',
+            period: '2025 - 2026',
+            title: 'Photographer & Visual Director',
+            bullets: [
+              'Shot and curated 65 selected images across 7 distinct genres: Band, Stage, Gigs, Sports, Culture, Portraits, and Event Docs.',
+              'Handled low-light stage exposure, 1/1000s sports burst capture, contact-sheet culling, Lightroom grading, and Photoshop retouching.'
+            ]
+          },
+          {
+            org: 'Dhanis Production',
+            period: '2025 - 2026',
+            title: 'Solo Full-Stack / Lead Builder',
+            bullets: [
+              'Built a live sound, lighting, and staging rental catalog platform serving 1,000+ events across DIY & Central Java.',
+              'Designed the PostgreSQL schema, internal operations portal, and Dhanis AI package recommendation assistant on Vercel.'
+            ]
+          }
         ],
-        projects: [
-          { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
-          { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
-          { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
-          { title: 'Bukanofficial Photograph (65 Frames)', role: 'Photographer', note: '7 categories: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
-          { title: 'Dhanis Production Web App', role: 'Lead Builder', note: 'Full-stack event rental platform (React, PostgreSQL, Dhanis AI & Vercel)' },
-          { title: 'Portfolio 2026 Web App', role: 'Frontend / Motion', note: 'Bilingual EN/ID, /photography (65 frames), 1080p Showreel, /studies, /archive & 5 BTS pages' }
+        toolGroups: [
+          { label: 'Broadcast & Live', items: ['OBS Studio', 'NDI / SDI / Capture', 'RTMP / SRT Stream', 'Playback Cueing'] },
+          { label: 'Post & Camera', items: ['DaVinci Resolve', 'Photoshop', 'CapCut', 'Multi-Cam & Gimbal'] },
+          { label: 'Web & Data', items: ['React 19', 'TypeScript', 'PostgreSQL', 'GSAP & Vercel'] }
         ],
-        tools: ['vMix Live', 'OBS Studio', 'NDI / SDI / Capture', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI'],
-        capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Motion UI']
+        capabilities: [
+          'Live Broadcast & vMix',
+          'Camera & DOP',
+          'Video Edit & Color',
+          'Motion Graphics',
+          'Stage Photography',
+          'Visual Direction',
+          'Full-Stack Web',
+          'Motion UI'
+        ],
+        languages: [
+          { name: 'Bahasa Indonesia', level: 'Native / Active' },
+          { name: 'English', level: 'Working Proficiency' }
+        ],
+        visualStrip: [
+          {
+            code: '01',
+            caption: 'Live Broadcast Ops',
+            src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+            alt: 'STMM ON AIR live broadcast control room switching monitors'
+          },
+          {
+            code: '02',
+            caption: 'Narrative Film Set',
+            src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
+            alt: 'Crimson-lit cinema narrative studio set'
+          },
+          {
+            code: '03',
+            caption: 'Bukanofficial Stage',
+            src: '/media/photography/band/bd-09-axpo-halo-fullband.webp',
+            alt: 'M4HAKAL full-band live concert performance under halo stage beams'
+          },
+          {
+            code: '04',
+            caption: 'Dhanis Pro Web App',
+            src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+            alt: 'Dhanis Production desktop web platform preview'
+          }
+        ],
+        projectGroups: [
+          {
+            code: '01',
+            heading: 'Short Films, Documentary & Podcast',
+            items: [
+              { title: 'Sebab Akibat', role: 'DOP', note: 'Narrative short film lighting and composition at STMM MMTC Yogyakarta.' },
+              { title: "How's It Going to End", role: 'Assistant Camera', note: 'Cinema rig assembly, monitor prep, and on-set camera support.' },
+              { title: 'Dokumenter Garis Tangan Pengrajin (08:39)', role: 'Camera & Online Editor', note: 'Field documentary shoot and full online assembly cut.' },
+              { title: 'Short Movie: Kenapa? (03:31) & Harga Sebuah Mimpi', role: 'DOP / Camera', note: '9:16 vertical short fiction film and silent short narrative.' },
+              { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Full episode color grade and three 1080x1920 vertical Shorts cuts.' }
+            ]
+          },
+          {
+            code: '02',
+            heading: 'Motion Graphics, ILM & Showreel',
+            items: [
+              { title: 'ILM Balik Botolnya (1080p25)', role: 'Motion Designer', note: 'Subtitled public-service motion video formatted for broadcast output.' },
+              { title: 'Algoritma Scroll (16:9 Explainer)', role: 'Motion Designer', note: 'Kinetic typography, vector scenes, and timed audio sync in After Effects.' },
+              { title: 'Master Showreel 2026 (0:45 / 1080p)', role: 'Editor & Motion', note: 'Full HD 1920x1080 cut spanning broadcast ops, films, concerts, and web builds.' }
+            ]
+          },
+          {
+            code: '03',
+            heading: 'Bukanofficial Photograph (65 Frames / 7 Genres)',
+            items: [
+              { title: 'Band, Stage & Gigs (30 Frames)', role: 'Photographer', note: 'M4HAKAL (AXPO & LOTM), The Lucy (25AM & Chroma), The Gardens, Showklik 2025, Symphonima, and APKRIND.' },
+              { title: 'Sports & Cultural Documentary (15 Frames)', role: 'Photographer', note: 'Futsal 2026 indoor action (UNY & STMM) and Kirab Budaya 2026 natural-light procession.' },
+              { title: 'Portraits & Broadcast Docs (20 Frames)', role: 'Photographer', note: 'Numinous Crew, Petak Umpet, UPNext control room, Showklik FOH, Inaugurasi 2026, and BBC News visit.' }
+            ]
+          },
+          {
+            code: '04',
+            heading: 'Full-Stack Web & AI Engineering',
+            items: [
+              { title: 'Dhanis Production Web App & Dhanis AI', role: 'Solo Lead Builder', note: 'Live event gear catalog, PostgreSQL database, internal ops portal, and Dhanis AI package advisor.' },
+              { title: 'Portfolio 2026 Web App', role: 'Frontend / Motion', note: 'Bilingual EN/ID platform built with React 19, TypeScript, GSAP, 65-frame gallery, /studies, /archive, and 5 BTS pages.' }
+            ]
+          }
+        ]
       }
     },
     closing: {
@@ -729,7 +866,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     rail: {
       cv: 'CV',
-      cvAria: 'CV, buka ringkasan CV 1 halaman',
+      cvAria: 'CV, buka CV lengkap 2 halaman A4',
       langButton: 'ID',
       langAria: 'ID, ganti bahasa ke English'
     },
@@ -748,39 +885,164 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openCv: 'CV'
     },
     cv: {
-      dialogLabel: 'CV 1 Halaman Izzulfata Ahsan As Sidqy',
-      printBtn: 'Cetak / Simpan CV 1 Halaman (PDF)',
+      dialogLabel: 'CV Lengkap Izzulfata Ahsan As Sidqy (2 Halaman A4)',
+      printBtn: 'Cetak / Simpan CV (PDF A4)',
       close: 'Tutup',
-      fullNameSub: 'Izzulfata \u00b7 Yogyakarta, Indonesia \u00b7 STMM "MMTC"',
+      fullNameSub: 'Yogyakarta, Indonesia',
       summaryHeading: 'Ringkasan Profil',
       experienceHeading: 'Pengalaman',
-      projectsHeading: 'Proyek Pilihan',
       educationHeading: 'Pendidikan',
       toolsHeading: 'Perangkat Produksi',
       capabilitiesHeading: 'Keahlian Utama',
+      languagesHeading: 'Bahasa',
+      pageTwoTitle: 'Lampiran Proyek & Rekam Produksi',
+      visualStripHeading: 'Cuplikan Produksi',
+      partnersHeading: 'Produksi, Stasiun & Kolaborator',
+      directContactHeading: 'Kontak Langsung',
       qrCaption: 'Pindai untuk WhatsApp',
+      page1Tag: '01 / 02',
+      page2Tag: '02 / 02',
       main: {
-        label: 'CV Lengkap',
         roleLine: 'Broadcast, Film, Fotografi & Web Full-Stack',
         summaryText:
-          'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang aktif di siaran langsung (vMix, streaming, playback, kamera), 5 film pendek & dokumenter, motion graphics, Bukanofficial Photograph, serta pengembangan web full-stack mandiri.',
+          'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang aktif menangani siaran langsung (switching vMix, streaming, playback, kamera studio), lima film pendek dan dokumenter, motion graphics, Bukanofficial Photograph (65 karya terkurasi), serta aplikasi web full-stack mandiri termasuk Dhanis Production.',
+        proofHighlights: [
+          { metric: '05', label: 'Stasiun & Produksi Live', detail: 'Evio, Flow, Ace One, Native, STMM' },
+          { metric: '05', label: 'Film Pendek & Dokumenter', detail: 'DOP, Asisten Kamera & Editor' },
+          { metric: '65', label: 'Foto / 07 Kategori', detail: 'Bukanofficial Personal Brand' },
+          { metric: '1.000+', label: 'Acara / Web Full-Stack', detail: 'Dhanis Production & Dhanis AI' }
+        ],
         experience: [
-          { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream (live multi-cam)' },
-          { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Operator Playback & Operator vMix' },
-          { org: 'STMM On Air TV / Radio', period: '2026', title: 'Dokumentasi Produksi & Dukungan Studio' },
-          { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Foto Band, Stage, Gigs, Olahraga, Budaya & Potret (65 foto)' },
-          { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
+          {
+            org: 'Evio Multimedia (Batch #4)',
+            period: '2026',
+            title: 'Operator vMix & Operator Stream',
+            bullets: [
+              'Mengoperasikan switching multi-kamera live 1080p60 (HDMI/SDI & NDI) beserta overlay grafis dan lower-third secara real-time.',
+              'Memantau stabilitas stream RTMP/SRT dan perekaman program lokal selama produksi siaran berlangsung.'
+            ]
+          },
+          {
+            org: 'Flow Media',
+            period: '2026',
+            title: 'Camera Person (Multi-Kamera)',
+            bullets: [
+              'Mengoperasikan kamera broadcast studio pada pedestal dengan sistem interkom dalam produksi siaran langsung ON AIR TKP (Tawa Kejadian Perkara).',
+              'Menjaga komposisi framing, fokus, dan perpindahan shot mengikuti arahan pengarah acara secara real-time.'
+            ]
+          },
+          {
+            org: 'Ace One Radio & Native Radio',
+            period: '2026',
+            title: 'Operator Playback & Operator vMix',
+            bullets: [
+              'Menangani cueing VT, bumper, stinger, dan track audio sesuai rundown, termasuk produksi Drama Radio KISMIS di Ace One Radio.',
+              'Mengoperasikan meja vMix ruang kontrol ON AIR pada produksi News Bulletin Radio di Native Radio.'
+            ]
+          },
+          {
+            org: 'Bukanofficial (Personal Brand)',
+            period: '2025 - 2026',
+            title: 'Fotografer & Visual Director',
+            bullets: [
+              'Memotret dan mengurasi 65 karya pilihan ke dalam 7 kategori murni: Band, Stage, Gigs, Olahraga, Budaya, Potret, dan Dokumentasi Acara.',
+              'Menangani pemotretan low-light dan shutter cepat 1/1000s, seleksi contact sheet, color grading Lightroom, dan retouching Photoshop.'
+            ]
+          },
+          {
+            org: 'Dhanis Production',
+            period: '2025 - 2026',
+            title: 'Solo Full-Stack / Lead Builder',
+            bullets: [
+              'Membangun secara mandiri platform katalog sewa alat sound, lighting, dan panggung untuk vendor yang melayani 1.000+ acara di DIY & Jawa Tengah.',
+              'Merancang skema database PostgreSQL, portal operasional internal, dan asisten rekomendasi paket otomatis Dhanis AI di Vercel.'
+            ]
+          }
         ],
-        projects: [
-          { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
-          { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
-          { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
-          { title: 'Bukanofficial Photograph (65 Foto)', role: 'Fotografer', note: '7 kategori: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
-          { title: 'Aplikasi Web Dhanis Production', role: 'Lead Builder', note: 'Platform sewa alat event full-stack (React, PostgreSQL, Dhanis AI & Vercel)' },
-          { title: 'Website Portofolio 2026', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
+        toolGroups: [
+          { label: 'Broadcast & Live', items: ['OBS Studio', 'NDI / SDI / Capture', 'RTMP / SRT Stream', 'Playback Cueing'] },
+          { label: 'Pasca & Kamera', items: ['DaVinci Resolve', 'Photoshop', 'CapCut', 'Multi-Cam & Gimbal'] },
+          { label: 'Web & Data', items: ['React 19', 'TypeScript', 'PostgreSQL', 'GSAP & Vercel'] }
         ],
-        tools: ['vMix Live', 'OBS Studio', 'NDI / SDI / Capture', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI'],
-        capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', 'Motion UI']
+        capabilities: [
+          'Live Broadcast & vMix',
+          'Kamera & DOP',
+          'Editing & Warna',
+          'Motion Graphics',
+          'Foto Panggung',
+          'Arahan Visual',
+          'Web Full-Stack',
+          'Motion UI'
+        ],
+        languages: [
+          { name: 'Bahasa Indonesia', level: 'Aktif / Penutur Asli' },
+          { name: 'English', level: 'Komunikasi Kerja' }
+        ],
+        visualStrip: [
+          {
+            code: '01',
+            caption: 'Ruang Kontrol Live',
+            src: '/media/ingested/proj-01a/01-01-hero-onair-control.webp',
+            alt: 'Monitor switching ruang kontrol siaran langsung STMM ON AIR'
+          },
+          {
+            code: '02',
+            caption: 'Set Film Naratif',
+            src: '/media/ingested/proj-01c/01-01-hero-red-studio.webp',
+            alt: 'Set studio film pendek dengan tata cahaya merah'
+          },
+          {
+            code: '03',
+            caption: 'Panggung Bukanofficial',
+            src: '/media/photography/band/bd-09-axpo-halo-fullband.webp',
+            alt: 'Penampilan konser penuh M4HAKAL di bawah sorot lampu panggung'
+          },
+          {
+            code: '04',
+            caption: 'Web Dhanis Production',
+            src: '/media/ingested/proj-04a/01-01-dhanis-desktop.webp',
+            alt: 'Pratinjau desktop platform web Dhanis Production'
+          }
+        ],
+        projectGroups: [
+          {
+            code: '01',
+            heading: 'Film Pendek, Dokumenter & Podcast',
+            items: [
+              { title: 'Sebab Akibat', role: 'DOP', note: 'Tata cahaya dan komposisi film pendek naratif di STMM MMTC Yogyakarta.' },
+              { title: "How's It Going to End", role: 'Asisten Kamera', note: 'Perakitan rig kamera sinema, persiapan monitor, dan dukungan kru di lokasi.' },
+              { title: 'Dokumenter Garis Tangan Pengrajin (08:39)', role: 'Kamera & Editor Online', note: 'Pengambilan gambar lapangan dan penyusunan editing online penuh.' },
+              { title: 'Short Movie: Kenapa? (03:31) & Harga Sebuah Mimpi', role: 'DOP / Kamera', note: 'Film pendek fiksi vertikal 9:16 dan film pendek naratif bisu.' },
+              { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Color grading episode penuh dan tiga klip vertikal 1080x1920.' }
+            ]
+          },
+          {
+            code: '02',
+            heading: 'Motion Graphics, ILM & Showreel',
+            items: [
+              { title: 'ILM Balik Botolnya (1080p25)', role: 'Motion Designer', note: 'Video layanan masyarakat bersubtitle dengan standar output siaran.' },
+              { title: 'Algoritma Scroll (16:9 Explainer)', role: 'Motion Designer', note: 'Tipografi kinetik, adegan vektor, dan sinkronisasi audio di After Effects.' },
+              { title: 'Master Showreel 2026 (0:45 / 1080p)', role: 'Editor & Motion', note: 'Kompilasi Full HD 1920x1080 dari siaran langsung, film, konser, dan web.' }
+            ]
+          },
+          {
+            code: '03',
+            heading: 'Bukanofficial Photograph (65 Foto / 7 Kategori)',
+            items: [
+              { title: 'Band, Stage & Gigs (30 Foto)', role: 'Fotografer', note: 'M4HAKAL (AXPO & LOTM), The Lucy (25AM & Chroma), The Gardens, Showklik 2025, Symphonima, dan APKRIND.' },
+              { title: 'Olahraga & Dokumenter Budaya (15 Foto)', role: 'Fotografer', note: 'Liputan aksi indoor Futsal 2026 (UNY & STMM) serta prosesi cahaya alami Kirab Budaya 2026.' },
+              { title: 'Potret & Dokumentasi Broadcast (20 Foto)', role: 'Fotografer', note: 'Numinous Crew, Petak Umpet, ruang kontrol UPNext, meja FOH Showklik, Inaugurasi 2026, dan kunjungan BBC News.' }
+            ]
+          },
+          {
+            code: '04',
+            heading: 'Pengembangan Web Full-Stack & AI',
+            items: [
+              { title: 'Aplikasi Web Dhanis Production & Dhanis AI', role: 'Solo Lead Builder', note: 'Katalog sewa alat event real-time, database PostgreSQL, portal operasional internal, dan asisten Dhanis AI.' },
+              { title: 'Website Portofolio 2026', role: 'Frontend / Motion', note: 'Platform dwibahasa EN/ID berbasis React 19, TypeScript, GSAP, galeri 65 foto, /studies, /archive, dan 5 halaman BTS.' }
+            ]
+          }
+        ]
       }
     },
     closing: {
