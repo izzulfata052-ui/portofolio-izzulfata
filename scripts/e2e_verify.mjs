@@ -190,20 +190,20 @@ try {
       b04a: check('#proj-04a [data-brand-logo]')
     };
   });
-  assert.equal(homeLogoAudit.contact.count, 11, `Expected 11 official collaborator logos in #contact, got ${homeLogoAudit.contact.count}`);
+  assert.equal(homeLogoAudit.contact.count, 12, `Expected 12 official collaborator logos in #contact, got ${homeLogoAudit.contact.count}`);
   assert.equal(homeLogoAudit.b01a.count, 4, `Expected 4 station logos in #proj-01a, got ${homeLogoAudit.b01a.count}`);
   assert.equal(homeLogoAudit.b01b.count, 1, `Expected 1 Ningkost logo in #proj-01b, got ${homeLogoAudit.b01b.count}`);
   assert.equal(homeLogoAudit.sec03.count, 1, `Expected 1 Bukanofficial mark in #section-03, got ${homeLogoAudit.sec03.count}`);
-  assert.equal(homeLogoAudit.b03a.count, 2, `Expected 2 brand marks in #proj-03a, got ${homeLogoAudit.b03a.count}`);
+  assert.equal(homeLogoAudit.b03a.count, 3, `Expected 3 brand marks in #proj-03a, got ${homeLogoAudit.b03a.count}`);
   assert.equal(homeLogoAudit.b03b.count, 2, `Expected 2 brand marks in #proj-03b, got ${homeLogoAudit.b03b.count}`);
-  assert.equal(homeLogoAudit.b03c.count, 1, `Expected 1 The Gardens crest in #proj-03c, got ${homeLogoAudit.b03c.count}`);
+  assert.equal(homeLogoAudit.b03c.count, 2, `Expected 2 brand marks in #proj-03c, got ${homeLogoAudit.b03c.count}`);
   assert.equal(homeLogoAudit.b03f.count, 1, `Expected 1 Numinous Production logo in #proj-03f, got ${homeLogoAudit.b03f.count}`);
   assert.equal(homeLogoAudit.b03g.count, 1, `Expected 1 Showklik logo in #proj-03g, got ${homeLogoAudit.b03g.count}`);
   assert.equal(homeLogoAudit.b04a.count, 1, `Expected 1 Dhanis Production logo in #proj-04a, got ${homeLogoAudit.b04a.count}`);
   for (const [k, v] of Object.entries(homeLogoAudit)) {
     assert.deepEqual(v.bad, [], `Broken/unsized brand logos in ${k}: ${v.bad.join(', ')}`);
   }
-  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, 25 official home logos, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
+  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, 28 official home logos, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
   // CHECK 3: Auto-crossfade Hero slideshow (4 frames, clean chrome) + Bukanofficial Photograph + Master Showreel MP4
   assert.equal(await page.locator('.hero-tc-readout').count(), 0, 'SMPTE timer next to 2026 must be removed');
@@ -1014,6 +1014,18 @@ try {
   );
   assert.equal(phtHubLogo.length, 1, 'Expected Bukanofficial hub logo lockup on /photography');
   assert.ok(phtHubLogo[0].ok && phtHubLogo[0].sized, `Broken/unsized /photography hub logo: ${JSON.stringify(phtHubLogo)}`);
+  const phtLucyLogos = await page.locator('[data-brand-logo="pht-shoot-the-lucy"], [data-brand-logo="pht-shoot-the-lucy-gigs"]').evaluateAll((els) =>
+    els.map((i) => ({
+      key: i.getAttribute('data-brand-logo'),
+      ok: i.complete && i.naturalWidth > 0,
+      sized: Boolean(i.getAttribute('width') && i.getAttribute('height')),
+      src: i.getAttribute('src')
+    }))
+  );
+  assert.equal(phtLucyLogos.length, 2, `Expected 2 The Lucy shoot logos on /photography hub, got ${phtLucyLogos.length}`);
+  for (const l of phtLucyLogos) {
+    assert.ok(l.ok && l.sized, `Broken/unsized The Lucy shoot logo: ${JSON.stringify(l)}`);
+  }
   assert.equal(await page.locator('[data-pht-frame]').count(), 65, 'Expected 65 verified frames on /photography hub');
 
   await page.evaluate(async () => {

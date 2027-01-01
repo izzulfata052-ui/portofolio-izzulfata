@@ -1012,6 +1012,12 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         url: 'https://drive.google.com/drive/folders/1cI0WRLKa8GMehSY7n2fV1ZG3GNfyThAq',
         noteEn: 'The Gardens crest PNG logo',
         noteId: 'Logo PNG resmi The Gardens'
+      },
+      {
+        name: 'The Lucy',
+        url: 'https://drive.google.com/drive/folders/1LWmodqvwnmHdn53hPhHdDBhZhetkwJJn',
+        noteEn: 'The Lucy official PNG logo',
+        noteId: 'Logo PNG resmi The Lucy'
       }
     ]
   }

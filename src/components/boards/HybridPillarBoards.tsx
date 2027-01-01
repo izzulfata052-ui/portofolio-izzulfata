@@ -322,6 +322,15 @@ export function PhotoEditorialBoard({
                 data-brand-logo="03a-mahakal"
               />
               <img
+                src="/media/logos/brands/the-lucy.webp"
+                alt="The Lucy"
+                width={560}
+                height={258}
+                loading="eager"
+                className="board-brand-img board-brand-img--tall"
+                data-brand-logo="03a-thelucy"
+              />
+              <img
                 src="/media/logos/brands/bukanofficial-light.webp"
                 alt="Bukanofficial"
                 width={521}
@@ -449,6 +458,15 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
                   loading="eager"
                   className="board-brand-img board-brand-img--crest"
                   data-brand-logo="03c-thegardens"
+                />
+                <img
+                  src="/media/logos/brands/the-lucy.webp"
+                  alt="The Lucy"
+                  width={560}
+                  height={258}
+                  loading="eager"
+                  className="board-brand-img board-brand-img--tall"
+                  data-brand-logo="03c-thelucy"
                 />
               </div>
             )}

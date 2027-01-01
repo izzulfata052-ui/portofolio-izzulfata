@@ -379,6 +379,17 @@ export function PhotographyPage({
                                 data-brand-logo="pht-shoot-mahakal"
                               />
                             )}
+                            {shoot.id === 'the-lucy-band' && (
+                              <img
+                                src="/media/logos/brands/the-lucy.webp"
+                                alt="The Lucy"
+                                width={560}
+                                height={258}
+                                loading="eager"
+                                className="pht-shoot-brand pht-shoot-brand--crest"
+                                data-brand-logo="pht-shoot-the-lucy"
+                              />
+                            )}
                             {(shoot.id === 'showklik-stage' || shoot.id === 'showklik-inaugurasi-docs') && (
                               <img
                                 src={
@@ -395,19 +406,30 @@ export function PhotographyPage({
                               />
                             )}
                             {shoot.id === 'club-and-diy-gigs' && (
-                              <img
-                                src={
-                                  isDark
-                                    ? '/media/logos/brands/the-gardens-light.webp'
-                                    : '/media/logos/brands/the-gardens-dark.webp'
-                                }
-                                alt="The Gardens"
-                                width={342}
-                                height={320}
-                                loading="eager"
-                                className="pht-shoot-brand pht-shoot-brand--crest"
-                                data-brand-logo="pht-shoot-the-gardens"
-                              />
+                              <>
+                                <img
+                                  src={
+                                    isDark
+                                      ? '/media/logos/brands/the-gardens-light.webp'
+                                      : '/media/logos/brands/the-gardens-dark.webp'
+                                  }
+                                  alt="The Gardens"
+                                  width={342}
+                                  height={320}
+                                  loading="eager"
+                                  className="pht-shoot-brand pht-shoot-brand--crest"
+                                  data-brand-logo="pht-shoot-the-gardens"
+                                />
+                                <img
+                                  src="/media/logos/brands/the-lucy.webp"
+                                  alt="The Lucy"
+                                  width={560}
+                                  height={258}
+                                  loading="eager"
+                                  className="pht-shoot-brand pht-shoot-brand--crest"
+                                  data-brand-logo="pht-shoot-the-lucy-gigs"
+                                />
+                              </>
                             )}
                             {shoot.id === 'profile-and-numinous' && (
                               <img

@@ -709,7 +709,15 @@ export const defaultPortfolioState: PortfolioState = {
         logoHeight: 130,
         isTemplateSlot: false
       },
-      { id: 'col-10', name: 'The Lucy', category: 'Concert Photo', isTemplateSlot: false },
+      {
+        id: 'col-10',
+        name: 'The Lucy',
+        category: 'Concert Photo',
+        logoUrl: '/media/logos/brands/the-lucy.webp',
+        logoWidth: 560,
+        logoHeight: 258,
+        isTemplateSlot: false
+      },
       {
         id: 'col-11',
         name: 'Numinous Production',
