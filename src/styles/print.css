@@ -414,9 +414,8 @@
     border: 0 !important;
     border-radius: 0 !important;
     min-height: 277mm !important;
-    grid-template-rows: auto auto 1fr auto !important;
-    padding: 8.5mm 9.5mm !important;
-    gap: 17px !important;
+    padding: 9mm 10mm !important;
+    gap: 18px !important;
   }
   body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-header {
     grid-template-columns: minmax(0, 1fr) auto !important;

@@ -3031,19 +3031,6 @@
 }
 .cv-qr-text { display: grid; gap: 1px; font-family: var(--font-mono); font-size: 0.66rem; color: #48505E; }
 .cv-qr-text strong { font-size: 0.69rem; font-weight: 700; color: #13161D; }
-.cv-sheet-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px 14px;
-  padding-top: 10px;
-  border-top: 1px solid #E2E8F0;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #48505E;
-}
 
 /* Clean ATS Edition (Pure White, 1-Column Strict Parse Order) */
 .cv-sheet[data-cv-style="ats"] {
@@ -3056,7 +3043,6 @@
 .cv-sheet[data-cv-style="ats"] .cv-contact-icon,
 .cv-sheet[data-cv-style="ats"] .cv-toolkit-logos,
 .cv-sheet[data-cv-style="ats"] .cv-qr-box,
-.cv-sheet[data-cv-style="ats"] .cv-sheet-footer,
 .cv-sheet[data-cv-style="ats"] .cv-tl-period {
   display: none;
 }

@@ -160,7 +160,7 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     closingArchive: 'Open Full Archive (17 Works)',
     closingStudies: 'Read 4 Production Studies',
     closingHome: 'Back to Monograph',
-    closingCv: 'Open 3-Track CV',
+    closingCv: 'Open CV',
     loadingLabel: 'Loading Production Page...',
     folderLabel: 'Drive Folder',
     drivePhotoBtn: 'Open Photo Folder (Drive)',
@@ -203,7 +203,7 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     closingArchive: 'Buka Arsip Lengkap (17 Karya)',
     closingStudies: 'Baca 4 Studi Produksi',
     closingHome: 'Kembali ke Monograf',
-    closingCv: 'Buka CV 3 Jalur',
+    closingCv: 'Buka CV',
     loadingLabel: 'Memuat Halaman Produksi...',
     folderLabel: 'Folder Drive',
     drivePhotoBtn: 'Buka Folder Foto (Drive)',
@@ -504,7 +504,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/1nDH0CGSxWS5X62FHTAOhCjgR9j0XreoB',
     driveVideoUrl: 'https://drive.google.com/drive/folders/1TODPbUwO9bG2oDWMm3scwn1dWxQgw0tM',
-    gear: ['vMix Live Switcher', 'Hollyland Wireless Comms', 'Sony HD Camcorder', 'Quad Multiview', 'RTMP / SRT Stream'],
+    gear: ['vMix Live Switcher', 'Hollyland Wireless Comms', 'HD Broadcast Camcorder', 'Quad Multiview', 'RTMP / SRT Stream'],
     en: {
       title: 'Evio Multimedia',
       subtitle: 'Batch #4 Training, Multi-Cam Switching & Live Production',
@@ -786,16 +786,16 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
         height: 1400,
         objectPosition: 'center 42%',
         en: {
-          title: 'Sony HD Broadcast Camcorder',
+          title: 'HD Broadcast Camcorder',
           tag: 'CAMERA GEAR',
-          caption: 'Handheld inspection of the labeled Evio Sony HD camcorder prior to tripod mounting.',
-          alt: 'Close-up photo of an Evio Multimedia Sony HD broadcast camcorder held before setup'
+          caption: 'Handheld inspection of the labeled Evio HD camcorder prior to tripod mounting.',
+          alt: 'Close-up photo of an Evio Multimedia HD broadcast camcorder held before setup'
         },
         idText: {
-          title: 'Camcorder Broadcast Sony HD',
+          title: 'Camcorder Broadcast HD',
           tag: 'UNIT KAMERA',
-          caption: 'Pemeriksaan fisik unit camcorder Sony HD berlabel Evio sebelum dipasang ke tripod.',
-          alt: 'Foto dekat camcorder broadcast Sony HD milik Evio Multimedia sebelum pemasangan'
+          caption: 'Pemeriksaan fisik unit camcorder HD berlabel Evio sebelum dipasang ke tripod.',
+          alt: 'Foto dekat camcorder broadcast HD milik Evio Multimedia sebelum pemasangan'
         }
       },
       {

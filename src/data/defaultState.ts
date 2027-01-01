@@ -195,8 +195,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['35mm', 'f/1.8', '1/250s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'Pit and side-wing position check -> burst capture on Sony ILCE-6300 -> contact sheet culling -> Lightroom tonal grading -> Photoshop cleanup & export.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Adobe Photoshop', 'Fisheye & Fast Prime'],
+        'Pit and side-wing position check -> burst capture -> contact sheet culling -> Lightroom tonal grading -> Photoshop cleanup & export.',
+      gearStack: ['Mirrorless Camera', 'Adobe Lightroom', 'Adobe Photoshop', 'Fisheye & Fast Prime'],
       fieldNotes:
         'Prioritized clean instrument silhouettes, eye contact, and natural skin tones under deep red washes and tungsten spotlights.',
       deliverables: [
@@ -229,8 +229,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['35mm', 'f/2.2', '1/320s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'FOH wide metering across lighting cues -> high-contrast RAW/JPG capture on Sony ILCE-6300 -> highlight recovery & color separation in Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Wide-Angle Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
+        'FOH wide metering across lighting cues -> high-contrast RAW/JPG capture -> highlight recovery & color separation in Lightroom.',
+      gearStack: ['Mirrorless Camera', 'Wide-Angle Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes:
         'Framed full stage geometry so beams, truss rigs, and performer silhouettes read clearly before individual close-ups.',
       deliverables: [
@@ -270,8 +270,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['35mm', 'f/2.0', '1/250s', 'ISO 1600'],
     dossier: {
       signalFlow:
-        'Venue soundcheck metering -> floor-level & drum-riser capture on Sony ILCE-6300 -> strobe & ambient mix -> Lightroom film-tone grading.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
+        'Venue soundcheck metering -> floor-level & drum-riser capture -> strobe & ambient mix -> Lightroom film-tone grading.',
+      gearStack: ['Mirrorless Camera', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes:
         'Worked close to performers and amplifiers inside low-ceiling venues while keeping crowd energy and stage texture intact.',
       deliverables: [
@@ -311,8 +311,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['50mm', 'f/2.8', '1/1000s', 'ISO 800'],
     dossier: {
       signalFlow:
-        'Goal-line positioning -> 1/1000s continuous burst on Sony ILCE-6300 -> action peak culling -> Lightroom flicker white-balance & contrast grade.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'High-Shutter Burst Mode', 'Adobe Lightroom'],
+        'Goal-line positioning -> 1/1000s continuous burst -> action peak culling -> Lightroom flicker white-balance & contrast grade.',
+      gearStack: ['Mirrorless Camera', 'High-Shutter Burst Mode', 'Adobe Lightroom'],
       fieldNotes:
         'Anticipated keeper dives and touchline tackles early to freeze crisp limb separation and clean net geometry.',
       deliverables: [
@@ -351,8 +351,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['35mm', 'f/2.8', '1/500s', 'ISO 400'],
     dossier: {
       signalFlow:
-        'Route walk ahead of procession -> natural-light editorial capture on Sony ILCE-6300 -> sequence pacing -> cohesive warm Lightroom grade.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Ambient Daylight Metering', 'Adobe Lightroom'],
+        'Route walk ahead of procession -> natural-light editorial capture -> sequence pacing -> cohesive warm Lightroom grade.',
+      gearStack: ['Mirrorless Camera', 'Ambient Daylight Metering', 'Adobe Lightroom'],
       fieldNotes:
         'Retained authentic skin tones and textile weaves across harsh midday sun, drifting incense, and sheer window-lit interiors.',
       deliverables: [
@@ -391,8 +391,8 @@ const baseProjects: PortfolioState['projects'] = [
     exifMeta: ['50mm', 'f/2.0', '1/400s', 'ISO 200'],
     dossier: {
       signalFlow:
-        'Location scouting & wardrobe color check -> posed/candid framing on Sony ILCE-6300 -> color & B&W look matching in Lightroom/Photoshop.',
-      gearStack: ['Sony ILCE-6300 (a6300)', '50mm Portrait Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
+        'Location scouting & wardrobe color check -> posed/candid framing -> color & B&W look matching in Lightroom/Photoshop.',
+      gearStack: ['Mirrorless Camera', '50mm Portrait Framing', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes:
         'Balanced crisp sunlight shadow lines against urban concrete and brick textures to keep subjects separated and effortless.',
       deliverables: [
@@ -433,7 +433,7 @@ const baseProjects: PortfolioState['projects'] = [
     dossier: {
       signalFlow:
         'Control-room and stage-wing documentation -> silent shutter capture -> accurate crew-vs-photographer crediting -> Lightroom delivery sets.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Low-Light Event Coverage'],
+      gearStack: ['Mirrorless Camera', 'Adobe Lightroom', 'Low-Light Event Coverage'],
       fieldNotes:
         'Kept credits clear and honest, separating my photography coverage from shows where I actually ran the switcher or FOH desk.',
       deliverables: [
@@ -566,7 +566,7 @@ export const defaultPortfolioState: PortfolioState = {
       { id: 'pr', code: 'Pr', name: 'Premiere Pro & Resolve', bg: '#181715', fg: '#EFECE6', note: 'Offline/online edit & color grading' },
       { id: 'ae', code: 'Ae', name: 'After Effects', bg: '#181715', fg: '#EFECE6', note: 'Motion graphics, ILM & kinetic titles' },
       { id: 'vm', code: 'vM', name: 'vMix Live', bg: '#181715', fg: '#EFECE6', note: 'Live broadcast switching, playback & stream' },
-      { id: 'ps', code: 'Lr', name: 'Lightroom & Photoshop', bg: '#181715', fg: '#EFECE6', note: 'Sony ILCE-6300 color & retouching' },
+      { id: 'ps', code: 'Lr', name: 'Lightroom & Photoshop', bg: '#181715', fg: '#EFECE6', note: 'Color grading & photo retouching' },
       { id: 'vscode', code: 'VS', name: 'Visual Studio Code', bg: '#181715', fg: '#EFECE6', note: 'Full-stack coding (React, TypeScript & PostgreSQL)' },
       { id: 'antigravity', code: 'AG', name: 'Antigravity', bg: '#181715', fg: '#EFECE6', note: 'Agentic web, motion & full-stack build workflow' }
     ],
@@ -762,7 +762,7 @@ export const defaultPortfolioState: PortfolioState = {
       code: '03',
       headingLine1: 'Photography &',
       headingLine2: 'Visual Direction',
-      pillItems: ['Bukanofficial', 'Sony ILCE-6300'],
+      pillItems: ['Bukanofficial', 'Stage & Editorial'],
       pillPosition: 'inline-left',
       accent: 'yellow',
       lcdSide: 'right'

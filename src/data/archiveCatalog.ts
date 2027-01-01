@@ -91,7 +91,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closingHeading: 'Back to the Main Page',
     closingBody: 'Check out the 12 main project boards, behind-the-scenes shoots, and the 45-second Showreel.',
     closingHomeCta: 'Back to 12-Board Monograph',
-    closingCvCta: 'Open 3-Track CV',
+    closingCvCta: 'Open CV',
     loadingLabel: 'Loading Archive...',
     categories: [
       { id: 'all', code: '00', label: 'All' },
@@ -125,7 +125,7 @@ export const ARCHIVE_COPY: Record<Locale, ArchiveUiCopy> = {
     closingHeading: 'Balik ke Halaman Utama',
     closingBody: 'Lihat lagi 12 proyek utama, dokumentasi di balik layar, dan Showreel 45 detik.',
     closingHomeCta: 'Kembali ke Monograf 12 Board',
-    closingCvCta: 'Buka CV 3 Jalur',
+    closingCvCta: 'Buka CV',
     loadingLabel: 'Memuat Arsip...',
     categories: [
       { id: 'all', code: '00', label: 'Semua' },

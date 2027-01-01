@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { OFFICIAL_TOOLKIT_LOGOS } from '../data/toolkitLogos';
-import type { CvTrackId, ProfileInfo } from '../data/types';
+import type { ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
-import { playRelayClick } from '../utils/studioSound';
 import { ContactIcon, QrCodeSvg } from './BehanceIcons';
 
 interface CvModalProps {
@@ -13,8 +12,6 @@ interface CvModalProps {
   onPrintCv: () => void;
   onClose: () => void;
 }
-
-const TRACK_ORDER: CvTrackId[] = ['kp', 'hybrid', 'web'];
 
 const SHORT_TOOL_LABELS: Record<string, string> = {
   pr: 'Premiere Pro',
@@ -38,13 +35,10 @@ const PROFILE_LOGO_TOOL_NAMES = new Set([
 export function CvModal({
   open,
   profile,
-  soundEnabled,
   copy,
   onPrintCv,
   onClose
 }: CvModalProps) {
-  const [track, setTrack] = useState<CvTrackId>('kp');
-  const [styleMode, setStyleMode] = useState<'profile' | 'ats'>('profile');
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -59,8 +53,9 @@ export function CvModal({
 
   if (!open) return null;
 
-  const activeTrack = copy.tracks[track];
+  const cvData = copy.main;
   const photoSrc = profile.avatarUrl || '/media/ingested/profile-avatar.webp';
+  const extraTools = cvData.tools.filter((tag) => !PROFILE_LOGO_TOOL_NAMES.has(tag));
 
   return (
     <div
@@ -81,51 +76,6 @@ export function CvModal({
             <strong id="cv-modal-title" className="cv-toolbar-title">
               {copy.dialogLabel}
             </strong>
-            <div className="cv-toolbar-controls">
-              <div className="cv-track-tabs" role="tablist" aria-label={copy.trackSwitcherAria}>
-                {TRACK_ORDER.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="tab"
-                    aria-selected={track === id}
-                    className={`cv-track-btn ${track === id ? 'is-active' : ''}`}
-                    onClick={() => {
-                      playRelayClick(soundEnabled);
-                      setTrack(id);
-                    }}
-                  >
-                    {copy.tracks[id].label}
-                  </button>
-                ))}
-              </div>
-              <div className="cv-style-tabs" role="group" aria-label={copy.styleSwitcherAria}>
-                <button
-                  type="button"
-                  data-style="profile"
-                  aria-pressed={styleMode === 'profile'}
-                  className={`cv-style-btn ${styleMode === 'profile' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setStyleMode('profile');
-                  }}
-                >
-                  {copy.styleProfile}
-                </button>
-                <button
-                  type="button"
-                  data-style="ats"
-                  aria-pressed={styleMode === 'ats'}
-                  className={`cv-style-btn ${styleMode === 'ats' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    playRelayClick(soundEnabled);
-                    setStyleMode('ats');
-                  }}
-                >
-                  {copy.styleAts}
-                </button>
-              </div>
-            </div>
           </div>
           <div className="cv-toolbar-actions">
             <button type="button" className="btn btn-cobalt" onClick={onPrintCv}>
@@ -139,15 +89,14 @@ export function CvModal({
 
         <article
           className="cv-sheet"
-          data-cv-track={track}
-          data-cv-style={styleMode}
+          data-cv-style="profile"
           aria-label={copy.dialogLabel}
         >
           <header className="cv-header">
             <div className="cv-header-main">
               <h2 className="cv-name">Izzulfata Ahsan As Sidqy</h2>
               <p className="cv-sub">{copy.fullNameSub}</p>
-              <p className="cv-role">{activeTrack.roleLine}</p>
+              <p className="cv-role">{cvData.roleLine}</p>
 
               <div className="cv-contact-grid">
                 <a className="cv-contact-item" href="mailto:izzulfata052@gmail.com">
@@ -213,7 +162,7 @@ export function CvModal({
 
           <section className="cv-section cv-summary-section">
             <h3 className="cv-h3">{copy.summaryHeading}</h3>
-            <p className="cv-p">{activeTrack.summaryText}</p>
+            <p className="cv-p">{cvData.summaryText}</p>
           </section>
 
           <div className="cv-grid">
@@ -221,13 +170,12 @@ export function CvModal({
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.experienceHeading}</h3>
                 <ul className="cv-tl-list">
-                  {activeTrack.experience.map((item) => (
+                  {cvData.experience.map((item) => (
                     <li key={`${item.org}-${item.title}`} className="cv-tl-row">
                       <span className="cv-tl-period">{item.period}</span>
                       <div className="cv-tl-body">
                         <div className="cv-tl-head">
                           <strong>{item.org}</strong>
-                          <span className="cv-tl-inline-period">{item.period}</span>
                         </div>
                         <div className="cv-entry-role">{item.title}</div>
                       </div>
@@ -239,7 +187,7 @@ export function CvModal({
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.projectsHeading}</h3>
                 <ul className="cv-list">
-                  {activeTrack.projects.map((proj) => (
+                  {cvData.projects.map((proj) => (
                     <li key={proj.title} className="cv-entry">
                       <div className="cv-entry-head">
                         <strong>{proj.title}</strong>
@@ -258,7 +206,6 @@ export function CvModal({
                 <ul className="cv-tl-list">
                   {profile.education.map((edu) => {
                     const lines = edu.period.split('\n');
-                    const flatPeriod = lines.join(' - ');
                     return (
                       <li key={edu.id} className="cv-tl-row">
                         <span className="cv-tl-period">
@@ -268,7 +215,6 @@ export function CvModal({
                         <div className="cv-tl-body">
                           <div className="cv-tl-head">
                             <strong>{edu.organization}</strong>
-                            <span className="cv-tl-inline-period">{flatPeriod}</span>
                           </div>
                           <div className="cv-entry-role">{edu.title}</div>
                         </div>
@@ -312,10 +258,7 @@ export function CvModal({
                   })}
                 </div>
                 <div className="cv-chips">
-                  {(styleMode === 'profile'
-                    ? activeTrack.tools.filter((tag) => !PROFILE_LOGO_TOOL_NAMES.has(tag))
-                    : activeTrack.tools
-                  ).map((tag) => (
+                  {extraTools.map((tag) => (
                     <span key={tag} className="cv-chip">
                       {tag}
                     </span>
@@ -326,7 +269,7 @@ export function CvModal({
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.capabilitiesHeading}</h3>
                 <ul className="cv-caps">
-                  {activeTrack.capabilities.map((cap) => (
+                  {cvData.capabilities.map((cap) => (
                     <li key={cap}>{cap}</li>
                   ))}
                 </ul>
@@ -341,11 +284,6 @@ export function CvModal({
               </div>
             </aside>
           </div>
-
-          <footer className="cv-sheet-footer">
-            <span>Izzulfata Ahsan As Sidqy &middot; STMM &quot;MMTC&quot; Yogyakarta</span>
-            <span>{copy.availabilityNote}</span>
-          </footer>
         </article>
       </div>
     </div>

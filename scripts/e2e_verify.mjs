@@ -416,8 +416,9 @@ try {
   assert.ok(qrModules.length >= 2 && qrModules.every((m) => m >= 21), `Invalid QR SVGs: ${qrModules.join(',')}`);
   await page.locator('.rail-desktop .rail-btn--cv').click();
   await page.waitForSelector('.cv-sheet');
-  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-track'), 'kp');
   assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'profile');
+  assert.equal(await page.locator('.cv-track-btn').count(), 0, 'Branched CV track tabs must be removed');
+  assert.equal(await page.locator('.cv-style-btn').count(), 0, 'Branched CV style toggles must be removed');
   const cvIdImg = await page.locator('.cv-id-card img').evaluate((img) => ({
     ok: img.complete && img.naturalWidth > 0,
     filter: getComputedStyle(img).filter
@@ -429,24 +430,18 @@ try {
   );
   assert.equal(cvTkLogos.length, 6, `Expected 6 official toolkit logos in CV, got ${cvTkLogos.length}`);
   assert.ok(cvTkLogos.every((l) => l.ok), `Broken CV toolkit logos: ${JSON.stringify(cvTkLogos)}`);
-  await page.locator('.cv-style-btn[data-style="ats"]').click();
-  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'ats');
-  const atsIdDisplay = await page.locator('.cv-id-card').evaluate((el) => getComputedStyle(el).display);
-  assert.equal(atsIdDisplay, 'none', 'CV ID card must be hidden in Clean ATS mode');
-  await page.locator('.cv-style-btn[data-style="profile"]').click();
-  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'profile');
-  const cvTabs = page.locator('.cv-track-btn');
-  assert.equal(await cvTabs.count(), 3, 'Expected 3 CV track tabs');
-  await cvTabs.nth(1).click();
-  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-track'), 'hybrid');
-  await cvTabs.nth(2).click();
-  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-track'), 'web');
-  const webCvText = await page.locator('.cv-sheet').textContent();
-  assert.ok(webCvText?.includes('Dhanis AI'), 'Expected Dhanis AI in Web Dev CV track');
-  assert.ok(!/unit[\s-]studio[\s-]m4hakal/i.test(webCvText || ''), 'Unit Studio M4hakal leaked into CV');
+  const fullCvText = (await page.locator('.cv-sheet').textContent()) || '';
+  assert.ok(fullCvText.includes('Dhanis Production'), 'Expected Dhanis Production in unified CV');
+  assert.ok(fullCvText.includes('Dhanis AI'), 'Expected Dhanis AI in unified CV');
+  assert.ok(fullCvText.includes('Capabilities'), 'Expected Capabilities section in unified CV');
+  assert.ok(!/\bKP\b/.test(fullCvText), 'KP text must not appear in CV');
+  assert.ok(!/ILCE|6300|Sony/i.test(fullCvText), 'Sony ILCE-6300 must not appear in CV');
+  assert.ok(!/Dossier/i.test(fullCvText), 'Dossier label must not appear in CV');
+  assert.ok(!/Open for Broadcast & Freelance 2026|Terbuka untuk Broadcast & Freelance 2026/i.test(fullCvText), 'Availability footer line must be removed from CV');
+  assert.ok(!/unit[\s-]studio[\s-]m4hakal/i.test(fullCvText), 'Unit Studio M4hakal leaked into CV');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.cv-sheet').count(), 0);
-  console.log(`CHECK 11 PASS: Real QR SVGs (${qrModules.join('/')}) + 3-Track CV (Profile Design / Clean ATS, 6 logos, portrait)`);
+  console.log(`CHECK 11 PASS: Real QR SVGs (${qrModules.join('/')}) + Single Unified 1-Page CV (6 logos, portrait, Dhanis Pro & AI, zero KP)`);
 
   // CHECK 12: 01B (3 full vertical Shorts) & 02A (2 full Motion/ILM masters) Drive /preview embeds
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();

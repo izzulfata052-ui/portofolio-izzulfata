@@ -116,7 +116,7 @@ export const PHOTOGRAPHY_COPY: Record<Locale, PhotographyUiCopy> = {
   en: {
     backToMonograph: 'Back to Monograph',
     backToAllPhotos: 'All Categories',
-    folioLine: 'Bukanofficial Archive \u00b7 Sony ILCE-6300 \u00b7 2025 - 2026',
+    folioLine: 'Bukanofficial Archive \u00b7 2025 - 2026',
     heading: 'Bukanofficial Photograph',
     lead: 'Sixty-five photos and documentation stills split into 7 clean categories: Band, Stage, Gigs, Sports, Culture, Portraits & Profile, and Event & Broadcast Documentation. Nothing gets mixed together, and every shoot links straight to its Google Drive folder.',
     statFrames: 'Total Frames',
@@ -139,13 +139,13 @@ export const PHOTOGRAPHY_COPY: Record<Locale, PhotographyUiCopy> = {
     closingArchive: 'Open Vault of Creations (/archive)',
     closingStudies: 'Read 4 Production Studies',
     closingHome: 'Back to Monograph',
-    closingCv: 'Open 3-Track CV',
+    closingCv: 'Open CV',
     btsStripLabel: 'Dedicated Behind-the-Scenes Pages'
   },
   id: {
     backToMonograph: 'Kembali ke Monograf',
     backToAllPhotos: 'Semua Kategori',
-    folioLine: 'Arsip Bukanofficial \u00b7 Sony ILCE-6300 \u00b7 2025 - 2026',
+    folioLine: 'Arsip Bukanofficial \u00b7 2025 - 2026',
     heading: 'Bukanofficial Photograph',
     lead: 'Enam puluh lima foto dan dokumentasi yang saya pisah rapi ke 7 kategori tanpa dicampur: Band, Stage, Gigs, Olahraga, Budaya, Profil & Potret, dan Dokumentasi Acara & Broadcast. Tiap sesi langsung nyambung ke folder Google Drive aslinya.',
     statFrames: 'Total Foto',
@@ -168,7 +168,7 @@ export const PHOTOGRAPHY_COPY: Record<Locale, PhotographyUiCopy> = {
     closingArchive: 'Buka Vault of Creations (/archive)',
     closingStudies: 'Baca 4 Studi Produksi',
     closingHome: 'Kembali ke Monograf',
-    closingCv: 'Buka CV 3 Jalur',
+    closingCv: 'Buka CV',
     btsStripLabel: 'Halaman Khusus Di Balik Layar'
   }
 };
@@ -185,7 +185,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverWidth: 1400,
     coverHeight: 933,
     coverPosition: 'center 26%',
-    gear: ['Sony ILCE-6300', 'Fisheye & Prime', 'Stage Metering', 'Lightroom Color'],
+    gear: ['Mirrorless Camera', 'Fisheye & Prime', 'Stage Metering', 'Lightroom Color'],
     driveLinks: [
       {
         label: 'MAHAKAL AT LOTM 2026',
@@ -246,7 +246,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 26%',
             aspectLabel: '3:2 BAND',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · LED Halo Beams',
+            cameraNote: 'LED Halo Beams',
             en: {
               title: 'M4HAKAL AXPO: Full-Band LED Halo',
               shoot: 'M4HAKAL Live Band Sets',
@@ -270,7 +270,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 DUO',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Warm Stage Wash',
+            cameraNote: 'Warm Stage Wash',
             en: {
               title: 'M4HAKAL LOTM: Guitar & Bass Duo',
               shoot: 'M4HAKAL Live Band Sets',
@@ -295,7 +295,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 35%',
             aspectLabel: '3:2 CAM MON',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Through Camera Monitor',
+            cameraNote: 'Through Camera Monitor',
             en: {
               title: 'M4HAKAL AXPO: Crimson Vocalist on Camera Monitor',
               shoot: 'M4HAKAL Live Band Sets',
@@ -320,7 +320,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 BASS',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Split Blue/Red Wash',
+            cameraNote: 'Split Blue/Red Wash',
             en: {
               title: 'M4HAKAL AXPO: Bassist Portrait (Blue Wash)',
               shoot: 'M4HAKAL Live Band Sets',
@@ -345,7 +345,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 28%',
             aspectLabel: '3:2 LED',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Teal Backlight',
+            cameraNote: 'Teal Backlight',
             en: {
               title: 'M4HAKAL LOTM: Teal Backlit Guitarist',
               shoot: 'M4HAKAL Live Band Sets',
@@ -370,7 +370,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 CHROMA',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Direct Flash',
+            cameraNote: 'Direct Flash',
             en: {
               title: 'M4HAKAL at Chroma 2026 (Color Full Band)',
               shoot: 'M4HAKAL Live Band Sets',
@@ -395,7 +395,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 25%',
             aspectLabel: '3:2 B&W',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Monochrome Grain',
+            cameraNote: 'Monochrome Grain',
             en: {
               title: 'M4HAKAL at Chroma 2026 (Monochrome)',
               shoot: 'M4HAKAL Live Band Sets',
@@ -420,7 +420,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 30%',
             aspectLabel: '3:2 GROUP',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Post-Set Crowd Shot',
+            cameraNote: 'Post-Set Crowd Shot',
             en: {
               title: 'M4HAKAL LOTM: Band & Crowd Together',
               shoot: 'M4HAKAL Live Band Sets',
@@ -460,7 +460,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 WIDE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Cyan Stage Wash',
+            cameraNote: 'Cyan Stage Wash',
             en: {
               title: 'The Lucy Full-Band Stage Wide',
               shoot: 'The Lucy Live & Backstage',
@@ -485,7 +485,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 32%',
             aspectLabel: '3:2 FISHEYE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Ultra-Wide Fisheye',
+            cameraNote: 'Ultra-Wide Fisheye',
             en: {
               title: 'The Lucy: Curved Stage Fisheye Wide',
               shoot: 'The Lucy Live & Backstage',
@@ -510,7 +510,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 26%',
             aspectLabel: '3:2 CHROMA',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · High-Angle Flash',
+            cameraNote: 'High-Angle Flash',
             en: {
               title: 'The Lucy at Chroma: Red Stratocaster Overhead',
               shoot: 'The Lucy Live & Backstage',
@@ -534,7 +534,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 DRUMS',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Ultra-Wide Fisheye',
+            cameraNote: 'Ultra-Wide Fisheye',
             en: {
               title: 'The Lucy: Behind-the-Kit Drum Fisheye',
               shoot: 'The Lucy Live & Backstage',
@@ -559,7 +559,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 BACKSTAGE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Green Room Candid',
+            cameraNote: 'Green Room Candid',
             en: {
               title: 'The Lucy: Green Room Setlist Review',
               shoot: 'The Lucy Live & Backstage',
@@ -591,7 +591,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverWidth: 1400,
     coverHeight: 933,
     coverPosition: 'center 32%',
-    gear: ['Sony ILCE-6300', 'Fisheye Ultra-Wide', 'LED Highlight Recovery', 'Lightroom Color'],
+    gear: ['Mirrorless Camera', 'Fisheye Ultra-Wide', 'LED Highlight Recovery', 'Lightroom Color'],
     driveLinks: [
       {
         label: 'SHOWKLIK 2025',
@@ -644,7 +644,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 32%',
             aspectLabel: '3:2 STAGE',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Cyan/Crimson Fisheye',
+            cameraNote: 'Cyan/Crimson Fisheye',
             en: {
               title: 'Showklik Band C: Full-Room Fisheye Stage',
               shoot: 'Showklik 2025 Main Stage',
@@ -668,7 +668,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 FINALE',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Red LED Stage',
+            cameraNote: 'Red LED Stage',
             en: {
               title: 'Showklik 2025: Crimson Stage Finale',
               shoot: 'Showklik 2025 Main Stage',
@@ -693,7 +693,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 TEAL',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Teal/Red Backdrop',
+            cameraNote: 'Teal/Red Backdrop',
             en: {
               title: 'Showklik Band A: Teal Projection & Bass',
               shoot: 'Showklik 2025 Main Stage',
@@ -718,7 +718,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 AMBER',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Warm Amber Backlight',
+            cameraNote: 'Warm Amber Backlight',
             en: {
               title: 'Showklik Band B: Amber Stage Edge & Cam',
               shoot: 'Showklik 2025 Main Stage',
@@ -743,7 +743,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 CRIMSON',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Deep Crimson Wash',
+            cameraNote: 'Deep Crimson Wash',
             en: {
               title: 'Showklik Band D: Outstretched Crowd Chorus',
               shoot: 'Showklik 2025 Main Stage',
@@ -784,7 +784,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 FISHEYE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Tilted Vertical Fisheye',
+            cameraNote: 'Tilted Vertical Fisheye',
             en: {
               title: 'AXPO Stage: Vertical Red Auditorium Sweep',
               shoot: 'AXPO Auditorium & Inaugurasi LED Stage',
@@ -809,7 +809,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 30%',
             aspectLabel: '3:2 WIDE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Side-Stage Fisheye',
+            cameraNote: 'Side-Stage Fisheye',
             en: {
               title: 'AXPO Stage: Side-Stage Floor & LED Wall',
               shoot: 'AXPO Auditorium & Inaugurasi LED Stage',
@@ -833,7 +833,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 788,
             aspectLabel: '16:9 LED',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · LED Wall Balance',
+            cameraNote: 'LED Wall Balance',
             en: {
               title: 'Inaugurasi 2026: Halftone LED Stage',
               shoot: 'AXPO Auditorium & Inaugurasi LED Stage',
@@ -865,7 +865,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverWidth: 1400,
     coverHeight: 933,
     coverPosition: 'center 24%',
-    gear: ['Sony ILCE-6300', 'Direct Flash', 'High-ISO Film Grain', 'Lightroom Grade'],
+    gear: ['Mirrorless Camera', 'Direct Flash', 'High-ISO Film Grain', 'Lightroom Grade'],
     driveLinks: [
       {
         label: 'GIGS SYMPHONIMA 2026',
@@ -922,7 +922,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 25%',
             aspectLabel: '16:9 OVERHEAD',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · High-Angle Grain',
+            cameraNote: 'High-Angle Grain',
             en: {
               title: 'Gigs Symphonima: Drummer & Floor Overhead',
               shoot: 'Gigs Symphonima 2026',
@@ -946,7 +946,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 788,
             aspectLabel: '16:9 FLASH',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Overhead Flash',
+            cameraNote: 'Overhead Flash',
             en: {
               title: 'Gigs Symphonima: Bass & Cymbal Overhead',
               shoot: 'Gigs Symphonima 2026',
@@ -971,7 +971,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '9:16 GIG',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Backlit Haze',
+            cameraNote: 'Backlit Haze',
             en: {
               title: 'Gigs Symphonima: Blue Backdrop Silhouette',
               shoot: 'Gigs Symphonima 2026',
@@ -1012,7 +1012,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 NEON',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Cyan & Red Neon',
+            cameraNote: 'Cyan & Red Neon',
             en: {
               title: 'The Gardens: Neon Phoenix Acoustic Trio',
               shoot: 'The Gardens',
@@ -1037,7 +1037,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 CLUB',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Neon Tube Bars',
+            cameraNote: 'Neon Tube Bars',
             en: {
               title: 'The Gardens: Live Acoustic Room',
               shoot: 'The Gardens',
@@ -1077,7 +1077,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 FLASH',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Direct Flash',
+            cameraNote: 'Direct Flash',
             en: {
               title: '25AM Gig: Direct-Flash Floor Solo',
               shoot: 'The Lucy at 25AM',
@@ -1102,7 +1102,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 B&W',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Monochrome Portrait',
+            cameraNote: 'Monochrome Portrait',
             en: {
               title: '25AM Gig: Intimate Vocal Monochrome',
               shoot: 'The Lucy at 25AM',
@@ -1143,7 +1143,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 FILM',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Warm Film Grade',
+            cameraNote: 'Warm Film Grade',
             en: {
               title: 'APKRIND Tone Film: Night in 2000',
               shoot: 'APKRIND Tone Film',
@@ -1168,7 +1168,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 DIY',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Raw Film Flash',
+            cameraNote: 'Raw Film Flash',
             en: {
               title: 'APKRIND: Bassist & Marshall Amp Stack',
               shoot: 'APKRIND Tone Film',
@@ -1199,7 +1199,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverSrc: '/media/ingested/proj-03d/01-hero-futsal-finish.webp',
     coverWidth: 1400,
     coverHeight: 933,
-    gear: ['Sony ILCE-6300', '1/1000s High-Shutter', 'Burst Tracking', 'Lightroom Color'],
+    gear: ['Mirrorless Camera', '1/1000s High-Shutter', 'Burst Tracking', 'Lightroom Color'],
     driveLinks: [
       {
         label: 'Futsal 09102026 (Full Folder)',
@@ -1243,7 +1243,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 ACTION',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · High-Shutter Burst',
+            cameraNote: 'High-Shutter Burst',
             en: {
               title: 'Futsal 2026: 1v1 Penalty-Box Finish',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1268,7 +1268,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '3:2 DUEL',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · High-Shutter Burst',
+            cameraNote: 'High-Shutter Burst',
             en: {
               title: 'Futsal 2026: Mid-Air Challenge Duel',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1293,7 +1293,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 18%',
             aspectLabel: '3:2 SPRINT',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Telephoto Compression',
+            cameraNote: 'Telephoto Compression',
             en: {
               title: 'Futsal 2026: Shoulder-to-Shoulder Sprint',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1318,7 +1318,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 STRIKE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Tilted Action Frame',
+            cameraNote: 'Tilted Action Frame',
             en: {
               title: 'Futsal 2026: STMM #99 First-Pump Moment',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1343,7 +1343,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 KEEPER',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Net Framing',
+            cameraNote: 'Net Framing',
             en: {
               title: 'Futsal 2026: Goalkeeper Command in Box',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1368,7 +1368,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '3:2 DRIBBLE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Head-On Focus',
+            cameraNote: 'Head-On Focus',
             en: {
               title: 'Futsal 2026: #16 Close Ball Control',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1393,7 +1393,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '3:2 EMOTION',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Candid Expression',
+            cameraNote: 'Candid Expression',
             en: {
               title: 'Futsal 2026: Post-Goal Relief',
               shoot: 'Futsal 2026 Indoor Action',
@@ -1425,7 +1425,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverWidth: 1400,
     coverHeight: 788,
     coverPosition: 'center 24%',
-    gear: ['Sony ILCE-6300', 'Natural Daylight', 'Window Diffused Light', 'Lightroom Color'],
+    gear: ['Mirrorless Camera', 'Natural Daylight', 'Window Diffused Light', 'Lightroom Color'],
     driveLinks: [
       {
         label: 'FOTO KIRAB 2026 (Parent)',
@@ -1478,7 +1478,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '9:16 RITUAL',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Pendopo Shade',
+            cameraNote: 'Pendopo Shade',
             en: {
               title: 'Kirab Budaya: Incense & Flower Offerings',
               shoot: 'Kirab Budaya: Menuju Makam Procession',
@@ -1503,7 +1503,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '16:9 MARCH',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Morning Daylight',
+            cameraNote: 'Morning Daylight',
             en: {
               title: 'Kirab Budaya: Desa Bungo Street Banner',
               shoot: 'Kirab Budaya: Menuju Makam Procession',
@@ -1528,7 +1528,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 28%',
             aspectLabel: '16:9 REBANA',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Hard Daylight',
+            cameraNote: 'Hard Daylight',
             en: {
               title: 'Kirab Budaya: Lurik Rebana Ensemble',
               shoot: 'Kirab Budaya: Menuju Makam Procession',
@@ -1553,7 +1553,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 18%',
             aspectLabel: '16:9 DETAIL',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Side-Light Motion',
+            cameraNote: 'Side-Light Motion',
             en: {
               title: 'Kirab Budaya: Rebana Drummers in Cadence',
               shoot: 'Kirab Budaya: Menuju Makam Procession',
@@ -1578,7 +1578,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '16:9 PRAYER',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Diffused Window Light',
+            cameraNote: 'Diffused Window Light',
             en: {
               title: 'Kirab Budaya: Opening Prayer Chamber',
               shoot: 'Kirab Budaya: Menuju Makam Procession',
@@ -1619,7 +1619,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '9:16 ATTIRE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Pendopo Portrait',
+            cameraNote: 'Pendopo Portrait',
             en: {
               title: 'Kirab Budaya: Blue Lurik & Parang Batik',
               shoot: 'Kirab Budaya: Traditional Attire & Community',
@@ -1644,7 +1644,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 GROUP',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Pendopo Group',
+            cameraNote: 'Pendopo Group',
             en: {
               title: 'Kirab Budaya: Rebana & Keris Ensemble',
               shoot: 'Kirab Budaya: Traditional Attire & Community',
@@ -1669,7 +1669,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 COMMUNITY',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Ceremonial Framing',
+            cameraNote: 'Ceremonial Framing',
             en: {
               title: 'Kirab Budaya: Kebaya, Beskap & Golden Umbrellas',
               shoot: 'Kirab Budaya: Traditional Attire & Community',
@@ -1701,7 +1701,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverWidth: 933,
     coverHeight: 1400,
     coverPosition: 'center 20%',
-    gear: ['Sony ILCE-6300', 'Hard-Key Studio Light', 'Architectural Framing', 'Lightroom Monochrome'],
+    gear: ['Mirrorless Camera', 'Hard-Key Studio Light', 'Architectural Framing', 'Lightroom Monochrome'],
     driveLinks: [
       {
         label: 'PROFILE SAYA',
@@ -1754,7 +1754,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 PROFILE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Profile Saya',
+            cameraNote: 'Profile Saya',
             en: {
               title: 'Izzulfata: Campus Steps Profile Portrait',
               shoot: 'Profile Saya & Photoshoot Numinous Crew',
@@ -1779,7 +1779,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 COLOR',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Natural Shade',
+            cameraNote: 'Natural Shade',
             en: {
               title: 'Numinous Crew: Red Hydrant Editorial',
               shoot: 'Profile Saya & Photoshoot Numinous Crew',
@@ -1804,7 +1804,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 STUDIO',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Directional Hard Light',
+            cameraNote: 'Directional Hard Light',
             en: {
               title: 'Numinous Crew: Slate Wall Full-Body',
               shoot: 'Profile Saya & Photoshoot Numinous Crew',
@@ -1829,7 +1829,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 CHIAROSCURO',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Hard-Key Light',
+            cameraNote: 'Hard-Key Light',
             en: {
               title: 'Numinous Crew: Hard-Key Chiaroscuro',
               shoot: 'Profile Saya & Photoshoot Numinous Crew',
@@ -1854,7 +1854,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             fit: 'contain',
             aspectLabel: '2:3 B&W',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Monochrome Grade',
+            cameraNote: 'Monochrome Grade',
             en: {
               title: 'Numinous Crew: Hydrant Wall Monochrome',
               shoot: 'Profile Saya & Photoshoot Numinous Crew',
@@ -1895,7 +1895,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 25%',
             aspectLabel: '3:2 CAST',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Natural Shade',
+            cameraNote: 'Natural Shade',
             en: {
               title: 'Petak Umpet: Doorway Ensemble Frame A',
               shoot: 'Petak Umpet Cast Key Visuals',
@@ -1920,7 +1920,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 25%',
             aspectLabel: '3:2 CAST',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Natural Shade',
+            cameraNote: 'Natural Shade',
             en: {
               title: 'Petak Umpet: Doorway Ensemble Frame B',
               shoot: 'Petak Umpet Cast Key Visuals',
@@ -1951,7 +1951,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
     coverSrc: '/media/ingested/proj-03b/01-01-hero-upnext.webp',
     coverWidth: 1400,
     coverHeight: 788,
-    gear: ['Sony ILCE-6300', 'Fisheye Lens', 'Mixed Studio Light', 'Event Documentation'],
+    gear: ['Mirrorless Camera', 'Fisheye Lens', 'Mixed Studio Light', 'Event Documentation'],
     driveLinks: [
       {
         label: 'UPNext',
@@ -2007,7 +2007,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 788,
             aspectLabel: '16:9 STUDIO',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Ultra-Wide Studio',
+            cameraNote: 'Ultra-Wide Studio',
             en: {
               title: 'UPNext Live Band Set & Studio Camera',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2031,7 +2031,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 788,
             aspectLabel: '16:9 DOC',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Documentation Credit',
+            cameraNote: 'Documentation Credit',
             en: {
               title: 'UPNext On-Air: vMix & Stream Deck (Doc)',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2055,7 +2055,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: '3:2 FISHEYE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Fisheye Floor',
+            cameraNote: 'Fisheye Floor',
             en: {
               title: 'Mateks x Manarita: 4-Cam Studio Floor',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2079,7 +2079,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             height: 933,
             aspectLabel: 'FISHEYE',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Circular Fisheye',
+            cameraNote: 'Circular Fisheye',
             en: {
               title: 'Radio Control Room Circular Fisheye',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2104,7 +2104,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '16:9 VISIT',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · BBC News Visit',
+            cameraNote: 'BBC News Visit',
             en: {
               title: 'BBC News Guest Capturing Studio Floor',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2129,7 +2129,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '16:9 DOC',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Campus Visit',
+            cameraNote: 'Campus Visit',
             en: {
               title: 'BBC News Guest Studio Brief',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2154,7 +2154,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '16:9 DOC',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Campus Visit',
+            cameraNote: 'Campus Visit',
             en: {
               title: 'BBC News Guest Studio Walkthrough',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
@@ -2179,20 +2179,20 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 RIG DOC',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Outdoor Rig Doc',
+            cameraNote: 'Outdoor Rig Doc',
             en: {
               title: 'Cinema Rig & Wireless Monitor Prep',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
               role: 'Documentation Photographer (Bukanofficial)',
-              caption: 'Outdoor field documentation of Tilta-caged Sony cinema camera, follow focus, and wireless audio unit.',
-              alt: 'Close BTS photograph of a camera operator adjusting a rigged Sony cinema camera with matte box and wireless transmitter'
+              caption: 'Outdoor field documentation of Tilta-caged cinema camera, follow focus, and wireless audio unit.',
+              alt: 'Close BTS photograph of a camera operator adjusting a rigged cinema camera with matte box and wireless transmitter'
             },
             idText: {
               title: 'Persiapan Rig Kamera Sinema & Monitor',
               shoot: 'UPNext, ON AIR Studio & BBC News Visit',
               role: 'Fotografer Dokumentasi (Bukanofficial)',
-              caption: 'Dokumentasi lapangan operator menyetel kamera Sony dengan matte box, follow focus, dan pemancar audio.',
-              alt: 'Foto BTS dekat operator menyetel kamera sinema Sony ber-rig dengan matte box dan transmitter nirkabel'
+              caption: 'Dokumentasi lapangan operator menyetel kamera dengan matte box, follow focus, dan pemancar audio.',
+              alt: 'Foto BTS dekat operator menyetel kamera sinema ber-rig dengan matte box dan transmitter nirkabel'
             }
           }
         ]
@@ -2220,7 +2220,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 35%',
             aspectLabel: '3:2 FOH DOC',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Documentation Credit',
+            cameraNote: 'Documentation Credit',
             en: {
               title: 'Showklik 2025: Live FOH Switching Desk (Doc)',
               shoot: 'Showklik FOH & Inaugurasi Ceremony Docs',
@@ -2245,7 +2245,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 24%',
             aspectLabel: '3:2 DOC',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Fisheye Documentation',
+            cameraNote: 'Fisheye Documentation',
             en: {
               title: 'Live Hardware Switcher & Hollyland Desk (Doc)',
               shoot: 'Showklik FOH & Inaugurasi Ceremony Docs',
@@ -2270,7 +2270,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 22%',
             aspectLabel: '3:2 RIGGING',
             year: '2025',
-            cameraNote: 'Sony ILCE-6300 · Backstage Load-In',
+            cameraNote: 'Backstage Load-In',
             en: {
               title: 'Showklik 2025: Stage Lighting Rigging Crew',
               shoot: 'Showklik FOH & Inaugurasi Ceremony Docs',
@@ -2295,7 +2295,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 20%',
             aspectLabel: '16:9 EVENT',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Ceremony Coverage',
+            cameraNote: 'Ceremony Coverage',
             en: {
               title: 'Inaugurasi 2026: BEM STMM MMTC Flag Ceremony',
               shoot: 'Showklik FOH & Inaugurasi Ceremony Docs',
@@ -2320,7 +2320,7 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             objectPosition: 'center 25%',
             aspectLabel: '3:2 FLASH DRAG',
             year: '2026',
-            cameraNote: 'Sony ILCE-6300 · Rear-Curtain Flash',
+            cameraNote: 'Rear-Curtain Flash',
             en: {
               title: 'Inaugurasi 2026: Shutter-Drag Crowd Energy',
               shoot: 'Showklik FOH & Inaugurasi Ceremony Docs',

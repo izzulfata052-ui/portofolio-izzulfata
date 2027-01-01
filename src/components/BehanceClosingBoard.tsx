@@ -65,13 +65,13 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     code: '03',
     titleEn: 'Stage, Sports & Editorial Stills',
     titleId: 'Foto Panggung, Olahraga & Editorial',
-    metaEn: 'Sony ILCE-6300 / Bukanofficial',
-    metaId: 'Sony ILCE-6300 / Bukanofficial',
+    metaEn: 'Mirrorless Camera / Bukanofficial',
+    metaId: 'Kamera Mirrorless / Bukanofficial',
     bodyEn:
-      'Concert lighting, small-room gigs, indoor futsal, backstage load-ins, and street portraits shot on Sony ILCE-6300 and edited with natural color.',
+      'Concert lighting, small-room gigs, indoor futsal, backstage load-ins, and street portraits edited with natural color.',
     bodyId:
-      'Liputan lampu konser, gigs ruang kecil, futsal indoor, suasana backstage, sampai foto potret jalanan pakai Sony ILCE-6300 dengan warna yang tetap natural.',
-    gear: ['Sony ILCE-6300', 'Concert Stills', 'Sports Action', 'Lightroom Grade'],
+      'Liputan lampu konser, gigs ruang kecil, futsal indoor, suasana backstage, sampai foto potret jalanan dengan warna yang tetap natural.',
+    gear: ['Mirrorless Camera', 'Concert Stills', 'Sports Action', 'Lightroom Grade'],
     linkLabelEn: 'Open Bukanofficial Photograph',
     linkLabelId: 'Buka Bukanofficial Photograph',
     target: { kind: 'photography' }

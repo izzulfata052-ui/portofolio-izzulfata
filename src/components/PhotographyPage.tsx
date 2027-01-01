@@ -254,7 +254,7 @@ export function PhotographyPage({
               </div>
             </dl>
           ) : (
-            <dl className="arc-stats">
+            <dl className="arc-stats arc-stats--3">
               <div className="arc-stat-cell">
                 <dt>{copy.statFrames}</dt>
                 <dd>{String(allFrames.length).padStart(2, '0')}</dd>
@@ -266,10 +266,6 @@ export function PhotographyPage({
               <div className="arc-stat-cell">
                 <dt>{copy.statShoots}</dt>
                 <dd>{String(totalShoots).padStart(2, '0')}</dd>
-              </div>
-              <div className="arc-stat-cell">
-                <dt>{copy.statBody}</dt>
-                <dd>a6300</dd>
               </div>
             </dl>
           )}

@@ -1,4 +1,4 @@
-import type { CvTrackId, PortfolioProject, PortfolioSectionMeta, PortfolioState } from '../data/types';
+import type { PortfolioProject, PortfolioSectionMeta, PortfolioState } from '../data/types';
 
 export type Locale = 'en' | 'id';
 
@@ -145,12 +145,7 @@ export interface UiCopy {
     toolsHeading: string;
     capabilitiesHeading: string;
     qrCaption: string;
-    trackSwitcherAria: string;
-    styleSwitcherAria: string;
-    styleProfile: string;
-    styleAts: string;
-    availabilityNote: string;
-    tracks: Record<CvTrackId, CvTrackCopy>;
+    main: CvTrackCopy;
   };
   closing: {
     clientsHeading: string;
@@ -256,7 +251,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       statement:
         'Live vMix switching, multi-cam film, Bukanofficial Photograph, and web apps built in Yogyakarta.',
       seeWork: 'See the Work',
-      cvCta: 'CV (3 Tracks)',
+      cvCta: 'CV',
       playReel: 'Play Showreel (0:45)',
       playReelShort: 'Showreel 0:45',
       pauseReel: 'Stop Reel',
@@ -292,7 +287,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           code: '03',
           tag: 'STAGE',
           title: 'Bukanofficial: M4HAKAL Live',
-          caption: 'Concert Archive / Sony ILCE-6300 / 35mm f/2.2',
+          caption: 'Concert Archive / Mirrorless Camera / 35mm f/2.2',
           exif: '35mm \u00b7 f/2.2 \u00b7 1/320s \u00b7 ISO 1600',
           evStep: 1,
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
@@ -329,7 +324,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     rail: {
       cv: 'CV',
-      cvAria: 'CV, open 3-track 1-page printable resume',
+      cvAria: 'CV, open 1-page printable resume',
       langButton: 'EN',
       langAria: 'EN, switch language to Bahasa Indonesia'
     },
@@ -345,7 +340,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyEmail: 'Copy email address',
       copiedAnnouncement: 'Email address copied to clipboard.',
       availability: 'Open for Broadcast, Studio & Freelance 2026',
-      openCv: 'CV (3 Tracks)'
+      openCv: 'CV'
     },
     cv: {
       dialogLabel: '1-Page CV of Izzulfata Ahsan As Sidqy',
@@ -359,74 +354,28 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toolsHeading: 'Production Toolkit',
       capabilitiesHeading: 'Capabilities',
       qrCaption: 'Scan for WhatsApp',
-      trackSwitcherAria: 'Select CV focus track',
-      styleSwitcherAria: 'Select CV layout style',
-      styleProfile: 'Profile Design',
-      styleAts: 'Clean ATS',
-      availabilityNote: 'Open for Broadcast & Freelance 2026',
-      tracks: {
-        kp: {
-          label: 'Broadcast & TV',
-          roleLine: 'Broadcast Operator, Camera Person & Video Editor',
-          summaryText:
-            'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) focused on live vMix switching (NDI/SDI, RTMP streaming), playback cueing, multi-cam shoots, video editing, and broadcast motion graphics.',
-          experience: [
-            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator (live multi-cam)' },
-            { org: 'Flow Media', period: '2026', title: 'Camera Person (multi-cam live event coverage)' },
-            { org: 'Ace One Radio & Native Radio', period: '2026', title: 'Playback Operator (VT/audio cueing) & vMix Operator' },
-            { org: 'STMM On Air TV / Radio', period: '2026', title: 'Production Documentation & Broadcast Studio Support' }
-          ],
-          projects: [
-            { title: 'SEBAB AKIBAT (Short Film)', role: 'DOP', note: 'Narrative lighting and framing, STMM MMTC Yogyakarta' },
-            { title: "HOW'S IT GOING TO END (Short Film)", role: 'Assistant Camera', note: 'Cinema rig build and on-set camera support' },
-            { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Camera & Online Editor', note: 'Field capture and documentary online assembly' },
-            { title: 'Short Movie: Kenapa? & Harga Sebuah Mimpi', role: 'DOP / Camera', note: '9:16 vertical short film (3:31) and silent short film' },
-            { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Full episode grade and 1080x1920 vertical reels' },
-            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: '1080p25 subtitled PSA & 16:9 broadcast explainer' }
-          ],
-          tools: ['vMix Live', 'NDI / SDI / Capture', 'OBS Studio', 'Playback Cueing', 'Camera & Gimbal', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'CapCut', 'Sony ILCE-6300'],
-          capabilities: ['vMix Live Switching', 'Stream Ops (RTMP/SRT)', 'VT & Audio Playback', 'Multi-Cam Operation', 'DOP & Framing', 'Offline/Online Edit', 'Color Grading', 'Broadcast Packaging']
-        },
-        hybrid: {
-          label: 'Hybrid General',
-          roleLine: 'Broadcast, Film, Photo & Web \u00b7 Yogyakarta',
-          summaryText:
-            'Matekstosi student at STMM "MMTC" Yogyakarta who works across live broadcasts (vMix, streaming, playback, camera), short films and docs, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), and solo full-stack web builds.',
-          experience: [
-            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator' },
-            { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & vMix Operator' },
-            { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Band, Stage, Gigs, Sports, Culture & Portraits' },
-            { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
-          ],
-          projects: [
-            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
-            { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
-            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
-            { title: 'Bukanofficial Photograph (65 Frames)', role: 'Photographer', note: '7 separate categories: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
-            { title: 'Dhanis Production Web App', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
-          ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'PostgreSQL'],
-          capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Motion UI']
-        },
-        web: {
-          label: 'Creative Web Dev',
-          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, GSAP)',
-          summaryText:
-            'Solo full-stack builder who handles UI design, PostgreSQL backends, AI flows, and responsive web sites from first wireframe to live deploy.',
-          experience: [
-            { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
-            { org: 'Portfolio 2026 Monograph', period: '2026', title: 'React 19 + TypeScript + GSAP + WebGL Shader Engineer' },
-            { org: 'Broadcast Studio Ops (STMM MMTC)', period: '2026', title: 'Live vMix, Streaming & Playback Domain Background' }
-          ],
-          projects: [
-            { title: 'Dhanis Production Web Platform', role: 'Solo Lead Builder', note: 'Real-time rental catalog for 1,000+ DIY & Central Java events' },
-            { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Automated event equipment recommendation workflow' },
-            { title: 'Internal Operations Portal', role: 'Backend / DB', note: 'PostgreSQL schema & operational tracking dashboard' },
-            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track CV, /photography (65 frames), 1080p Showreel, /studies, /archive & 5 BTS pages' }
-          ],
-          tools: ['Visual Studio Code', 'Antigravity', 'React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel'],
-          capabilities: ['Frontend UI/UX', 'Real-Time Catalogs', 'AI Integration', 'PostgreSQL Backend', 'Motion Choreography', 'Responsive Layouts', 'Performance & A11y', 'Technical SEO']
-        }
+      main: {
+        label: 'Full CV',
+        roleLine: 'Broadcast, Film, Photography & Full-Stack Web',
+        summaryText:
+          'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) working across live broadcast ops (vMix, streaming, playback, camera), five short films and documentaries, motion graphics, Bukanofficial Photograph, and solo full-stack web development.',
+        experience: [
+          { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator (live multi-cam)' },
+          { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback Operator & vMix Operator' },
+          { org: 'STMM On Air TV / Radio', period: '2026', title: 'Production Documentation & Studio Support' },
+          { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Band, Stage, Gigs, Sports, Culture & Portraits (65 frames)' },
+          { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
+        ],
+        projects: [
+          { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
+          { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
+          { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
+          { title: 'Bukanofficial Photograph (65 Frames)', role: 'Photographer', note: '7 categories: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
+          { title: 'Dhanis Production Web App', role: 'Lead Builder', note: 'Full-stack event rental platform (React, PostgreSQL, Dhanis AI & Vercel)' },
+          { title: 'Portfolio 2026 Web App', role: 'Frontend / Motion', note: 'Bilingual EN/ID, /photography (65 frames), 1080p Showreel, /studies, /archive & 5 BTS pages' }
+        ],
+        tools: ['vMix Live', 'OBS Studio', 'NDI / SDI / Capture', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI'],
+        capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Motion UI']
       }
     },
     closing: {
@@ -454,7 +403,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       eventLabel: 'Event:',
       partnerLabel: 'Partner:',
       role: 'Role:',
-      dossierBtn: 'Technical Dossier',
+      dossierBtn: 'Project Details',
       openPhotoCategory: 'Open Full Gallery',
       liveDemo: 'Live Demo',
       githubRepo: 'GitHub Repo',
@@ -482,7 +431,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       closePlayer: 'Show Poster',
       selectReelAria: 'Select video reel',
       multiviewAria: 'Broadcast multiviewer mode',
-      contactSheetLabel: 'Bukanofficial \u00b7 35mm Contact Sheet \u00b7 Sony ILCE-6300'
+      contactSheetLabel: 'Bukanofficial \u00b7 35mm Contact Sheet'
     },
     dossier: {
       heading: 'Project Notes',
@@ -513,7 +462,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       colProject: 'Project',
       colClient: 'Production / Event',
       colFormat: 'Format',
-      colAction: 'Dossier',
+      colAction: 'Details',
       seeProject: 'See Project',
       filterAll: 'All (12)',
       filterBroadcast: '01 Broadcast & Film',
@@ -570,7 +519,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Bukanofficial Photo',
           formatTag: '03A-03G \\ 7 CATEGORIES',
           credits: 'Band \u00b7 Stage \u00b7 Gigs \u00b7 Sports \u00b7 Culture \u00b7 Portraits \u00b7 Event Docs',
-          summary: 'Seven separate Sony ILCE-6300 galleries with 65 frames covering M4HAKAL, The Lucy, Showklik 2025, Futsal 2026, Kirab Budaya, Numinous Crew, and STMM broadcast docs.',
+          summary: 'Seven separate galleries with 65 frames covering M4HAKAL, The Lucy, Showklik 2025, Futsal 2026, Kirab Budaya, Numinous Crew, and STMM broadcast docs.',
           src: '/media/photography/band/bd-09-axpo-halo-fullband.webp',
           alt: 'M4HAKAL full-band live concert performance under halo stage beams by Bukanofficial',
           href: '#section-03'
@@ -707,7 +656,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       statement:
         'Pegang vMix live, kamera film, Bukanofficial Photograph, dan bikin website dari Yogyakarta.',
       seeWork: 'Lihat Karya',
-      cvCta: 'CV (3 Jalur)',
+      cvCta: 'CV',
       playReel: 'Putar Showreel (0:45)',
       playReelShort: 'Showreel 0:45',
       pauseReel: 'Hentikan Reel',
@@ -743,7 +692,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           code: '03',
           tag: 'STAGE',
           title: 'Bukanofficial: Panggung M4HAKAL',
-          caption: 'Arsip Konser / Sony ILCE-6300 / 35mm f/2.2',
+          caption: 'Arsip Konser / Kamera Mirrorless / 35mm f/2.2',
           exif: '35mm \u00b7 f/2.2 \u00b7 1/320s \u00b7 ISO 1600',
           evStep: 1,
           src: '/media/ingested/proj-03a/01-01-stage-mahakal.webp',
@@ -780,7 +729,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     rail: {
       cv: 'CV',
-      cvAria: 'CV, buka ringkasan CV 1 halaman (3 jalur)',
+      cvAria: 'CV, buka ringkasan CV 1 halaman',
       langButton: 'ID',
       langAria: 'ID, ganti bahasa ke English'
     },
@@ -796,7 +745,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyEmail: 'Salin alamat email',
       copiedAnnouncement: 'Alamat email disalin ke papan klip.',
       availability: 'Terbuka untuk Broadcast, Studio & Freelance 2026',
-      openCv: 'CV (3 Jalur)'
+      openCv: 'CV'
     },
     cv: {
       dialogLabel: 'CV 1 Halaman Izzulfata Ahsan As Sidqy',
@@ -810,74 +759,28 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toolsHeading: 'Perangkat Produksi',
       capabilitiesHeading: 'Keahlian Utama',
       qrCaption: 'Pindai untuk WhatsApp',
-      trackSwitcherAria: 'Pilih jalur fokus CV',
-      styleSwitcherAria: 'Pilih tampilan CV',
-      styleProfile: 'Desain Profil',
-      styleAts: 'ATS Polos',
-      availabilityNote: 'Terbuka untuk Broadcast & Freelance 2026',
-      tracks: {
-        kp: {
-          label: 'Broadcast & TV',
-          roleLine: 'Operator Broadcast, Camera Person & Editor Video',
-          summaryText:
-            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang fokus pada switching vMix live (NDI/SDI, RTMP streaming), cueing playback, kamera multi-cam, editing video, dan motion grafis siaran.',
-          experience: [
-            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream (live multi-cam)' },
-            { org: 'Flow Media', period: '2026', title: 'Camera Person (liputan acara live multi-kamera)' },
-            { org: 'Ace One Radio & Native Radio', period: '2026', title: 'Operator Playback (cue VT/audio) & Operator vMix' },
-            { org: 'STMM On Air TV / Radio', period: '2026', title: 'Dokumentasi Produksi & Dukungan Studio' }
-          ],
-          projects: [
-            { title: 'SEBAB AKIBAT (Film Pendek)', role: 'DOP', note: 'Tata cahaya dan komposisi naratif, STMM MMTC Yogyakarta' },
-            { title: "HOW'S IT GOING TO END (Film Pendek)", role: 'Asisten Kamera', note: 'Perakitan rig kamera dan dukungan produksi di lokasi' },
-            { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Kamera & Editor Online', note: 'Pengambilan gambar lapangan dan editing online' },
-            { title: 'Short Movie: Kenapa? & Harga Sebuah Mimpi', role: 'DOP / Kamera', note: 'Film pendek vertikal 9:16 (3:31) dan film pendek bisu' },
-            { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Grading episode penuh dan 3 klip vertikal 1080x1920' },
-            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'PSA 1080p25 bersubtitle & explainer 16:9' }
-          ],
-          tools: ['vMix Live', 'NDI / SDI / Capture', 'OBS Studio', 'Playback Cueing', 'Kamera & Gimbal', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'CapCut', 'Sony ILCE-6300'],
-          capabilities: ['Switching vMix Live', 'Streaming RTMP/SRT', 'Playback VT & Audio', 'Operasi Multi-Kamera', 'DOP & Framing', 'Edit Offline/Online', 'Color Grading', 'Packaging Broadcast']
-        },
-        hybrid: {
-          label: 'Hybrid Umum',
-          roleLine: 'Broadcast, Film, Foto & Web \u00b7 Yogyakarta',
-          summaryText:
-            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang aktif di siaran langsung (vMix, streaming, playback, kamera), 5 film pendek & dokumenter, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), serta pengembangan web full-stack mandiri.',
-          experience: [
-            { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream' },
-            { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & Operator vMix' },
-            { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Foto Band, Stage, Gigs, Olahraga, Budaya & Potret' },
-            { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
-          ],
-          projects: [
-            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
-            { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
-            { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
-            { title: 'Bukanofficial Photograph (65 Foto)', role: 'Fotografer', note: '7 kategori terpisah: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
-            { title: 'Aplikasi Web Dhanis Production', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
-          ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'PostgreSQL'],
-          capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', 'Motion UI']
-        },
-        web: {
-          label: 'Creative Web Dev',
-          roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, GSAP)',
-          summaryText:
-            'Pengembang web full-stack mandiri yang menangani desain UI, database PostgreSQL, integrasi AI, hingga rilis responsif secara end-to-end dengan Visual Studio Code dan Antigravity.',
-          experience: [
-            { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
-            { org: 'Monograf Portofolio 2026', period: '2026', title: 'React 19 + TypeScript + GSAP + Shader WebGL' },
-            { org: 'Studio Broadcast STMM MMTC', period: '2026', title: 'Pengalaman Langsung vMix, Streaming & Playback' }
-          ],
-          projects: [
-            { title: 'Platform Web Dhanis Production', role: 'Solo Lead Builder', note: 'Katalog sewa alat real-time untuk 1.000+ acara DIY & Jateng' },
-            { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Asisten rekomendasi paket alat event otomatis' },
-            { title: 'Portal Operasional Internal', role: 'Backend / DB', note: 'Skema PostgreSQL & pelacakan operasional internal' },
-            { title: 'Portofolio 2026', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
-          ],
-          tools: ['Visual Studio Code', 'Antigravity', 'React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel'],
-          capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y', 'SEO Teknis']
-        }
+      main: {
+        label: 'CV Lengkap',
+        roleLine: 'Broadcast, Film, Fotografi & Web Full-Stack',
+        summaryText:
+          'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang aktif di siaran langsung (vMix, streaming, playback, kamera), 5 film pendek & dokumenter, motion graphics, Bukanofficial Photograph, serta pengembangan web full-stack mandiri.',
+        experience: [
+          { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream (live multi-cam)' },
+          { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Operator Playback & Operator vMix' },
+          { org: 'STMM On Air TV / Radio', period: '2026', title: 'Dokumentasi Produksi & Dukungan Studio' },
+          { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Foto Band, Stage, Gigs, Olahraga, Budaya & Potret (65 foto)' },
+          { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
+        ],
+        projects: [
+          { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
+          { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
+          { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
+          { title: 'Bukanofficial Photograph (65 Foto)', role: 'Fotografer', note: '7 kategori: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
+          { title: 'Aplikasi Web Dhanis Production', role: 'Lead Builder', note: 'Platform sewa alat event full-stack (React, PostgreSQL, Dhanis AI & Vercel)' },
+          { title: 'Website Portofolio 2026', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
+        ],
+        tools: ['vMix Live', 'OBS Studio', 'NDI / SDI / Capture', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'React 19', 'TypeScript', 'PostgreSQL', 'Dhanis AI'],
+        capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', 'Motion UI']
       }
     },
     closing: {
@@ -905,7 +808,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       eventLabel: 'Acara:',
       partnerLabel: 'Mitra:',
       role: 'Peran:',
-      dossierBtn: 'Dossier Teknis',
+      dossierBtn: 'Detail Proyek',
       openPhotoCategory: 'Buka Galeri Penuh',
       liveDemo: 'Demo Langsung',
       githubRepo: 'Repo GitHub',
@@ -933,7 +836,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       closePlayer: 'Tutup Video',
       selectReelAria: 'Pilih reel video',
       multiviewAria: 'Mode multiviewer siaran',
-      contactSheetLabel: 'Bukanofficial \u00b7 Contact Sheet 35mm \u00b7 Sony ILCE-6300'
+      contactSheetLabel: 'Bukanofficial \u00b7 Contact Sheet 35mm'
     },
     dossier: {
       heading: 'Catatan Proyek',
@@ -964,7 +867,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       colProject: 'Proyek',
       colClient: 'Produksi / Acara',
       colFormat: 'Format',
-      colAction: 'Dossier',
+      colAction: 'Detail',
       seeProject: 'Lihat Proyek',
       filterAll: 'Semua (12)',
       filterBroadcast: '01 Broadcast & Film',
@@ -1021,7 +924,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           title: 'Foto Bukanofficial',
           formatTag: '03A-03G \\ 7 KATEGORI',
           credits: 'Band \u00b7 Stage \u00b7 Gigs \u00b7 Olahraga \u00b7 Budaya \u00b7 Profil \u00b7 Dokumentasi',
-          summary: 'Tujuh galeri Sony ILCE-6300 yang dipisah per jenis: 65 foto dari M4HAKAL, The Lucy, Showklik 2025, Futsal 2026, Kirab Budaya, Numinous Crew, sampai dokumentasi siaran STMM.',
+          summary: 'Tujuh galeri foto yang dipisah per jenis: 65 foto dari M4HAKAL, The Lucy, Showklik 2025, Futsal 2026, Kirab Budaya, Numinous Crew, sampai dokumentasi siaran STMM.',
           src: '/media/photography/band/bd-09-axpo-halo-fullband.webp',
           alt: 'Penampilan penuh band M4HAKAL di bawah sorot lampu panggung oleh Bukanofficial',
           href: '#section-03'
@@ -1192,7 +1095,7 @@ const ID_PROFILE_TRANSLATIONS = {
     pr: 'Edit offline/online & color grading',
     ae: 'Motion graphics, ILM & judul kinetik',
     vm: 'Switching siaran live, playback & stream',
-    ps: 'Color & retouching Sony ILCE-6300',
+    ps: 'Color grading & photo retouching',
     vscode: 'Ngoding web full-stack (React, TypeScript & PostgreSQL)',
     antigravity: 'Alur kerja web agentic, motion & build full-stack'
   } as Record<string, string>,
@@ -1267,7 +1170,7 @@ const ID_SECTIONS: Record<string, Partial<PortfolioSectionMeta>> = {
   '03': {
     headingLine1: 'Fotografi &',
     headingLine2: 'Arahan Visual',
-    pillItems: ['Bukanofficial', 'Sony ILCE-6300']
+    pillItems: ['Bukanofficial', 'Stage & Editorial']
   },
   '04': {
     headingLine1: 'Web Kreatif &',
@@ -1375,8 +1278,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Klik foto mana saja buat buka contact sheet 35mm layar penuh, atau langsung lihat semua 13 foto Band.',
     dossier: {
-      signalFlow: 'Penempatan pit dan sisi panggung -> burst capture Sony ILCE-6300 -> kurasi contact sheet -> grading Lightroom -> pembersihan Photoshop.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Adobe Photoshop', 'Fisheye & Prime Cepat'],
+      signalFlow: 'Penempatan pit dan sisi panggung -> burst capture -> kurasi contact sheet -> grading Lightroom -> pembersihan Photoshop.',
+      gearStack: ['Kamera Mirrorless', 'Adobe Lightroom', 'Adobe Photoshop', 'Fisheye & Prime Cepat'],
       fieldNotes: 'Memprioritaskan siluet instrumen yang bersih, kontak mata musisi, dan warna kulit alami di bawah sorot lampu merah dan tungsten.',
       deliverables: [
         'Seleksi foto band M4HAKAL AXPO, LOTM & Chroma',
@@ -1396,8 +1299,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Nahan asap panggung, sorot truss, dan layar LED supaya bayangan tetap punya detail. Klik fotonya buat lihat ukuran besar, atau buka semua 8 foto Stage.',
     dossier: {
-      signalFlow: 'Metering lebar dari FOH -> capture kontras tinggi Sony ILCE-6300 -> pemulihan highlight & separasi warna Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Framing Wide-Angle', 'Adobe Lightroom', 'Adobe Photoshop'],
+      signalFlow: 'Metering lebar dari FOH -> capture kontras tinggi -> pemulihan highlight & separasi warna Lightroom.',
+      gearStack: ['Kamera Mirrorless', 'Framing Wide-Angle', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes: 'Menangkap geometri panggung penuh agar tata lampu, rigging truss, dan siluet penampil terbaca jelas.',
       deliverables: [
         'Set pencahayaan Showklik 2025 (Band A teal, B amber, C lebar, D merah)',
@@ -1425,8 +1328,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Ganti cepat antara lampu neon klub, flash langsung, dan hitam-putih bergrain di ruangan kecil. Cek semua 9 foto Gigs di galeri penuh.',
     dossier: {
-      signalFlow: 'Metering soundcheck ruangan -> pemotretan depan lantai & riser drum Sony ILCE-6300 -> paduan strobe dan ambient -> grading film Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
+      signalFlow: 'Metering soundcheck ruangan -> pemotretan depan lantai & riser drum -> paduan strobe dan ambient -> grading film Lightroom.',
+      gearStack: ['Kamera Mirrorless', 'Direct-Flash Strobe', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes: 'Memotret dekat dengan musisi dan amplifier di ruangan berplafon rendah sambil menjaga energi penonton tetap hidup.',
       deliverables: [
         'Set gigs trio neon The Gardens & nuansa film APKRIND',
@@ -1454,8 +1357,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Duduk rendah di garis gawang dan pojok lapangan buat bekuin benturan bola dan duel di bawah lampu arena indoor.',
     dossier: {
-      signalFlow: 'Posisi garis gawang -> burst kontinu 1/1000s Sony ILCE-6300 -> kurasi puncak aksi -> penyesuaian flicker & kontras Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Mode Burst Shutter Tinggi', 'Adobe Lightroom'],
+      signalFlow: 'Posisi garis gawang -> burst kontinu 1/1000s -> kurasi puncak aksi -> penyesuaian flicker & kontras Lightroom.',
+      gearStack: ['Kamera Mirrorless', 'Mode Burst Shutter Tinggi', 'Adobe Lightroom'],
       fieldNotes: 'Mengantisipasi gerak kiper dan tekel sisi garis lebih awal agar separasi tubuh dan geometri jaring tetap tajam.',
       deliverables: [
         'Seri aksi Futsal 2026 melawan UNY & STMM',
@@ -1482,8 +1385,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Ngikutin jalannya prosesi pelan-pelan dari jalan sampai ruang doa cuma pakai cahaya alami.',
     dossier: {
-      signalFlow: 'Menyusuri rute di depan prosesi -> capture cahaya alami Sony ILCE-6300 -> penyusunan urutan -> grading hangat konsisten Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Metering Cahaya Siang Alami', 'Adobe Lightroom'],
+      signalFlow: 'Menyusuri rute di depan prosesi -> capture cahaya alami -> penyusunan urutan -> grading hangat konsisten Lightroom.',
+      gearStack: ['Kamera Mirrorless', 'Metering Cahaya Siang Alami', 'Adobe Lightroom'],
       fieldNotes: 'Menjaga keaslian warna kulit dan tenun pakaian di bawah terik matahari siang, asap dupa, dan tirai tipis ruang doa.',
       deliverables: [
         'Rangkaian prosesi, ritual & potret ansambel Kirab Budaya 2026',
@@ -1510,8 +1413,8 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
     contributionText:
       'Ngatur pose santai, aksen warna, dan garis bangunan supaya bagian kepala enggak kepotong.',
     dossier: {
-      signalFlow: 'Survei lokasi & paduan warna busana -> framing pose/candid Sony ILCE-6300 -> penyesuaian warna & B&W di Lightroom/Photoshop.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Framing Potret 50mm', 'Adobe Lightroom', 'Adobe Photoshop'],
+      signalFlow: 'Survei lokasi & paduan warna busana -> framing pose/candid -> penyesuaian warna & B&W di Lightroom/Photoshop.',
+      gearStack: ['Kamera Mirrorless', 'Framing Potret 50mm', 'Adobe Lightroom', 'Adobe Photoshop'],
       fieldNotes: 'Memanfaatkan garis bayangan matahari dengan tekstur beton dan bata agar subjek tampil tegas dan natural.',
       deliverables: [
         'Set potret visual Petak Umpet',
@@ -1540,7 +1443,7 @@ const ID_PROJECTS: Record<string, Partial<PortfolioProject>> = {
       'Foto FOH, switcher, dan interkom di sini nunjukin kru yang bertugas dari lensa saya. Buka semua 13 foto dokumentasi di galeri.',
     dossier: {
       signalFlow: 'Dokumentasi ruang kontrol dan sisi panggung -> pemotretan silent shutter -> pemisahan kredit kru vs fotografer -> pengiriman set Lightroom.',
-      gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Liputan Acara Low-Light'],
+      gearStack: ['Kamera Mirrorless', 'Adobe Lightroom', 'Liputan Acara Low-Light'],
       fieldNotes: 'Memisahkan secara jujur dokumentasi fotografi Izzul dari peran operator teknis meja switcher atau FOH.',
       deliverables: [
         'Dokumentasi panggung & ruang kontrol vMix UPNext',

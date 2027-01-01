@@ -91,7 +91,7 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     closingBody: 'See 17 more photos and full video cuts outside the main page, or jump back to the 12 main boards and 45-second Showreel.',
     closingArchiveCta: 'Open Full Archive (17 Works)',
     closingHomeCta: 'Back to 12-Board Monograph',
-    closingCvCta: 'Open 3-Track CV',
+    closingCvCta: 'Open CV',
     loadingLabel: 'Loading Production Studies...'
   },
   id: {
@@ -114,7 +114,7 @@ export const STUDIES_COPY: Record<Locale, StudiesUiCopy> = {
     closingBody: 'Lihat 17 foto dan video tambahan di luar halaman utama, atau balik ke 12 proyek utama dan Showreel 45 detik.',
     closingArchiveCta: 'Buka Arsip Lengkap (17 Karya)',
     closingHomeCta: 'Kembali ke Monograf 12 Board',
-    closingCvCta: 'Buka CV 3 Jalur',
+    closingCvCta: 'Buka CV',
     loadingLabel: 'Memuat Studi Produksi...'
   }
 };
@@ -289,7 +289,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     code: '03',
     surface: 'dark',
     year: '2025 - 2026',
-    gear: ['Sony ILCE-6300 (a6300)', 'Direct-Flash & Fisheye', 'High-ISO Stage Metering', 'Adobe Lightroom', 'Adobe Photoshop'],
+    gear: ['Mirrorless Camera', 'Direct-Flash & Fisheye', 'High-ISO Stage Metering', 'Adobe Lightroom', 'Adobe Photoshop'],
     archiveCat: 'stage',
     en: {
       title: 'Bukanofficial: Stage, Sports & Cultural Archive',
@@ -299,7 +299,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
       contextHeading: 'Context & Challenge',
       contextBody: 'Heavy blue and red LED washes, thick stage haze, fast futsal duels, and harsh midday sun at cultural parades all punish lazy auto exposure. I rely on spot metering so highlights hold and skin tones stay believable.',
       executionHeading: 'Metering & Color Pipeline',
-      executionBody: 'Everything here was shot on a Sony ILCE-6300, using fast shutter bursts for futsal and direct flash or slower drags for small-room gigs. After culling hundreds of frames down to the sharpest selects, I grade them in Lightroom and clean up distractions in Photoshop.',
+      executionBody: 'I shot everything here using fast shutter bursts for futsal and direct flash or slower drags for small-room gigs. After culling hundreds of frames down to the sharpest selects, I grade them in Lightroom and clean up distractions in Photoshop.',
       deliverablesHeading: 'Role, Gear & Deliverables',
       deliverables: [
         'Concert sets: M4HAKAL (LOTM, AXPO, Chroma B&W), The Lucy (25AM, Chroma), The Gardens, Symphonima',
@@ -352,7 +352,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
       contextHeading: 'Konteks & Tantangan',
       contextBody: 'Lampu LED biru dan merah pekat, asap panggung, duel futsal cepat, sampai terik matahari siang di kirab budaya gampang bikin exposure meleset kalau ngandelin auto. Saya pakai spot metering supaya highlight enggak pecah dan warna kulit tetap wajar.',
       executionHeading: 'Alur Metering & Pewarnaan',
-      executionBody: 'Semua foto di sini dijepret pakai Sony ILCE-6300. Buat olahraga saya pakai burst shutter cepat, sedangkan gigs malam main direct-flash atau shutter lebih lambat. Dari ratusan jepretan, saya pilih yang paling kuat terus rapikan warna di Lightroom dan sentuhan akhir di Photoshop.',
+      executionBody: 'Untuk olahraga saya pakai burst shutter cepat, sedangkan gigs malam main direct-flash atau shutter lebih lambat. Dari ratusan jepretan, saya pilih yang paling kuat terus rapikan warna di Lightroom dan sentuhan akhir di Photoshop.',
       deliverablesHeading: 'Peran, Perangkat & Hasil',
       deliverables: [
         'Seri konser: M4HAKAL (LOTM, AXPO, Chroma B&W), The Lucy (25AM, Chroma), The Gardens, Symphonima',
