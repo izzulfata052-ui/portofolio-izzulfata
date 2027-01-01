@@ -372,7 +372,7 @@ try {
   await langBtn.click();
   await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'id');
-  assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Di Balik Visual');
+  assert.equal((await page.locator('#profile-heading').textContent())?.trim(), 'Tentang Izzulfata');
   assert.ok((await page.locator('#proj-04a').textContent())?.includes('Dhanis AI'));
   await langBtn.click();
   await page.waitForTimeout(150);

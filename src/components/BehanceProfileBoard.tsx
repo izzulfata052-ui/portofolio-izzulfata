@@ -30,8 +30,8 @@ const OFFICIAL_TOOLKIT_LOGOS: Record<string, { src: string; width: number; heigh
   ae: { src: '/media/logos/adobe-ae.svg', width: 60, height: 60, surface: '#00005B', pad: '0px' },
   vm: { src: '/media/logos/vmix-logo.png', width: 280, height: 106, surface: '#FFFFFF', pad: '6px' },
   ps: { src: '/media/logos/adobe-lr.svg', width: 60, height: 60, surface: '#001E36', pad: '0px' },
-  d3: { src: '/media/logos/threejs.svg', width: 48, height: 48, surface: '#0B0A09', pad: '10px' },
-  dev: { src: '/media/logos/react.svg', width: 48, height: 48, surface: '#0E1621', pad: '9px' }
+  vscode: { src: '/media/logos/vscode.svg', width: 48, height: 48, surface: '#0F1724', pad: '11px' },
+  antigravity: { src: '/media/logos/antigravity.png', width: 64, height: 64, surface: '#0B0A09', pad: '11px' }
 };
 
 function ToolkitGlyph({ tool }: { tool: ToolkitKeycap }) {
@@ -272,7 +272,7 @@ export function BehanceProfileBoard({
                           ['--key-led' as string]: KEY_LED_TOKENS[idx % KEY_LED_TOKENS.length]
                         }}
                         title={tool.name}
-                        aria-label={tool.id === 'd3' || tool.id === 'dev' ? tool.name : `${tool.code} ${tool.name}`}
+                        aria-label={tool.id === 'vscode' || tool.id === 'antigravity' ? tool.name : `${tool.code} ${tool.name}`}
                         aria-pressed={activeTool?.id === tool.id}
                         onPointerMove={handleKeycapMove}
                         onPointerLeave={handleKeycapLeave}

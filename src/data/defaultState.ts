@@ -522,8 +522,8 @@ export const defaultPortfolioState: PortfolioState = {
     showTemplateBadges: false,
     avatarUrl: ingestedAvatarUrl,
     bio: [
-      'I study Matekstosi at STMM "MMTC" Yogyakarta and spend most weeks running vMix, streams, playback, and cameras on live broadcasts, shooting short films, cutting video, making motion graphics, and taking photos under Bukanofficial.',
-      'On the software side, I build production web apps solo using JavaScript, PostgreSQL, React, TypeScript, GSAP, and Three.js, including Dhanis Production for 1,000+ events across DIY & Central Java.'
+      'I study Matekstosi at STMM "MMTC" Yogyakarta and split my week across live broadcast desks (vMix, streaming, playback, pedestal cameras), five completed short films and documentaries, motion graphics, and 7 pure photo genres under Bukanofficial Photograph.',
+      'On the web side, I build full-stack apps solo with Visual Studio Code, Antigravity, React, TypeScript, and PostgreSQL, including Dhanis Production for 1,000+ events across DIY & Central Java.'
     ],
     contacts: [
       {
@@ -564,21 +564,21 @@ export const defaultPortfolioState: PortfolioState = {
     ],
     toolkit: [
       { id: 'pr', code: 'Pr', name: 'Premiere Pro & Resolve', bg: '#181715', fg: '#EFECE6', note: 'Offline/online edit & color grading' },
-      { id: 'ae', code: 'Ae', name: 'After Effects', bg: '#181715', fg: '#EFECE6', note: 'Motion graphics & broadcast ILM' },
-      { id: 'vm', code: 'vM', name: 'vMix Live', bg: '#181715', fg: '#EFECE6', note: 'Live broadcast, playback & stream' },
-      { id: 'ps', code: 'Lr', name: 'Lightroom & Photoshop', bg: '#181715', fg: '#EFECE6', note: 'Sony a6300 retouch & grading' },
-      { id: 'd3', code: '3D', name: '3D & WebGL', bg: '#181715', fg: '#EFECE6', note: 'Three.js r188 & WebGL shaders' },
-      { id: 'dev', code: 'Dev', name: 'Full-Stack Web', bg: '#181715', fg: '#EFECE6', note: 'React, TS, PostgreSQL & GSAP' }
+      { id: 'ae', code: 'Ae', name: 'After Effects', bg: '#181715', fg: '#EFECE6', note: 'Motion graphics, ILM & kinetic titles' },
+      { id: 'vm', code: 'vM', name: 'vMix Live', bg: '#181715', fg: '#EFECE6', note: 'Live broadcast switching, playback & stream' },
+      { id: 'ps', code: 'Lr', name: 'Lightroom & Photoshop', bg: '#181715', fg: '#EFECE6', note: 'Sony ILCE-6300 color & retouching' },
+      { id: 'vscode', code: 'VS', name: 'Visual Studio Code', bg: '#181715', fg: '#EFECE6', note: 'Full-stack coding (React, TypeScript & PostgreSQL)' },
+      { id: 'antigravity', code: 'AG', name: 'Antigravity', bg: '#181715', fg: '#EFECE6', note: 'Agentic web, motion & full-stack build workflow' }
     ],
     capabilities: [
       'vMix Live & Streaming',
       'Camera, DOP & Playback',
       'Offline/Online Edit & Color',
       'Motion Graphics & ILM',
-      'Stage Photo (Bukanofficial)',
+      'Bukanofficial Photograph',
       'Visual Direction',
-      'Full-Stack Web Dev',
-      'Interactive 3D & GSAP'
+      'Full-Stack Web (VS Code)',
+      'AI & Agentic Web (Antigravity)'
     ],
     education: [
       {
@@ -614,15 +614,15 @@ export const defaultPortfolioState: PortfolioState = {
       {
         id: 'car-3',
         period: '2025\n2026',
-        organization: 'Bukanofficial (Sub-Brand)',
-        title: 'Stage, Concert & Editorial Photographer',
+        organization: 'Bukanofficial (Personal Brand)',
+        title: 'Band, Stage, Gigs, Sports, Culture & Portraits',
         isTemplateSlot: false
       },
       {
         id: 'car-4',
         period: '2025\n2026',
-        organization: 'Dhanis Production, Film & Motion',
-        title: 'Solo Full-Stack Builder, DOP, Editor & Motion Designer',
+        organization: 'Dhanis Production, 5 Films & Motion',
+        title: 'Solo Full-Stack Builder, DOP, AC, Editor & Animator',
         isTemplateSlot: false
       }
     ],
@@ -676,7 +676,7 @@ export const defaultPortfolioState: PortfolioState = {
       {
         id: 'col-6',
         name: 'Bukanofficial',
-        category: 'Photography Sub-Brand',
+        category: 'Photography Personal Brand',
         logoUrl: '/media/logos/brands/bukanofficial-dark.webp',
         logoWidth: 521,
         logoHeight: 320,

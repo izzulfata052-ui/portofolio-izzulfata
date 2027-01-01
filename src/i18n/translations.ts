@@ -330,7 +330,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       langAria: 'EN, switch language to Bahasa Indonesia'
     },
     profile: {
-      behindVisuals: 'Behind the Visuals',
+      behindVisuals: 'About Izzulfata',
       letsConnect: "Let's Connect",
       education: 'Creative Education',
       toolkit: 'Production Toolkit',
@@ -372,6 +372,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'SEBAB AKIBAT (Short Film)', role: 'DOP', note: 'Narrative lighting and framing, STMM MMTC Yogyakarta' },
             { title: "HOW'S IT GOING TO END (Short Film)", role: 'Assistant Camera', note: 'Cinema rig build and on-set camera support' },
             { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Camera & Online Editor', note: 'Field capture and documentary online assembly' },
+            { title: 'Short Movie: Kenapa? & Harga Sebuah Mimpi', role: 'DOP / Camera', note: '9:16 vertical short film (3:31) and silent short film' },
             { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Full episode grade and 1080x1920 vertical reels' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: '1080p25 subtitled PSA & 16:9 broadcast explainer' }
           ],
@@ -386,17 +387,17 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'vMix Operator & Stream Operator' },
             { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & vMix Operator' },
-            { org: 'Bukanofficial (Sub-Brand)', period: '2025 - 2026', title: 'Stage, Concert & Editorial Photographer' },
+            { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Band, Stage, Gigs, Sports, Culture & Portraits' },
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1,000+ events)' }
           ],
           projects: [
-            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Garis Tangan Pengrajin' },
+            { title: 'Short Films & Documentary', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Full episode grade and 3 vertical 9:16 social Shorts cuts' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro broadcast packaging' },
-            { title: 'Bukanofficial Concert Archive', role: 'Photographer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
+            { title: 'Bukanofficial Photograph (65 Frames)', role: 'Photographer', note: '7 separate categories: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
             { title: 'Dhanis Production Web App', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
           ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'GSAP'],
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'PostgreSQL'],
           capabilities: ['Live Broadcast & vMix', 'Camera & DOP', 'Video Edit & Color', 'Motion Graphics', 'Stage Photography', 'Visual Direction', 'Full-Stack Web', 'Motion UI']
         },
         web: {
@@ -413,9 +414,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'Dhanis Production Web Platform', role: 'Solo Lead Builder', note: 'Real-time rental catalog for 1,000+ DIY & Central Java events' },
             { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Automated event equipment recommendation workflow' },
             { title: 'Internal Operations Portal', role: 'Backend / DB', note: 'PostgreSQL schema & operational tracking dashboard' },
-            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track print CV, /studies, /archive & 5 BTS pages' }
+            { title: 'Portfolio 2026 Monograph', role: 'Frontend / Motion', note: 'Bilingual EN/ID, 3-track CV, /photography (65 frames), 1080p Showreel, /studies, /archive & 5 BTS pages' }
           ],
-          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y', 'WebGL Shaders'],
+          tools: ['Visual Studio Code', 'Antigravity', 'React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel'],
           capabilities: ['Frontend UI/UX', 'Real-Time Catalogs', 'AI Integration', 'PostgreSQL Backend', 'Motion Choreography', 'Responsive Layouts', 'Performance & A11y', 'Technical SEO']
         }
       }
@@ -776,7 +777,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       langAria: 'ID, ganti bahasa ke English'
     },
     profile: {
-      behindVisuals: 'Di Balik Visual',
+      behindVisuals: 'Tentang Izzulfata',
       letsConnect: 'Mari Terhubung',
       education: 'Pendidikan',
       toolkit: 'Perangkat Produksi',
@@ -818,6 +819,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'SEBAB AKIBAT (Film Pendek)', role: 'DOP', note: 'Tata cahaya dan komposisi naratif, STMM MMTC Yogyakarta' },
             { title: "HOW'S IT GOING TO END (Film Pendek)", role: 'Asisten Kamera', note: 'Perakitan rig kamera dan dukungan produksi di lokasi' },
             { title: 'Dokumenter Garis Tangan Pengrajin', role: 'Kamera & Editor Online', note: 'Pengambilan gambar lapangan dan editing online' },
+            { title: 'Short Movie: Kenapa? & Harga Sebuah Mimpi', role: 'DOP / Kamera', note: 'Film pendek vertikal 9:16 (3:31) dan film pendek bisu' },
             { title: 'Podcast Ningkost Eps 1 "Gacoan" & 3 Shorts', role: 'Editor & Colorist', note: 'Grading episode penuh dan 3 klip vertikal 1080x1920' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'PSA 1080p25 bersubtitle & explainer 16:9' }
           ],
@@ -832,17 +834,17 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream' },
             { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & Operator vMix' },
-            { org: 'Bukanofficial (Sub-Brand)', period: '2025 - 2026', title: 'Fotografer Panggung, Konser & Editorial' },
+            { org: 'Bukanofficial (Personal Brand)', period: '2025 - 2026', title: 'Foto Band, Stage, Gigs, Olahraga, Budaya & Potret' },
             { org: 'Dhanis Production (Live Web)', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (1.000+ acara)' }
           ],
           projects: [
-            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Garis Tangan Pengrajin' },
+            { title: 'Film Pendek & Dokumenter', role: 'DOP / AC / Editor', note: 'Sebab Akibat, How\'s It Going to End, Short Movie: Kenapa?, Harga Sebuah Mimpi, Garis Tangan Pengrajin' },
             { title: 'Podcast Ningkost Eps 1 & 3 Shorts', role: 'Editor / Colorist', note: 'Grading episode penuh dan 3 klip Shorts vertikal 9:16' },
             { title: 'ILM Balik Botolnya & Algoritma Scroll', role: 'Motion Designer', note: 'After Effects & Premiere Pro packaging siaran' },
-            { title: 'Arsip Konser Bukanofficial', role: 'Fotografer', note: 'M4HAKAL, The Lucy, The Gardens, Showklik 2025, Numinous Crew' },
+            { title: 'Bukanofficial Photograph (65 Foto)', role: 'Fotografer', note: '7 kategori terpisah: M4HAKAL, The Lucy, The Gardens, Showklik 2025, Futsal, Kirab, Numinous' },
             { title: 'Aplikasi Web Dhanis Production', role: 'Lead Builder', note: 'dhanisproduction.vercel.app (PostgreSQL, Dhanis AI & Vercel)' }
           ],
-          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'JavaScript / TS', 'PostgreSQL', 'GSAP'],
+          tools: ['vMix Live', 'Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sony ILCE-6300', 'Lightroom', 'Photoshop', 'VS Code', 'Antigravity', 'PostgreSQL'],
           capabilities: ['Live Broadcast & vMix', 'Kamera & DOP', 'Editing & Warna', 'Motion Graphics', 'Foto Panggung', 'Arahan Visual', 'Web Full-Stack', 'Motion UI']
         },
         web: {
@@ -859,9 +861,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'Platform Web Dhanis Production', role: 'Solo Lead Builder', note: 'Katalog sewa alat real-time untuk 1.000+ acara DIY & Jateng' },
             { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Asisten rekomendasi paket alat event otomatis' },
             { title: 'Portal Operasional Internal', role: 'Backend / DB', note: 'Skema PostgreSQL & pelacakan operasional internal' },
-            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /studies, /archive & 5 halaman BTS' }
+            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
           ],
-          tools: ['React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel', 'HTML/CSS A11y', 'WebGL Shaders'],
+          tools: ['Visual Studio Code', 'Antigravity', 'React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel'],
           capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y', 'SEO Teknis']
         }
       }
@@ -1161,19 +1163,27 @@ export function persistLocale(locale: Locale): void {
 const ID_PROFILE_TRANSLATIONS = {
   roleLine: 'Broadcast, Film, Foto & Web \u00b7 Yogyakarta',
   bio: [
-    'Saya kuliah Matekstosi di STMM "MMTC" Yogyakarta. Sehari-hari saya aktif di balik layar siaran langsung (operator vMix, streaming, playback, kamera), syuting film pendek, edit video, bikin motion graphics, dan motret bareng Bukanofficial.',
-    'Di sisi software, saya juga bangun aplikasi web sendiri pakai JavaScript, PostgreSQL, React, TypeScript, GSAP, dan Three.js. Salah satunya Dhanis Production yang dipakai buat 1.000+ acara di DIY & Jateng.'
+    'Saya kuliah Matekstosi di STMM "MMTC" Yogyakarta. Sehari-hari saya aktif di balik layar siaran langsung (vMix, streaming, playback, kamera pedestal), mengerjakan lima film pendek dan dokumenter penuh, motion graphics, serta 7 kategori foto murni di bawah Bukanofficial Photograph.',
+    'Di sisi web, saya membangun aplikasi full-stack sendiri memakai Visual Studio Code, Antigravity, React, TypeScript, dan PostgreSQL. Salah satunya Dhanis Production yang dipakai buat 1.000+ acara di DIY & Jateng.'
   ],
   capabilities: [
     'vMix Live & Streaming',
     'Kamera, DOP & Playback',
     'Edit Offline/Online & Warna',
     'Motion Graphics & ILM',
-    'Foto Panggung (Bukanofficial)',
-    'Pengarah Visual',
-    'Web Full-Stack',
-    '3D Interaktif & GSAP'
+    'Bukanofficial Photograph',
+    'Arahan Visual',
+    'Web Full-Stack (VS Code)',
+    'Web AI & Agentic (Antigravity)'
   ],
+  toolkitNotes: {
+    pr: 'Edit offline/online & color grading',
+    ae: 'Motion graphics, ILM & judul kinetik',
+    vm: 'Switching siaran live, playback & stream',
+    ps: 'Color & retouching Sony ILCE-6300',
+    vscode: 'Ngoding web full-stack (React, TypeScript & PostgreSQL)',
+    antigravity: 'Alur kerja web agentic, motion & build full-stack'
+  } as Record<string, string>,
   education: [
     {
       id: 'edu-1',
@@ -1204,14 +1214,14 @@ const ID_PROFILE_TRANSLATIONS = {
     {
       id: 'car-3',
       period: '2025\n2026',
-      organization: 'Bukanofficial (Sub-Brand)',
-      title: 'Fotografer Panggung, Konser & Editorial'
+      organization: 'Bukanofficial (Personal Brand)',
+      title: 'Foto Band, Stage, Gigs, Olahraga, Budaya & Potret'
     },
     {
       id: 'car-4',
       period: '2025\n2026',
-      organization: 'Dhanis Production, Film & Motion',
-      title: 'Solo Full-Stack Builder, DOP, Editor & Motion Designer'
+      organization: 'Dhanis Production, 5 Film & Motion',
+      title: 'Solo Full-Stack Builder, DOP, AC, Editor & Animator'
     }
   ],
   collaboratorCategories: {
@@ -1220,7 +1230,7 @@ const ID_PROFILE_TRANSLATIONS = {
     'col-3': 'Stasiun Live',
     'col-4': 'Radio Siaran',
     'col-5': 'Radio Siaran',
-    'col-6': 'Sub-Brand Fotografi',
+    'col-6': 'Personal Brand Fotografi',
     'col-7': 'Arsip Konser',
     'col-8': 'Podcast & Shorts',
     'col-9': 'Acara Musik Live',
@@ -1608,8 +1618,19 @@ export function localizePortfolioState(
       }),
       career: baseDefault.profile.career.map((item) => {
         const idEntry = ID_PROFILE_TRANSLATIONS.career.find((c) => c.id === item.id);
-        return idEntry ? { ...item, period: idEntry.period, title: idEntry.title } : item;
+        return idEntry
+          ? {
+              ...item,
+              period: idEntry.period,
+              organization: idEntry.organization ?? item.organization,
+              title: idEntry.title
+            }
+          : item;
       }),
+      toolkit: baseDefault.profile.toolkit.map((tool) => ({
+        ...tool,
+        note: ID_PROFILE_TRANSLATIONS.toolkitNotes[tool.id] ?? tool.note
+      })),
       collaborators: baseDefault.profile.collaborators.map((col) => ({
         ...col,
         category: ID_PROFILE_TRANSLATIONS.collaboratorCategories[col.id] ?? col.category
