@@ -146,6 +146,10 @@ export interface UiCopy {
     capabilitiesHeading: string;
     qrCaption: string;
     trackSwitcherAria: string;
+    styleSwitcherAria: string;
+    styleProfile: string;
+    styleAts: string;
+    availabilityNote: string;
     tracks: Record<CvTrackId, CvTrackCopy>;
   };
   closing: {
@@ -340,26 +344,30 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copied: 'Copied',
       copyEmail: 'Copy email address',
       copiedAnnouncement: 'Email address copied to clipboard.',
-      availability: 'Open for Broadcast Internship (KP) & Freelance 2026',
+      availability: 'Open for Broadcast, Studio & Freelance 2026',
       openCv: 'CV (3 Tracks)'
     },
     cv: {
-      dialogLabel: '1-Page Printable ATS CV of Izzulfata Ahsan As Sidqy',
+      dialogLabel: '1-Page CV of Izzulfata Ahsan As Sidqy',
       printBtn: 'Print / Save 1-Page CV (PDF)',
       close: 'Close',
-      fullNameSub: 'Known as Izzulfata  |  Yogyakarta, Indonesia',
+      fullNameSub: 'Izzulfata \u00b7 Yogyakarta, Indonesia \u00b7 STMM "MMTC"',
       summaryHeading: 'Profile Summary',
       experienceHeading: 'Experience',
       projectsHeading: 'Selected Projects',
       educationHeading: 'Education',
-      toolsHeading: 'Tools & Tech Stack',
+      toolsHeading: 'Production Toolkit',
       capabilitiesHeading: 'Capabilities',
       qrCaption: 'Scan for WhatsApp',
       trackSwitcherAria: 'Select CV focus track',
+      styleSwitcherAria: 'Select CV layout style',
+      styleProfile: 'Profile Design',
+      styleAts: 'Clean ATS',
+      availabilityNote: 'Open for Broadcast & Freelance 2026',
       tracks: {
         kp: {
-          label: 'Broadcast & TV KP',
-          roleLine: 'Broadcast Operator, Camera Person & Video Editor (KP Candidate)',
+          label: 'Broadcast & TV',
+          roleLine: 'Broadcast Operator, Camera Person & Video Editor',
           summaryText:
             'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) focused on live vMix switching (NDI/SDI, RTMP streaming), playback cueing, multi-cam shoots, video editing, and broadcast motion graphics.',
           experience: [
@@ -427,7 +435,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       thankYou: 'Thank You.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
-        'Available for TV / PH broadcast internships (KP), live event crew, Bukanofficial shoots, and web projects.',
+        'Available for TV / PH broadcast roles, live event crew, Bukanofficial shoots, and web projects.',
       scanQr: 'Scan for WhatsApp',
       top: 'Top',
       profile: 'Profile',
@@ -787,28 +795,32 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copied: 'Disalin',
       copyEmail: 'Salin alamat email',
       copiedAnnouncement: 'Alamat email disalin ke papan klip.',
-      availability: 'Terbuka buat Magang/KP Broadcast & Freelance 2026',
+      availability: 'Terbuka untuk Broadcast, Studio & Freelance 2026',
       openCv: 'CV (3 Jalur)'
     },
     cv: {
-      dialogLabel: 'CV ATS 1 Halaman Izzulfata Ahsan As Sidqy',
+      dialogLabel: 'CV 1 Halaman Izzulfata Ahsan As Sidqy',
       printBtn: 'Cetak / Simpan CV 1 Halaman (PDF)',
       close: 'Tutup',
-      fullNameSub: 'Izzulfata  |  Yogyakarta, Indonesia',
+      fullNameSub: 'Izzulfata \u00b7 Yogyakarta, Indonesia \u00b7 STMM "MMTC"',
       summaryHeading: 'Ringkasan Profil',
       experienceHeading: 'Pengalaman',
       projectsHeading: 'Proyek Pilihan',
       educationHeading: 'Pendidikan',
-      toolsHeading: 'Perangkat & Stack Teknologi',
+      toolsHeading: 'Perangkat Produksi',
       capabilitiesHeading: 'Keahlian Utama',
       qrCaption: 'Pindai untuk WhatsApp',
       trackSwitcherAria: 'Pilih jalur fokus CV',
+      styleSwitcherAria: 'Pilih tampilan CV',
+      styleProfile: 'Desain Profil',
+      styleAts: 'ATS Polos',
+      availabilityNote: 'Terbuka untuk Broadcast & Freelance 2026',
       tracks: {
         kp: {
-          label: 'KP Broadcast & TV',
-          roleLine: 'Operator Broadcast, Camera Person & Editor Video (Kandidat KP)',
+          label: 'Broadcast & TV',
+          roleLine: 'Operator Broadcast, Camera Person & Editor Video',
           summaryText:
-            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang terbiasa pegang switching vMix live (NDI/SDI, RTMP streaming), cueing playback, kamera multi-cam, edit video, dan motion grafis siaran.',
+            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang fokus pada switching vMix live (NDI/SDI, RTMP streaming), cueing playback, kamera multi-cam, editing video, dan motion grafis siaran.',
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream (live multi-cam)' },
             { org: 'Flow Media', period: '2026', title: 'Camera Person (liputan acara live multi-kamera)' },
@@ -830,7 +842,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           label: 'Hybrid Umum',
           roleLine: 'Broadcast, Film, Foto & Web \u00b7 Yogyakarta',
           summaryText:
-            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang aktif di siaran langsung (vMix, streaming, playback, kamera), film pendek dan dokumenter, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), serta bikin web full-stack sendiri.',
+            'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta yang aktif di siaran langsung (vMix, streaming, playback, kamera), 5 film pendek & dokumenter, motion graphics, Bukanofficial Photograph (Sony ILCE-6300), serta pengembangan web full-stack mandiri.',
           experience: [
             { org: 'Evio Multimedia (Batch #4)', period: '2026', title: 'Operator vMix & Operator Stream' },
             { org: 'Flow Media, Ace One & Native Radio', period: '2026', title: 'Camera Person, Playback & Operator vMix' },
@@ -851,7 +863,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           label: 'Creative Web Dev',
           roleLine: 'Solo Full-Stack & Creative Web Developer (React, TS, PostgreSQL, GSAP)',
           summaryText:
-            'Pembangun web full-stack mandiri yang ngerjain semuanya dari tampilan UI, database PostgreSQL, integrasi AI, sampai tayang responsif.',
+            'Pengembang web full-stack mandiri yang menangani desain UI, database PostgreSQL, integrasi AI, hingga rilis responsif secara end-to-end dengan Visual Studio Code dan Antigravity.',
           experience: [
             { org: 'Dhanis Production', period: '2025 - 2026', title: 'Solo Full-Stack / Lead Builder (dhanisproduction.vercel.app)' },
             { org: 'Monograf Portofolio 2026', period: '2026', title: 'React 19 + TypeScript + GSAP + Shader WebGL' },
@@ -861,7 +873,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
             { title: 'Platform Web Dhanis Production', role: 'Solo Lead Builder', note: 'Katalog sewa alat real-time untuk 1.000+ acara DIY & Jateng' },
             { title: 'Dhanis AI Package Advisor', role: 'Full-Stack & AI', note: 'Asisten rekomendasi paket alat event otomatis' },
             { title: 'Portal Operasional Internal', role: 'Backend / DB', note: 'Skema PostgreSQL & pelacakan operasional internal' },
-            { title: 'Portfolio 2026 Atelier', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
+            { title: 'Portofolio 2026', role: 'Frontend / Motion', note: 'Dwibahasa EN/ID, CV 3 jalur, /photography (65 foto), Showreel 1080p, /studies, /archive & 5 halaman BTS' }
           ],
           tools: ['Visual Studio Code', 'Antigravity', 'React 19', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Dhanis AI', 'GSAP & Lenis', 'Vite', 'Vercel'],
           capabilities: ['Frontend UI/UX', 'Katalog Real-Time', 'Integrasi AI', 'Backend PostgreSQL', 'Koreografi Motion', 'Layout Responsif', 'Performa & A11y', 'SEO Teknis']
@@ -874,7 +886,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       thankYou: 'Terima Kasih.',
       slateTag: 'Yogyakarta, Indonesia \u00b7 2026',
       availabilityNote:
-        'Terbuka buat magang/KP broadcast TV atau PH, kru event live, foto Bukanofficial, dan bikin website.',
+        'Terbuka buat proyek broadcast TV atau PH, kru event live, foto Bukanofficial, dan bikin website.',
       scanQr: 'Pindai WhatsApp',
       top: 'Atas',
       profile: 'Profil',

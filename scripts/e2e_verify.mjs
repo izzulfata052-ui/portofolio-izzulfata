@@ -84,6 +84,8 @@ try {
   }
   await page.locator('#proj-01b .b02c-stills').scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
+  await page.locator('#behind-the-visuals').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
   await page.locator('#in-production').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   await page.locator('#in-production .pia-photo-grid').scrollIntoViewIfNeeded();
@@ -93,11 +95,16 @@ try {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(300);
 
-  // Wait for decoded images
+  // Wait for decoded images (ensure below-the-fold lazy images start decoding cleanly)
   await page.evaluate(async () => {
     const imgs = Array.from(document.querySelectorAll('img')).filter(
       (img) => getComputedStyle(img).display !== 'none'
     );
+    imgs.forEach((img) => {
+      if (!img.complete || img.naturalWidth === 0) {
+        img.loading = 'eager';
+      }
+    });
     await Promise.all(
       imgs.map((img) =>
         img.complete && img.naturalWidth > 0
@@ -105,7 +112,7 @@ try {
           : new Promise((resolve) => {
               img.addEventListener('load', resolve, { once: true });
               img.addEventListener('error', resolve, { once: true });
-              setTimeout(resolve, 4000);
+              setTimeout(resolve, 6000);
             })
       )
     );
@@ -328,18 +335,23 @@ try {
   // CHECK 8: Selected Work full-width category filter bar (01:3, 02:1, 03:7, 04:1, All:12)
   await page.locator('#selected-work').scrollIntoViewIfNeeded();
   await page.locator('#selected-work .sw-filter-tab', { hasText: '01 Broadcast' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#selected-work .sw-item').length === 3);
   assert.equal(await page.locator('#selected-work .sw-item').count(), 3);
   assert.equal(await page.locator('article.bh-board').count(), 3);
   await page.locator('#selected-work .sw-filter-tab', { hasText: '02 Motion' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#selected-work .sw-item').length === 1);
   assert.equal(await page.locator('#selected-work .sw-item').count(), 1);
   assert.equal(await page.locator('article.bh-board').count(), 1);
   await page.locator('#selected-work .sw-filter-tab', { hasText: '03 Photography' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#selected-work .sw-item').length === 7);
   assert.equal(await page.locator('#selected-work .sw-item').count(), 7);
   assert.equal(await page.locator('article.bh-board').count(), 7);
   await page.locator('#selected-work .sw-filter-tab', { hasText: /^04 Web$/ }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#selected-work .sw-item').length === 1);
   assert.equal(await page.locator('#selected-work .sw-item').count(), 1);
   assert.equal(await page.locator('article.bh-board').count(), 1);
   await page.locator('#selected-work .sw-filter-tab', { hasText: 'All (12)' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#selected-work .sw-item').length === 12);
   assert.equal(await page.locator('#selected-work .sw-item').count(), 12);
   assert.equal(await page.locator('article.bh-board').count(), 12);
   console.log('CHECK 8 PASS: Selected Work filter bar (01:3, 02:1, 03:7, 04:1 "04 Web", All:12)');
@@ -405,6 +417,24 @@ try {
   await page.locator('.rail-desktop .rail-btn--cv').click();
   await page.waitForSelector('.cv-sheet');
   assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-track'), 'kp');
+  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'profile');
+  const cvIdImg = await page.locator('.cv-id-card img').evaluate((img) => ({
+    ok: img.complete && img.naturalWidth > 0,
+    filter: getComputedStyle(img).filter
+  }));
+  assert.equal(cvIdImg.ok, true, 'CV ID portrait failed to load');
+  assert.equal(cvIdImg.filter.includes('grayscale'), false, `CV ID portrait must stay full color, got ${cvIdImg.filter}`);
+  const cvTkLogos = await page.locator('.cv-tk-logo-img').evaluateAll((els) =>
+    els.map((img) => ({ src: img.getAttribute('src'), ok: img.complete && img.naturalWidth > 0 }))
+  );
+  assert.equal(cvTkLogos.length, 6, `Expected 6 official toolkit logos in CV, got ${cvTkLogos.length}`);
+  assert.ok(cvTkLogos.every((l) => l.ok), `Broken CV toolkit logos: ${JSON.stringify(cvTkLogos)}`);
+  await page.locator('.cv-style-btn[data-style="ats"]').click();
+  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'ats');
+  const atsIdDisplay = await page.locator('.cv-id-card').evaluate((el) => getComputedStyle(el).display);
+  assert.equal(atsIdDisplay, 'none', 'CV ID card must be hidden in Clean ATS mode');
+  await page.locator('.cv-style-btn[data-style="profile"]').click();
+  assert.equal(await page.locator('.cv-sheet').getAttribute('data-cv-style'), 'profile');
   const cvTabs = page.locator('.cv-track-btn');
   assert.equal(await cvTabs.count(), 3, 'Expected 3 CV track tabs');
   await cvTabs.nth(1).click();
@@ -416,7 +446,7 @@ try {
   assert.ok(!/unit[\s-]studio[\s-]m4hakal/i.test(webCvText || ''), 'Unit Studio M4hakal leaked into CV');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.cv-sheet').count(), 0);
-  console.log(`CHECK 11 PASS: Real QR SVGs (${qrModules.join('/')}) + 3-Track ATS CV modal (KP/Hybrid/Web)`);
+  console.log(`CHECK 11 PASS: Real QR SVGs (${qrModules.join('/')}) + 3-Track CV (Profile Design / Clean ATS, 6 logos, portrait)`);
 
   // CHECK 12: 01B (3 full vertical Shorts) & 02A (2 full Motion/ILM masters) Drive /preview embeds
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();

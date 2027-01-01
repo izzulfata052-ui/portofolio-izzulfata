@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { OFFICIAL_TOOLKIT_LOGOS } from '../data/toolkitLogos';
 import type { CvTrackId, ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
-import { QrCodeSvg } from './BehanceIcons';
+import { ContactIcon, QrCodeSvg } from './BehanceIcons';
 
 interface CvModalProps {
   open: boolean;
@@ -15,6 +16,25 @@ interface CvModalProps {
 
 const TRACK_ORDER: CvTrackId[] = ['kp', 'hybrid', 'web'];
 
+const SHORT_TOOL_LABELS: Record<string, string> = {
+  pr: 'Premiere Pro',
+  ae: 'After Effects',
+  vm: 'vMix Live',
+  ps: 'Lightroom & Ps',
+  vscode: 'VS Code',
+  antigravity: 'Antigravity'
+};
+
+const PROFILE_LOGO_TOOL_NAMES = new Set([
+  'vMix Live',
+  'Premiere Pro',
+  'After Effects',
+  'Lightroom',
+  'VS Code',
+  'Visual Studio Code',
+  'Antigravity'
+]);
+
 export function CvModal({
   open,
   profile,
@@ -24,6 +44,7 @@ export function CvModal({
   onClose
 }: CvModalProps) {
   const [track, setTrack] = useState<CvTrackId>('kp');
+  const [styleMode, setStyleMode] = useState<'profile' | 'ats'>('profile');
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -39,6 +60,7 @@ export function CvModal({
   if (!open) return null;
 
   const activeTrack = copy.tracks[track];
+  const photoSrc = profile.avatarUrl || '/media/ingested/profile-avatar.webp';
 
   return (
     <div
@@ -59,22 +81,50 @@ export function CvModal({
             <strong id="cv-modal-title" className="cv-toolbar-title">
               {copy.dialogLabel}
             </strong>
-            <div className="cv-track-tabs" role="tablist" aria-label={copy.trackSwitcherAria}>
-              {TRACK_ORDER.map((id) => (
+            <div className="cv-toolbar-controls">
+              <div className="cv-track-tabs" role="tablist" aria-label={copy.trackSwitcherAria}>
+                {TRACK_ORDER.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={track === id}
+                    className={`cv-track-btn ${track === id ? 'is-active' : ''}`}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setTrack(id);
+                    }}
+                  >
+                    {copy.tracks[id].label}
+                  </button>
+                ))}
+              </div>
+              <div className="cv-style-tabs" role="group" aria-label={copy.styleSwitcherAria}>
                 <button
-                  key={id}
                   type="button"
-                  role="tab"
-                  aria-selected={track === id}
-                  className={`cv-track-btn ${track === id ? 'is-active' : ''}`}
+                  data-style="profile"
+                  aria-pressed={styleMode === 'profile'}
+                  className={`cv-style-btn ${styleMode === 'profile' ? 'is-active' : ''}`}
                   onClick={() => {
                     playRelayClick(soundEnabled);
-                    setTrack(id);
+                    setStyleMode('profile');
                   }}
                 >
-                  {copy.tracks[id].label}
+                  {copy.styleProfile}
                 </button>
-              ))}
+                <button
+                  type="button"
+                  data-style="ats"
+                  aria-pressed={styleMode === 'ats'}
+                  className={`cv-style-btn ${styleMode === 'ats' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setStyleMode('ats');
+                  }}
+                >
+                  {copy.styleAts}
+                </button>
+              </div>
             </div>
           </div>
           <div className="cv-toolbar-actions">
@@ -87,31 +137,81 @@ export function CvModal({
           </div>
         </div>
 
-        <article className="cv-sheet" data-cv-track={track} aria-label={copy.dialogLabel}>
+        <article
+          className="cv-sheet"
+          data-cv-track={track}
+          data-cv-style={styleMode}
+          aria-label={copy.dialogLabel}
+        >
           <header className="cv-header">
             <div className="cv-header-main">
               <h2 className="cv-name">Izzulfata Ahsan As Sidqy</h2>
               <p className="cv-sub">{copy.fullNameSub}</p>
               <p className="cv-role">{activeTrack.roleLine}</p>
+
+              <div className="cv-contact-grid">
+                <a className="cv-contact-item" href="mailto:izzulfata052@gmail.com">
+                  <span className="cv-contact-icon" aria-hidden="true">
+                    <ContactIcon id="email" size={13} />
+                  </span>
+                  <span>izzulfata052@gmail.com</span>
+                </a>
+                <a
+                  className="cv-contact-item"
+                  href="https://wa.me/6288233790806"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="cv-contact-icon" aria-hidden="true">
+                    <ContactIcon id="whatsapp" size={13} />
+                  </span>
+                  <span>088233790806</span>
+                </a>
+                <a
+                  className="cv-contact-item"
+                  href="https://instagram.com/izzulft"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="cv-contact-icon" aria-hidden="true">
+                    <ContactIcon id="instagram" size={13} />
+                  </span>
+                  <span>@izzulft</span>
+                </a>
+                <a
+                  className="cv-contact-item"
+                  href="https://github.com/izzulfata052-ui"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="cv-contact-icon" aria-hidden="true">
+                    <ContactIcon id="github" size={13} />
+                  </span>
+                  <span>github.com/izzulfata052-ui</span>
+                </a>
+              </div>
             </div>
-            <div className="cv-contact-col">
-              <a href="mailto:izzulfata052@gmail.com">izzulfata052@gmail.com</a>
-              <a href="https://wa.me/6288233790806" target="_blank" rel="noopener noreferrer">
-                WhatsApp: 088233790806
-              </a>
-              <a href="https://instagram.com/izzulft" target="_blank" rel="noopener noreferrer">
-                Instagram: @izzulft
-              </a>
-              <a href="https://github.com/izzulfata052-ui" target="_blank" rel="noopener noreferrer">
-                github.com/izzulfata052-ui
-              </a>
-              <a href="https://dhanisproduction.vercel.app" target="_blank" rel="noopener noreferrer">
-                dhanisproduction.vercel.app
-              </a>
+
+            <div className="cv-id-card">
+              <div className="cv-id-head">
+                <span>STMM MMTC</span>
+                <span className="cv-id-year">{profile.year}</span>
+              </div>
+              <div className="cv-id-photo">
+                <img
+                  src={photoSrc}
+                  alt={`${profile.displayName} portrait`}
+                  width={96}
+                  height={106}
+                />
+              </div>
+              <div className="cv-id-foot">
+                <strong>{profile.displayName}</strong>
+              </div>
             </div>
           </header>
 
-          <section className="cv-section">
+          <section className="cv-section cv-summary-section">
             <h3 className="cv-h3">{copy.summaryHeading}</h3>
             <p className="cv-p">{activeTrack.summaryText}</p>
           </section>
@@ -120,14 +220,17 @@ export function CvModal({
             <div className="cv-col-main">
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.experienceHeading}</h3>
-                <ul className="cv-list">
+                <ul className="cv-tl-list">
                   {activeTrack.experience.map((item) => (
-                    <li key={`${item.org}-${item.title}`} className="cv-entry">
-                      <div className="cv-entry-head">
-                        <strong>{item.org}</strong>
-                        <span className="cv-period">{item.period}</span>
+                    <li key={`${item.org}-${item.title}`} className="cv-tl-row">
+                      <span className="cv-tl-period">{item.period}</span>
+                      <div className="cv-tl-body">
+                        <div className="cv-tl-head">
+                          <strong>{item.org}</strong>
+                          <span className="cv-tl-inline-period">{item.period}</span>
+                        </div>
+                        <div className="cv-entry-role">{item.title}</div>
                       </div>
-                      <div className="cv-entry-role">{item.title}</div>
                     </li>
                   ))}
                 </ul>
@@ -152,21 +255,67 @@ export function CvModal({
             <aside className="cv-col-side">
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.educationHeading}</h3>
-                <ul className="cv-list">
-                  {profile.education.map((edu) => (
-                    <li key={edu.id} className="cv-entry">
-                      <strong>{edu.organization}</strong>
-                      <div className="cv-entry-role">{edu.title}</div>
-                      <span className="cv-period">{edu.period.replace(/\n/g, ' - ')}</span>
-                    </li>
-                  ))}
+                <ul className="cv-tl-list">
+                  {profile.education.map((edu) => {
+                    const lines = edu.period.split('\n');
+                    const flatPeriod = lines.join(' - ');
+                    return (
+                      <li key={edu.id} className="cv-tl-row">
+                        <span className="cv-tl-period">
+                          <span className="cv-tl-year-top">{lines[0]}</span>
+                          {lines[1] && <span className="cv-tl-year-sub">{lines[1]}</span>}
+                        </span>
+                        <div className="cv-tl-body">
+                          <div className="cv-tl-head">
+                            <strong>{edu.organization}</strong>
+                            <span className="cv-tl-inline-period">{flatPeriod}</span>
+                          </div>
+                          <div className="cv-entry-role">{edu.title}</div>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
 
               <section className="cv-section">
                 <h3 className="cv-h3">{copy.toolsHeading}</h3>
+                <div className="cv-toolkit-logos">
+                  {profile.toolkit.map((tool) => {
+                    const asset = OFFICIAL_TOOLKIT_LOGOS[tool.id];
+                    return (
+                      <div key={tool.id} className="cv-tk-item">
+                        <span
+                          className={`cv-tk-icon cv-tk-icon--${tool.id}`}
+                          style={{
+                            background: asset?.surface ?? '#0E1014',
+                            padding: asset ? (tool.id === 'vm' ? '1px 2px' : tool.id === 'vscode' || tool.id === 'antigravity' ? '2.5px' : '0px') : '0px'
+                          }}
+                          aria-hidden="true"
+                        >
+                          {asset ? (
+                            <img
+                              src={asset.src}
+                              alt=""
+                              width={asset.width}
+                              height={asset.height}
+                              draggable={false}
+                              className="cv-tk-logo-img"
+                            />
+                          ) : (
+                            <strong>{tool.code}</strong>
+                          )}
+                        </span>
+                        <span className="cv-tk-label">{SHORT_TOOL_LABELS[tool.id] ?? tool.name}</span>
+                      </div>
+                    );
+                  })}
+                </div>
                 <div className="cv-chips">
-                  {activeTrack.tools.map((tag) => (
+                  {(styleMode === 'profile'
+                    ? activeTrack.tools.filter((tag) => !PROFILE_LOGO_TOOL_NAMES.has(tag))
+                    : activeTrack.tools
+                  ).map((tag) => (
                     <span key={tag} className="cv-chip">
                       {tag}
                     </span>
@@ -184,11 +333,19 @@ export function CvModal({
               </section>
 
               <div className="cv-qr-box">
-                <QrCodeSvg value="https://wa.me/6288233790806" size={56} label={copy.qrCaption} />
-                <span>{copy.qrCaption}</span>
+                <QrCodeSvg value="https://wa.me/6288233790806" size={48} label={copy.qrCaption} />
+                <div className="cv-qr-text">
+                  <strong>{copy.qrCaption}</strong>
+                  <span>088233790806</span>
+                </div>
               </div>
             </aside>
           </div>
+
+          <footer className="cv-sheet-footer">
+            <span>Izzulfata Ahsan As Sidqy &middot; STMM &quot;MMTC&quot; Yogyakarta</span>
+            <span>{copy.availabilityNote}</span>
+          </footer>
         </article>
       </div>
     </div>

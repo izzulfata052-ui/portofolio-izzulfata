@@ -367,7 +367,7 @@
   .bh-slate-grid { grid-template-columns: 1fr auto !important; gap: 28px !important; }
   .bh-ty-h2 { font-size: 3.2rem !important; }
 
-  /* Standalone 1-Page ATS CV (Pure White) */
+  /* Standalone 1-Page CV (Profile Design & Clean ATS) */
   html.print-cv-only,
   html:has(body.print-cv-only),
   body.print-cv-only {
@@ -377,7 +377,10 @@
   }
 
   body.print-cv-only .behance-board,
-  body.print-cv-only .cv-modal-toolbar {
+  body.print-cv-only #main-content,
+  body.print-cv-only .studio-header,
+  body.print-cv-only .cv-modal-toolbar,
+  body.print-cv-only .cv-style-tabs {
     display: none !important;
   }
 
@@ -386,6 +389,7 @@
     inset: auto !important;
     display: block !important;
     background: #FFFFFF !important;
+    backdrop-filter: none !important;
     padding: 0 !important;
     overflow: visible !important;
   }
@@ -398,18 +402,89 @@
 
   body.print-cv-only .cv-sheet {
     box-shadow: none !important;
-    border: 0 !important;
-    padding: 4mm 4mm !important;
-    min-height: 276mm !important;
+    min-height: auto !important;
+    max-height: 282mm !important;
+    overflow: hidden !important;
     align-content: start !important;
-    gap: 12px !important;
     break-inside: avoid !important;
   }
 
-  body.print-cv-only .cv-header { padding-bottom: 10px !important; }
-  body.print-cv-only .cv-name { font-size: 1.75rem !important; }
-  body.print-cv-only .cv-grid { grid-template-columns: 1.48fr 0.88fr !important; gap: 18px !important; }
-  body.print-cv-only .cv-col-main,
-  body.print-cv-only .cv-col-side { gap: 11px !important; }
-  body.print-cv-only .cv-list { gap: 6px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    min-height: 277mm !important;
+    grid-template-rows: auto auto 1fr auto !important;
+    padding: 8.5mm 9.5mm !important;
+    gap: 17px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-header {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    padding-bottom: 14px !important;
+    gap: 18px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-name { font-size: 1.92rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-sub { font-size: 0.85rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-role { font-size: 0.92rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px 14px !important;
+    margin-top: 8px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-contact-item { font-size: 0.72rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-id-card {
+    width: 112px !important;
+    padding: 7px !important;
+    box-shadow: none !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-grid {
+    grid-template-columns: 1.42fr 0.98fr !important;
+    gap: 20px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-col-main,
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-col-side { gap: 16px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-section { gap: 8px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-h3 { font-size: 0.98rem !important; padding-bottom: 6px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-list { gap: 10px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-tl-body { padding-bottom: 14px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-tl-row:last-child .cv-tl-body { padding-bottom: 0 !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-entry-head,
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-tl-head { font-size: 0.85rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-entry-role { font-size: 0.8rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-toolkit-logos { gap: 6px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-tk-item { padding: 5px 7px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-chips { gap: 6px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-chip { padding: 4px 8px !important; font-size: 0.67rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-caps { gap: 6px 10px !important; font-size: 0.77rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-p { font-size: 0.84rem !important; line-height: 1.52 !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-entry-note { font-size: 0.75rem !important; line-height: 1.42 !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="profile"] .cv-qr-box { padding: 10px 12px !important; margin-top: 4px !important; }
+
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 8mm 8mm !important;
+    gap: 15px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-header { padding-bottom: 12px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-name { font-size: 1.92rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-role { font-size: 0.92rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-col-main,
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-col-side { gap: 13px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-section { gap: 7px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-h3 { font-size: 0.81rem !important; padding-bottom: 5px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-list,
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-tl-list { gap: 8px !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-entry-head,
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-tl-head { font-size: 0.85rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-entry-role { font-size: 0.8rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-p { font-size: 0.83rem !important; line-height: 1.48 !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-entry-note { font-size: 0.75rem !important; line-height: 1.38 !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-chip { padding: 3.5px 8px !important; font-size: 0.68rem !important; }
+  body.print-cv-only .cv-sheet[data-cv-style="ats"] .cv-caps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px 12px !important; font-size: 0.78rem !important; }
 }
