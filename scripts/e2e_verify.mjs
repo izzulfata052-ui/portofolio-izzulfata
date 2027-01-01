@@ -218,6 +218,16 @@ try {
   const heroText = (await page.locator('.bh-hero').textContent()) || '';
   assert.ok(!/CV \(3 Tracks\)/i.test(heroText), 'Redundant CV (3 Tracks) CTA must be removed from Hero');
   assert.ok(heroText.includes('Bukanofficial Photograph') && !/stage photography/i.test(heroText), `Expected Bukanofficial Photograph in Hero statement, got ${heroText}`);
+  const pfWordmark = page.locator('.bh-portfolio-kinetic');
+  assert.equal(await pfWordmark.count(), 1, 'Expected animated Portfolio wordmark in Hero');
+  assert.equal(await pfWordmark.getAttribute('aria-label'), 'Portfolio', 'Expected aria-label="Portfolio"');
+  assert.equal(await page.locator('.bh-pf-o--first').count(), 1, 'Expected first capsule o');
+  assert.equal(await page.locator('.bh-pf-o--second').count(), 1, 'Expected second capsule o');
+  assert.equal(await page.locator('.bh-pf-o--third').count(), 1, 'Expected third capsule o');
+  const h1Label = (await page.locator('h1.bh-morph-h1').getAttribute('aria-label')) || '';
+  assert.ok(h1Label.includes('Izzulfata'), `Expected Izzulfata kept in Hero h1, got ${h1Label}`);
+  const heroOverflow = await page.locator('.bh-hero').evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  assert.equal(heroOverflow, false, 'Hero must not overflow horizontally on desktop');
   assert.equal(await page.locator('.bh-hero-slide').count(), 4, 'Expected 4 stacked auto-crossfade hero slides');
   assert.equal(await page.locator('.bh-hero-slide.is-active').count(), 1, 'Expected 1 active hero slide');
   await page.locator('.bh-stmt-btn--primary').click();

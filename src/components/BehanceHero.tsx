@@ -135,19 +135,34 @@ export function BehanceHero({
               </div>
 
               <div className="bh-cinema-stage">
-                <h1 className="bh-morph-h1" aria-label={profile.displayName}>
-                  {Array.from(profile.displayName).map((ch, idx) => (
-                    <span key={`${ch}-${idx}`} className="bh-char-clip" aria-hidden="true">
-                      <span
-                        className="bh-char"
-                        style={{ '--char-i': idx } as CSSProperties}
-                      >
-                        {ch === ' ' ? '\u00A0' : ch}
+                <div
+                  className={`bh-portfolio-kinetic ${motionPaused || reducedMotion ? 'is-paused' : ''}`}
+                  aria-label="Portfolio"
+                >
+                  <span className="bh-pf-seg" aria-hidden="true">P</span>
+                  <span className="bh-pf-o bh-pf-o--first" aria-hidden="true" />
+                  <span className="bh-pf-seg" aria-hidden="true">rtf</span>
+                  <span className="bh-pf-o bh-pf-o--second" aria-hidden="true" />
+                  <span className="bh-pf-seg" aria-hidden="true">li</span>
+                  <span className="bh-pf-o bh-pf-o--third" aria-hidden="true" />
+                </div>
+
+                <div className="bh-hero-identity">
+                  <h1 className="bh-morph-h1" aria-label={profile.displayName}>
+                    {Array.from(profile.displayName).map((ch, idx) => (
+                      <span key={`${ch}-${idx}`} className="bh-char-clip" aria-hidden="true">
+                        <span
+                          className="bh-char"
+                          style={{ '--char-i': idx } as CSSProperties}
+                        >
+                          {ch === ' ' ? '\u00A0' : ch}
+                        </span>
                       </span>
-                    </span>
-                  ))}
-                </h1>
-                <p className="bh-hero-role">{profile.roleLine}</p>
+                    ))}
+                  </h1>
+                  <span className="bh-hero-id-sep" aria-hidden="true" />
+                  <p className="bh-hero-role">{profile.roleLine}</p>
+                </div>
               </div>
 
               <div className="bh-cinema-hud bh-cinema-hud--clean">

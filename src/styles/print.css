@@ -200,7 +200,9 @@
   .bh-hud-tagline {
     color: #111110 !important;
   }
-  .bh-morph-h1 { font-size: 4rem !important; }
+  .bh-portfolio-kinetic { color: #111110 !important; font-size: 3.6rem !important; animation: none !important; }
+  .bh-pf-o { animation: none !important; }
+  .bh-morph-h1 { font-size: 1.5rem !important; }
   .bh-hero-role { font-size: 0.95rem !important; }
   .bh-cinema-hud {
     border-top-color: #111110 !important;
