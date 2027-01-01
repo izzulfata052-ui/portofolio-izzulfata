@@ -1,68 +1,58 @@
-MASTER SHOWREEL 2026 (v23) - CREDITS, LICENSES & AUDIO QA
-=========================================================
+MASTER SHOWREEL 2026 (v40 - 1920x1080) - CREDITS, LICENSES & AUDIO QA
+=====================================================================
 
 MUSIC (CC-BY-4.0 - Cleared for Web Portfolio, YouTube, Social & Broadcast KP):
-  "Laserpack" by Kevin MacLeod (incompetech.com)
+  "Brain Dance" by Kevin MacLeod (incompetech.com)
   Licensed under Creative Commons: By Attribution 4.0 License
   https://creativecommons.org/licenses/by/4.0/
-  Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laserpack.mp3
-  Measured BPM: 128.00 | Groove Start Offset t0: 16.000s | Reel Duration: 45.00s (24 bars)
+  Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Brain%20Dance.mp3
+  Measured BPM: 124.00 | Groove Start Offset t0: 13.590s | Reel Duration: 45.000s (23.25 bars / 1350 frames)
 
 SOUND EFFECTS (Bundled CC0 1.0 Public Domain):
-  - riser: riser/fs-685256-riser-sound-effect-short-wav.ogg (https://freesound.org/people/syntheffects/sounds/685256/) [CC0 1.0]
-  - impact_punch: impact/kenney-impact-impactpunch-heavy-000.ogg (https://kenney.nl/assets/impact-sounds) [CC0 1.0]
-  - dramatic_hit: impact/fs-222517-dramatic-hit.ogg (https://freesound.org/people/qubodup/sounds/222517/) [CC0 1.0]
+  - riser: kit/riser.ogg (https://freesound.org/people/BeaconStudio/sounds/859482/) [CC0 1.0]
+  - cinematic_impact: impact/fs-177242-cinematic-impact.ogg (https://freesound.org/people/deleted_user_3277771/sounds/177242/) [CC0 1.0]
+  - impact: kit/impact.ogg (https://freesound.org/people/peoplearehappy/sounds/841274/) [CC0 1.0]
+  - whoosh: kit/whoosh.ogg (https://freesound.org/people/qubodup/sounds/60013/) [CC0 1.0]
   - whoosh_chop: whoosh/fs-127197-fast-simple-chop-5-aif.ogg (https://freesound.org/people/dave.des/sounds/127197/) [CC0 1.0]
-  - swoosh_v2: transition/fs-786514-swoosh-v2.ogg (https://freesound.org/people/migoreng1/sounds/786514/) [CC0 1.0]
-  - whoosh_soft: transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg (https://freesound.org/people/Sadiquecat/sounds/816262/) [CC0 1.0]
-  - click: click/kenney-interface-click-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
-  - toggle: click/kenney-interface-toggle-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
-  - tick: click/kenney-interface-tick-001.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
+  - click: kit/click.ogg (https://freesound.org/people/adh.dreaming/sounds/671105/) [CC0 1.0]
+  - tick: kit/tick.ogg (https://freesound.org/people/Squirrel_404/sounds/683048/) [CC0 1.0]
   - glitch: glitch/kenney-interface-glitch-002.ogg (https://kenney.nl/assets/interface-sounds) [CC0 1.0]
-  - pop: pop/fs-447910-plop.ogg (https://freesound.org/people/Breviceps/sounds/447910/) [CC0 1.0]
-
-EXTERNAL YOUTUBE & BEHANCE EDITING / VFX REFERENCES:
-  1. Elliott Sauvage - 2026 DIRECTOR'S SHOWREEL (1:01) | https://www.youtube.com/watch?v=PiPiv2ik9bU
-  2. Dylan Moron - 2026 Filmmaking Showreel (1:04) | https://www.youtube.com/watch?v=ocaIA4Pvup4
-  3. Buff Motion - Showeel 2025 (0:50) | https://www.youtube.com/watch?v=gQldOO6KiU8
-  4. Luis Ferreira - Creative Tech Showreel 2025 (1:40) | https://www.youtube.com/watch?v=st1D5cRfu7A
-  5. Alpha Seven Asia - Showreel 2026 (1:03) | https://www.youtube.com/watch?v=XupeqEHn_jM
-  6. SLOY DESIGN - SLOY SHOWREEL 2026 (Behance) | https://www.behance.net/gallery/252174653/SLOY-SHOWREEL-2026
 
 MEASURED FINAL MP4 LOUDNESS (EBU R128 on exported AAC MP4):
-  File size: 10.58 MB
-  Stereo: -16.2 LUFS integrated | True Peak: -2.0 dBFS
-  Mono:   -16.2 LUFS integrated | True Peak: -2.0 dBFS
+  File size: 16.81 MB
+  Stereo: -16.5 LUFS integrated | True Peak: -5.0 dBFS
+  Mono:   -16.5 LUFS integrated | True Peak: -5.0 dBFS
 
 CUT-TO-BEAT ALIGNMENT REPORT (ms from nearest <120Hz kick peak):
-  Bar  0.00 ( 0.00s) |   +6.3 ms | seg_01_cold_open_slate
-  Bar  2.00 ( 3.75s) |   +4.9 ms | seg_02_evio_bts_video_split
-  Bar  4.00 ( 7.50s) |   +3.4 ms | seg_03_operator_whips
-  Bar  6.00 (11.25s) |   -8.0 ms | seg_04_live_quad_mv
-  Bar  8.00 (15.00s) |   +5.4 ms | seg_05_doc_video_craft
-  Bar 10.00 (18.75s) |   -1.0 ms | seg_06_cinema_set_bts
-  Bar 11.50 (21.56s) |   -2.1 ms | seg_07_motion_intertitle
-  Bar 12.00 (22.50s) |   +2.5 ms | seg_08_video_ilm
-  Bar 13.25 (24.84s) | -232.9 ms | seg_09_video_algo
-  Bar 14.50 (27.19s) |   -9.3 ms | seg_10_vertical_triptych
-  Bar 16.50 (30.94s) |   +4.2 ms | seg_11_concert_live_video
-  Bar 18.00 (33.75s) |   -1.9 ms | seg_12_bukanofficial_strobe
-  Bar 19.50 (36.56s) |   -3.0 ms | seg_13a_dhanis_web
-  Bar 20.50 (38.44s) |   -3.8 ms | seg_13b_stage_rig_3d
-  Bar 22.00 (41.25s) |   +0.1 ms | seg_14_proof_and_endslate
+  Bar  0.00 ( 0.00s) |   +5.9 ms | seg_01_cold_open_slate
+  Bar  2.00 ( 3.87s) |   +5.6 ms | seg_02_evio_live_triptych
+  Bar  3.50 ( 6.77s) |   +0.5 ms | seg_03_operator_whips
+  Bar  5.00 ( 9.68s) |   +0.3 ms | seg_04_live_quad_mv
+  Bar  7.00 (13.55s) |   +5.1 ms | seg_05_cinema_scope_reel
+  Bar  9.00 (17.42s) |  -25.1 ms | seg_06_cinema_bts_posters
+  Bar 10.50 (20.32s) | -145.0 ms | seg_07_motion_intertitle
+  Bar 11.00 (21.29s) |   -0.4 ms | seg_08a_motion_ilm
+  Bar 12.00 (23.23s) |   -0.5 ms | seg_08b_motion_algo
+  Bar 13.00 (25.16s) |  -35.6 ms | seg_09_vertical_triptych
+  Bar 14.50 (28.06s) |   -5.8 ms | seg_10_concert_live_50fps
+  Bar 16.00 (30.97s) |  -11.0 ms | seg_11_bukanofficial_7genres
+  Bar 18.00 (34.84s) |   -1.2 ms | seg_12a_dhanis_web
+  Bar 19.00 (36.77s) |  -26.3 ms | seg_12b_portfolio_live
+  Bar 20.50 (39.68s) |  -21.5 ms | seg_13_official_logos_wall
+  Bar 21.75 (42.10s) |  -26.6 ms | seg_14_darkroom_endslate
 
 5 RECOMMENDED TIMESTAMPS FOR HUMAN HEADPHONE CHECK:
-  - 0:01.9  Cold-open 4-beat flash into Sauvage/SLOY HUD Slate slam
-  - 0:03.8  EVIO 3-panel live vMix BTS video drop (RGB split + impact)
-  - 0:11.2  Hybrid 2x2 QUAD MV (2 real MOV videos + 4 tally clicks)
-  - 0:30.9  M4HAKAL LOTM live concert video drop (riser + halation flash)
-  - 0:38.4  Climax: Live Three.js r188 3D Stage Rig reveal (dramatic hit)
+  - 0:01.9  Cold-open 4-beat flash into IZZULFATA Title Slate slam
+  - 0:03.9  EVIO 3-panel live vMix drop (riser + RGB split + impact)
+  - 0:09.7  100% live 4-cam QUAD MV (4 tally clicks including 4K60 Ace One Radio)
+  - 0:20.3  MOTION & VERTICAL intertitle (largest cut-to-beat offset -145 ms)
+  - 0:42.1  Darkroom End Slate lock & smooth music outro fade
 
 FFPROBE:
 codec_name=h264
 codec_type=video
-width=1280
-height=720
+width=1920
+height=1080
 r_frame_rate=30/1
 codec_name=aac
 codec_type=audio
@@ -70,4 +60,4 @@ sample_rate=48000
 channels=2
 r_frame_rate=0/0
 duration=45.000000
-size=11096599
+size=17625108

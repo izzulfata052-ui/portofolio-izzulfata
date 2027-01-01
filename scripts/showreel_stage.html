@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Showreel Stage v23</title>
-  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/500.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/700.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/bricolage-grotesque/800.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/dm-serif-display/400.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/dm-serif-display/400-italic.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/500.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/600.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/plus-jakarta-sans/700.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/500.css" />
-  <link rel="stylesheet" href="/node_modules/@fontsource/ibm-plex-mono/600.css" />
+  <title>Showreel Stage v40 (1920x1080)</title>
+  <link rel="stylesheet" href="/node_modules/@fontsource/archivo/600.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/archivo/700.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/archivo/800.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/instrument-serif/400.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/instrument-serif/400-italic.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/manrope/400.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/manrope/500.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/manrope/600.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/manrope/700.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/400.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/500.css" />
+  <link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/600.css" />
   <style>
     :root {
       --paper: #F5F2EB;
@@ -25,37 +27,62 @@
       --pvw: #2E7D54;
       --amber: #D49C4D;
       --cyan: #57B8D6;
-      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-      --font-serif: 'DM Serif Display', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-mono: 'IBM Plex Mono', monospace;
+      --font-display: 'Archivo', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Manrope', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     html, body {
-      width: 1280px;
-      height: 720px;
+      width: 1920px;
+      height: 1080px;
       overflow: hidden;
       background: var(--ink);
       color: var(--paper);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
     }
+
+    html.is-overlay-mode,
+    html.is-overlay-mode body,
+    html.is-overlay-mode #stage,
+    body.is-overlay-mode,
+    body.is-overlay-mode #stage {
+      background: transparent !important;
+    }
+    html.is-overlay-mode .scene,
+    html.is-overlay-mode .grain-overlay,
+    html.is-overlay-mode #halation,
+    html.is-overlay-mode #rgbflash,
+    html.is-overlay-mode #flash,
+    body.is-overlay-mode .scene,
+    body.is-overlay-mode .grain-overlay,
+    body.is-overlay-mode #halation,
+    body.is-overlay-mode #rgbflash,
+    body.is-overlay-mode #flash {
+      display: none !important;
+    }
+
     #stage {
       position: relative;
-      width: 1280px;
-      height: 720px;
+      width: 1920px;
+      height: 1080px;
       overflow: hidden;
       background: var(--ink);
     }
+
     .scene {
       position: absolute;
       inset: 0;
-      width: 1280px;
-      height: 720px;
+      width: 1920px;
+      height: 1080px;
       display: none;
       overflow: hidden;
     }
     .scene.is-active { display: block; }
+
     .full-img {
       position: absolute;
       inset: 0;
@@ -64,12 +91,10 @@
       object-fit: cover;
       transform-origin: center center;
     }
-    .full-img.contain-dark {
-      object-fit: contain;
-      background: var(--ink);
-    }
+    .full-img.top-anchor { object-position: center top; }
+    .full-img.portrait-safe { object-position: center 22%; }
 
-    /* VFX Overlays: flash, warm halation burn, RGB chromatic split, grain */
+    /* VFX Overlays: flash, warm halation burn, RGB chromatic edge flash, subtle film grain */
     .flash-overlay {
       position: absolute;
       inset: 0;
@@ -85,7 +110,7 @@
       z-index: 41;
       opacity: 0;
       mix-blend-mode: screen;
-      background: radial-gradient(circle at 22% 50%, rgba(255, 118, 52, 0.92) 0%, rgba(200, 62, 43, 0.48) 38%, rgba(11, 10, 9, 0) 76%);
+      background: radial-gradient(circle at 22% 52%, rgba(255, 118, 52, 0.9) 0%, rgba(200, 62, 43, 0.48) 38%, rgba(11, 10, 9, 0) 74%);
     }
     .rgb-flash {
       position: absolute;
@@ -94,130 +119,94 @@
       z-index: 43;
       opacity: 0;
       mix-blend-mode: screen;
-      background:
-        linear-gradient(90deg, rgba(255, 42, 42, 0.55) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(42, 224, 255, 0.55) 100%);
+      background: linear-gradient(90deg, rgba(255, 42, 42, 0.56) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(42, 224, 255, 0.56) 100%);
     }
     .grain-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 50;
-      opacity: 0.05;
-      background-image: radial-gradient(rgba(255,255,255,0.68) 0.5px, transparent 0.5px);
-      background-size: 3px 3px;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.72) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
     }
     .svg-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-    /* Shared crisp corner HUD tag */
-    .corner-tag {
-      position: absolute;
-      left: 34px;
-      top: 30px;
-      z-index: 20;
-      background: rgba(11, 10, 9, 0.92);
-      color: var(--paper);
-      border: 1px solid rgba(245, 242, 235, 0.28);
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .corner-tag.bottom {
-      top: auto;
-      bottom: 32px;
-    }
-    .corner-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--crimson);
-      border-radius: 999px;
-    }
-    .corner-num { color: var(--amber); }
-
-    /* ---------- 01. Cold-Open 4-Beat Flash -> Sauvage/SLOY HUD Slate ---------- */
+    /* ---------- 01. Cold-Open 4-Beat Flash -> HUD Title Slate ---------- */
     #seg_01_cold_open_slate { background: var(--ink); }
-    .co-flash-layer { position: absolute; inset: 0; display: none; }
-    .co-flash-layer.is-on { display: block; }
+    .co-flash-layer, .slate-layer { position: absolute; inset: 0; display: none; }
+    .co-flash-layer.is-on, .slate-layer.is-on { display: block; }
     .co-item { position: absolute; inset: 0; display: none; overflow: hidden; }
     .co-item.is-on { display: block; }
-    .co-rgb-r, .co-rgb-c {
+    .co-scrim {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
-      mix-blend-mode: screen;
+      background: linear-gradient(180deg, rgba(11,10,9,0.22) 0%, rgba(11,10,9,0.08) 55%, rgba(11,10,9,0.68) 100%);
     }
     .co-tag {
       position: absolute;
-      right: 34px;
-      bottom: 32px;
-      background: rgba(11, 10, 9, 0.9);
-      border: 1px solid rgba(245, 242, 235, 0.34);
-      padding: 6px 12px;
+      right: 54px;
+      bottom: 48px;
+      background: rgba(11, 10, 9, 0.92);
+      border: 1.5px solid rgba(245, 242, 235, 0.36);
+      border-left: 5px solid var(--crimson);
+      padding: 12px 22px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--paper);
+      z-index: 12;
     }
 
-    .slate-layer { position: absolute; inset: 0; display: none; }
-    .slate-layer.is-on { display: block; }
     .slate-bg {
       position: absolute;
-      inset: -24px;
-      width: 1328px;
-      height: 768px;
+      inset: -40px;
+      width: 2000px;
+      height: 1160px;
       object-fit: cover;
-      filter: blur(12px) brightness(0.26) saturate(0.85);
+      filter: blur(18px) brightness(0.24) saturate(0.8);
     }
     .slate-veil {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(11,10,9,0.28) 0%, rgba(11,10,9,0.92) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(11,10,9,0.26) 0%, rgba(11,10,9,0.92) 100%);
     }
     .slate-frame {
       position: absolute;
-      inset: 30px;
-      border: 1px solid rgba(245,242,235,0.2);
+      inset: 46px;
+      border: 1.5px solid rgba(245, 242, 235, 0.22);
     }
     .xhair {
       position: absolute;
-      width: 18px;
-      height: 18px;
-      color: rgba(245,242,235,0.82);
+      width: 28px;
+      height: 28px;
+      color: rgba(245, 242, 235, 0.84);
       font-family: var(--font-mono);
-      font-size: 16px;
-      line-height: 18px;
+      font-size: 24px;
+      line-height: 28px;
       text-align: center;
     }
-    .xh-tl { top: 20px; left: 20px; }
-    .xh-tr { top: 20px; right: 20px; }
-    .xh-bl { bottom: 20px; left: 20px; }
-    .xh-br { bottom: 20px; right: 20px; }
+    .xh-tl { top: 32px; left: 32px; }
+    .xh-tr { top: 32px; right: 32px; }
+    .xh-bl { bottom: 32px; left: 32px; }
+    .xh-br { bottom: 32px; right: 32px; }
     .meta-pt {
       position: absolute;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(245,242,235,0.82);
+      color: rgba(245, 242, 235, 0.82);
     }
-    .m-tl { top: 48px; left: 54px; }
-    .m-tc { top: 48px; left: 50%; transform: translateX(-50%); }
-    .m-tr { top: 48px; right: 54px; }
-    .m-bl { bottom: 48px; left: 54px; }
-    .m-bc { bottom: 48px; left: 50%; transform: translateX(-50%); }
-    .m-br { bottom: 48px; right: 54px; }
+    .m-tl { top: 74px; left: 82px; }
+    .m-tc { top: 74px; left: 50%; transform: translateX(-50%); }
+    .m-tr { top: 74px; right: 82px; }
+    .m-bl { bottom: 74px; left: 82px; }
+    .m-bc { bottom: 74px; left: 50%; transform: translateX(-50%); }
+    .m-br { bottom: 74px; right: 82px; }
+
     .slate-center {
       position: absolute;
       inset: 0;
@@ -225,142 +214,222 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 24px;
     }
-    .slate-title-mask { overflow: hidden; padding: 4px 12px; }
+    .slate-title-mask { overflow: hidden; padding: 6px 18px; }
     .slate-title {
       font-family: var(--font-display);
-      font-size: 138px;
+      font-size: 214px;
       font-weight: 800;
       line-height: 0.88;
-      letter-spacing: -0.048em;
+      letter-spacing: -0.045em;
       text-transform: uppercase;
       color: var(--paper);
     }
     .slate-rule {
-      width: 680px;
-      height: 1.5px;
-      background: rgba(245,242,235,0.52);
+      width: 1020px;
+      height: 2px;
+      background: rgba(245, 242, 235, 0.52);
       transform-origin: center center;
     }
     .slate-sub-row {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 32px;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 22px;
+      font-weight: 600;
       letter-spacing: 0.14em;
       color: var(--paper);
+      font-variant-numeric: tabular-nums;
     }
     .slate-tally {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 14px;
+      height: 14px;
       background: var(--crimson);
       border-radius: 999px;
     }
     .slate-year {
       font-family: var(--font-serif);
-      font-size: 28px;
-      letter-spacing: 0.02em;
+      font-style: italic;
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--paper);
+      line-height: 1;
     }
 
-    /* ---------- 03. Operator Directional Whip-Pan Cuts ---------- */
+    /* ---------- 03. Operator Directional Whip-Pan Cuts (3 Stations + Official Logos) ---------- */
     #seg_03_operator_whips { background: var(--ink); }
-    .whip-world {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
+    .whip-world { position: absolute; inset: 0; overflow: hidden; }
     .whip-item { position: absolute; inset: 0; display: none; overflow: hidden; }
     .whip-item.is-on { display: block; }
+    .whip-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11,10,9,0.52) 0%, rgba(11,10,9,0.06) 45%, rgba(11,10,9,0.22) 100%);
+    }
     .whip-lbar {
       position: absolute;
       left: 0; top: 0; bottom: 0;
-      width: 12px;
+      width: 16px;
       background: var(--crimson);
       z-index: 18;
     }
     .whip-card {
       position: absolute;
-      left: 36px;
-      bottom: 34px;
+      left: 56px;
+      bottom: 52px;
       z-index: 22;
       background: rgba(11, 10, 9, 0.94);
-      border: 1px solid rgba(245, 242, 235, 0.34);
-      padding: 14px 20px;
+      border: 1.5px solid rgba(245, 242, 235, 0.34);
+      padding: 20px 30px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 28px;
+    }
+    .whip-logo-box {
+      width: 160px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-right: 1px solid rgba(245, 242, 235, 0.24);
+      padding-right: 26px;
+    }
+    .whip-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .whip-num {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--crimson);
+      margin-bottom: 4px;
     }
     .whip-title {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 40px;
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.05;
+      line-height: 1.04;
       color: var(--paper);
     }
     .whip-sub {
-      margin-top: 4px;
+      margin-top: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: rgba(245, 242, 235, 0.78);
+      font-size: 16px;
+      letter-spacing: 0.09em;
+      color: rgba(245, 242, 235, 0.8);
     }
 
-    /* ---------- 06. Cinema Set BTS (2.39:1 Anamorphic Scope) ---------- */
-    #seg_06_cinema_set_bts { background: #060605; }
+    /* ---------- 06. Cinema Set BTS -> 4-Poster Fan on Archival Paper ---------- */
+    #seg_06_cinema_bts_posters { background: #060605; }
+    .c6-bts-layer, .c6-fan-layer { position: absolute; inset: 0; display: none; }
+    .c6-bts-layer.is-on, .c6-fan-layer.is-on { display: block; }
     .scope-window {
       position: absolute;
       left: 0;
       right: 0;
-      top: 90px;
-      height: 540px;
+      top: 139px;
+      height: 802px;
       overflow: hidden;
       background: #0D0C0B;
     }
     .scope-shot { position: absolute; inset: 0; display: none; }
     .scope-shot.is-on { display: block; }
-    .scope-diptych {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 20px;
-      padding: 20px 56px;
-      align-items: center;
-      background: #0B0A09;
-    }
-    .scope-dip-box {
-      height: 492px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 242, 235, 0.24);
-      background: #141311;
-    }
-    .scope-dip-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .scope-meta-strip {
       position: absolute;
-      left: 38px;
-      right: 38px;
-      bottom: 26px;
+      left: 58px;
+      right: 58px;
+      bottom: 42px;
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      color: rgba(245, 242, 235, 0.8);
+      letter-spacing: 0.12em;
+      color: rgba(245, 242, 235, 0.84);
     }
 
-    /* ---------- 07. Buff Swiss Paper Kinetic Intertitle ---------- */
+    .c6-fan-layer {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 64px 86px 56px;
+    }
+    .fan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+    }
+    .fan-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .fan-kicker {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--crimson-deep);
+    }
+    .fan-h2 {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .fan-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .fan-row {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .poster-card {
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 0 34px 64px -26px rgba(11, 10, 9, 0.48);
+      overflow: hidden;
+      transform-origin: center bottom;
+      flex: 0 0 auto;
+    }
+    .poster-card.r-23 { width: 382px; height: 573px; }
+    .poster-card.r-sebab { width: 444px; height: 573px; }
+    .poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-caption {
+      margin-top: 46px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-sec);
+      border-top: 1px solid rgba(11, 10, 9, 0.22);
+      padding-top: 18px;
+    }
+
+    /* ---------- 07. Paper Editorial Intertitle ---------- */
     #seg_07_motion_intertitle {
       background: var(--paper);
       color: var(--ink);
@@ -371,41 +440,52 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 74px;
-      gap: 20px;
+      padding: 0 112px;
+      gap: 30px;
     }
     .inter-rule {
       width: 100%;
-      height: 2px;
+      height: 3px;
       background: var(--ink);
       transform-origin: left center;
     }
     .inter-rule.crimson {
-      height: 4px;
+      height: 6px;
       background: var(--crimson);
     }
-    .inter-head-wrap { overflow: hidden; }
+    .inter-head-wrap { overflow: hidden; padding: 8px 0; }
     .inter-head {
       font-family: var(--font-display);
-      font-size: 108px;
+      font-size: 156px;
       font-weight: 800;
       line-height: 0.92;
       letter-spacing: -0.044em;
       text-transform: uppercase;
       color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 32px;
+    }
+    .inter-amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 182px;
+      line-height: 0.8;
+      color: var(--crimson);
     }
     .inter-foot {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: 0.1em;
       color: var(--ink-sec);
     }
 
-    /* ---------- 12. Bukanofficial 6-Beat Shutter Strobe ---------- */
-    #seg_12_bukanofficial_strobe { background: var(--ink); color: var(--paper); }
+    /* ---------- 11. Bukanofficial 8-Beat Shutter Strobe (All 7 Genres) ---------- */
+    #seg_11_bukanofficial_7genres { background: var(--ink); color: var(--paper); }
     .st-shot { position: absolute; inset: 0; display: none; overflow: hidden; }
     .st-shot.is-on { display: block; }
     .st-portrait-stage {
@@ -422,86 +502,106 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 36px;
     }
     .st-portrait-stage .p-left img {
       height: 100%;
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      border: 1px solid rgba(245, 242, 235, 0.24);
+      border: 1.5px solid rgba(245, 242, 235, 0.24);
     }
     .st-portrait-stage .p-right {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 56px;
-      gap: 16px;
-      border-left: 1px solid rgba(245, 242, 235, 0.18);
+      align-items: flex-start;
+      padding: 90px 88px;
+      gap: 24px;
+      border-left: 1.5px solid rgba(245, 242, 235, 0.18);
     }
-    .st-kicker {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--crimson);
+    .st-brand-mark {
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
     .st-headline {
       font-family: var(--font-serif);
-      font-size: 62px;
+      font-size: 94px;
       font-weight: 400;
-      line-height: 0.98;
+      line-height: 0.96;
       color: var(--paper);
+    }
+    .st-headline em {
+      font-style: italic;
+      color: var(--crimson);
     }
     .st-exif {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.09em;
-      color: rgba(245, 242, 235, 0.72);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      color: rgba(245, 242, 235, 0.78);
     }
     .st-diptych {
       position: absolute;
       inset: 0;
-      background: var(--paper);
-      padding: 44px 56px;
+      background: var(--ink);
+      padding: 58px 72px;
       display: grid;
-      grid-template-columns: 0.72fr 1.28fr;
-      gap: 26px;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
       align-items: center;
     }
-    .st-dip-card {
-      height: 584px;
-      overflow: hidden;
-      background: var(--paper-2);
-      border: 1.5px solid var(--ink);
+    .st-diptych.paper {
+      background: var(--paper);
     }
-    .st-dip-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .st-dip-card {
+      height: 940px;
+      overflow: hidden;
+      background: #141311;
+      border: 1.5px solid rgba(245, 242, 235, 0.26);
+    }
+    .st-diptych.paper .st-dip-card {
+      background: var(--paper-2);
+      border: 2px solid var(--ink);
+    }
+    .st-dip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
     .ph-stamp {
       position: absolute;
-      right: 34px;
-      bottom: 28px;
+      right: 54px;
+      bottom: 44px;
       z-index: 22;
       background: rgba(11, 10, 9, 0.92);
       color: var(--paper);
-      border: 1px solid rgba(245, 242, 235, 0.34);
-      padding: 6px 12px;
+      border: 1.5px solid rgba(245, 242, 235, 0.34);
+      border-left: 5px solid var(--crimson);
+      padding: 10px 20px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.1em;
     }
     .ph-stamp.paper {
       background: var(--paper);
       color: var(--ink);
-      border-color: var(--ink);
+      border: 2px solid var(--ink);
+      border-left: 6px solid var(--crimson);
     }
 
-    /* ---------- 13a. Dhanis Production Web Showcase ---------- */
-    #seg_13a_dhanis_web { background: var(--paper); color: var(--ink); }
+    /* ---------- 12a. Dhanis Production Web Showcase ---------- */
+    #seg_12a_dhanis_web { background: var(--paper); color: var(--ink); }
     .dh-wrap {
       position: absolute;
       inset: 0;
-      padding: 44px 64px 38px;
+      padding: 64px 96px 52px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -509,132 +609,169 @@
     .dh-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 12px;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+    }
+    .dh-head-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .dh-logo {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
     }
     .dh-head h2 {
       font-family: var(--font-display);
-      font-size: 46px;
+      font-size: 56px;
       font-weight: 800;
       letter-spacing: -0.03em;
+      color: var(--ink);
     }
     .dh-head span {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 20px;
       font-weight: 600;
+      letter-spacing: 0.09em;
       color: var(--crimson-deep);
     }
     .dh-stage {
       position: relative;
-      height: 468px;
-      margin-top: 24px;
+      height: 704px;
+      margin-top: 32px;
     }
     .dh-desktop {
       position: absolute;
       left: 0;
-      top: 6px;
-      width: 868px;
-      height: 454px;
-      border: 1.5px solid var(--ink);
+      top: 12px;
+      width: 1320px;
+      height: 690px;
+      border: 2px solid var(--ink);
       background: var(--ink);
       overflow: hidden;
-      box-shadow: 0 28px 54px -26px rgba(11,10,9,0.44);
+      box-shadow: 0 40px 80px -34px rgba(11, 10, 9, 0.45);
     }
     .dh-desktop img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .dh-mobile {
       position: absolute;
-      right: 12px;
-      bottom: -4px;
-      width: 228px;
-      height: 458px;
-      border: 2px solid var(--ink);
+      right: 16px;
+      bottom: -8px;
+      width: 342px;
+      height: 684px;
+      border: 3px solid var(--ink);
       background: var(--ink);
       overflow: hidden;
-      box-shadow: 0 32px 60px -20px rgba(11,10,9,0.5);
+      box-shadow: 0 44px 86px -26px rgba(11, 10, 9, 0.52);
     }
     .dh-mobile img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .dh-foot {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--ink-sec);
-      padding-top: 10px;
-      border-top: 1px solid rgba(11,10,9,0.22);
+      padding-top: 18px;
+      border-top: 1.5px solid rgba(11, 10, 9, 0.22);
     }
 
-    /* ---------- 14. Proof Wall -> SLOY / Sauvage Darkroom End Slate ---------- */
-    #seg_14_proof_and_endslate { background: var(--paper); color: var(--ink); }
+    /* ---------- 13. All 12 Official Brand Logos Wall (4x3 Archival Paper Grid) ---------- */
+    #seg_13_official_logos_wall { background: var(--paper); color: var(--ink); }
     .proof-layer {
       position: absolute;
       inset: 0;
-      padding: 62px 72px;
+      padding: 76px 104px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 28px;
+      gap: 34px;
       background: var(--paper);
+    }
+    .proof-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
     .proof-label {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 19px;
       font-weight: 600;
       letter-spacing: 0.14em;
       color: var(--ink-sec);
       text-transform: uppercase;
     }
+    .proof-count {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      color: var(--crimson-deep);
+    }
     .proof-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1.5px solid var(--ink);
-      border-left: 1.5px solid var(--ink);
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 2px solid var(--ink);
+      border-left: 2px solid var(--ink);
     }
     .proof-cell {
-      height: 180px;
-      border-right: 1.5px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
+      height: 248px;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 18px;
-      font-size: 20px;
-      color: var(--ink);
+      padding: 36px 44px;
+      background: var(--paper);
     }
-    .pw-bold { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
-    .pw-serif { font-family: var(--font-serif); font-size: 26px; }
-    .pw-mono { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.05em; }
-    .pw-caps { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
-    .pw-italic { font-family: var(--font-serif); font-style: italic; font-size: 26px; }
+    .proof-cell img {
+      max-width: 100%;
+      max-height: 120px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .proof-dark-plate {
+      background: var(--ink);
+      border-radius: 14px;
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 132px;
+    }
+    .proof-dark-plate img {
+      max-height: 82px;
+    }
 
+    /* ---------- 14. Darkroom End Slate ---------- */
+    #seg_14_darkroom_endslate { background: var(--ink); color: var(--paper); }
     .outro-layer {
       position: absolute;
       inset: 0;
-      background: var(--ink);
-      color: var(--paper);
-      display: none;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      background: var(--ink);
       transform-origin: center center;
     }
     .outro-bg {
       position: absolute;
-      inset: -16px;
-      width: 1312px;
-      height: 752px;
+      inset: -24px;
+      width: 1968px;
+      height: 1128px;
       object-fit: cover;
-      opacity: 0.12;
-      filter: blur(8px) grayscale(1);
+      opacity: 0.14;
+      filter: blur(10px) grayscale(1);
     }
     .outro-frame {
       position: absolute;
-      inset: 30px;
-      border: 1px solid rgba(245, 242, 235, 0.18);
+      inset: 46px;
+      border: 1.5px solid rgba(245, 242, 235, 0.22);
     }
     .outro-inner {
       position: relative;
@@ -642,48 +779,156 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 22px;
+      text-align: center;
     }
     .outro-kicker {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 19px;
       font-weight: 600;
       letter-spacing: 0.16em;
       color: var(--crimson);
     }
     .outro-name {
       font-family: var(--font-display);
-      font-size: 130px;
+      font-size: 204px;
       font-weight: 800;
       line-height: 0.88;
-      letter-spacing: -0.048em;
+      letter-spacing: -0.045em;
       text-transform: uppercase;
       color: var(--paper);
     }
-    .outro-role {
+    .outro-tagline {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 30px;
-      color: rgba(245, 242, 235, 0.82);
+      font-size: 56px;
+      line-height: 1.05;
+      color: rgba(245, 242, 235, 0.94);
     }
     .outro-rule {
-      width: 540px;
-      height: 1.5px;
+      width: 820px;
+      height: 2px;
       background: rgba(245, 242, 235, 0.45);
       transform-origin: center center;
     }
+    .outro-disciplines {
+      font-family: var(--font-body);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(245, 242, 235, 0.82);
+    }
     .outro-contact {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 20px;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--paper);
     }
-    .outro-sub {
+
+    /* ---------- Transparent 1080p PNG Overlays for Live-Action FFmpeg Segments ---------- */
+    .ov-layer {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: none;
+      pointer-events: none;
+      background: transparent;
+      z-index: 90;
+    }
+    .ov-layer.is-on { display: block; }
+
+    .ov-lbar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: var(--crimson);
+    }
+    .ov-pill {
+      position: absolute;
+      left: 48px;
+      bottom: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(11, 10, 9, 0.92);
+      border: 1.5px solid rgba(245, 242, 235, 0.34);
+      border-left: 5px solid var(--crimson);
+      padding: 14px 26px;
+      color: var(--paper);
+    }
+    .ov-pill.trip-pos {
+      left: 56px;
+      bottom: 24px;
+      padding: 10px 22px;
+    }
+    .ov-badge-paper {
+      background: var(--paper);
+      padding: 6px 14px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+    }
+    .ov-badge-paper img {
+      max-height: 30px;
+      max-width: 112px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .ov-logo-light {
+      max-height: 34px;
+      max-width: 118px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .ov-txt {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      color: var(--paper);
+      white-space: nowrap;
+    }
+    .ov-code {
+      color: var(--amber);
+    }
+
+    .ov-quad-tag {
+      position: absolute;
+      background: rgba(11, 10, 9, 0.9);
+      border: 1px solid rgba(245, 242, 235, 0.3);
+      border-left: 4px solid var(--crimson);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .ov-scope-bar {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
       letter-spacing: 0.12em;
-      color: rgba(245, 242, 235, 0.62);
+      color: rgba(245, 242, 235, 0.88);
     }
   </style>
 </head>
@@ -700,29 +945,33 @@
   </svg>
 
   <div id="stage">
-    <!-- 01. Cold-Open 4-Beat Flash -> Sauvage/SLOY HUD Slate -->
+    <!-- 01. Cold-Open 4-Beat Flash -> HUD Title Slate -->
     <div id="seg_01_cold_open_slate" class="scene">
       <div id="s1_cold" class="co-flash-layer">
         <div id="co0" class="co-item">
-          <img class="full-img" src="/public/media/bts/bts-01-fisheye-console.webp" alt="" />
-          <span class="co-tag">VISION MIXER &middot; STMM</span>
+          <img class="full-img" src="/public/media/bts/bts-02-flow-pedestal.webp" alt="" />
+          <div class="co-scrim"></div>
+          <span class="co-tag">FLOW MEDIA &middot; PEDESTAL CAM</span>
         </div>
         <div id="co1" class="co-item">
-          <img class="full-img" src="/public/media/bts/bts-02-flow-pedestal.webp" alt="" />
-          <span class="co-tag">PEDESTAL CAM &middot; FLOW MEDIA</span>
+          <img class="full-img" src="/public/media/photography/band/bd-09-axpo-halo-fullband.webp" alt="" />
+          <div class="co-scrim"></div>
+          <span class="co-tag">M4HAKAL &middot; BUKANOFFICIAL</span>
         </div>
         <div id="co2" class="co-item">
-          <img class="full-img contain-dark" src="/public/media/ingested/proj-03a/02-02-portrait-bassist.webp" alt="" />
-          <span class="co-tag">STAGE &middot; BUKANOFFICIAL</span>
+          <img class="full-img" src="/public/media/ingested/proj-03d/01-hero-futsal-finish.webp" alt="" />
+          <div class="co-scrim"></div>
+          <span class="co-tag">FUTSAL 2026 &middot; 1/1000S</span>
         </div>
         <div id="co3" class="co-item">
           <img class="full-img" src="/public/media/bts/bts-03-cinema-rig.webp" alt="" />
-          <span class="co-tag">CINEMA RIG &middot; ON SET</span>
+          <div class="co-scrim"></div>
+          <span class="co-tag">ON SET &middot; CINEMA RIG</span>
         </div>
       </div>
 
       <div id="s1_slate" class="slate-layer">
-        <img id="s1_bg" class="slate-bg" src="/public/media/bts/bts-02-flow-pedestal.webp" alt="" />
+        <img id="s1_bg" class="slate-bg" src="/public/media/productions/evio-multimedia/04-evio-vmix-multiview.webp" alt="" />
         <div class="slate-veil"></div>
         <div class="slate-frame"></div>
         <span class="xhair xh-tl">+</span>
@@ -733,63 +982,59 @@
         <span class="meta-pt m-tc">STMM MMTC</span>
         <span class="meta-pt m-tr">BROADCAST</span>
         <span class="meta-pt m-bl">FILM &middot; DOP</span>
-        <span class="meta-pt m-bc">PHOTO &middot; MOTION</span>
-        <span class="meta-pt m-br">WEB &middot; 3D</span>
+        <span class="meta-pt m-bc">BUKANOFFICIAL</span>
+        <span class="meta-pt m-br">WEB &middot; AI</span>
         <div class="slate-center">
           <div class="slate-title-mask">
-            <div id="s1_title" class="slate-title">IZZUL FATA</div>
+            <div id="s1_title" class="slate-title">IZZULFATA</div>
           </div>
           <div id="s1_rule" class="slate-rule"></div>
           <div id="s1_sub" class="slate-sub-row">
             <span class="slate-tally"></span>
             <span>SHOWREEL</span>
-            <span class="slate-year">[2026]</span>
+            <span class="slate-year">2026</span>
             <span id="s1_tc">01:00:00:00</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 03. Operator Directional Whip-Pan Cuts -->
+    <!-- 03. Operator Directional Whip-Pan Cuts (3 Stations + Official Logos) -->
     <div id="seg_03_operator_whips" class="scene">
       <div id="s3_world" class="whip-world">
         <div id="w0" class="whip-item">
           <img class="full-img" src="/public/media/bts/bts-02-flow-pedestal.webp" alt="" />
+          <div class="whip-scrim"></div>
           <div class="whip-card">
-            <span class="whip-num">01A</span>
+            <div class="whip-logo-box"><img src="/public/media/logos/brands/flow-media-light.webp" alt="" /></div>
             <div>
+              <div class="whip-num">01A</div>
               <div class="whip-title">FLOW MEDIA</div>
               <div class="whip-sub">CAMERA PERSON &middot; GRASS VALLEY PEDESTAL</div>
             </div>
           </div>
         </div>
         <div id="w1" class="whip-item">
-          <img class="full-img" src="/public/media/bts/bts-04-aceone-playback.webp" alt="" />
+          <img class="full-img" src="/public/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp" alt="" />
+          <div class="whip-scrim"></div>
           <div class="whip-card">
-            <span class="whip-num">01A</span>
+            <div class="whip-logo-box"><img src="/public/media/logos/brands/ace-one-radio.webp" alt="" /></div>
             <div>
+              <div class="whip-num">01A</div>
               <div class="whip-title">ACE ONE RADIO</div>
               <div class="whip-sub">PLAYBACK OPERATOR &middot; VT &amp; AUDIO CUEING</div>
             </div>
           </div>
         </div>
         <div id="w2" class="whip-item">
-          <img class="full-img" src="/public/media/bts/bts-05-native-onair.webp" alt="" />
+          <img class="full-img" src="/public/media/ingested/proj-01a/04-04-frame3-native-izzul.webp" alt="" />
+          <div class="whip-scrim"></div>
           <div class="whip-card">
-            <span class="whip-num">01A</span>
+            <div class="whip-logo-box"><img src="/public/media/logos/brands/native-radio.webp" alt="" /></div>
             <div>
+              <div class="whip-num">01A</div>
               <div class="whip-title">NATIVE RADIO</div>
               <div class="whip-sub">VMIX &amp; ON AIR CONTROL ROOM OPS</div>
-            </div>
-          </div>
-        </div>
-        <div id="w3" class="whip-item">
-          <img class="full-img" src="/public/media/bts/bts-01-fisheye-console.webp" alt="" />
-          <div class="whip-card">
-            <span class="whip-num">01A</span>
-            <div>
-              <div class="whip-title">STMM ON AIR TV</div>
-              <div class="whip-sub">STUDIO MIXER &middot; MULTI-CAM DIRECTION</div>
             </div>
           </div>
         </div>
@@ -797,92 +1042,130 @@
       <div class="whip-lbar"></div>
     </div>
 
-    <!-- 06. Cinema Set BTS (2.39:1 Anamorphic Scope) -->
-    <div id="seg_06_cinema_set_bts" class="scene">
-      <div class="scope-window">
-        <div id="c0" class="scope-shot">
-          <img class="full-img" src="/public/media/ingested/proj-01c/01-01-hero-red-studio.webp" alt="" />
-        </div>
-        <div id="c1" class="scope-shot">
-          <img class="full-img" src="/public/media/bts/bts-03-cinema-rig.webp" alt="" />
-        </div>
-        <div id="c2" class="scope-shot">
-          <div class="scope-diptych">
-            <div class="scope-dip-box">
-              <img src="/public/media/ingested/proj-01c/03-03-strip1-monitor.webp" alt="" />
-            </div>
-            <div class="scope-dip-box">
-              <img src="/public/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp" alt="" />
-            </div>
+    <!-- 06. Cinema Set BTS -> 4-Poster Fan on Archival Paper -->
+    <div id="seg_06_cinema_bts_posters" class="scene">
+      <div id="c6_bts" class="c6-bts-layer">
+        <div class="scope-window">
+          <div id="c0" class="scope-shot">
+            <img class="full-img" src="/public/media/ingested/proj-01c/01-01-hero-red-studio.webp" alt="" />
+          </div>
+          <div id="c1" class="scope-shot">
+            <img class="full-img" src="/public/media/bts/bts-03-cinema-rig.webp" alt="" />
           </div>
         </div>
+        <div class="scope-meta-strip">
+          <span id="c_label">01C &middot; HOW&rsquo;S IT GOING TO END &middot; ON SET</span>
+          <span>2.39:1 SCOPE &middot; DOP / ASSISTANT CAMERA</span>
+        </div>
       </div>
-      <div class="scope-meta-strip">
-        <span id="c_label">01C &middot; HOW'S IT GOING TO END &middot; ON SET</span>
-        <span>2.39:1 ANAMORPHIC &middot; DOP / AC</span>
+
+      <div id="c6_fan" class="c6-fan-layer">
+        <div class="fan-head">
+          <div class="fan-title-group">
+            <span class="fan-kicker">01C &middot; FILM ARCHIVE</span>
+            <h2 class="fan-h2">Five Uncut Films</h2>
+          </div>
+          <img class="fan-logo" src="/public/media/logos/brands/numinous-production.webp" alt="" />
+        </div>
+        <div class="fan-row">
+          <div id="pc0" class="poster-card r-23">
+            <img src="/public/media/ingested/proj-01c/07-poster-hows-it-going-to-end.webp" alt="" />
+          </div>
+          <div id="pc1" class="poster-card r-23">
+            <img src="/public/media/ingested/proj-01c/08-poster-kenapa.webp" alt="" />
+          </div>
+          <div id="pc2" class="poster-card r-23">
+            <img src="/public/media/ingested/proj-01c/06-poster-harga-sebuah-mimpi.webp" alt="" />
+          </div>
+          <div id="pc3" class="poster-card r-sebab">
+            <img src="/public/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp" alt="" />
+          </div>
+        </div>
+        <div class="poster-caption">
+          <span>HOW&rsquo;S IT GOING TO END &middot; SHORT MOVIE: KENAPA? &middot; HARGA SEBUAH MIMPI &middot; SEBAB AKIBAT</span>
+          <span>DOP &middot; ASSISTANT CAMERA &middot; ONLINE EDITOR</span>
+        </div>
       </div>
     </div>
 
-    <!-- 07. Buff Swiss Paper Kinetic Intertitle -->
+    <!-- 07. Paper Editorial Intertitle -->
     <div id="seg_07_motion_intertitle" class="scene">
       <div class="inter-inner">
         <div id="s7_r1" class="inter-rule"></div>
         <div class="inter-head-wrap">
-          <div id="s7_h" class="inter-head">MOTION &amp; VERTICAL</div>
+          <div id="s7_h" class="inter-head">
+            <span>MOTION</span>
+            <span class="inter-amp">&amp;</span>
+            <span>VERTICAL</span>
+          </div>
         </div>
         <div id="s7_r2" class="inter-rule crimson"></div>
         <div class="inter-foot">
-          <span>02A &middot; 16:9 ILM &amp; EXPLAINER</span>
-          <span>01B &middot; 9:16 REELS &amp; SHORT FILM</span>
+          <span>02A &middot; 1080P MOTION &amp; ILM</span>
+          <span>01B &middot; 9:16 REELS &amp; SHORT MOVIE</span>
         </div>
       </div>
     </div>
 
-    <!-- 12. Bukanofficial 6-Beat Shutter Strobe -->
-    <div id="seg_12_bukanofficial_strobe" class="scene">
+    <!-- 11. Bukanofficial 8-Beat Shutter Strobe (All 7 Pure Genres) -->
+    <div id="seg_11_bukanofficial_7genres" class="scene">
       <div id="st0" class="st-shot">
-        <div class="st-portrait-stage">
-          <div class="p-left">
-            <img id="st0_img" src="/public/media/ingested/proj-03a/02-02-portrait-bassist.webp" alt="" />
-          </div>
-          <div class="p-right">
-            <span class="st-kicker">03A &middot; BUKANOFFICIAL</span>
-            <h3 class="st-headline">M4HAKAL<br/>AXPO 2026</h3>
-            <span class="st-exif">SONY ILCE-6300 &middot; SPLIT CYAN / CRIMSON</span>
-          </div>
-        </div>
+        <img class="full-img" src="/public/media/photography/band/bd-09-axpo-halo-fullband.webp" alt="" />
+        <div class="ph-stamp">03A &middot; BAND &middot; M4HAKAL AXPO</div>
       </div>
       <div id="st1" class="st-shot">
-        <img class="full-img" src="/public/media/ingested/proj-03a/03-03-stage-drum-fisheye.webp" alt="" />
-        <div class="ph-stamp">03A &middot; M4HAKAL &middot; DRUM FISHEYE</div>
+        <div class="st-portrait-stage">
+          <div class="p-left">
+            <img id="st1_img" src="/public/media/ingested/proj-03a/02-02-portrait-bassist.webp" alt="" />
+          </div>
+          <div class="p-right">
+            <img class="st-brand-mark" src="/public/media/logos/brands/bukanofficial-light.webp" alt="" />
+            <h3 class="st-headline">Bukanofficial<br /><em>Photograph</em></h3>
+            <span class="st-exif">SONY ILCE-6300 &middot; 7 PURE CATEGORIES</span>
+          </div>
+        </div>
       </div>
       <div id="st2" class="st-shot">
-        <img class="full-img" src="/public/media/ingested/proj-03a/04-04-stage-showklik.webp" alt="" />
-        <div class="ph-stamp">03A &middot; SHOWKLIK 2025 &middot; CRIMSON STAGE</div>
+        <img class="full-img" src="/public/media/photography/stage/st-05-showklik-bandc-wide.webp" alt="" />
+        <div class="ph-stamp">03B &middot; STAGE LIGHTING &middot; SHOWKLIK 2025</div>
       </div>
       <div id="st3" class="st-shot">
-        <img class="full-img" src="/public/media/ingested/proj-03a/01-01-stage-mahakal.webp" alt="" />
-        <div class="ph-stamp">03A &middot; M4HAKAL LOTM &middot; 35MM</div>
+        <div class="st-diptych">
+          <div class="st-dip-card"><img src="/public/media/photography/gigs/gg-08-gardens-neon-trio.webp" alt="" /></div>
+          <div class="st-dip-card"><img src="/public/media/ingested/proj-03c/02-thelucy-25am-flash.webp" alt="" /></div>
+        </div>
+        <div class="ph-stamp">03C &middot; GIGS &middot; THE GARDENS &amp; THE LUCY</div>
       </div>
       <div id="st4" class="st-shot">
-        <div class="st-diptych">
-          <div class="st-dip-card"><img src="/public/media/ingested/proj-03a/05-05-portrait-numinous.webp" alt="" /></div>
-          <div class="st-dip-card"><img src="/public/media/ingested/proj-03a/06-06-stage-gardens.webp" alt="" /></div>
-        </div>
-        <div class="ph-stamp paper">03A &middot; NUMINOUS &amp; THE GARDENS</div>
+        <img class="full-img" src="/public/media/ingested/proj-03d/01-hero-futsal-finish.webp" alt="" />
+        <div class="ph-stamp">03D &middot; SPORTS &middot; FUTSAL 2026 &middot; 1/1000S</div>
       </div>
       <div id="st5" class="st-shot">
-        <img class="full-img" src="/public/media/ingested/proj-03b/04-04-b-inaugurasi-crowd.webp" alt="" />
-        <div class="ph-stamp">03B &middot; THE LUCY &middot; SLOW SHUTTER</div>
+        <img class="full-img" src="/public/media/photography/culture/cu-04-kirab-street-march.webp" alt="" />
+        <div class="ph-stamp">03E &middot; CULTURE &middot; KIRAB BUDAYA 2026</div>
+      </div>
+      <div id="st6" class="st-shot">
+        <div class="st-diptych paper">
+          <div class="st-dip-card"><img src="/public/media/photography/portraits/pt-06-numinous-hydrant-color.webp" alt="" /></div>
+          <div class="st-dip-card"><img src="/public/media/ingested/proj-03a/05-05-portrait-numinous.webp" alt="" /></div>
+        </div>
+        <div class="ph-stamp paper">03F &middot; PORTRAITS &middot; NUMINOUS CREW</div>
+      </div>
+      <div id="st7" class="st-shot">
+        <img class="full-img" src="/public/media/ingested/proj-03a/07-07-stage-mahakal-crowd.webp" alt="" />
+        <div class="ph-stamp">03A / 03G &middot; M4HAKAL &amp; CROWD &middot; SONY ILCE-6300</div>
       </div>
     </div>
 
-    <!-- 13a. Dhanis Production Web Showcase -->
-    <div id="seg_13a_dhanis_web" class="scene">
+    <!-- 12a. Dhanis Production Web Showcase -->
+    <div id="seg_12a_dhanis_web" class="scene">
       <div class="dh-wrap">
         <div class="dh-head">
-          <h2>Dhanis Production</h2>
-          <span>04A &middot; FULL-STACK WEB</span>
+          <div class="dh-head-left">
+            <img class="dh-logo" src="/public/media/logos/brands/dhanis-production-dark.webp" alt="" />
+            <h2>Dhanis Production</h2>
+          </div>
+          <span>04A &middot; SOLO FULL-STACK WEB</span>
         </div>
         <div class="dh-stage">
           <div id="dh_desk" class="dh-desktop">
@@ -894,39 +1177,103 @@
         </div>
         <div class="dh-foot">
           <span>1,000+ DIY &amp; CENTRAL JAVA EVENTS</span>
-          <span>POSTGRESQL &middot; DHANIS AI &middot; VERCEL</span>
+          <span>DHANIS AI &middot; POSTGRESQL &middot; VERCEL</span>
         </div>
       </div>
     </div>
 
-    <!-- 14. Proof Wall -> Darkroom End Slate -->
-    <div id="seg_14_proof_and_endslate" class="scene">
-      <div id="s14_proof" class="proof-layer">
-        <span class="proof-label">Clients &amp; Project Experience &middot; 2024&ndash;2026</span>
+    <!-- 13. All 12 Official Brand Logos Wall (4x3 Archival Grid) -->
+    <div id="seg_13_official_logos_wall" class="scene">
+      <div id="s13_proof" class="proof-layer">
+        <div class="proof-head">
+          <span class="proof-label">PROJECTS &amp; COLLABORATORS &middot; 2024 - 2026</span>
+          <span class="proof-count">12 Official Marks</span>
+        </div>
         <div class="proof-grid">
-          <div class="proof-cell pw-bold">EVIO<br/>MULTIMEDIA</div>
-          <div class="proof-cell pw-caps">DHANIS<br/>PRODUCTION</div>
-          <div class="proof-cell pw-serif">Flow Media</div>
-          <div class="proof-cell pw-mono">ACE ONE RADIO</div>
-          <div class="proof-cell pw-italic">Native Radio</div>
-          <div class="proof-cell pw-caps">NUMINOUS<br/>CREW</div>
-          <div class="proof-cell pw-bold">M4HAKAL</div>
-          <div class="proof-cell pw-serif">The Lucy</div>
-          <div class="proof-cell pw-caps">SHOWKLIK</div>
-          <div class="proof-cell pw-mono">NINGKOST<br/>PODCAST</div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/evio-multimedia-dark.webp" alt="Evio Multimedia" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/dhanis-production-dark.webp" alt="Dhanis Production" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/flow-media-dark.webp" alt="Flow Media" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/ace-one-radio.webp" alt="Ace One Radio" /></div>
+          <div class="proof-cell"><div class="proof-dark-plate"><img src="/public/media/logos/brands/native-radio.webp" alt="Native Radio" /></div></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/bukanofficial-dark.webp" alt="Bukanofficial" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/mahakal-dark.webp" alt="M4HAKAL" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/ningkost-podcast.webp" alt="Ningkost Podcast" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/showklik-dark.webp" alt="Showklik" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/the-lucy.webp" alt="The Lucy" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/numinous-production.webp" alt="Numinous Production" /></div>
+          <div class="proof-cell"><img src="/public/media/logos/brands/the-gardens-dark.webp" alt="The Gardens" /></div>
         </div>
       </div>
+    </div>
+
+    <!-- 14. Darkroom End Slate -->
+    <div id="seg_14_darkroom_endslate" class="scene">
       <div id="s14_outro" class="outro-layer">
         <img class="outro-bg" src="/public/media/bts/bts-06-set-wrap-crew.webp" alt="" />
         <div class="outro-frame"></div>
         <div class="outro-inner">
           <span class="outro-kicker">STMM &ldquo;MMTC&rdquo; YOGYAKARTA &middot; 2026</span>
-          <div id="o_name" class="outro-name">IZZUL FATA</div>
-          <div id="o_role" class="outro-role">Hybrid Creative Technologist &middot; Broadcast, Film, Photo &amp; Web</div>
+          <div id="o_name" class="outro-name">IZZULFATA</div>
+          <div id="o_tagline" class="outro-tagline">Shot, Cut, Shipped.</div>
           <div id="o_rule" class="outro-rule"></div>
-          <div id="o_contact" class="outro-contact">izzulfata052@gmail.com &nbsp;&middot;&nbsp; WA 088233790806 &nbsp;&middot;&nbsp; @izzulft</div>
-          <div class="outro-sub">github.com/izzulfata052-ui</div>
+          <div id="o_disc" class="outro-disciplines">Broadcast &middot; Film &middot; Bukanofficial Photograph &middot; Web</div>
+          <div id="o_contact" class="outro-contact">izzulfata052@gmail.com &nbsp;&middot;&nbsp; WA 088233790806 &nbsp;&middot;&nbsp; @izzulft &nbsp;&middot;&nbsp; github.com/izzulfata052-ui</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Transparent 1080p PNG Overlays for FFmpeg Live-Action Composites -->
+    <div id="ov_evio" class="ov-layer">
+      <div class="ov-lbar"></div>
+      <div class="ov-pill">
+        <span class="ov-badge-paper"><img src="/public/media/logos/brands/evio-multimedia-dark.webp" alt="" /></span>
+        <span class="ov-txt"><span class="ov-code">01A</span> &middot; EVIO MULTIMEDIA &middot; LIVE VMIX OPS</span>
+      </div>
+    </div>
+
+    <div id="ov_quad" class="ov-layer">
+      <span class="ov-quad-tag" style="left: 42px; top: 476px;">CAM 1 &middot; EVIO SWITCHER</span>
+      <span class="ov-quad-tag" style="left: 986px; top: 476px;">CAM 2 &middot; ACE ONE RADIO (4K)</span>
+      <span class="ov-quad-tag" style="left: 42px; top: 1000px;">CAM 3 &middot; EVIO MULTIVIEW</span>
+      <span class="ov-quad-tag" style="left: 986px; top: 1000px;">CAM 4 &middot; NINGKOST ROOFTOP</span>
+    </div>
+
+    <div id="ov_cinema" class="ov-layer">
+      <div class="ov-scope-bar">
+        <span><span class="ov-code">01C</span> &middot; GARIS TANGAN PENGRAJIN &amp; HARGA SEBUAH MIMPI</span>
+        <span>2.39:1 SCOPE &middot; CAM &middot; ONLINE EDIT</span>
+      </div>
+    </div>
+
+    <div id="ov_motion_ilm" class="ov-layer">
+      <div class="ov-pill">
+        <span class="ov-txt"><span class="ov-code">02A</span> &middot; ILM BALIK BOTOLNYA &middot; 1080P MOTION</span>
+      </div>
+    </div>
+
+    <div id="ov_motion_algo" class="ov-layer">
+      <div class="ov-pill">
+        <span class="ov-txt"><span class="ov-code">02A</span> &middot; ALGORITMA SCROLL &middot; 16:9 EXPLAINER</span>
+      </div>
+    </div>
+
+    <div id="ov_triptych" class="ov-layer">
+      <div class="ov-pill trip-pos">
+        <span class="ov-badge-paper"><img src="/public/media/logos/brands/ningkost-podcast.webp" alt="" /></span>
+        <span class="ov-txt"><span class="ov-code">01B / 01C</span> &middot; NINGKOST REELS &amp; SHORT MOVIE: KENAPA?</span>
+      </div>
+    </div>
+
+    <div id="ov_concert" class="ov-layer">
+      <div class="ov-pill">
+        <img class="ov-logo-light" src="/public/media/logos/brands/bukanofficial-light.webp" alt="" />
+        <span class="ov-txt"><span class="ov-code">03A / 03C</span> &middot; LIVE STAGE &middot; NIGHT IN 2000 &amp; LOTM</span>
+      </div>
+    </div>
+
+    <div id="ov_portfolio_live" class="ov-layer">
+      <div class="ov-pill">
+        <span class="ov-txt"><span class="ov-code">04A</span> &middot; PORTFOLIO 2026 &middot; REACT 19 &middot; GSAP &middot; WEBGL</span>
       </div>
     </div>
 
@@ -945,8 +1292,8 @@
       return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
     };
 
-    const BEAT_S = 60.0 / 128.0; // 0.46875s exact
     const scenes = Array.from(document.querySelectorAll('.scene'));
+    const overlays = Array.from(document.querySelectorAll('.ov-layer'));
     const flashEl = document.getElementById('flash');
     const halationEl = document.getElementById('halation');
     const rgbEl = document.getElementById('rgbflash');
@@ -969,18 +1316,35 @@
       s7Head.style.filter = 'none';
     }
 
-    function kickPulse(localT, amp = 0.032) {
-      const f = (localT % BEAT_S) / BEAT_S;
+    window.__showOverlay = function (ovId) {
+      clearFx();
+      if (!ovId) {
+        document.documentElement.classList.remove('is-overlay-mode');
+        document.body.classList.remove('is-overlay-mode');
+        for (const ov of overlays) ov.classList.remove('is-on');
+        return;
+      }
+      document.documentElement.classList.add('is-overlay-mode');
+      document.body.classList.add('is-overlay-mode');
+      for (const ov of overlays) {
+        ov.classList.toggle('is-on', ov.id === ovId);
+      }
+    };
+
+    function kickPulse(localT, beatS, amp = 0.03) {
+      const f = (localT % beatS) / beatS;
       return Math.exp(-f * 7.5) * amp;
     }
 
-    window.__seekScene = function (segId, t, dur) {
+    window.__seekScene = function (segId, t, dur, bpm = 124.0) {
+      const beatS = 60.0 / Math.max(60, bpm);
+      window.__showOverlay(null);
       activate(segId);
       clearFx();
       const p = clamp(t / Math.max(dur, 0.001));
 
       if (segId === 'seg_01_cold_open_slate') {
-        const half = dur * 0.5; // bar 1.0 (1.875s)
+        const half = dur * 0.5;
         const coldEl = document.getElementById('s1_cold');
         const slateEl = document.getElementById('s1_slate');
         if (t < half) {
@@ -995,12 +1359,12 @@
             item.classList.toggle('is-on', i === idx);
             if (i === idx) {
               const img = item.querySelector('.full-img');
-              img.style.transform = `scale(${1.05 + lp * 0.1 + kickPulse(lt, 0.04)})`;
+              img.style.transform = `scale(${(1.04 + lp * 0.09 + kickPulse(lt, beatS, 0.038)).toFixed(4)})`;
             }
           }
-          if (lt < 0.085) {
-            rgbEl.style.opacity = String((1 - lt / 0.085) * 0.72);
-            flashEl.style.opacity = String((1 - lt / 0.085) * 0.25);
+          if (lt < 0.08) {
+            rgbEl.style.opacity = String((1 - lt / 0.08) * 0.68);
+            flashEl.style.opacity = String((1 - lt / 0.08) * 0.22);
           }
         } else {
           coldEl.classList.remove('is-on');
@@ -1008,46 +1372,42 @@
           const st = t - half;
           const sp = clamp(st / (dur - half));
           const bg = document.getElementById('s1_bg');
-          bg.style.transform = `scale(${1.08 + sp * 0.09}) translateX(${-16 + sp * 32}px)`;
-          const tp = easeOut4(st / 0.42);
-          document.getElementById('s1_title').style.transform = `translateY(${(1 - tp) * 112}%)`;
-          document.getElementById('s1_rule').style.transform = `scaleX(${easeOut3((st - 0.14) / 0.36)})`;
-          const subP = easeOut3((st - 0.26) / 0.34);
+          bg.style.transform = `scale(${(1.08 + sp * 0.08).toFixed(4)}) translateX(${(-20 + sp * 40).toFixed(1)}px)`;
+          const tp = easeOut4(st / 0.4);
+          document.getElementById('s1_title').style.transform = `translateY(${((1 - tp) * 114).toFixed(1)}%)`;
+          document.getElementById('s1_rule').style.transform = `scaleX(${easeOut3((st - 0.14) / 0.36).toFixed(4)})`;
+          const subP = easeOut3((st - 0.24) / 0.32);
           const subEl = document.getElementById('s1_sub');
           subEl.style.opacity = String(subP);
-          subEl.style.transform = `translateY(${(1 - subP) * 12}px)`;
+          subEl.style.transform = `translateY(${((1 - subP) * 16).toFixed(1)}px)`;
           const frames = Math.floor(t * 30);
           document.getElementById('s1_tc').textContent = `01:00:${String(Math.floor(frames / 30)).padStart(2, '0')}:${String(frames % 30).padStart(2, '0')}`;
-          if (st < 0.09) {
-            flashEl.style.opacity = String((1 - st / 0.09) * 0.52);
-            rgbEl.style.opacity = String((1 - st / 0.09) * 0.65);
-          }
-          if (t > dur - 0.1) {
-            flashEl.style.opacity = String(((t - (dur - 0.1)) / 0.1) * 0.5);
+          if (st < 0.08) {
+            flashEl.style.opacity = String((1 - st / 0.08) * 0.5);
+            rgbEl.style.opacity = String((1 - st / 0.08) * 0.58);
           }
         }
       } else if (segId === 'seg_03_operator_whips') {
-        const idx = Math.min(3, Math.floor(p * 4));
-        const subDur = dur / 4; // 0.9375s (2 beats each)
+        const idx = Math.min(2, Math.floor(p * 3));
+        const subDur = dur / 3;
         const lt = t - idx * subDur;
         const lp = clamp(lt / subDur);
         const dir = idx % 2 === 0 ? 1 : -1;
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 3; i++) {
           const item = document.getElementById(`w${i}`);
           item.classList.toggle('is-on', i === idx);
           if (i === idx) {
             const img = item.querySelector('.full-img');
-            const enterX = (1 - easeOut4(lt / 0.18)) * 78 * dir;
-            const exitX = lt > subDur - 0.14 ? easeInOut2((lt - (subDur - 0.14)) / 0.14) * -60 * dir : 0;
-            const z = 1.04 + lp * 0.07 + kickPulse(lt, 0.032);
+            const enterX = (1 - easeOut4(lt / 0.18)) * 110 * dir;
+            const exitX = lt > subDur - 0.14 ? easeInOut2((lt - (subDur - 0.14)) / 0.14) * -86 * dir : 0;
+            const z = 1.04 + lp * 0.07 + kickPulse(lt, beatS, 0.03);
             img.style.transform = `translateX(${(enterX + exitX).toFixed(1)}px) scale(${z.toFixed(4)})`;
           }
         }
-        // Directional horizontal motion blur strictly on whip edges
         let bx = 0;
-        if (lt < 0.15) bx = (1 - easeOut3(lt / 0.15)) * 22;
-        else if (lt > subDur - 0.12) bx = easeInOut2((lt - (subDur - 0.12)) / 0.12) * 18;
+        if (lt < 0.15) bx = (1 - easeOut3(lt / 0.15)) * 28;
+        else if (lt > subDur - 0.12) bx = easeInOut2((lt - (subDur - 0.12)) / 0.12) * 22;
         if (bx > 0.6) {
           blurXNode.setAttribute('stdDeviation', `${bx.toFixed(1)} 0`);
           s3World.style.filter = 'url(#blur-x)';
@@ -1055,115 +1415,128 @@
           s3World.style.filter = 'none';
         }
         if (lt < 0.08) {
-          rgbEl.style.opacity = String((1 - lt / 0.08) * 0.45);
-          halationEl.style.opacity = String((1 - lt / 0.08) * 0.35);
+          rgbEl.style.opacity = String((1 - lt / 0.08) * 0.42);
+          halationEl.style.opacity = String((1 - lt / 0.08) * 0.34);
         }
-      } else if (segId === 'seg_06_cinema_set_bts') {
-        const idx = Math.min(2, Math.floor(p * 3));
-        const subDur = dur / 3; // 0.9375s each
-        const lt = t - idx * subDur;
-        const lp = clamp(lt / subDur);
-        const labels = [
-          "01C · HOW'S IT GOING TO END · RED STUDIO SET",
-          "01C · ON-SET CINEMA RIG & BOOM OP",
-          "01C · FIELD MONITOR & SEBAB AKIBAT POSTER"
-        ];
-        document.getElementById('c_label').textContent = labels[idx];
-        for (let i = 0; i < 3; i++) {
-          const el = document.getElementById(`c${i}`);
-          el.classList.toggle('is-on', i === idx);
-          if (i === idx && i < 2) {
-            el.querySelector('.full-img').style.transform = `scale(${1.02 + lp * 0.08}) translateX(${(i === 0 ? -1 : 1) * lp * 12}px)`;
+      } else if (segId === 'seg_06_cinema_bts_posters') {
+        const btsEl = document.getElementById('c6_bts');
+        const fanEl = document.getElementById('c6_fan');
+        const split = dur * 0.35;
+        if (t < split) {
+          btsEl.classList.add('is-on');
+          fanEl.classList.remove('is-on');
+          const shotIdx = t < split * 0.5 ? 0 : 1;
+          const lt = shotIdx === 0 ? t : t - split * 0.5;
+          const lp = clamp(lt / (split * 0.5));
+          document.getElementById('c_label').textContent =
+            shotIdx === 0
+              ? "01C · HOW'S IT GOING TO END · RED STUDIO SET"
+              : "01C · ON-SET CINEMA RIG & BOOM OP";
+          for (let i = 0; i < 2; i++) {
+            const el = document.getElementById(`c${i}`);
+            el.classList.toggle('is-on', i === shotIdx);
+            if (i === shotIdx) {
+              el.querySelector('.full-img').style.transform = `scale(${(1.03 + lp * 0.08).toFixed(4)}) translateX(${((i === 0 ? -1 : 1) * lp * 16).toFixed(1)}px)`;
+            }
           }
-          if (i === 2 && idx === 2) {
-            const boxes = el.querySelectorAll('.scope-dip-box');
-            boxes[0].style.transform = `translateY(${(1 - easeOut3(lp * 3)) * 22}px)`;
-            boxes[1].style.transform = `translateY(${(1 - easeOut3(lp * 3)) * -22}px)`;
+          if (lt < 0.08) {
+            halationEl.style.opacity = String((1 - lt / 0.08) * 0.46);
           }
-        }
-        if (lt < 0.12) {
-          halationEl.style.opacity = String((1 - lt / 0.12) * 0.58);
+        } else {
+          btsEl.classList.remove('is-on');
+          fanEl.classList.add('is-on');
+          const ft = t - split;
+          const fp = clamp(ft / (dur - split));
+          const tilts = [-2.0, -0.7, 0.7, 2.0];
+          const baseYs = [12, -10, -10, 12];
+          for (let i = 0; i < 4; i++) {
+            const card = document.getElementById(`pc${i}`);
+            const enter = easeOut4((ft - i * 0.055) / 0.34);
+            const driftY = (i % 2 === 0 ? -1 : 1) * fp * 14;
+            const rot = tilts[i] * (0.6 + 0.4 * fp);
+            card.style.opacity = String(clamp(enter * 1.15));
+            card.style.transform = `translateY(${(baseYs[i] + (1 - enter) * 64 + driftY).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${(0.96 + 0.04 * enter).toFixed(4)})`;
+          }
+          if (ft < 0.075) {
+            flashEl.style.opacity = String((1 - ft / 0.075) * 0.34);
+          }
         }
       } else if (segId === 'seg_07_motion_intertitle') {
-        const ep = easeOut4(t / Math.min(0.28, dur * 0.45));
-        s7Head.style.transform = `translateY(${(1 - ep) * 106}%) scale(${0.96 + ep * 0.04})`;
-        const by = (1 - ep) * 16;
-        if (by > 0.5) {
+        const ep = easeOut4(t / Math.min(0.28, dur * 0.48));
+        s7Head.style.transform = `translateY(${((1 - ep) * 108).toFixed(1)}%) scale(${(0.95 + ep * 0.05).toFixed(4)})`;
+        const by = (1 - ep) * 20;
+        if (by > 0.6) {
           blurYNode.setAttribute('stdDeviation', `0 ${by.toFixed(1)}`);
           s7Head.style.filter = 'url(#blur-y)';
         } else {
           s7Head.style.filter = 'none';
         }
-        document.getElementById('s7_r1').style.transform = `scaleX(${ep})`;
-        document.getElementById('s7_r2').style.transform = `scaleX(${easeOut3((t - 0.08) / 0.3)})`;
-      } else if (segId === 'seg_12_bukanofficial_strobe') {
-        const idx = Math.min(5, Math.floor(p * 6)); // 6 exact 1-beat hits!
-        const subDur = dur / 6; // 0.46875s exact
+        document.getElementById('s7_r1').style.transform = `scaleX(${ep.toFixed(4)})`;
+        document.getElementById('s7_r2').style.transform = `scaleX(${easeOut3((t - 0.07) / 0.28).toFixed(4)})`;
+      } else if (segId === 'seg_11_bukanofficial_7genres') {
+        const idx = Math.min(7, Math.floor(p * 8));
+        const subDur = dur / 8;
         const lt = t - idx * subDur;
         const lp = clamp(lt / subDur);
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 8; i++) {
           const el = document.getElementById(`st${i}`);
           el.classList.toggle('is-on', i === idx);
           if (i === idx) {
-            if (i === 0) {
-              document.getElementById('st0_img').style.transform = `scale(${1.0 + lp * 0.08 + kickPulse(lt, 0.03)})`;
-            } else if (i === 4) {
+            if (i === 1) {
+              document.getElementById('st1_img').style.transform = `scale(${(1.0 + lp * 0.07 + kickPulse(lt, beatS, 0.025)).toFixed(4)})`;
+            } else if (i === 3 || i === 6) {
               const cards = el.querySelectorAll('.st-dip-card');
-              cards[0].style.transform = `translateY(${(1 - easeOut3(lp * 2.5)) * 20}px)`;
-              cards[1].style.transform = `translateY(${(1 - easeOut3(lp * 2.5)) * -20}px)`;
+              const ep = easeOut3(lp * 2.4);
+              cards[0].style.transform = `translateY(${((1 - ep) * 28).toFixed(1)}px)`;
+              cards[1].style.transform = `translateY(${((1 - ep) * -28).toFixed(1)}px)`;
             } else {
               const img = el.querySelector('.full-img');
-              img.style.transform = `scale(${1.03 + lp * 0.08 + kickPulse(lt, 0.035)}) translateX(${(i % 2 === 0 ? -1 : 1) * lp * 10}px)`;
+              img.style.transform = `scale(${(1.03 + lp * 0.07 + kickPulse(lt, beatS, 0.032)).toFixed(4)}) translateX(${((i % 2 === 0 ? -1 : 1) * lp * 14).toFixed(1)}px)`;
             }
           }
         }
-        if (lt < 0.075) {
-          halationEl.style.opacity = String((1 - lt / 0.075) * 0.65);
-          flashEl.style.opacity = String((1 - lt / 0.075) * 0.28);
-          if (idx === 0 || idx === 2 || idx === 5) {
-            rgbEl.style.opacity = String((1 - lt / 0.075) * 0.58);
+        if (lt < 0.07) {
+          halationEl.style.opacity = String((1 - lt / 0.07) * 0.56);
+          flashEl.style.opacity = String((1 - lt / 0.07) * 0.24);
+          if (idx === 0 || idx === 2 || idx === 4 || idx === 7) {
+            rgbEl.style.opacity = String((1 - lt / 0.07) * 0.48);
           }
         }
-      } else if (segId === 'seg_13a_dhanis_web') {
-        const dp = easeOut4(t / 0.4);
-        const mp = easeOut4((t - 0.12) / 0.4);
-        document.getElementById('dh_desk').style.transform = `translateY(${(1 - dp) * 28 + p * -4}px) scale(${1 + kickPulse(t, 0.008)})`;
-        document.getElementById('dh_mob').style.transform = `translateY(${(1 - mp) * 48 + p * -12}px)`;
-        if (t < 0.08) {
-          rgbEl.style.opacity = String((1 - t / 0.08) * 0.35);
+      } else if (segId === 'seg_12a_dhanis_web') {
+        const dp = easeOut4(t / 0.42);
+        const mp = easeOut4((t - 0.1) / 0.42);
+        document.getElementById('dh_desk').style.transform = `translateY(${((1 - dp) * 40 - p * 8).toFixed(1)}px) scale(${(1 + kickPulse(t, beatS, 0.008)).toFixed(4)})`;
+        document.getElementById('dh_mob').style.transform = `translateY(${((1 - mp) * 68 - p * 18).toFixed(1)}px)`;
+        if (t < 0.075) {
+          rgbEl.style.opacity = String((1 - t / 0.075) * 0.34);
         }
-      } else if (segId === 'seg_14_proof_and_endslate') {
-        const proofEnd = dur * 0.375; // 0.75 of 2.0 bars = 1.406s
-        const proofEl = document.getElementById('s14_proof');
+      } else if (segId === 'seg_13_official_logos_wall') {
+        const cells = document.querySelectorAll('#s13_proof .proof-cell');
+        cells.forEach((cell, i) => {
+          const row = Math.floor(i / 4);
+          const col = i % 4;
+          const delay = (row * 0.065) + (col * 0.048);
+          const reveal = easeOut3((t - delay) / 0.24);
+          cell.style.opacity = String(reveal);
+          cell.style.transform = `translateY(${((1 - reveal) * 20).toFixed(1)}px) scale(${(0.95 + 0.05 * reveal).toFixed(4)})`;
+        });
+      } else if (segId === 'seg_14_darkroom_endslate') {
         const outroEl = document.getElementById('s14_outro');
-        if (t < proofEnd) {
-          proofEl.style.display = 'flex';
-          outroEl.style.display = 'none';
-          const cells = proofEl.querySelectorAll('.proof-cell');
-          cells.forEach((cell, i) => {
-            const reveal = easeOut3((t - i * 0.042) / 0.18);
-            cell.style.opacity = String(reveal);
-            cell.style.transform = `translateY(${(1 - reveal) * 14}px)`;
-          });
-        } else {
-          proofEl.style.display = 'none';
-          outroEl.style.display = 'flex';
-          const ot = t - proofEnd;
-          const odur = Math.max(0.001, dur - proofEnd);
-          const op = clamp(ot / odur);
-          outroEl.style.transform = `scale(${1.0 + op * 0.055})`;
-          const np = easeOut4(ot / 0.34);
-          document.getElementById('o_name').style.transform = `translateY(${(1 - np) * 26}px)`;
-          document.getElementById('o_name').style.opacity = String(np);
-          const rp = easeOut3((ot - 0.1) / 0.32);
-          document.getElementById('o_role').style.opacity = String(rp);
-          document.getElementById('o_rule').style.transform = `scaleX(${rp})`;
-          const cp = easeOut3((ot - 0.16) / 0.32);
-          document.getElementById('o_contact').style.opacity = String(cp);
-          if (ot < 0.085) {
-            flashEl.style.opacity = String((1 - ot / 0.085) * 0.38);
-            rgbEl.style.opacity = String((1 - ot / 0.085) * 0.4);
-          }
+        outroEl.style.transform = `scale(${(1.0 + p * 0.045).toFixed(4)})`;
+        const np = easeOut4(t / 0.38);
+        const nameEl = document.getElementById('o_name');
+        nameEl.style.transform = `translateY(${((1 - np) * 34).toFixed(1)}px)`;
+        nameEl.style.opacity = String(np);
+        const tp = easeOut3((t - 0.1) / 0.34);
+        document.getElementById('o_tagline').style.opacity = String(tp);
+        document.getElementById('o_rule').style.transform = `scaleX(${tp.toFixed(4)})`;
+        const dp = easeOut3((t - 0.18) / 0.34);
+        document.getElementById('o_disc').style.opacity = String(dp);
+        const cp = easeOut3((t - 0.26) / 0.36);
+        document.getElementById('o_contact').style.opacity = String(cp);
+        if (t < 0.08) {
+          flashEl.style.opacity = String((1 - t / 0.08) * 0.36);
+          rgbEl.style.opacity = String((1 - t / 0.08) * 0.36);
         }
       }
     };

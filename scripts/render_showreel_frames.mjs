@@ -7,11 +7,15 @@ import { createRequire } from 'node:module';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const MANIFEST_PATH = process.argv[2];
 if (!MANIFEST_PATH || !fs.existsSync(MANIFEST_PATH)) {
-  throw new Error(`Usage: node render_showreel_frames.mjs <manifest.json>`);
+  throw new Error('Usage: node render_showreel_frames.mjs <manifest.json>');
 }
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8'));
 const FPS = manifest.fps || 30;
+const WIDTH = manifest.width || 1920;
+const HEIGHT = manifest.height || 1080;
+const BPM = manifest.bpm || 124.0;
+const REQUIRED_FONTS = ['Archivo', 'Instrument Serif', 'Manrope', 'JetBrains Mono'];
 
 const require = createRequire(import.meta.url);
 const candidates = [
@@ -26,7 +30,7 @@ for (const c of candidates) {
     pw = require(c);
     break;
   } catch {
-    // next
+    // try next candidate
   }
 }
 if (!pw?.chromium) throw new Error('Playwright not found');
@@ -45,6 +49,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml'
 };
 
@@ -73,15 +78,30 @@ const browser = await pw.chromium.launch({
 });
 
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({
+    viewport: { width: WIDTH, height: HEIGHT },
+    deviceScaleFactor: 1
+  });
   const page = await ctx.newPage();
-  await page.goto(STAGE_URL, { waitUntil: 'networkidle', timeout: 30000 });
-  await page.evaluate(async () => {
+  const failedUrls = [];
+  page.on('response', (res) => {
+    if (res.status() >= 400) failedUrls.push(`${res.status()} ${res.url()}`);
+  });
+  await page.goto(STAGE_URL, { waitUntil: 'networkidle', timeout: 45000 });
+  if (failedUrls.length > 0) {
+    throw new Error(`HTTP failures loading showreel_stage.html: ${failedUrls.join(', ')}`);
+  }
+
+  const readiness = await page.evaluate(async (requiredFonts) => {
+    const faceLoads = Array.from(document.fonts).map((f) =>
+      f.load().catch(() => null)
+    );
+    await Promise.all(faceLoads);
     await document.fonts.ready;
     const imgs = Array.from(document.querySelectorAll('img'));
     await Promise.all(
       imgs.map((img) =>
-        img.complete && img.naturalWidth > 0
+        img.complete
           ? Promise.resolve()
           : new Promise((r) => {
               img.addEventListener('load', r, { once: true });
@@ -89,12 +109,65 @@ try {
             })
       )
     );
-  });
+    const brokenImgs = imgs
+      .filter((img) => img.naturalWidth === 0)
+      .map((img) => img.getAttribute('src') || '(empty)');
+    const loadedFamilies = new Set(
+      Array.from(document.fonts)
+        .filter((f) => f.status === 'loaded')
+        .map((f) => f.family.replace(/^['"]|['"]$/g, ''))
+    );
+    const missingFonts = requiredFonts.filter((name) => !loadedFamilies.has(name));
+    return {
+      imgCount: imgs.length,
+      brokenImgs,
+      totalFaces: document.fonts.size,
+      loadedFamilies: Array.from(loadedFamilies),
+      missingFonts
+    };
+  }, REQUIRED_FONTS);
+
+  console.log(
+    `Stage ready: ${WIDTH}x${HEIGHT} | imgs=${readiness.imgCount} | faces=${readiness.totalFaces} | fonts=${readiness.loadedFamilies.join(', ')}`
+  );
+  if (readiness.brokenImgs.length > 0) {
+    throw new Error(`Broken images in showreel_stage.html: ${readiness.brokenImgs.join(', ')}`);
+  }
+  if (readiness.missingFonts.length > 0) {
+    throw new Error(`Missing loaded fonts in showreel_stage.html: ${readiness.missingFonts.join(', ')}`);
+  }
 
   const cdp = await ctx.newCDPSession(page);
 
-  for (const seg of manifest.segments) {
-    const frames = Math.max(1, Math.round(seg.dur * FPS));
+  // Render transparent PNG overlays first (no raw FFmpeg drawtext)
+  const overlays = Array.isArray(manifest.overlays) ? manifest.overlays : [];
+  if (overlays.length > 0) {
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride', {
+      color: { r: 0, g: 0, b: 0, a: 0 }
+    });
+    for (const ov of overlays) {
+      fs.mkdirSync(path.dirname(ov.out), { recursive: true });
+      await page.evaluate((id) => window.__showOverlay(id), ov.id);
+      const { data } = await cdp.send('Page.captureScreenshot', {
+        format: 'png',
+        omitBackground: true
+      });
+      fs.writeFileSync(ov.out, Buffer.from(data, 'base64'));
+      console.log(`Rendered PNG overlay: ${ov.id} -> ${ov.out}`);
+    }
+    await page.evaluate(() => window.__showOverlay(null));
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride', {
+      color: { r: 11, g: 10, b: 9, a: 1 }
+    });
+  }
+
+  // Render deterministic frame-exact HTML motion segments
+  for (const seg of manifest.segments || []) {
+    const frames = Number.isInteger(seg.frames)
+      ? seg.frames
+      : Math.max(1, Math.round(seg.dur * FPS));
+    const segDur = frames / FPS;
+    fs.mkdirSync(path.dirname(seg.out), { recursive: true });
     const ff = spawn(
       'ffmpeg',
       [
@@ -103,6 +176,7 @@ try {
         '-vcodec', 'mjpeg',
         '-r', String(FPS),
         '-i', '-',
+        '-frames:v', String(frames),
         '-c:v', 'libx264',
         '-preset', 'medium',
         '-crf', '18',
@@ -119,10 +193,10 @@ try {
     for (let f = 0; f < frames; f++) {
       const t = f / FPS;
       await page.evaluate(
-        ([id, localT, dur]) => {
-          window.__seekScene(id, localT, dur);
+        ([id, localT, dur, bpm]) => {
+          window.__seekScene(id, localT, dur, bpm);
         },
-        [seg.id, t, seg.dur]
+        [seg.id, t, segDur, BPM]
       );
       const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94 });
       const buf = Buffer.from(data, 'base64');
@@ -135,7 +209,7 @@ try {
     if (code !== 0) {
       throw new Error(`ffmpeg failed for ${seg.id} (code ${code}): ${errText.slice(-600)}`);
     }
-    console.log(`Rendered ${seg.id}: ${frames} frames (${seg.dur.toFixed(3)}s) -> ${seg.out}`);
+    console.log(`Rendered ${seg.id}: ${frames} frames (${segDur.toFixed(3)}s) -> ${seg.out}`);
   }
 } finally {
   await browser.close();
