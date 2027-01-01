@@ -309,10 +309,10 @@
 .bh-round-md { border-radius: 0; }
 
 .bh-copy-sm {
-  font-size: clamp(0.88rem, 0.84rem + 0.1vw, 0.96rem);
-  line-height: 1.68;
+  font-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.02rem);
+  line-height: 1.66;
   color: var(--ink-secondary);
-  max-width: 62ch;
+  max-width: 64ch;
 }
 .theme-dark .bh-copy-sm { color: var(--ink-on-dark-sec); }
 
@@ -320,7 +320,7 @@
   display: grid;
   gap: 8px;
   margin-block: 6px;
-  font-size: clamp(0.82rem, 0.79rem + 0.1vw, 0.9rem);
+  font-size: clamp(0.86rem, 0.82rem + 0.1vw, 0.94rem);
   line-height: 1.56;
   color: var(--ink-primary);
 }
@@ -328,18 +328,18 @@
 
 .bh-serif-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 1.45rem + 1.35vw, 2.8rem);
+  font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem);
   font-weight: 400;
   letter-spacing: -0.015em;
   color: var(--ink-primary);
-  line-height: 1.1;
+  line-height: 1.05;
 }
 .bh-serif-sub {
   font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 1.15rem + 0.55vw, 1.8rem);
+  font-size: clamp(1.6rem, 1.3rem + 0.65vw, 2.05rem);
   font-weight: 400;
   color: var(--ink-primary);
-  line-height: 1.18;
+  line-height: 1.14;
   margin-bottom: 10px;
 }
 
@@ -523,10 +523,10 @@
 .bh-morph-h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 8.8vw, 6.9rem);
+  font-size: clamp(2.95rem, 7.8vw, 5.95rem);
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  line-height: 0.92;
+  letter-spacing: -0.036em;
   text-transform: uppercase;
   color: var(--ink-on-dark);
 }
@@ -552,8 +552,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1rem, 0.9rem + 0.42vw, 1.35rem);
-  line-height: 1.28;
+  font-size: clamp(1.18rem, 1rem + 0.55vw, 1.56rem);
+  line-height: 1.24;
   color: rgba(244, 240, 232, 0.88);
 }
 
@@ -565,7 +565,7 @@
 }
 .bh-odometer {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.15rem + 1vw, 2.15rem);
+  font-size: clamp(1.65rem, 1.25rem + 1.1vw, 2.35rem);
   font-weight: 400;
   line-height: 1;
   color: var(--ink-on-dark);
@@ -754,16 +754,17 @@
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.38rem, 1.12rem + 0.95vw, 2.05rem);
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.4rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   color: var(--ink-on-dark);
 }
 .bh-statement-copy {
-  font-size: clamp(0.88rem, 0.84rem + 0.14vw, 0.96rem);
-  line-height: 1.5;
-  color: rgba(244, 240, 232, 0.82);
-  max-width: 50ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.16vw, 1.04rem);
+  line-height: 1.58;
+  color: rgba(244, 240, 232, 0.86);
+  max-width: 52ch;
 }
 .bh-statement-actions {
   display: flex;
@@ -968,34 +969,6 @@
   max-height: 22px;
   max-width: 92px;
 }
-.bm-toggle {
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-}
-.bm-toggle:hover {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--surface-paper);
-}
-.bm-toggle-icon {
-  display: inline-flex;
-  align-items: center;
-}
 @media (prefers-reduced-motion: reduce) {
   .bm-track-wrap {
     -webkit-mask-image: none;
@@ -1012,9 +985,6 @@
     justify-content: center;
     gap: 16px 24px;
     padding-right: 0;
-  }
-  .bm-toggle {
-    display: none;
   }
 }
 
@@ -1115,7 +1085,7 @@
 .ds-btn-title {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.65rem, 1.2rem + 1.75vw, 2.75rem);
+  font-size: clamp(1.9rem, 1.35rem + 1.95vw, 3.1rem);
   font-weight: 400;
   line-height: 1.04;
   flex: 1 1 auto;
@@ -1271,10 +1241,10 @@
 }
 .ds-meta-summary {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.54;
-  color: rgba(244, 240, 232, 0.86);
-  max-width: 56ch;
+  font-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.02rem);
+  line-height: 1.6;
+  color: rgba(244, 240, 232, 0.88);
+  max-width: 58ch;
 }
 .ds-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ds-cta { font-size: 0.8rem; padding: 9px 16px; }
@@ -1300,7 +1270,7 @@
 .sw-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 1.3rem + 2.2vw, 3.1rem);
+  font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.35rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -1309,9 +1279,9 @@
 }
 .sw-sub {
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: 1.58;
   color: var(--ink-secondary);
-  max-width: 52ch;
+  max-width: 54ch;
 }
 
 .sw-filter-bar {
@@ -1434,8 +1404,8 @@
   margin: 2px 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.94rem;
-  line-height: 1.45;
+  font-size: 1.08rem;
+  line-height: 1.4;
   color: var(--ink-secondary);
   max-width: 44ch;
 }
@@ -1547,7 +1517,7 @@
 .sw-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.06rem;
+  font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
@@ -1558,9 +1528,9 @@
 }
 .sw-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sw-client {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--ink-secondary);
-  line-height: 1.38;
+  line-height: 1.42;
 }
 .sw-actions {
   display: flex;
@@ -1656,11 +1626,11 @@
 .bwi-heading {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.6rem);
+  font-size: clamp(2.15rem, 1.55rem + 1.7vw, 3.1rem);
   font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
-  line-height: 1.08;
+  line-height: 1.04;
 }
 .bwi-count-inline {
   font-family: var(--font-mono);
@@ -1866,7 +1836,7 @@
 
 .bwi-title {
   font-family: var(--font-display);
-  font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.28rem);
+  font-size: clamp(1.08rem, 0.98rem + 0.35vw, 1.3rem);
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.22;
@@ -1875,7 +1845,7 @@
   text-overflow: ellipsis;
 }
 .bwi-client {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ink-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1998,8 +1968,8 @@
 .bh-avail-dot { width: 8px; height: 8px; border-radius: 999px; background: #147A4B; flex-shrink: 0; }
 .bh-cv-trigger { min-height: 38px; padding: 0 14px; font-size: 0.78rem; border-radius: 10px; }
 
-.bh-ed-h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.3rem); font-weight: 800; color: #13161D; margin-bottom: 10px; line-height: 1.1; letter-spacing: -0.028em; }
-.bh-ed-copy { font-size: clamp(0.92rem, 0.88rem + 0.16vw, 1rem); line-height: 1.68; color: #242934; max-width: 62ch; }
+.bh-ed-h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 1.45rem + 1.2vw, 2.5rem); font-weight: 800; color: #13161D; margin-bottom: 10px; line-height: 1.06; letter-spacing: -0.026em; }
+.bh-ed-copy { font-size: clamp(0.98rem, 0.94rem + 0.16vw, 1.05rem); line-height: 1.7; color: #242934; max-width: 64ch; }
 
 .bh-bare-connect { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 18px; }
 @media (min-width: 520px) {
@@ -2263,7 +2233,7 @@
 .bh-div-num {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(2.4rem, 1.7rem + 2.4vw, 4rem);
+  font-size: clamp(2.8rem, 1.9rem + 2.6vw, 4.5rem);
   font-weight: 400;
   line-height: 0.9;
   color: var(--ink-secondary);
@@ -2272,10 +2242,10 @@
 .bh-div-word {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 1.3rem + 1.8vw, 3rem);
+  font-size: clamp(2rem, 1.4rem + 1.85vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: -0.032em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
   color: var(--ink-primary);
 }
 .bh-div-right {
@@ -2287,10 +2257,10 @@
 .bh-div-disciplines {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: 1.12rem;
   color: var(--ink-secondary);
 }
-.bh-div-note { font-size: 0.82rem; color: var(--ink-secondary); }
+.bh-div-note { font-size: 0.86rem; color: var(--ink-secondary); }
 .bh-div-brand-mark {
   height: clamp(32px, 3.6vw, 46px);
   width: auto;
@@ -2323,7 +2293,7 @@
 .bh-clients-wrap { display: grid; gap: 28px; margin-bottom: clamp(52px, 6.5vw, 84px); }
 .bh-clients-h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 1.3rem + 1vw, 2.3rem);
+  font-size: clamp(1.95rem, 1.45rem + 1.25vw, 2.75rem);
   font-weight: 400;
   color: var(--ink-primary);
 }
@@ -2421,7 +2391,7 @@
   color: var(--ink-on-dark-sec);
 }
 .bh-slate-tag { font-family: var(--font-mono); }
-.bh-slate-role { font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; }
+.bh-slate-role { font-family: var(--font-serif); font-style: italic; font-size: 1.12rem; }
 
 .bh-slate-grid {
   display: grid;
@@ -2436,12 +2406,12 @@
 .bh-closing-lead {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: clamp(1.18rem, 1.05rem + 0.35vw, 1.4rem);
   color: var(--ink-on-dark-sec);
 }
 .bh-ty-h2 {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 1.9rem + 4.4vw, 5.4rem);
+  font-size: clamp(3.3rem, 2.2rem + 4.8vw, 5.95rem);
   font-weight: 400;
   letter-spacing: -0.025em;
   color: var(--ink-on-dark);

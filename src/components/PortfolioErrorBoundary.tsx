@@ -55,7 +55,7 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
           padding: '24px',
           backgroundColor: '#07080B',
           color: '#F3F0EA',
-          fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+          fontFamily: "'Manrope', system-ui, -apple-system, sans-serif"
         }}
       >
         <div
@@ -86,7 +86,7 @@ export class PortfolioErrorBoundary extends Component<Props, State> {
                 borderRadius: '10px',
                 background: '#171C26',
                 color: '#E5A93B',
-                fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
+                fontFamily: "'JetBrains Mono', ui-monospace, monospace",
                 fontSize: '0.78rem',
                 overflowWrap: 'anywhere'
               }}

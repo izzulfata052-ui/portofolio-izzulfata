@@ -81,7 +81,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.58;
+  line-height: 1.62;
+  letter-spacing: 0.004em;
   color: var(--ink-on-dark);
   background: var(--outer-backdrop);
   caret-color: var(--accent-crimson);
@@ -113,8 +114,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.06;
-  letter-spacing: -0.028em;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
@@ -126,6 +127,7 @@ h3 {
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 img,

@@ -438,8 +438,8 @@ export function ArchivePage({
                   }}
                 >
                   {locale === 'id'
-                    ? 'Buka Bukanofficial Photograph (35 Foto) \u2192'
-                    : 'Open Bukanofficial Photograph (35 Frames) \u2192'}
+                    ? 'Buka Bukanofficial Photograph (65 Foto) \u2192'
+                    : 'Open Bukanofficial Photograph (65 Frames) \u2192'}
                 </a>
               </div>
               <div
@@ -584,12 +584,12 @@ export function ArchivePage({
           <div className="arc-sec-head arc-sec-head--paper">
             <div>
               <h2 id="arc-drive-heading" className="arc-sec-h2 arc-sec-h2--paper">
-                {locale === 'id' ? 'Indeks Folder Google Drive Lengkap' : 'Direct Google Drive Source Folders'}
+                {locale === 'id' ? 'Daftar Folder Google Drive' : 'Google Drive Source Folders'}
               </h2>
               <p className="arc-sec-sub arc-sec-sub--paper">
                 {locale === 'id'
-                  ? 'Halaman utama menampilkan kurasi terbaik untuk HRD dan klien. Seluruh berkas mentah, RAW, dan dokumentasi penuh tersedia langsung lewat tautan folder Drive terverifikasi berikut.'
-                  : 'The main Monograph keeps only the sharpest HRD and client highlights. Every raw dump, RAW photo set, and complete folder stays accessible directly via these verified Google Drive links.'}
+                  ? 'Halaman utama cuma naruh foto dan video pilihan supaya enak discroll. Kalau mau cek file mentah, RAW, atau hasil satu acara utuh, langsung buka tautan foldernya di bawah.'
+                  : 'The main page sticks to the strongest selects so it stays quick to scan. Raw files, full folders, and extra shots are all right here on Google Drive.'}
               </p>
             </div>
             <a

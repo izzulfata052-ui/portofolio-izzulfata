@@ -21,10 +21,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Evio Multimedia Batch #4 & STMM MMTC Stations (2026)',
     role: 'vMix Operator, Stream Operator, Camera Person & Playback',
     summary:
-      'Live multi-cam switching, streaming control, and studio playback across Evio Multimedia Batch #4 (vMix & Stream Operator), Flow Media (Camera Person), Ace One Radio (Playback Operator), Native Radio (vMix Operator), and STMM On Air TV/Radio documentation.',
+      'Live switching, stream monitoring, and studio playback across Evio Multimedia Batch #4 (vMix & Stream Operator), Flow Media (Camera Person), Ace One Radio (Playback Operator), Native Radio (vMix Operator), and STMM On Air documentation.',
     contributionHeading: 'Signal Flow & Live Control',
     contributionText:
-      'Interactive multi-cam switcher and production chapter index across live broadcast setups at Evio Multimedia Batch #4, Flow Media, Ace One Radio, and Native Radio.',
+      'Switch between camera feeds and studio setups from Evio Multimedia Batch #4, Flow Media, Ace One Radio, and Native Radio.',
     paletteHexes: ['#11100F', '#C83E2B', '#1F6E47', '#6CA8C8', '#C69C53'],
     techStack: ['vMix Live', 'NDI / SDI', 'Playback', 'Multi-Cam', '1080p60', 'RTMP Stream'],
     chapters: [
@@ -45,7 +45,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Audio Cueing'
       ],
       fieldNotes:
-        'Maintained clean camera transitions, graphic cue timing, and reliable audio sync across live radio/studio handoffs while keeping stream health monitored end-to-end.',
+        'Kept camera cuts clean, graphic cues on beat, and audio synced during live studio and radio handoffs while keeping an eye on stream stability.',
       deliverables: [
         '1080p60 live program output (Evio Batch #4 & Native Radio)',
         'Multi-angle event camera feed (Flow Media)',
@@ -69,10 +69,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Ningkost Podcast Production',
     role: 'Video Editor, Colorist & Shorts Editor',
     summary:
-      'Full episode post-production and color grading for Podcast Ningkost Eps 1 "Gacoan", cut into three 1080x1920 vertical Shorts clips with matched skin tones and tight social pacing.',
+      'Full edit and color grade for Podcast Ningkost Eps 1 "Gacoan", plus three 1080x1920 vertical Shorts with matched skin tones and tighter pacing for social.',
     contributionHeading: 'Edit, Color & Vertical Pacing',
     contributionText:
-      'Handled offline/online editing, color grading, B-roll pacing, and vertical 9:16 framing for all three social clips ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul").',
+      'Handled offline/online edits, color grading, B-roll timing, and 9:16 reframing for all three clips ("Fomo Bikin Gelisah", "Remaja Ikut Klitih", "Fomo Bukan Salah Zul").',
     paletteHexes: ['#C83E2B', '#C69C53', '#8E251A', '#F2ECE1'],
     dossier: {
       signalFlow:
@@ -85,7 +85,7 @@ const baseProjects: PortfolioState['projects'] = [
         '1080x1920 Vertical Master'
       ],
       fieldNotes:
-        'Condensed long conversational podcast beats into punchy vertical Shorts (0:55 to 1:40) with readable timing and matched skin tones across camera angles.',
+        'Trimmed long podcast conversations down into crisp Shorts (0:55 to 1:40) with readable pacing and consistent skin tones across angles.',
       deliverables: [
         'Full episode edit & color grade: Podcast Ningkost Eps 1 "Gacoan"',
         '3 vertical Shorts clips (Fomo Gelisah, Remaja Klitih, Fomo Bukan Salah Zul)'
@@ -107,10 +107,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'STMM MMTC & Independent Film Productions',
     role: 'DOP, Assistant Camera, Camera Person & Online Editor',
     summary:
-      'Five full uncut narrative and documentary films: "Dokumenter Garis Tangan Pengrajin" (08:39, Camera & Online Editor), vertical short "Short Movie: Kenapa?" (03:31, DOP), "Sebab Akibat" (DOP), silent short "Harga Sebuah Mimpi", and "How\'s It Going to End" (AC).',
+      'Five full films with nothing cut: "Dokumenter Garis Tangan Pengrajin" (08:39, Camera & Online Editor), vertical short "Short Movie: Kenapa?" (03:31, DOP), "Sebab Akibat" (DOP), silent short "Harga Sebuah Mimpi", and "How\'s It Going to End" (AC).',
     contributionHeading: 'Cinematography & Full Uncut Screening',
     contributionText:
-      'Select any of the five films below to watch the complete uncut cut straight from Google Drive with zero trimming.',
+      'Pick any poster below to watch the complete film straight from Google Drive.',
     paletteHexes: ['#F2ECE1', '#C83E2B', '#181715', '#C69C53'],
     dossier: {
       signalFlow:
@@ -123,7 +123,7 @@ const baseProjects: PortfolioState['projects'] = [
         'DaVinci Resolve'
       ],
       fieldNotes:
-        'Balanced motivated lighting on tight narrative studio sets while staying agile for unscripted documentary subjects inside craft workshops.',
+        'Shaped practical lighting on small narrative studio sets, then stayed light and nimble when filming real craftspeople inside their workshops.',
       deliverables: [
         '"Dokumenter Garis Tangan Pengrajin" - 08:39 full cut (Camera & Online Editor)',
         '"Short Movie: Kenapa?" - 03:31 vertical 9:16 full cut (DOP)',
@@ -148,10 +148,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'STMM MMTC Motion Studio',
     role: 'Motion Designer & Animator',
     summary:
-      'Animated public-service and explainer pieces including "ILM Balik Botolnya" (1080p25 subtitled) and "Algoritma Scroll" (16:9 kinetic explainer studio), built with timed typography, vector animation, and audio sync.',
+      'Motion graphics for broadcast and social, including "ILM Balik Botolnya" (1080p25 subtitled PSA) and "Algoritma Scroll" (16:9 explainer), with animated type, vector scenes, and tight audio sync.',
     contributionHeading: 'Motion Pipeline',
     contributionText:
-      'Designed visual assets, keyframe easing, timing sheets, and final rendered masters in After Effects, Premiere Pro, and EffectCraft.',
+      'Built the graphics, animation easing, timing sheets, and final renders in After Effects, Premiere Pro, and EffectCraft.',
     paletteHexes: ['#11100F', '#6CA8C8', '#C83E2B', '#C69C53'],
     dossier: {
       signalFlow:
@@ -164,7 +164,7 @@ const baseProjects: PortfolioState['projects'] = [
         '1080p25 Master'
       ],
       fieldNotes:
-        'Structured data callouts and kinetic captions so public-service messages remain legible within short broadcast durations.',
+        'Kept data callouts and kinetic captions easy to read at a glance so the PSA message lands fast within a tight runtime.',
       deliverables: [
         '"ILM Balik Botolnya" (1080p25 subtitled PSA master)',
         '"Algoritma Scroll" (16:9 kinetic explainer reel)'
@@ -187,10 +187,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'M4HAKAL & The Lucy (Bukanofficial)',
     role: 'Photographer & Retoucher',
     summary:
-      'Pure band performance and musician portraiture with zero mixing of other genres: M4HAKAL full-band halo & monitor frames (AXPO), LOTM guitar duo & crowd curtain call, plus The Lucy Chroma red Stratocaster and fisheye drum perspective.',
+      'Band sets and musician portraits kept strictly separate from other genres: M4HAKAL full-band halo and monitor shots (AXPO), LOTM guitar duo and crowd bow, plus The Lucy Chroma red Stratocaster and behind-the-drum fisheye.',
     contributionHeading: 'Musician Framing & Performance Energy',
     contributionText:
-      'Click any frame to open the fullscreen 35mm contact sheet viewer, or jump straight into all 13 curated Band frames.',
+      'Click any shot to open the 35mm contact sheet viewer, or jump into all 13 Band photos.',
     paletteHexes: ['#0B0A09', '#C83E2B', '#E6DDD0', '#575148'],
     exifMeta: ['35mm', 'f/1.8', '1/250s', 'ISO 1600'],
     dossier: {
@@ -221,10 +221,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Showklik 2025 & M4HAKAL AXPO (Bukanofficial)',
     role: 'Stage Photographer & Colorist',
     summary:
-      'Dedicated wide stage architecture and truss-beam series capturing four distinct lighting moods across Showklik 2025 (Band A teal, Band B amber, Band C wide arena, Band D crimson) paired with M4HAKAL AXPO vertical and horizontal stage frames.',
+      'Wide stage and truss-beam frames showing four lighting looks from Showklik 2025 (Band A teal, Band B amber, Band C wide arena, Band D red) alongside M4HAKAL AXPO vertical and wide stage views.',
     contributionHeading: 'Lighting Architecture & Contrast Control',
     contributionText:
-      'Balanced smoke haze, truss spotlights, and LED backdrops without crushing shadows. Click any frame to inspect full-screen, or open all 8 Stage frames.',
+      'Held smoke haze, truss spotlights, and LED backdrops without crushing shadows. Click any frame to view it large, or browse all 8 Stage shots.',
     paletteHexes: ['#0B0A09', '#2E6A7C', '#D18229', '#B83928'],
     exifMeta: ['35mm', 'f/2.2', '1/320s', 'ISO 1600'],
     dossier: {
@@ -262,10 +262,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Independent Gigs Archive (Bukanofficial)',
     role: 'Photographer & Retoucher',
     summary:
-      'Pure intimate venue and club gig photography: The Gardens neon trio, The Lucy at 25AM monochrome vocal & direct-flash floor solo, Gigs Symphonima overhead drum kit & cymbal angle, and APKRIND film-toned Night in 2000.',
+      'Small-room venue and club gigs: The Gardens neon trio, The Lucy at 25AM black-and-white vocal and direct-flash floor solo, Gigs Symphonima overhead drums and cymbals, plus APKRIND film-toned Night in 2000.',
     contributionHeading: 'Small-Room Flash & Crowd Proximity',
     contributionText:
-      'Adapted quickly between neon club washes, direct strobe flash, and monochrome grain in tight rooms. Open all 9 Gigs frames via the gallery link.',
+      'Shifted quickly between neon club washes, direct strobe flash, and monochrome grain inside tight venues. See all 9 Gigs shots in the full gallery.',
     paletteHexes: ['#0B0A09', '#2E5B78', '#B83928', '#EFECE6'],
     exifMeta: ['35mm', 'f/2.0', '1/250s', 'ISO 1600'],
     dossier: {
@@ -303,10 +303,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Futsal 2026 Match Coverage (Bukanofficial)',
     role: 'Sports Photographer',
     summary:
-      'Pure indoor court action with zero mixed genres: 1v1 box finish vs UNY, full-stride sprint duel, mid-air challenge, goalkeeper net framing, #99 strike follow-through, and #16 dribble drive frozen at 1/1000s.',
+      'Indoor court action shot separately from other genres: 1v1 box finish vs UNY, touchline sprint duel, mid-air challenge, keeper behind the net, #99 strike follow-through, and #16 dribble drive frozen at 1/1000s.',
     contributionHeading: 'High-Shutter Burst & Court Anticipation',
     contributionText:
-      'Positioned low along the goal line and corner arcs to freeze ball impact and duels cleanly under indoor arena lighting.',
+      'Sat low along the goal line and corner arcs to freeze ball impact and duels under indoor arena lights.',
     paletteHexes: ['#141413', '#B83928', '#2E5B78', '#EFECE6'],
     exifMeta: ['50mm', 'f/2.8', '1/1000s', 'ISO 800'],
     dossier: {
@@ -343,10 +343,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Kirab Budaya 2026 (Bukanofficial)',
     role: 'Documentary Photographer',
     summary:
-      'Pure Javanese cultural documentary: street procession march, incense smoke vertical portrait, close-up rebana rhythm, sunlit prayer chamber, traditional ensemble portrait, and community umbrella gathering.',
+      'Javanese cultural documentary shots: street procession march, vertical incense portrait, close-up rebana rhythm, sunlit prayer room, ensemble portrait, and community umbrella gathering.',
     contributionHeading: 'Natural Light & Ritual Pacing',
     contributionText:
-      'Documented procession rhythm respectfully from street level to quiet interior prayer rooms using only ambient daylight.',
+      'Followed the procession quietly from street level into sunlit prayer rooms using only natural daylight.',
     paletteHexes: ['#1A1714', '#D7C4A2', '#8B4A2B', '#EFECE6'],
     exifMeta: ['35mm', 'f/2.8', '1/500s', 'ISO 400'],
     dossier: {
@@ -383,10 +383,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Numinous Crew & Petak Umpet (Bukanofficial)',
     role: 'Portrait Photographer & Retoucher',
     summary:
-      'Pure portrait and profile direction framed at native vertical proportions: Petak Umpet group visual session paired with Numinous Crew street portraits in color and monochrome around campus steps, concrete walls, and red hydrants.',
+      'Vertical portraits and profile shots with full headroom: Petak Umpet group session alongside Numinous Crew color and black-and-white street portraits on campus steps, concrete walls, and red hydrants.',
     contributionHeading: 'Vertical Framing & Editorial Styling',
     contributionText:
-      'Directed clean posture, color accents, and architectural lines with zero head cropping across full-length profile plates.',
+      'Guided relaxed posture, color accents, and clean building lines without cropping heads on full-length shots.',
     paletteHexes: ['#141413', '#B83928', '#C9B9A2', '#EFECE6'],
     exifMeta: ['50mm', 'f/2.0', '1/400s', 'ISO 200'],
     dossier: {
@@ -424,10 +424,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'STMM MMTC Campus & Broadcast Documentation',
     role: 'Documentation Photographer (Bukanofficial)',
     summary:
-      'Pure event and broadcast control-room documentation photographed by Izzulfata (documentation credit, separate from desk operator roles): UPNext stage and switcher room, Showklik FOH station, Inaugurasi 2026 ceremonies, and BBC News studio visit.',
+      'Event and control-room coverage shot from behind my camera (documentation credits, separate from desk operator gigs): UPNext stage and switcher room, Showklik FOH desk, Inaugurasi 2026 ceremonies, and BBC News studio visit.',
     contributionHeading: 'Honest Documentary Crediting',
     contributionText:
-      'FOH, switcher, and intercom frames here document crews at work through Izzul\'s camera lens. Open all 13 documentation frames in the full gallery.',
+      'The FOH, switcher, and intercom frames here show crews working through my lens. Browse all 13 documentation shots in the gallery.',
     paletteHexes: ['#0B0A09', '#6CA8C8', '#C69C53', '#EFECE6'],
     exifMeta: ['35mm', 'f/2.5', '1/160s', 'ISO 1600'],
     dossier: {
@@ -435,7 +435,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Control-room and stage-wing documentation -> silent shutter capture -> accurate crew-vs-photographer crediting -> Lightroom delivery sets.',
       gearStack: ['Sony ILCE-6300 (a6300)', 'Adobe Lightroom', 'Low-Light Event Coverage'],
       fieldNotes:
-        'Maintained transparent crediting separating Izzul\'s photography documentation from live switcher/FOH desk operator assignments.',
+        'Kept credits clear and honest, separating my photography coverage from shows where I actually ran the switcher or FOH desk.',
       deliverables: [
         'UPNext stage & vMix control-room documentation',
         'Showklik 2025 FOH desk documentation',
@@ -464,10 +464,10 @@ const baseProjects: PortfolioState['projects'] = [
     clientLabel: 'Dhanis Production (Live Production App)',
     role: 'Solo Full-Stack / Lead Builder',
     summary:
-      'End-to-end build for a Yogyakarta sound, lighting, and staging vendor serving 1,000+ DIY & Central Java events: frontend UI/UX with a real-time equipment rental catalog, Dhanis AI automated package advisor, PostgreSQL database, and internal operations portal.',
+      'Built solo for a Yogyakarta sound, lighting, and staging vendor serving 1,000+ events across DIY & Central Java: live gear rental catalog, Dhanis AI package suggestions, PostgreSQL database, and an internal ops portal.',
     contributionHeading: 'Production Stack, Dhanis AI & Ops Portal',
     contributionText:
-      'Inspect the live desktop laptop and mobile device mockups beside the summary, or open the Dhanis Production web app and GitHub repository directly below.',
+      'Check out the desktop and phone previews beside the summary, or open the live Dhanis Production app and GitHub repo below.',
     paletteHexes: ['#11100F', '#C83E2B', '#6CA8C8', '#EFECE6'],
     techStack: ['JavaScript', 'PostgreSQL', 'Dhanis AI', 'React 19', 'TypeScript', 'GSAP', 'Vercel'],
     dossier: {
@@ -481,7 +481,7 @@ const baseProjects: PortfolioState['projects'] = [
         'Vercel Hosting'
       ],
       fieldNotes:
-        'Designed and shipped solo from UX architecture through database schema and AI recommendation prompts so non-technical event teams can quote packages quickly.',
+        'Built everything solo from UI design through database tables and AI recommendation prompts so event crews can put quotes together faster.',
       deliverables: [
         'Live event equipment catalog (1,000+ DIY & Central Java events)',
         'Dhanis AI automated package recommendation flow',
@@ -515,15 +515,15 @@ export const defaultPortfolioState: PortfolioState = {
   version: 7,
   profile: {
     displayName: 'Izzulfata',
-    roleLine: 'Hybrid Creative Technologist \u00b7 Broadcast, Film, Photo & Web',
+    roleLine: 'Broadcast, Film, Photo & Web \u00b7 Yogyakarta',
     location: 'Yogyakarta, Indonesia',
     year: '2026',
     birthLine: 'Yogyakarta \u2022 2026',
     showTemplateBadges: false,
     avatarUrl: ingestedAvatarUrl,
     bio: [
-      'Matekstosi student at STMM "MMTC" Yogyakarta working across live broadcast production (vMix operator, stream operator, playback, camera person), short films, video editing, motion graphics, and Bukanofficial Photograph.',
-      'I also architect and ship production web apps as a solo full-stack builder using JavaScript, PostgreSQL, React, TypeScript, GSAP, and Three.js, including Dhanis Production (1,000+ DIY & Central Java events).'
+      'I study Matekstosi at STMM "MMTC" Yogyakarta and spend most weeks running vMix, streams, playback, and cameras on live broadcasts, shooting short films, cutting video, making motion graphics, and taking photos under Bukanofficial.',
+      'On the software side, I build production web apps solo using JavaScript, PostgreSQL, React, TypeScript, GSAP, and Three.js, including Dhanis Production for 1,000+ events across DIY & Central Java.'
     ],
     contacts: [
       {
@@ -754,7 +754,7 @@ export const defaultPortfolioState: PortfolioState = {
       headingLine2: '& Broadcast ILM',
       pillItems: ['After Effects', 'Kinetic Titles', '1080p25 Master'],
       pillPosition: 'inline-right',
-      subRoleNote: 'Public Service Motion & Kinetic Explainer Pipelines',
+      subRoleNote: 'Public-service motion and 16:9 explainers',
       accent: 'coral',
       lcdSide: 'left'
     },
@@ -773,7 +773,7 @@ export const defaultPortfolioState: PortfolioState = {
       headingLine2: 'Full-Stack Apps',
       pillItems: ['Dhanis Pro AI', 'PostgreSQL', 'React & GSAP'],
       pillPosition: 'inline-right',
-      subRoleNote: 'Solo Full-Stack Production Web & AI Rental Workflows',
+      subRoleNote: 'Solo web apps and AI rental tools',
       accent: 'violet',
       lcdSide: 'left'
     }

@@ -36,9 +36,9 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     metaEn: 'vMix / Playback / Comms',
     metaId: 'vMix / Playback / Intercom',
     bodyEn:
-      'Live multi-camera switching, quad multiview monitoring, bumper/VT playback cueing, and RTMP/SRT stream checks for campus broadcasts, radio, and stage events.',
+      'Switching multiple live cameras, watching the quad multiview, cueing bumpers and VT clips, and checking RTMP/SRT streams for campus broadcasts, radio, and stage shows.',
     bodyId:
-      'Operasi switching multi-kamera live, pemantauan quad multiview, cueing bumper/VT playback, serta verifikasi stream RTMP/SRT untuk siaran studio, radio, dan acara panggung.',
+      'Pegang switching multi-kamera live, pantau quad multiview, jalanin cue bumper/VT playback, sampai cek stream RTMP/SRT buat siaran kampus, radio, dan acara panggung.',
     gear: ['vMix Switcher', 'Playback Laptop', 'Hollyland Comms', 'Audio Console'],
     linkLabelEn: 'Open Evio Multimedia BTS',
     linkLabelId: 'Buka BTS Evio Multimedia',
@@ -52,9 +52,9 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     metaEn: 'Pedestal / AC / Slate',
     metaId: 'Pedestal / AC / Slate',
     bodyEn:
-      'Studio pedestal camera operation for variety broadcasts alongside assistant-camera rigging, wireless transmitter mounting, focus support, and Roll/Take slating on short films.',
+      'Running studio pedestal cameras on live shows, plus assistant-camera work on short films: building the rig, mounting wireless video transmitters, pulling focus help, and calling the slate.',
     bodyId:
-      'Pengoperasian kamera pedestal studio untuk program siaran langsung serta tugas asisten kamera meliputi perakitan rig, pemancar video nirkabel, fokus, dan pencatatan slate film pendek.',
+      'Operasiin kamera pedestal studio buat siaran langsung, plus jadi asisten kamera di film pendek: rakit rig, pasang transmitter wireless, bantu fokus, sampai catat slate tiap take.',
     gear: ['Grass Valley Pedestal', 'Cinema Rig', 'Wireless TX', 'Clapperboard'],
     linkLabelEn: "Open How's It Going to End",
     linkLabelId: "Buka How's It Going to End",
@@ -68,9 +68,9 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     metaEn: 'Sony ILCE-6300 / Bukanofficial',
     metaId: 'Sony ILCE-6300 / Bukanofficial',
     bodyEn:
-      'Concert lighting documentation, live music sets, indoor sports action, backstage load-ins, and editorial stills delivered clean with natural color grading.',
+      'Concert lighting, small-room gigs, indoor futsal, backstage load-ins, and street portraits shot on Sony ILCE-6300 and edited with natural color.',
     bodyId:
-      'Dokumentasi pencahayaan konser, panggung musik live, aksi olahraga indoor, persiapan backstage, dan foto editorial dengan warna natural yang siap pakai.',
+      'Liputan lampu konser, gigs ruang kecil, futsal indoor, suasana backstage, sampai foto potret jalanan pakai Sony ILCE-6300 dengan warna yang tetap natural.',
     gear: ['Sony ILCE-6300', 'Concert Stills', 'Sports Action', 'Lightroom Grade'],
     linkLabelEn: 'Open Bukanofficial Photograph',
     linkLabelId: 'Buka Bukanofficial Photograph',
@@ -84,9 +84,9 @@ const ROLE_SCOPES: RoleScopeItem[] = [
     metaEn: 'React / TypeScript / PostgreSQL',
     metaId: 'React / TypeScript / PostgreSQL',
     bodyEn:
-      'Full-stack event rental catalogs, AI package advisors, and responsive production websites built cleanly for fast desktop and mobile loading.',
+      'Event rental catalogs, AI package recommendations, and fast responsive sites built from scratch for desktop and mobile.',
     bodyId:
-      'Pembuatan katalog sewa alat event full-stack, asisten paket AI, dan situs web produksi responsif yang cepat dibuka di desktop maupun ponsel.',
+      'Katalog sewa alat event, rekomendasi paket otomatis berbasis AI, dan website responsif yang ringan dibuka dari laptop maupun HP.',
     gear: ['React + Vite', 'TypeScript', 'PostgreSQL', 'GSAP Motion'],
     linkLabelEn: 'Read 4 Production Studies',
     linkLabelId: 'Baca 4 Studi Produksi',
@@ -179,12 +179,12 @@ export function BehanceClosingBoard({
         <div className="bh-scope-wrap" aria-labelledby="bh-scope-heading">
           <div className="bh-scope-head">
             <h2 id="bh-scope-heading" className="bh-scope-h2">
-              {locale === 'id' ? 'Cakupan Peran & Layanan' : 'Production Role Scope'}
+              {locale === 'id' ? 'Yang Biasa Saya Kerjakan' : 'What I Work On'}
             </h2>
             <p className="bh-scope-sub">
               {locale === 'id'
-                ? 'Pilih salah satu bidang untuk melihat tugas lapangan, perangkat kerja, dan tautan dokumentasi terkait.'
-                : 'Select any discipline to review field responsibilities, gear, and direct documentation links.'}
+                ? 'Pilih salah satu bidang buat lihat peran di lapangan, alat yang dipakai, dan halaman dokumentasinya.'
+                : 'Pick any area to see what I handle on set, the gear I use, and links to the actual shoot files.'}
             </p>
           </div>
 
@@ -396,10 +396,10 @@ export function BehanceClosingBoard({
                 x="600"
                 y="174"
                 textAnchor="middle"
-                fontFamily="Bricolage Grotesque, sans-serif"
+                fontFamily="Archivo, sans-serif"
                 fontWeight="800"
-                fontSize="204"
-                letterSpacing="-8"
+                fontSize="196"
+                letterSpacing="-7"
                 fill="#FFFFFF"
               >
                 IZZULFATA

@@ -76,7 +76,7 @@ export function LanyardBadge({ profile }: LanyardBadgeProps) {
             fillOpacity="0.96"
             fontSize="9.2"
             fontWeight="700"
-            fontFamily="IBM Plex Mono, monospace"
+            fontFamily="JetBrains Mono, monospace"
             letterSpacing="1.6"
           >
             <textPath href="#lyLoopPathR" startOffset="6%">
