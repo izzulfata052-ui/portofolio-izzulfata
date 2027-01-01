@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
@@ -99,6 +100,9 @@ export function BehanceHero({
                   />
                 );
               })}
+              {!playingReel && !motionPaused && !reducedMotion && frames.length > 1 && (
+                <span key={activeIndex} className="bh-hero-progress" aria-hidden="true" />
+              )}
             </div>
           )}
 
@@ -131,7 +135,18 @@ export function BehanceHero({
               </div>
 
               <div className="bh-cinema-stage">
-                <h1 className="bh-morph-h1">{profile.displayName}</h1>
+                <h1 className="bh-morph-h1" aria-label={profile.displayName}>
+                  {Array.from(profile.displayName).map((ch, idx) => (
+                    <span key={`${ch}-${idx}`} className="bh-char-clip" aria-hidden="true">
+                      <span
+                        className="bh-char"
+                        style={{ '--char-i': idx } as CSSProperties}
+                      >
+                        {ch === ' ' ? '\u00A0' : ch}
+                      </span>
+                    </span>
+                  ))}
+                </h1>
                 <p className="bh-hero-role">{profile.roleLine}</p>
               </div>
 
@@ -145,12 +160,15 @@ export function BehanceHero({
                   <button
                     type="button"
                     className="bh-stmt-btn bh-stmt-btn--primary"
+                    data-magnetic="true"
                     aria-pressed={playingReel}
                     onClick={handleToggleReel}
                   >
-                    <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                      <polygon points="2 1 11 6 2 11 2 1" />
-                    </svg>
+                    <span className="bh-play-disc" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+                        <polygon points="3 1 11 6 3 11 3 1" />
+                      </svg>
+                    </span>
                     <span className="bh-reel-lbl-full">{playingReel ? copy.pauseReel : copy.playReel}</span>
                     <span className="bh-reel-lbl-short">{playingReel ? copy.pauseReel : copy.playReelShort}</span>
                   </button>

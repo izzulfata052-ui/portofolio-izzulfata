@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { BehanceClosingBoard } from './components/BehanceClosingBoard';
 import { BehanceHero } from './components/BehanceHero';
 import { BehanceProfileBoard } from './components/BehanceProfileBoard';
 import { BehanceSectionDivider } from './components/BehanceSectionDivider';
+import { BrandMarqueeRibbon } from './components/BrandMarqueeRibbon';
 import { CaseStudyBoard } from './components/CaseStudyBoard';
 import { CaseStudyDetailDrawer } from './components/CaseStudyDetailDrawer';
 import { CvModal } from './components/CvModal';
@@ -144,6 +146,46 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const runViewTransition = (update: () => void, focusSel?: string) => {
+    const canTransition =
+      typeof document !== 'undefined' &&
+      'startViewTransition' in document &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canTransition) {
+      update();
+      if (focusSel) {
+        requestAnimationFrame(() => {
+          const el = document.querySelector(focusSel) as HTMLElement | null;
+          if (el) {
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+            el.focus({ preventScroll: true });
+          }
+        });
+      }
+      return;
+    }
+    try {
+      const vt = (document as Document & {
+        startViewTransition: (cb: () => void) => { finished: Promise<void> };
+      }).startViewTransition(() => {
+        flushSync(update);
+      });
+      if (focusSel) {
+        vt.finished
+          .finally(() => {
+            const el = document.querySelector(focusSel) as HTMLElement | null;
+            if (el) {
+              if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+              el.focus({ preventScroll: true });
+            }
+          })
+          .catch(() => undefined);
+      }
+    } catch {
+      update();
+    }
+  };
+
   const handleNavigateProduction = (slug: ProductionSlug) => {
     const targetUrl = new URL(window.location.href);
     targetUrl.pathname = `/production/${slug}`;
@@ -155,9 +197,11 @@ export function App() {
     if (locale === 'en') targetUrl.searchParams.delete('lang');
     else targetUrl.searchParams.set('lang', locale);
     window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-    setRouteState({ kind: 'production', slug });
-    setDossierProjectId(null);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    runViewTransition(() => {
+      setRouteState({ kind: 'production', slug });
+      setDossierProjectId(null);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 'h1.prd-h1');
   };
 
   const handleNavigatePhotography = (slug?: PhotographyCollectionSlug) => {
@@ -172,9 +216,11 @@ export function App() {
     if (locale === 'en') targetUrl.searchParams.delete('lang');
     else targetUrl.searchParams.set('lang', locale);
     window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-    setRouteState({ kind: 'photography', slug });
-    setDossierProjectId(null);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    runViewTransition(() => {
+      setRouteState({ kind: 'photography', slug });
+      setDossierProjectId(null);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, slug ? 'h1.prd-h1' : 'h1.pht-h1');
   };
 
   const handleNavigateRoute = (next: 'home' | 'studies' | 'archive' | 'photography', hash?: string, cat?: string) => {
@@ -194,9 +240,11 @@ export function App() {
       if (locale === 'en') targetUrl.searchParams.delete('lang');
       else targetUrl.searchParams.set('lang', locale);
       window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-      setRouteState({ kind: 'archive' });
-      setDossierProjectId(null);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      runViewTransition(() => {
+        setRouteState({ kind: 'archive' });
+        setDossierProjectId(null);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 'h1.arc-h1');
       return;
     }
 
@@ -208,9 +256,11 @@ export function App() {
       if (locale === 'en') targetUrl.searchParams.delete('lang');
       else targetUrl.searchParams.set('lang', locale);
       window.history.pushState({}, '', targetUrl.pathname + targetUrl.search);
-      setRouteState({ kind: 'studies' });
-      setDossierProjectId(null);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      runViewTransition(() => {
+        setRouteState({ kind: 'studies' });
+        setDossierProjectId(null);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 'h1');
       return;
     }
 
@@ -220,7 +270,9 @@ export function App() {
     else targetUrl.searchParams.set('lang', locale);
     const cleanHash = hash && hash !== '#top' ? hash : '';
     window.history.pushState({}, '', targetUrl.pathname + targetUrl.search + cleanHash);
-    setRouteState({ kind: 'home' });
+    runViewTransition(() => {
+      setRouteState({ kind: 'home' });
+    }, cleanHash ? undefined : 'h1.bh-morph-h1');
     if (cleanHash) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -292,7 +344,6 @@ export function App() {
   };
 
   const handleFilterChange = (next: FilterId) => {
-    setFilter(next);
     const url = new URL(window.location.href);
     if (next === 'all') {
       url.searchParams.delete('focus');
@@ -300,6 +351,9 @@ export function App() {
       url.searchParams.set('focus', next);
     }
     window.history.replaceState({}, '', url.toString());
+    runViewTransition(() => {
+      setFilter(next);
+    });
   };
 
   const visibleProjects = useMemo(() => {
@@ -446,6 +500,12 @@ export function App() {
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.hero}
+            />
+
+            <BrandMarqueeRibbon
+              collaborators={displayState.profile.collaborators}
+              locale={locale}
+              motionPaused={motionPaused}
             />
 
             <DisciplineSpotlight

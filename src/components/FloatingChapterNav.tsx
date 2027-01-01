@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
@@ -29,7 +29,46 @@ export function FloatingChapterNav({
   onPrintPdf
 }: FloatingChapterNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0
+  });
+  const navRef = useRef<HTMLElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const measure = () => {
+      const target = hoveredHref
+        ? (nav.querySelector(`a[href="${hoveredHref}"]`) as HTMLElement | null)
+        : (nav.querySelector('.sh-link.is-active') as HTMLElement | null);
+      if (!target || target.offsetWidth === 0) {
+        setPillStyle((prev) => (prev.opacity === 0 ? prev : { ...prev, opacity: 0 }));
+        return;
+      }
+      setPillStyle({
+        left: target.offsetLeft,
+        width: target.offsetWidth,
+        opacity: 1
+      });
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(nav);
+    }
+    return () => {
+      window.removeEventListener('resize', measure);
+      ro?.disconnect();
+    };
+  }, [route, activeId, hoveredHref, copy]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -100,11 +139,26 @@ export function FloatingChapterNav({
               Izzulfata
             </a>
 
-            <nav className="sh-nav" aria-label={copy.ariaLabel}>
+            <nav
+              ref={navRef}
+              className="sh-nav"
+              aria-label={copy.ariaLabel}
+              onMouseLeave={() => setHoveredHref(null)}
+            >
+              <span
+                className="sh-nav-pill"
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${pillStyle.left}px)`,
+                  width: `${pillStyle.width}px`,
+                  opacity: pillStyle.opacity
+                }}
+              />
               <a
                 href="#selected-work"
                 className={`sh-link ${route === 'home' && activeId === 'selected-work' ? 'is-active' : ''}`}
                 aria-current={route === 'home' && activeId === 'selected-work' ? 'location' : undefined}
+                onMouseEnter={() => setHoveredHref('#selected-work')}
                 onClick={(e) => handleHomeAnchor(e, '#selected-work')}
               >
                 {copy.workLabel}
@@ -113,6 +167,7 @@ export function FloatingChapterNav({
                 href="#index"
                 className={`sh-link ${route === 'home' && activeId === 'index' ? 'is-active' : ''}`}
                 aria-current={route === 'home' && activeId === 'index' ? 'location' : undefined}
+                onMouseEnter={() => setHoveredHref('#index')}
                 onClick={(e) => handleHomeAnchor(e, '#index')}
               >
                 {copy.indexLabel}
@@ -121,6 +176,7 @@ export function FloatingChapterNav({
                 href="/photography"
                 className={`sh-link ${route === 'photography' ? 'is-active' : ''}`}
                 aria-current={route === 'photography' ? 'page' : undefined}
+                onMouseEnter={() => setHoveredHref('/photography')}
                 onClick={(e) => handleRouteClick(e, 'photography')}
               >
                 {copy.photoLabel}
@@ -129,6 +185,7 @@ export function FloatingChapterNav({
                 href="/studies"
                 className={`sh-link ${route === 'studies' ? 'is-active' : ''}`}
                 aria-current={route === 'studies' ? 'page' : undefined}
+                onMouseEnter={() => setHoveredHref('/studies')}
                 onClick={(e) => handleRouteClick(e, 'studies')}
               >
                 {copy.studiesLabel}
@@ -137,6 +194,7 @@ export function FloatingChapterNav({
                 href="/archive"
                 className={`sh-link ${route === 'archive' ? 'is-active' : ''}`}
                 aria-current={route === 'archive' ? 'page' : undefined}
+                onMouseEnter={() => setHoveredHref('/archive')}
                 onClick={(e) => handleRouteClick(e, 'archive')}
               >
                 {copy.archiveLabel}
@@ -145,6 +203,7 @@ export function FloatingChapterNav({
                 href="#behind-the-visuals"
                 className={`sh-link ${route === 'home' && activeId === 'behind-the-visuals' ? 'is-active' : ''}`}
                 aria-current={route === 'home' && activeId === 'behind-the-visuals' ? 'location' : undefined}
+                onMouseEnter={() => setHoveredHref('#behind-the-visuals')}
                 onClick={(e) => handleHomeAnchor(e, '#behind-the-visuals')}
               >
                 {copy.profile}

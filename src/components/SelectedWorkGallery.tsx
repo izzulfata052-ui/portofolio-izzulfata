@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FilterId, PortfolioProject } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
@@ -64,6 +64,13 @@ export function SelectedWorkGallery({
     [projects, filter]
   );
 
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0
+  });
+
   const filterTabs: Array<{ id: FilterId; label: string }> = [
     { id: 'all', label: indexCopy.filterAll },
     { id: '01', label: indexCopy.filterBroadcast },
@@ -71,6 +78,41 @@ export function SelectedWorkGallery({
     { id: '03', label: indexCopy.filterPhoto },
     { id: '04', label: indexCopy.filterWeb }
   ];
+
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const measure = () => {
+      const activeBtn = bar.querySelector('.sw-filter-tab.is-active') as HTMLElement | null;
+      if (!activeBtn || activeBtn.offsetWidth === 0) {
+        setIndicatorStyle((prev) => (prev.opacity === 0 ? prev : { ...prev, opacity: 0 }));
+        return;
+      }
+      setIndicatorStyle({
+        left: activeBtn.offsetLeft,
+        width: activeBtn.offsetWidth,
+        opacity: 1
+      });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(bar);
+    }
+    return () => {
+      window.removeEventListener('resize', measure);
+      ro?.disconnect();
+    };
+  }, [filter, indexCopy]);
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+    e.currentTarget.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+  };
 
   return (
     <section
@@ -86,7 +128,16 @@ export function SelectedWorkGallery({
           <p className="sw-sub">{copy.sub}</p>
         </div>
 
-        <div className="sw-filter-bar" role="group" aria-label={copy.filterAria}>
+        <div ref={barRef} className="sw-filter-bar" role="group" aria-label={copy.filterAria}>
+          <span
+            className="sw-filter-indicator"
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${indicatorStyle.left}px)`,
+              width: `${indicatorStyle.width}px`,
+              opacity: indicatorStyle.opacity
+            }}
+          />
           {filterTabs.map((tab) => {
             const isActive = filter === tab.id;
             return (
@@ -126,6 +177,7 @@ export function SelectedWorkGallery({
               <article
                 key={project.id}
                 className={`sw-item sw-item--${project.code.toLowerCase()}${isFeatureSplit ? ' sw-item--split' : ''}`}
+                onPointerMove={handleCardPointerMove}
               >
                 <a
                   href={`#${project.id}`}
@@ -141,6 +193,9 @@ export function SelectedWorkGallery({
                       loading="lazy"
                       className="sw-img"
                     />
+                    <span className="sw-hover-pill" aria-hidden="true">
+                      {copy.viewBoard} &rarr;
+                    </span>
                   </div>
                 </a>
 

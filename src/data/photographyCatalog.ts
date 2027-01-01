@@ -990,16 +990,16 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
         ]
       },
       {
-        id: 'club-and-diy-gigs',
-        name: 'The Gardens, 25AM & APKRIND Tone Film',
+        id: 'the-gardens-gigs',
+        name: 'The Gardens',
         year: '2026',
         driveUrl: 'https://drive.google.com/drive/folders/19gP12JeSSyMQvuGJLVsQ4GkXRg18qfJt',
         en: {
-          subtitle: 'Neon phoenix lounge trio, direct-flash floor solo, B&W vocal & DIY amp stack',
+          subtitle: 'Neon phoenix lounge trio and intimate acoustic bar room',
           roleNote: 'Gigs Photographer & Colorist (Bukanofficial)'
         },
         idText: {
-          subtitle: 'Trio akustik neon, solo lantai direct-flash, vokal B&W & tumpukan amp DIY',
+          subtitle: 'Trio akustik neon phoenix dan ruang bar akustik intim',
           roleNote: 'Fotografer Gigs & Colorist (Bukanofficial)'
         },
         frames: [
@@ -1015,14 +1015,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Cyan & Red Neon',
             en: {
               title: 'The Gardens: Neon Phoenix Acoustic Trio',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Gardens',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Moody cyan bar backlight contrasting against red neon phoenix wings behind the seated trio.',
               alt: 'Intimate club gig photo of an acoustic trio lit by blue LED tubes beside a glowing red neon phoenix sign'
             },
             idText: {
               title: 'The Gardens: Trio Akustik Neon Phoenix',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Gardens',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Cahaya belakang tabung biru kontras dengan sayap neon merah di balik trio akustik.',
               alt: 'Foto gigs klub intim trio akustik berlatar lampu LED biru dan neon phoenix merah menyala'
@@ -1040,19 +1040,35 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Neon Tube Bars',
             en: {
               title: 'The Gardens: Live Acoustic Room',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Gardens',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Intimate club performance balancing cyan LED wall tubes against crisp vocalist metering.',
               alt: 'Intimate concert photo of a vocalist and band performing beneath glowing blue vertical tube lights at The Gardens'
             },
             idText: {
               title: 'The Gardens: Set Akustik Intim',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Gardens',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Pertunjukan klub intim menyeimbangkan lampu tabung LED biru dengan eksposur vokalis yang bersih.',
               alt: 'Foto konser intim vokalis dan band tampil di bawah lampu tabung vertikal biru di The Gardens'
             }
-          },
+          }
+        ]
+      },
+      {
+        id: 'the-lucy-25am-gigs',
+        name: 'The Lucy at 25AM',
+        year: '2026',
+        driveUrl: 'https://drive.google.com/drive/folders/1qqe7pKf2z93qqpnBkbcoMiTTDnCcf3UG',
+        en: {
+          subtitle: 'Direct-flash concrete floor solo & intimate monochrome vocal portrait',
+          roleNote: 'Gigs Photographer & Colorist (Bukanofficial)'
+        },
+        idText: {
+          subtitle: 'Solo lantai beton direct-flash & potret vokal monokrom intim',
+          roleNote: 'Fotografer Gigs & Colorist (Bukanofficial)'
+        },
+        frames: [
           {
             id: 'gg-06',
             code: 'GG-06',
@@ -1064,14 +1080,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Direct Flash',
             en: {
               title: '25AM Gig: Direct-Flash Floor Solo',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Lucy at 25AM',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Overhead direct-flash floor frame capturing raw guitar energy outside stage trusses.',
               alt: 'Overhead direct-flash concert photo of a guitarist leaning back on concrete playing a red guitar'
             },
             idText: {
               title: '25AM Gig: Solo Lantai Direct-Flash',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Lucy at 25AM',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Bidikan direct-flash dari atas lantai yang menangkap energi solo gitar secara mentah dan dekat.',
               alt: 'Foto gigs direct-flash dari atas memperlihatkan gitaris bermain gitar listrik merah di lantai'
@@ -1089,19 +1105,35 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Monochrome Portrait',
             en: {
               title: '25AM Gig: Intimate Vocal Monochrome',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Lucy at 25AM',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Emotional black-and-white close frame capturing hand-over-heart phrasing against dark stage bokeh.',
               alt: 'Black and white intimate gig portrait of vocalist singing into microphone with hand pressed over chest'
             },
             idText: {
               title: '25AM Gig: Potret Vokal Monokrom',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'The Lucy at 25AM',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Close-up hitam putih penuh emosi menangkap penghayatan vokalis dengan latar bokeh gelap.',
               alt: 'Potret gigs hitam putih vokalis bernyanyi ke mikrofon sambil meletakkan tangan di dada'
             }
-          },
+          }
+        ]
+      },
+      {
+        id: 'apkrind-gigs',
+        name: 'APKRIND Tone Film',
+        year: '2026',
+        driveUrl: 'https://drive.google.com/drive/folders/1wW9T5QrCKPzp8E5pEAIuyXUHtHpAGupP',
+        en: {
+          subtitle: 'Night in 2000 warm film grade & raw DIY Marshall amp flash frames',
+          roleNote: 'Gigs Photographer & Colorist (Bukanofficial)'
+        },
+        idText: {
+          subtitle: 'Pengolahan warna film hangat Night in 2000 & flash ampli Marshall DIY',
+          roleNote: 'Fotografer Gigs & Colorist (Bukanofficial)'
+        },
+        frames: [
           {
             id: 'gg-08',
             code: 'GG-08',
@@ -1114,14 +1146,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Warm Film Grade',
             en: {
               title: 'APKRIND Tone Film: Night in 2000',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'APKRIND Tone Film',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Warm film-toned live frame capturing the frontman gesturing skyward under a disco ball.',
               alt: 'Film-toned live concert frame of a vocalist pointing upward beneath a disco ball and band backdrop'
             },
             idText: {
               title: 'APKRIND Tone Film: Night in 2000',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'APKRIND Tone Film',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Pengolahan warna film hangat menangkap vokalis menunjuk ke atas di bawah bola disko.',
               alt: 'Foto gigs bernuansa film menampilkan vokalis menunjuk ke atas di bawah bola disko'
@@ -1139,14 +1171,14 @@ export const PHOTOGRAPHY_COLLECTIONS: PhotographyCollection[] = [
             cameraNote: 'Sony ILCE-6300 · Raw Film Flash',
             en: {
               title: 'APKRIND: Bassist & Marshall Amp Stack',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'APKRIND Tone Film',
               role: 'Gigs Photographer (Bukanofficial)',
               caption: 'Dutch-angle vertical flash shot pairing red bass guitar beside vintage Marshall cabinets.',
               alt: 'Vertical tilted film-flash gig photo of a bassist beside a Marshall amp stack under NIGHT IN 2000 banner'
             },
             idText: {
               title: 'APKRIND: Bassist & Amp Marshall',
-              shoot: 'The Gardens, 25AM & APKRIND Tone Film',
+              shoot: 'APKRIND Tone Film',
               role: 'Fotografer Gigs (Bukanofficial)',
               caption: 'Bidikan vertikal miring dengan flash film menampilkan bass merah di samping tumpukan ampli Marshall.',
               alt: 'Foto gigs vertikal miring bassist di sebelah ampli Marshall berlatar spanduk NIGHT IN 2000'

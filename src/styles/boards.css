@@ -469,6 +469,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
+  border-radius: var(--radius-media);
   overflow: hidden;
   background: #080807;
   border: 1px solid var(--border-dark);
@@ -702,7 +703,7 @@
 .bph-live-close:hover { background: var(--ink-on-dark); color: #0B0A09; }
 .bph-fill { width: 100%; height: 100%; }
 .bph-frame-btn { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: var(--surface-paper-2); overflow: hidden; cursor: pointer; }
-.bph-frame-media { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; }
+.bph-frame-media { position: relative; display: block; width: 100%; height: 100%; border-radius: var(--radius-media); overflow: hidden; }
 .bph-frame-code {
   position: absolute;
   left: 8px;
@@ -1294,6 +1295,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
+  border-radius: var(--radius-media);
   overflow: hidden;
   border: 1px solid var(--border-dark-strong);
   background: #141311;
@@ -1393,7 +1395,8 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--ink-on-dark);
   background: var(--ink-on-dark);
   color: #0B0A09;
@@ -1404,7 +1407,7 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .sw-archive-btn:hover {
   background: var(--accent-crimson);
@@ -1685,6 +1688,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  border-radius: var(--radius-media);
   overflow: hidden;
   border: 1px solid var(--border-dark-strong);
   background: #060605;
@@ -1926,7 +1930,8 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-dark-strong);
   background: transparent;
   color: var(--ink-on-dark);
@@ -1937,7 +1942,7 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .sw-studies-btn:hover {
   background: rgba(244, 240, 232, 0.12);
@@ -3300,13 +3305,13 @@
   grid-template-rows: auto 1fr;
   padding: 0;
   border: 1px solid var(--border-soft);
-  border-radius: 0;
+  border-radius: var(--radius-media);
   background: var(--surface-paper);
   color: var(--ink-primary);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 180ms ease;
+  transition: border-color 200ms ease, transform 240ms var(--ease-quint);
 }
 .pht-card:hover {
   border-color: var(--ink-primary);

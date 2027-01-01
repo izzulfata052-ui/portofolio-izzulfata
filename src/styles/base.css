@@ -34,17 +34,18 @@ div[id^='section-'] {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 
   .sw-item:hover .sw-img,
+  .sw-item:hover .sw-hover-pill,
   .bph-frame-btn:hover .bph-frame-media img,
   .bph-frame-btn:hover .bph-frame-media .art-svg,
-  .bbr-feed-btn:hover .art-svg {
+  .bbr-feed-btn:hover .art-svg,
+  .bh-client-cell:hover img {
     transform: none !important;
   }
 
@@ -53,10 +54,21 @@ div[id^='section-'] {
   .bwi-item,
   .bbr-feed-cell,
   .bwb-mode-btn,
-  .lightbox-box {
+  .lightbox-box,
+  .sh-nav-pill,
+  .sw-filter-indicator {
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 140ms !important;
     transition-timing-function: ease-out !important;
+  }
+}
+
+/* Native Same-Document View Transitions (smooth route/filter cross-fade) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease-quint);
   }
 }
 
@@ -104,6 +116,12 @@ h4 {
   line-height: 1.06;
   letter-spacing: -0.028em;
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 p {

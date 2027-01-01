@@ -77,6 +77,11 @@
   --board-max: 1840px;
   --board-pad: clamp(20px, 4vw, 72px);
   --bezel-w: 0px;
+  --radius-media: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --card-radius: 0px;
   --inner-radius: 0px;
   --btn-radius: 0px;

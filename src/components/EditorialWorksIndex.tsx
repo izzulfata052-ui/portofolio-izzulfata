@@ -55,6 +55,9 @@ export function EditorialWorksIndex({
   const floatRef = useRef<HTMLDivElement | null>(null);
   const qXRef = useRef<gsap.QuickToFunc | null>(null);
   const qYRef = useRef<gsap.QuickToFunc | null>(null);
+  const qRotRef = useRef<gsap.QuickToFunc | null>(null);
+  const lastXRef = useRef<number | null>(null);
+  const rotResetRef = useRef<number>(0);
 
   useEffect(() => {
     const el = floatRef.current;
@@ -64,12 +67,15 @@ export function EditorialWorksIndex({
     if (!fine || reduced) return;
     qXRef.current = gsap.quickTo(el, 'x', { duration: 0.34, ease: 'power3.out' });
     qYRef.current = gsap.quickTo(el, 'y', { duration: 0.34, ease: 'power3.out' });
+    qRotRef.current = gsap.quickTo(el, 'rotation', { duration: 0.42, ease: 'power3.out' });
     const hideOnScroll = () => setHoveringList(false);
     window.addEventListener('scroll', hideOnScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', hideOnScroll);
+      window.clearTimeout(rotResetRef.current);
       qXRef.current = null;
       qYRef.current = null;
+      qRotRef.current = null;
     };
   }, []);
 
@@ -97,6 +103,16 @@ export function EditorialWorksIndex({
     const offsetY = Math.max(72, Math.min(e.clientY - 88, window.innerHeight - 200));
     qXRef.current(offsetX);
     qYRef.current(offsetY);
+    if (qRotRef.current) {
+      const dx = lastXRef.current === null ? 0 : e.clientX - lastXRef.current;
+      lastXRef.current = e.clientX;
+      const tilt = Math.max(-5, Math.min(5, dx * 0.25));
+      qRotRef.current(tilt);
+      window.clearTimeout(rotResetRef.current);
+      rotResetRef.current = window.setTimeout(() => {
+        qRotRef.current?.(0);
+      }, 140);
+    }
   };
 
   return (
@@ -128,7 +144,11 @@ export function EditorialWorksIndex({
             <ol
               className="bwi-list"
               onPointerEnter={() => setHoveringList(true)}
-              onPointerLeave={() => setHoveringList(false)}
+              onPointerLeave={() => {
+                setHoveringList(false);
+                lastXRef.current = null;
+                qRotRef.current?.(0);
+              }}
               onPointerMove={handleListPointerMove}
             >
               {filteredProjects.map((project) => {

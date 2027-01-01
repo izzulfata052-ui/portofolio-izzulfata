@@ -61,6 +61,7 @@ export function DisciplineSpotlight({
                   >
                     <span className="ds-btn-code">{item.code}</span>
                     <span className="ds-btn-title">{item.title}</span>
+                    <span className="ds-btn-arrow" aria-hidden="true">&rarr;</span>
                   </button>
                 );
               })}
@@ -69,17 +70,39 @@ export function DisciplineSpotlight({
         </div>
 
         <div className="ds-right theme-dark" role="tabpanel" aria-live="polite">
-          <div className="ds-viewport">
-            <img
-              key={active.code}
-              src={active.src}
-              alt={active.alt}
-              width={960}
-              height={600}
-              loading="lazy"
-              className="ds-img"
-            />
-            <span className="ds-frame-tag">{active.formatTag}</span>
+          <div className="ds-expand-stage" role="group" aria-label={copy.tablistAria}>
+            {items.map((item, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  className={`ds-slice ${isActive ? 'is-active' : ''}`}
+                  aria-pressed={isActive}
+                  aria-label={`${item.code} ${item.title}`}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onFocus={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setActiveIdx(idx);
+                  }}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    width={960}
+                    height={600}
+                    loading="eager"
+                    className={isActive ? 'ds-img' : 'ds-slice-img'}
+                  />
+                  <span className="ds-slice-scrim" aria-hidden="true" />
+                  <span className="ds-slice-rail" aria-hidden="true">
+                    {item.code} &middot; {item.title}
+                  </span>
+                  {isActive && <span className="ds-frame-tag">{item.formatTag}</span>}
+                </button>
+              );
+            })}
           </div>
 
           <div className="ds-caption-bar">

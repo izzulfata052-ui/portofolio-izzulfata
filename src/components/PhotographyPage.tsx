@@ -405,31 +405,31 @@ export function PhotographyPage({
                                 data-brand-logo={`pht-shoot-${shoot.id}`}
                               />
                             )}
-                            {shoot.id === 'club-and-diy-gigs' && (
-                              <>
-                                <img
-                                  src={
-                                    isDark
-                                      ? '/media/logos/brands/the-gardens-light.webp'
-                                      : '/media/logos/brands/the-gardens-dark.webp'
-                                  }
-                                  alt="The Gardens"
-                                  width={342}
-                                  height={320}
-                                  loading="eager"
-                                  className="pht-shoot-brand pht-shoot-brand--crest"
-                                  data-brand-logo="pht-shoot-the-gardens"
-                                />
-                                <img
-                                  src="/media/logos/brands/the-lucy.webp"
-                                  alt="The Lucy"
-                                  width={560}
-                                  height={258}
-                                  loading="eager"
-                                  className="pht-shoot-brand pht-shoot-brand--crest"
-                                  data-brand-logo="pht-shoot-the-lucy-gigs"
-                                />
-                              </>
+                            {shoot.id === 'the-gardens-gigs' && (
+                              <img
+                                src={
+                                  isDark
+                                    ? '/media/logos/brands/the-gardens-light.webp'
+                                    : '/media/logos/brands/the-gardens-dark.webp'
+                                }
+                                alt="The Gardens"
+                                width={342}
+                                height={320}
+                                loading="eager"
+                                className="pht-shoot-brand pht-shoot-brand--crest"
+                                data-brand-logo="pht-shoot-the-gardens"
+                              />
+                            )}
+                            {shoot.id === 'the-lucy-25am-gigs' && (
+                              <img
+                                src="/media/logos/brands/the-lucy.webp"
+                                alt="The Lucy"
+                                width={560}
+                                height={258}
+                                loading="eager"
+                                className="pht-shoot-brand pht-shoot-brand--crest"
+                                data-brand-logo="pht-shoot-the-lucy-gigs"
+                              />
                             )}
                             {shoot.id === 'profile-and-numinous' && (
                               <img
