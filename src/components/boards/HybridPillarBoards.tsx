@@ -80,6 +80,23 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div className="board-brand-strip print-hide" role="group" aria-label="Broadcast station logos">
             <button
               type="button"
+              className={`board-brand-btn board-brand-btn--paper${selectedMonitorKey === 'hero' ? ' is-active' : ''}`}
+              aria-label="Switch monitor to Evio Multimedia live feed"
+              aria-pressed={selectedMonitorKey === 'hero'}
+              onClick={() => handleSelectChapter(0)}
+            >
+              <img
+                src="/media/logos/brands/evio-multimedia-dark.webp"
+                alt="Evio Multimedia"
+                width={560}
+                height={225}
+                loading="eager"
+                className="board-brand-img"
+                data-brand-logo="01a-evio"
+              />
+            </button>
+            <button
+              type="button"
               className={`board-brand-btn${selectedMonitorKey === 'frame1' ? ' is-active' : ''}`}
               aria-label="Switch monitor to Flow Media camera feed"
               aria-pressed={selectedMonitorKey === 'frame1'}
@@ -403,6 +420,15 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
             {project.photographySlug === 'stage' && (
               <div className="board-brand-strip board-brand-strip--static">
                 <img
+                  src="/media/logos/brands/showklik-light.webp"
+                  alt="Showklik"
+                  width={560}
+                  height={130}
+                  loading="eager"
+                  className="board-brand-img"
+                  data-brand-logo="03b-showklik"
+                />
+                <img
                   src="/media/logos/brands/mahakal-light.webp"
                   alt="M4HAKAL"
                   width={560}
@@ -410,6 +436,45 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
                   loading="eager"
                   className="board-brand-img"
                   data-brand-logo="03b-mahakal"
+                />
+              </div>
+            )}
+            {project.photographySlug === 'gigs' && (
+              <div className="board-brand-strip board-brand-strip--static">
+                <img
+                  src="/media/logos/brands/the-gardens-light.webp"
+                  alt="The Gardens"
+                  width={342}
+                  height={320}
+                  loading="eager"
+                  className="board-brand-img board-brand-img--crest"
+                  data-brand-logo="03c-thegardens"
+                />
+              </div>
+            )}
+            {project.photographySlug === 'portraits' && (
+              <div className="board-brand-strip board-brand-strip--static">
+                <img
+                  src="/media/logos/brands/numinous-production.webp"
+                  alt="Numinous Production"
+                  width={560}
+                  height={171}
+                  loading="eager"
+                  className="board-brand-img"
+                  data-brand-logo="03f-numinous"
+                />
+              </div>
+            )}
+            {project.photographySlug === 'documentation' && (
+              <div className="board-brand-strip board-brand-strip--static">
+                <img
+                  src="/media/logos/brands/showklik-light.webp"
+                  alt="Showklik"
+                  width={560}
+                  height={130}
+                  loading="eager"
+                  className="board-brand-img"
+                  data-brand-logo="03g-showklik"
                 />
               </div>
             )}
@@ -536,6 +601,15 @@ export function Web3DShowcaseBoard({ ctx }: { ctx: BoardRenderContext }) {
     <article id={project.id} className="bh-board bh-board--web3d" aria-labelledby={`${project.id}-h`}>
       <div className="bwb-top">
         <div className="bwb-meta">
+          <img
+            src="/media/logos/brands/dhanis-production-dark.webp"
+            alt="Dhanis Production"
+            width={560}
+            height={198}
+            loading="eager"
+            className="bwb-brand-logo"
+            data-brand-logo="04a-dhanis"
+          />
           <h3 id={`${project.id}-h`} className="bwb-title">{project.title}</h3>
           <p className="bwb-sub">{project.subtitle}</p>
           <div className="bh-kv-lines">

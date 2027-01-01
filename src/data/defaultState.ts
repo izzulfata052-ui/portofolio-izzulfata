@@ -627,8 +627,24 @@ export const defaultPortfolioState: PortfolioState = {
       }
     ],
     collaborators: [
-      { id: 'col-1', name: 'Evio Multimedia', category: 'Live Broadcast', isTemplateSlot: false },
-      { id: 'col-2', name: 'Dhanis Production', category: 'Event Web & Ops', isTemplateSlot: false },
+      {
+        id: 'col-1',
+        name: 'Evio Multimedia',
+        category: 'Live Broadcast',
+        logoUrl: '/media/logos/brands/evio-multimedia-dark.webp',
+        logoWidth: 560,
+        logoHeight: 225,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-2',
+        name: 'Dhanis Production',
+        category: 'Event Web & Ops',
+        logoUrl: '/media/logos/brands/dhanis-production-dark.webp',
+        logoWidth: 560,
+        logoHeight: 198,
+        isTemplateSlot: false
+      },
       {
         id: 'col-3',
         name: 'Flow Media',
@@ -684,10 +700,34 @@ export const defaultPortfolioState: PortfolioState = {
         logoHeight: 320,
         isTemplateSlot: false
       },
-      { id: 'col-9', name: 'Showklik', category: 'Live Music Event', isTemplateSlot: false },
+      {
+        id: 'col-9',
+        name: 'Showklik',
+        category: 'Live Music Event',
+        logoUrl: '/media/logos/brands/showklik-dark.webp',
+        logoWidth: 560,
+        logoHeight: 130,
+        isTemplateSlot: false
+      },
       { id: 'col-10', name: 'The Lucy', category: 'Concert Photo', isTemplateSlot: false },
-      { id: 'col-11', name: 'Numinous Crew', category: 'Editorial Shoot', isTemplateSlot: false },
-      { id: 'col-12', name: 'The Gardens', category: 'Live Music Stage', isTemplateSlot: false }
+      {
+        id: 'col-11',
+        name: 'Numinous Production',
+        category: 'Film & Editorial Crew',
+        logoUrl: '/media/logos/brands/numinous-production.webp',
+        logoWidth: 560,
+        logoHeight: 171,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-12',
+        name: 'The Gardens',
+        category: 'Live Music Stage',
+        logoUrl: '/media/logos/brands/the-gardens-dark.webp',
+        logoWidth: 342,
+        logoHeight: 320,
+        isTemplateSlot: false
+      }
     ]
   },
   sections: [

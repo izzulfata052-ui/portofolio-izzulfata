@@ -76,15 +76,29 @@ export function ProductionInActionSection({
                     <span className="pia-photo-head-row">
                       <strong>{itemLoc.title}</strong>
                       {item.brandLogo && (
-                        <img
-                          src={item.brandLogo.src}
-                          alt={item.brandLogo.alt}
-                          width={item.brandLogo.width}
-                          height={item.brandLogo.height}
-                          loading="eager"
-                          className="pia-brand-logo"
-                          data-brand-logo={`pia-${item.slug}`}
-                        />
+                        item.brandLogo.surface === 'paper' ? (
+                          <span className="pia-brand-plate pia-brand-plate--paper">
+                            <img
+                              src={item.brandLogo.src}
+                              alt={item.brandLogo.alt}
+                              width={item.brandLogo.width}
+                              height={item.brandLogo.height}
+                              loading="eager"
+                              className="pia-brand-logo"
+                              data-brand-logo={`pia-${item.slug}`}
+                            />
+                          </span>
+                        ) : (
+                          <img
+                            src={item.brandLogo.src}
+                            alt={item.brandLogo.alt}
+                            width={item.brandLogo.width}
+                            height={item.brandLogo.height}
+                            loading="eager"
+                            className="pia-brand-logo"
+                            data-brand-logo={`pia-${item.slug}`}
+                          />
+                        )
                       )}
                     </span>
                     <span className="pia-photo-role">{itemLoc.role}</span>

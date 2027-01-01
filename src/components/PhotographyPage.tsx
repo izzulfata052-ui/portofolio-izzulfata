@@ -379,6 +379,47 @@ export function PhotographyPage({
                                 data-brand-logo="pht-shoot-mahakal"
                               />
                             )}
+                            {(shoot.id === 'showklik-stage' || shoot.id === 'showklik-inaugurasi-docs') && (
+                              <img
+                                src={
+                                  isDark
+                                    ? '/media/logos/brands/showklik-light.webp'
+                                    : '/media/logos/brands/showklik-dark.webp'
+                                }
+                                alt="Showklik"
+                                width={560}
+                                height={130}
+                                loading="eager"
+                                className="pht-shoot-brand"
+                                data-brand-logo={`pht-shoot-${shoot.id}`}
+                              />
+                            )}
+                            {shoot.id === 'club-and-diy-gigs' && (
+                              <img
+                                src={
+                                  isDark
+                                    ? '/media/logos/brands/the-gardens-light.webp'
+                                    : '/media/logos/brands/the-gardens-dark.webp'
+                                }
+                                alt="The Gardens"
+                                width={342}
+                                height={320}
+                                loading="eager"
+                                className="pht-shoot-brand pht-shoot-brand--crest"
+                                data-brand-logo="pht-shoot-the-gardens"
+                              />
+                            )}
+                            {shoot.id === 'profile-and-numinous' && (
+                              <img
+                                src="/media/logos/brands/numinous-production.webp"
+                                alt="Numinous Production"
+                                width={560}
+                                height={171}
+                                loading="eager"
+                                className="pht-shoot-brand"
+                                data-brand-logo="pht-shoot-numinous"
+                              />
+                            )}
                           </div>
                           <p className="pht-shoot-sub">
                             {sLoc.subtitle} &middot; {sLoc.roleNote}

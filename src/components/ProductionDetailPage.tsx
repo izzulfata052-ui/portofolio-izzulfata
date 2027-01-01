@@ -118,7 +118,9 @@ export function ProductionDetailPage({
           <div className="prd-hero-grid">
             <div className="prd-hero-copy">
               {page.brandLogo && (
-                <div className="prd-brand-mark">
+                <div
+                  className={`prd-brand-mark${page.brandLogo.surface === 'paper' ? ' prd-brand-mark--paper' : ''}`}
+                >
                   <img
                     src={page.brandLogo.src}
                     alt={page.brandLogo.alt}

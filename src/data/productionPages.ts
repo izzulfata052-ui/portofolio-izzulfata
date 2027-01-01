@@ -74,7 +74,7 @@ export interface ProductionPageData {
   heroSrc: string;
   heroWidth: number;
   heroHeight: number;
-  brandLogo?: { src: string; width: number; height: number; alt: string };
+  brandLogo?: { src: string; width: number; height: number; alt: string; surface?: 'dark' | 'paper' };
   drivePhotoUrl: string;
   driveVideoUrl?: string;
   gear: string[];
@@ -495,6 +495,13 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     heroSrc: '/media/productions/evio-multimedia/01-img2589-simulation-hall.webp',
     heroWidth: 1400,
     heroHeight: 788,
+    brandLogo: {
+      src: '/media/logos/brands/evio-multimedia-dark.webp',
+      width: 560,
+      height: 225,
+      alt: 'Evio Multimedia',
+      surface: 'paper'
+    },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/1nDH0CGSxWS5X62FHTAOhCjgR9j0XreoB',
     driveVideoUrl: 'https://drive.google.com/drive/folders/1TODPbUwO9bG2oDWMm3scwn1dWxQgw0tM',
     gear: ['vMix Live Switcher', 'Hollyland Wireless Comms', 'Sony HD Camcorder', 'Quad Multiview', 'RTMP / SRT Stream'],
@@ -1085,6 +1092,12 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     heroSrc: '/media/productions/hows-it-going-to-end/01-dsc05005-crimson-studio.webp',
     heroWidth: 1400,
     heroHeight: 788,
+    brandLogo: {
+      src: '/media/logos/brands/numinous-production.webp',
+      width: 560,
+      height: 171,
+      alt: 'Numinous Production'
+    },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/128Gdqz_2l-lZlrCKx5G8O1D2p5g0Uhvs',
     gear: ['Cinema Camera Rig', 'Wireless Video Transmitter', 'Matte Box & Follow Focus', 'Boom Mic', 'Clapperboard Slate'],
     en: {

@@ -406,10 +406,11 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       shortLabel: 'Short Movie: Kenapa?',
       title: 'Short Movie: Kenapa? (9:16 DOP Full)',
       duration: '03:31 FULL',
-      poster: '/media/bts/poster-wrap-lagi.webp',
+      poster: '/media/ingested/proj-01c/08-poster-kenapa.webp',
       embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
       driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
-      vertical: true
+      vertical: true,
+      posterContain: true
     },
     {
       id: 'sebab-akibat',
@@ -419,7 +420,8 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       duration: 'FULL FILM',
       poster: '/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp',
       embedUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/preview',
-      driveUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/view'
+      driveUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/view',
+      posterContain: true
     },
     {
       id: 'harga-mimpi',
@@ -427,9 +429,10 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       shortLabel: 'Harga Sebuah Mimpi',
       title: 'Harga Sebuah Mimpi (Silent Short Film Full)',
       duration: 'FULL FILM',
-      poster: '/media/ingested/proj-01c/06-harga-sebuah-mimpi.webp',
+      poster: '/media/ingested/proj-01c/06-poster-harga-sebuah-mimpi.webp',
       embedUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/preview',
-      driveUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/view'
+      driveUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/view',
+      posterContain: true
     },
     {
       id: 'higte',

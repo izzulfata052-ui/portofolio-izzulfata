@@ -182,18 +182,28 @@ try {
       b01a: check('#proj-01a [data-brand-logo]'),
       b01b: check('#proj-01b [data-brand-logo]'),
       sec03: check('#section-03 [data-brand-logo]'),
-      b03a: check('#proj-03a [data-brand-logo]')
+      b03a: check('#proj-03a [data-brand-logo]'),
+      b03b: check('#proj-03b [data-brand-logo]'),
+      b03c: check('#proj-03c [data-brand-logo]'),
+      b03f: check('#proj-03f [data-brand-logo]'),
+      b03g: check('#proj-03g [data-brand-logo]'),
+      b04a: check('#proj-04a [data-brand-logo]')
     };
   });
-  assert.equal(homeLogoAudit.contact.count, 6, `Expected 6 official collaborator logos in #contact, got ${homeLogoAudit.contact.count}`);
-  assert.equal(homeLogoAudit.b01a.count, 3, `Expected 3 station logos in #proj-01a, got ${homeLogoAudit.b01a.count}`);
+  assert.equal(homeLogoAudit.contact.count, 11, `Expected 11 official collaborator logos in #contact, got ${homeLogoAudit.contact.count}`);
+  assert.equal(homeLogoAudit.b01a.count, 4, `Expected 4 station logos in #proj-01a, got ${homeLogoAudit.b01a.count}`);
   assert.equal(homeLogoAudit.b01b.count, 1, `Expected 1 Ningkost logo in #proj-01b, got ${homeLogoAudit.b01b.count}`);
   assert.equal(homeLogoAudit.sec03.count, 1, `Expected 1 Bukanofficial mark in #section-03, got ${homeLogoAudit.sec03.count}`);
   assert.equal(homeLogoAudit.b03a.count, 2, `Expected 2 brand marks in #proj-03a, got ${homeLogoAudit.b03a.count}`);
+  assert.equal(homeLogoAudit.b03b.count, 2, `Expected 2 brand marks in #proj-03b, got ${homeLogoAudit.b03b.count}`);
+  assert.equal(homeLogoAudit.b03c.count, 1, `Expected 1 The Gardens crest in #proj-03c, got ${homeLogoAudit.b03c.count}`);
+  assert.equal(homeLogoAudit.b03f.count, 1, `Expected 1 Numinous Production logo in #proj-03f, got ${homeLogoAudit.b03f.count}`);
+  assert.equal(homeLogoAudit.b03g.count, 1, `Expected 1 Showklik logo in #proj-03g, got ${homeLogoAudit.b03g.count}`);
+  assert.equal(homeLogoAudit.b04a.count, 1, `Expected 1 Dhanis Production logo in #proj-04a, got ${homeLogoAudit.b04a.count}`);
   for (const [k, v] of Object.entries(homeLogoAudit)) {
     assert.deepEqual(v.bad, [], `Broken/unsized brand logos in ${k}: ${v.bad.join(', ')}`);
   }
-  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, 13 official home logos, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
+  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, 25 official home logos, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
   // CHECK 3: Auto-crossfade Hero slideshow (4 frames, clean chrome) + Bukanofficial Photograph + Master Showreel MP4
   assert.equal(await page.locator('.hero-tc-readout').count(), 0, 'SMPTE timer next to 2026 must be removed');
@@ -453,7 +463,7 @@ try {
       src: img.getAttribute('src')
     }))
   );
-  assert.equal(piaBrandLogos.length, 3, `Expected 3 station brand logos in #in-production cards, got ${piaBrandLogos.length}`);
+  assert.equal(piaBrandLogos.length, 5, `Expected 5 production brand logos in #in-production cards, got ${piaBrandLogos.length}`);
   assert.ok(piaBrandLogos.every((l) => l.ok && l.sized), `Broken or unsized #in-production logos: ${JSON.stringify(piaBrandLogos)}`);
   for (const urlPath of [
     '/media/reels/bts-evio-vmix-ops.mp4',
@@ -473,8 +483,15 @@ try {
   assert.equal(await page.locator('#proj-01b .bh-qr-row, #proj-01c .bh-qr-row, #proj-02a .bh-qr-row').count(), 0, 'Redundant QR/Final Artwork rows must be removed from 01B, 01C, and 02A');
   assert.equal(await page.locator('#proj-02a .b02a-credit-line, #proj-04a .bwb-stack-line').count(), 0, 'Redundant jargon lines must be removed from 02A and 04A');
   assert.equal(await page.locator('#proj-01c .b02d-film-card').count(), 5, 'Expected 5 visible film poster cards in 01C');
-  const higPosterOk = await page.locator('#proj-01c .b02d-film-card img[src*="07-poster-hows-it-going-to-end.webp"]').evaluate((img) => img.complete && img.naturalWidth > 0);
-  assert.equal(higPosterOk, true, 'Official Hows It Going to End poster failed to load in 01C');
+  for (const posterFile of [
+    '08-poster-kenapa.webp',
+    '05-05-strip3-sebab-akibat-poster.webp',
+    '06-poster-harga-sebuah-mimpi.webp',
+    '07-poster-hows-it-going-to-end.webp'
+  ]) {
+    const ok = await page.locator(`#proj-01c .b02d-film-card img[src*="${posterFile}"]`).evaluate((img) => img.complete && img.naturalWidth > 0);
+    assert.equal(ok, true, `Official film poster ${posterFile} failed to load in 01C`);
+  }
   const b03bTitle = (await page.locator('#proj-03b-h').textContent())?.trim() || '';
   assert.equal(b03bTitle, 'Stage & Concert Lighting', `Expected 03B title Stage & Concert Lighting, got ${b03bTitle}`);
   await page.locator('#behind-the-visuals').scrollIntoViewIfNeeded();
@@ -911,7 +928,7 @@ try {
     });
     assert.deepEqual(audit.broken, [], `${spec.slug} broken imgs: ${audit.broken.join(', ')}`);
     assert.deepEqual(audit.unsized, [], `${spec.slug} unsized imgs: ${audit.unsized.join(', ')}`);
-    if (spec.slug === 'ace-one-radio' || spec.slug === 'flow-media' || spec.slug === 'native-radio') {
+    {
       const prdLogo = await page.locator('[data-brand-logo]').evaluateAll((els) =>
         els.map((i) => ({
           ok: i.complete && i.naturalWidth > 0,

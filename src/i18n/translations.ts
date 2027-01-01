@@ -627,14 +627,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           id: 'wrap-lagi',
           code: '04',
           duration: '03:31 FULL',
-          label: 'Kenapa Wrap Lagi (9:16 Full)',
+          label: 'Short Movie: Kenapa? (9:16 Full)',
           role: 'Director of Photography',
           note: 'Complete uncut 3:31 vertical short fiction film streamed directly from Google Drive.',
           videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
           embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
           driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
-          poster: '/media/bts/poster-wrap-lagi.webp',
-          alt: 'Two actors walking across a sunlit boardwalk overlooking a lake in Kenapa Wrap Lagi',
+          poster: '/media/ingested/proj-01c/08-poster-kenapa.webp',
+          alt: 'Official poster for Short Movie Kenapa? showing two leads sitting beside a park lake',
           vertical: true
         }
       ],
@@ -1073,14 +1073,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
           id: 'wrap-lagi',
           code: '04',
           duration: '03:31 FULL',
-          label: 'Kenapa Wrap Lagi (9:16 Full)',
+          label: 'Short Movie: Kenapa? (9:16 Full)',
           role: 'Director of Photography',
           note: 'Film pendek vertikal utuh 3:31 tanpa potongan langsung dari Google Drive.',
           videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
           embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
           driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
-          poster: '/media/bts/poster-wrap-lagi.webp',
-          alt: 'Dua pemeran berjalan di jembatan kayu menghadap danau pada film Kenapa Wrap Lagi',
+          poster: '/media/ingested/proj-01c/08-poster-kenapa.webp',
+          alt: 'Poster resmi Short Movie Kenapa? menampilkan dua pemeran duduk menghadap danau',
           vertical: true
         }
       ],
@@ -1225,7 +1225,7 @@ const ID_PROFILE_TRANSLATIONS = {
     'col-8': 'Podcast & Shorts',
     'col-9': 'Acara Musik Live',
     'col-10': 'Foto Konser',
-    'col-11': 'Pemotretan Editorial',
+    'col-11': 'Produksi Film & Editorial',
     'col-12': 'Panggung Musik Live'
   } as Record<string, string>
 };

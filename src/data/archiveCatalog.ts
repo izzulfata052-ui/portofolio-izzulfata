@@ -930,8 +930,20 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
       {
         name: 'JUDUL FILM PENDEK (HORIZONTAL)',
         url: 'https://drive.google.com/drive/folders/1n5VWa5xvB38jXsAhHp4b3E66_lyghu-T',
-        noteEn: 'Horizontal film assets',
-        noteId: 'Aset film pendek horizontal'
+        noteEn: 'Official film posters (How\'s It Going to End & Sebab Akibat)',
+        noteId: 'Poster resmi film (How\'s It Going to End & Sebab Akibat)'
+      },
+      {
+        name: 'Poster Kenapa',
+        url: 'https://drive.google.com/drive/folders/1p7wbV6dIFoeJPP2DCcM_zysLO1bP-A_w',
+        noteEn: 'Official Short Movie: Kenapa? poster',
+        noteId: 'Poster resmi Short Movie: Kenapa?'
+      },
+      {
+        name: 'POSTER SEBAB AKIBAT',
+        url: 'https://drive.google.com/drive/folders/1GCgv5jC7KJSD4yynq7oXp6N6G-5SmJ-d',
+        noteEn: 'Contains Harga Sebuah Mimpi official poster',
+        noteId: 'Berisi poster resmi film Harga Sebuah Mimpi'
       },
       {
         name: 'PETAK UMPET',
@@ -974,14 +986,32 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
       {
         name: 'Logo dhanis production',
         url: 'https://drive.google.com/drive/folders/1HAlkAp1Al3YqBMZFXP-bhexL_7Ka26BG',
-        noteEn: 'Dhanis Production SVG logo file',
-        noteId: 'Berkas SVG logo Dhanis Production'
+        noteEn: 'Dhanis Production official PNG logo',
+        noteId: 'Logo PNG resmi Dhanis Production'
       },
       {
         name: 'Logo showklik',
         url: 'https://drive.google.com/drive/folders/1DcAsZVNkmgRSJ-kWeCEDLt_efXkKl2XU',
-        noteEn: 'Showklik SVG logo file',
-        noteId: 'Berkas SVG logo Showklik'
+        noteEn: 'Showklik official PNG logo',
+        noteId: 'Logo PNG resmi Showklik'
+      },
+      {
+        name: 'Logo evio multimedia',
+        url: 'https://drive.google.com/drive/folders/19XIBJf-DPGN_gyZ0Uj3DlT3njuGvJIEB',
+        noteEn: 'Evio Multimedia official PNG logo',
+        noteId: 'Logo PNG resmi Evio Multimedia'
+      },
+      {
+        name: 'Logo numinous',
+        url: 'https://drive.google.com/drive/folders/1p3U7OrRJwqF7c3L9AxCbvEFlhyDSuSVI',
+        noteEn: 'Numinous Production official PNG logo',
+        noteId: 'Logo PNG resmi Numinous Production'
+      },
+      {
+        name: 'Logo The gardens',
+        url: 'https://drive.google.com/drive/folders/1cI0WRLKa8GMehSY7n2fV1ZG3GNfyThAq',
+        noteEn: 'The Gardens crest PNG logo',
+        noteId: 'Logo PNG resmi The Gardens'
       }
     ]
   }

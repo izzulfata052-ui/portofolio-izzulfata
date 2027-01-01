@@ -468,7 +468,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #080807;
   border: 1px solid var(--border-dark);
@@ -500,7 +500,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 540px;
+  max-height: 580px;
   overflow: hidden;
   background: #0B0A09;
 }
@@ -3434,6 +3434,21 @@
   border-color: var(--accent-crimson);
   background: rgba(200, 62, 43, 0.12);
 }
+.board-brand-btn--paper {
+  background: #F4F1EA;
+  border-color: rgba(244, 240, 232, 0.72);
+  opacity: 0.92;
+}
+.board-brand-btn--paper:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  opacity: 1;
+}
+.board-brand-btn--paper.is-active {
+  background: #FFFFFF;
+  border-color: var(--accent-crimson);
+  box-shadow: 0 0 0 1px var(--accent-crimson);
+}
 .board-brand-img {
   height: 26px;
   max-width: 112px;
@@ -3445,6 +3460,10 @@
   height: 34px;
   max-width: 104px;
 }
+.board-brand-img--crest {
+  height: 44px;
+  max-width: 96px;
+}
 .board-brand-strip--static .board-brand-img {
   height: 32px;
   max-width: 142px;
@@ -3452,6 +3471,18 @@
 .board-brand-strip--static .board-brand-img--tall {
   height: 40px;
   max-width: 112px;
+}
+.board-brand-strip--static .board-brand-img--crest {
+  height: 46px;
+  max-width: 104px;
+}
+.bwb-brand-logo {
+  height: 40px;
+  max-width: 190px;
+  width: auto;
+  display: block;
+  margin-bottom: 6px;
+  object-fit: contain;
 }
 .board-brand-plate {
   display: inline-flex;
@@ -3478,6 +3509,14 @@
   justify-content: space-between;
   gap: 12px;
 }
+.pia-brand-plate--paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F4F1EA;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
 .pia-brand-logo {
   max-height: 24px;
   max-width: 92px;
@@ -3493,6 +3532,11 @@
   align-items: center;
   width: fit-content;
   margin-bottom: 4px;
+}
+.prd-brand-mark--paper {
+  background: #F4F1EA;
+  padding: 8px 14px;
+  border: 1px solid rgba(20, 19, 17, 0.14);
 }
 .prd-brand-mark img {
   max-height: 50px;
@@ -3521,4 +3565,7 @@
   width: auto;
   display: block;
   object-fit: contain;
+}
+.pht-shoot-brand--crest {
+  height: 36px;
 }
