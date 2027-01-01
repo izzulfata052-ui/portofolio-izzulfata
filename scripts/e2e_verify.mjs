@@ -419,6 +419,7 @@ try {
   assert.equal(await page.locator('.cv-page').count(), 2, 'Expected 2-page A4 unified CV');
   assert.equal(await page.locator('.cv-track-btn').count(), 0, 'Branched CV track tabs must be removed');
   assert.equal(await page.locator('.cv-style-btn').count(), 0, 'Branched CV style toggles must be removed');
+  assert.equal(await page.locator('.cv-proof-strip').count(), 0, 'Proof highlight strip must be removed from CV');
   const cvIdImg = await page.locator('.cv-id-card img').evaluate((img) => ({
     ok: img.complete && img.naturalWidth > 0,
     filter: getComputedStyle(img).filter

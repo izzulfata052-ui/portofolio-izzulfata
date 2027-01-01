@@ -61,6 +61,7 @@ async function run() {
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.rail-desktop .rail-btn--cv').click();
     await page.waitForSelector('.cv-page[data-cv-page="2"]');
+    assert.equal(await page.locator('.cv-proof-strip').count(), 0, 'Proof highlight strip must be removed from CV');
 
     const imgCheck = await page.evaluate(async () => {
       const imgs = Array.from(document.querySelectorAll('.cv-pages img'));

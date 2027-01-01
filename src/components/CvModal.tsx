@@ -77,7 +77,7 @@ export function CvModal({
         </div>
 
         <div className="cv-pages" aria-label={copy.dialogLabel}>
-          {/* PAGE 1: Executive Profile, Proof Strip, Experience, Education, Toolkit & Capabilities */}
+          {/* PAGE 1: Executive Profile, Experience, Education, Toolkit & Capabilities */}
           <article className="cv-sheet cv-page" data-cv-page="1" data-cv-style="profile">
             <header className="cv-header">
               <div className="cv-header-main">
@@ -146,16 +146,6 @@ export function CvModal({
                 </div>
               </div>
             </header>
-
-            <section className="cv-proof-strip" aria-label="Career highlights">
-              {cvData.proofHighlights.map((item) => (
-                <div key={item.label} className="cv-proof-cell">
-                  <strong className="cv-proof-metric">{item.metric}</strong>
-                  <span className="cv-proof-label">{item.label}</span>
-                  <span className="cv-proof-detail">{item.detail}</span>
-                </div>
-              ))}
-            </section>
 
             <section className="cv-section cv-summary-section">
               <h3 className="cv-h3">{copy.summaryHeading}</h3>

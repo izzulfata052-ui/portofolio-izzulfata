@@ -41,7 +41,6 @@ export interface DisciplineSpotlightCopy {
 export interface CvDocumentCopy {
   roleLine: string;
   summaryText: string;
-  proofHighlights: Array<{ metric: string; label: string; detail: string }>;
   experience: Array<{ org: string; period: string; title: string; bullets: string[] }>;
   toolGroups: Array<{ label: string; items: string[] }>;
   capabilities: string[];
@@ -376,12 +375,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         roleLine: 'Broadcast, Film, Photography & Full-Stack Web',
         summaryText:
           'Matekstosi student at STMM "MMTC" Yogyakarta (2024 - Present) working across live broadcast operations (vMix switching, streaming, playback, studio camera), five completed short films and documentaries, motion graphics, Bukanofficial Photograph (65 curated frames), and solo full-stack web applications including Dhanis Production.',
-        proofHighlights: [
-          { metric: '05', label: 'Live Stations & Shows', detail: 'Evio, Flow, Ace One, Native, STMM' },
-          { metric: '05', label: 'Short Films & Docs', detail: 'DOP, AC & Online Editor' },
-          { metric: '65', label: 'Photos / 07 Genres', detail: 'Bukanofficial Personal Brand' },
-          { metric: '1,000+', label: 'Events / Web App', detail: 'Dhanis Production & Dhanis AI' }
-        ],
         experience: [
           {
             org: 'Evio Multimedia (Batch #4)',
@@ -906,12 +899,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         roleLine: 'Broadcast, Film, Fotografi & Web Full-Stack',
         summaryText:
           'Mahasiswa Matekstosi STMM "MMTC" Yogyakarta (2024 - Sekarang) yang aktif menangani siaran langsung (switching vMix, streaming, playback, kamera studio), lima film pendek dan dokumenter, motion graphics, Bukanofficial Photograph (65 karya terkurasi), serta aplikasi web full-stack mandiri termasuk Dhanis Production.',
-        proofHighlights: [
-          { metric: '05', label: 'Stasiun & Produksi Live', detail: 'Evio, Flow, Ace One, Native, STMM' },
-          { metric: '05', label: 'Film Pendek & Dokumenter', detail: 'DOP, Asisten Kamera & Editor' },
-          { metric: '65', label: 'Foto / 07 Kategori', detail: 'Bukanofficial Personal Brand' },
-          { metric: '1.000+', label: 'Acara / Web Full-Stack', detail: 'Dhanis Production & Dhanis AI' }
-        ],
         experience: [
           {
             org: 'Evio Multimedia (Batch #4)',

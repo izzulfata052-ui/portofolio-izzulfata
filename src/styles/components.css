@@ -2969,33 +2969,6 @@
 
 .cv-pages { display: grid; gap: 18px; }
 .cv-page { align-content: start; }
-.cv-proof-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-@media (min-width: 640px) {
-  .cv-proof-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-.cv-proof-cell {
-  background: #F4F7FB;
-  border: 1px solid #DCE4EE;
-  border-radius: 10px;
-  padding: 9px 11px;
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.cv-proof-metric {
-  font-family: var(--font-display);
-  font-size: 1.24rem;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: #004A99;
-}
-.cv-proof-label { font-size: 0.72rem; font-weight: 800; color: #13161D; line-height: 1.2; }
-.cv-proof-detail { font-size: 0.65rem; color: #48505E; line-height: 1.25; }
 
 .cv-tl-bullets {
   margin: 3px 0 0;
