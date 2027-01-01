@@ -1220,11 +1220,13 @@ const ID_PROFILE_TRANSLATIONS = {
     'col-3': 'Stasiun Live',
     'col-4': 'Radio Siaran',
     'col-5': 'Radio Siaran',
-    'col-6': 'Pemotretan Editorial',
+    'col-6': 'Sub-Brand Fotografi',
     'col-7': 'Arsip Konser',
-    'col-8': 'Foto Konser',
+    'col-8': 'Podcast & Shorts',
     'col-9': 'Acara Musik Live',
-    'col-10': 'Podcast & Shorts'
+    'col-10': 'Foto Konser',
+    'col-11': 'Pemotretan Editorial',
+    'col-12': 'Panggung Musik Live'
   } as Record<string, string>
 };
 

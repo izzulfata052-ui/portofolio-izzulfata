@@ -629,14 +629,65 @@ export const defaultPortfolioState: PortfolioState = {
     collaborators: [
       { id: 'col-1', name: 'Evio Multimedia', category: 'Live Broadcast', isTemplateSlot: false },
       { id: 'col-2', name: 'Dhanis Production', category: 'Event Web & Ops', isTemplateSlot: false },
-      { id: 'col-3', name: 'Flow Media', category: 'Live Station', isTemplateSlot: false },
-      { id: 'col-4', name: 'Ace One Radio', category: 'Broadcast Radio', isTemplateSlot: false },
-      { id: 'col-5', name: 'Native Radio', category: 'Broadcast Radio', isTemplateSlot: false },
-      { id: 'col-6', name: 'Numinous Crew', category: 'Editorial Shoot', isTemplateSlot: false },
-      { id: 'col-7', name: 'M4HAKAL', category: 'Concert Archive', isTemplateSlot: false },
-      { id: 'col-8', name: 'The Lucy', category: 'Concert Photo', isTemplateSlot: false },
+      {
+        id: 'col-3',
+        name: 'Flow Media',
+        category: 'Live Station',
+        logoUrl: '/media/logos/brands/flow-media-dark.webp',
+        logoWidth: 560,
+        logoHeight: 196,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-4',
+        name: 'Ace One Radio',
+        category: 'Broadcast Radio',
+        logoUrl: '/media/logos/brands/ace-one-radio.webp',
+        logoWidth: 560,
+        logoHeight: 310,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-5',
+        name: 'Native Radio',
+        category: 'Broadcast Radio',
+        logoUrl: '/media/logos/brands/native-radio.webp',
+        logoWidth: 560,
+        logoHeight: 234,
+        logoSurface: 'dark',
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-6',
+        name: 'Bukanofficial',
+        category: 'Photography Sub-Brand',
+        logoUrl: '/media/logos/brands/bukanofficial-dark.webp',
+        logoWidth: 521,
+        logoHeight: 320,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-7',
+        name: 'M4HAKAL',
+        category: 'Concert Archive',
+        logoUrl: '/media/logos/brands/mahakal-dark.webp',
+        logoWidth: 560,
+        logoHeight: 191,
+        isTemplateSlot: false
+      },
+      {
+        id: 'col-8',
+        name: 'Ningkost Podcast',
+        category: 'Podcast & Shorts',
+        logoUrl: '/media/logos/brands/ningkost-podcast.webp',
+        logoWidth: 301,
+        logoHeight: 320,
+        isTemplateSlot: false
+      },
       { id: 'col-9', name: 'Showklik', category: 'Live Music Event', isTemplateSlot: false },
-      { id: 'col-10', name: 'Ningkost Podcast', category: 'Podcast & Shorts', isTemplateSlot: false }
+      { id: 'col-10', name: 'The Lucy', category: 'Concert Photo', isTemplateSlot: false },
+      { id: 'col-11', name: 'Numinous Crew', category: 'Editorial Shoot', isTemplateSlot: false },
+      { id: 'col-12', name: 'The Gardens', category: 'Live Music Stage', isTemplateSlot: false }
     ]
   },
   sections: [

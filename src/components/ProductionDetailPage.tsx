@@ -117,6 +117,18 @@ export function ProductionDetailPage({
 
           <div className="prd-hero-grid">
             <div className="prd-hero-copy">
+              {page.brandLogo && (
+                <div className="prd-brand-mark">
+                  <img
+                    src={page.brandLogo.src}
+                    alt={page.brandLogo.alt}
+                    width={page.brandLogo.width}
+                    height={page.brandLogo.height}
+                    loading="eager"
+                    data-brand-logo={`prd-${page.slug}`}
+                  />
+                </div>
+              )}
               <span className="prd-role-tag">{loc.role}</span>
               <h1 id="prd-heading" className="prd-h1">
                 {loc.title}

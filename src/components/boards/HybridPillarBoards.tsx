@@ -77,6 +77,59 @@ export function ShowreelBroadcastBoard({ ctx }: { ctx: BoardRenderContext }) {
         <div className="bbr-meta">
           <h3 id={`${project.id}-h`} className="bbr-title">{project.title}</h3>
           <p className="bbr-sub">{project.subtitle}</p>
+          <div className="board-brand-strip print-hide" role="group" aria-label="Broadcast station logos">
+            <button
+              type="button"
+              className={`board-brand-btn${selectedMonitorKey === 'frame1' ? ' is-active' : ''}`}
+              aria-label="Switch monitor to Flow Media camera feed"
+              aria-pressed={selectedMonitorKey === 'frame1'}
+              onClick={() => handleSelectChapter(1)}
+            >
+              <img
+                src="/media/logos/brands/flow-media-light.webp"
+                alt="Flow Media"
+                width={560}
+                height={196}
+                loading="eager"
+                className="board-brand-img"
+                data-brand-logo="01a-flow"
+              />
+            </button>
+            <button
+              type="button"
+              className={`board-brand-btn${selectedMonitorKey === 'frame2' ? ' is-active' : ''}`}
+              aria-label="Switch monitor to Ace One Radio playback feed"
+              aria-pressed={selectedMonitorKey === 'frame2'}
+              onClick={() => handleSelectChapter(2)}
+            >
+              <img
+                src="/media/logos/brands/ace-one-radio.webp"
+                alt="Ace One Radio"
+                width={560}
+                height={310}
+                loading="eager"
+                className="board-brand-img board-brand-img--tall"
+                data-brand-logo="01a-aceone"
+              />
+            </button>
+            <button
+              type="button"
+              className={`board-brand-btn${selectedMonitorKey === 'frame3' ? ' is-active' : ''}`}
+              aria-label="Switch monitor to Native Radio vMix feed"
+              aria-pressed={selectedMonitorKey === 'frame3'}
+              onClick={() => handleSelectChapter(3)}
+            >
+              <img
+                src="/media/logos/brands/native-radio.webp"
+                alt="Native Radio"
+                width={560}
+                height={234}
+                loading="eager"
+                className="board-brand-img"
+                data-brand-logo="01a-native"
+              />
+            </button>
+          </div>
           <div className="bh-kv-lines">
             <div><strong>{copy.client}</strong> {project.clientLabel}</div>
             <div><strong>{copy.role}</strong> {project.role}</div>
@@ -241,6 +294,26 @@ export function PhotoEditorialBoard({
           <div>
             <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
             <p className="b01a-sub">{project.subtitle}</p>
+            <div className="board-brand-strip board-brand-strip--static">
+              <img
+                src="/media/logos/brands/mahakal-light.webp"
+                alt="M4HAKAL"
+                width={560}
+                height={196}
+                loading="eager"
+                className="board-brand-img"
+                data-brand-logo="03a-mahakal"
+              />
+              <img
+                src="/media/logos/brands/bukanofficial-light.webp"
+                alt="Bukanofficial"
+                width={521}
+                height={320}
+                loading="eager"
+                className="board-brand-img board-brand-img--tall"
+                data-brand-logo="03a-bukanofficial"
+              />
+            </div>
           </div>
           <div className="bh-kv-lines">
             <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>
@@ -327,6 +400,19 @@ export function PhotoSeriesBoard({ ctx }: { ctx: BoardRenderContext }) {
           <div>
             <h3 id={`${project.id}-h`} className="bh-serif-title">{project.title}</h3>
             <p className="b01a-sub">{project.subtitle}</p>
+            {project.photographySlug === 'stage' && (
+              <div className="board-brand-strip board-brand-strip--static">
+                <img
+                  src="/media/logos/brands/mahakal-light.webp"
+                  alt="M4HAKAL"
+                  width={560}
+                  height={196}
+                  loading="eager"
+                  className="board-brand-img"
+                  data-brand-logo="03b-mahakal"
+                />
+              </div>
+            )}
           </div>
           <div className="bh-kv-lines">
             <div><strong>{copy.eventLabel}</strong> {project.clientLabel}</div>

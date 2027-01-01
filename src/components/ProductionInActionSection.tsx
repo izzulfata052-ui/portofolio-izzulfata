@@ -73,7 +73,20 @@ export function ProductionInActionSection({
                     <span className="pia-photo-tag">{item.code} &middot; {item.year}</span>
                   </span>
                   <span className="pia-photo-meta">
-                    <strong>{itemLoc.title}</strong>
+                    <span className="pia-photo-head-row">
+                      <strong>{itemLoc.title}</strong>
+                      {item.brandLogo && (
+                        <img
+                          src={item.brandLogo.src}
+                          alt={item.brandLogo.alt}
+                          width={item.brandLogo.width}
+                          height={item.brandLogo.height}
+                          loading="eager"
+                          className="pia-brand-logo"
+                          data-brand-logo={`pia-${item.slug}`}
+                        />
+                      )}
+                    </span>
                     <span className="pia-photo-role">{itemLoc.role}</span>
                     <span className="pia-photo-foot">
                       <span className="pia-photo-counts">{countsLabel}</span>

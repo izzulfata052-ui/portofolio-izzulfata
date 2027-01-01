@@ -3397,3 +3397,128 @@
 .arc-vault-photo-link:hover {
   color: var(--accent-crimson-deep);
 }
+
+/* ==========================================================
+   v35 Official Brand & Station Logos Across Boards & Subpages
+   ========================================================== */
+.board-brand-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-block: 10px 6px;
+}
+.board-brand-strip--static {
+  margin-top: 12px;
+  gap: 12px 20px;
+}
+.board-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: rgba(244, 240, 232, 0.03);
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+.board-brand-btn:hover {
+  opacity: 1;
+  border-color: rgba(244, 240, 232, 0.48);
+  background: rgba(244, 240, 232, 0.07);
+}
+.board-brand-btn.is-active {
+  opacity: 1;
+  border-color: var(--accent-crimson);
+  background: rgba(200, 62, 43, 0.12);
+}
+.board-brand-img {
+  height: 26px;
+  max-width: 112px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.board-brand-img--tall {
+  height: 34px;
+  max-width: 104px;
+}
+.board-brand-strip--static .board-brand-img {
+  height: 32px;
+  max-width: 142px;
+}
+.board-brand-strip--static .board-brand-img--tall {
+  height: 40px;
+  max-width: 112px;
+}
+.board-brand-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+}
+.board-brand-plate--paper {
+  background: #F4F1EA;
+  padding: 8px 12px;
+  border: 1px solid rgba(20, 19, 17, 0.14);
+}
+.board-brand-plate-img {
+  max-height: 54px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pia-photo-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pia-brand-logo {
+  max-height: 24px;
+  max-width: 92px;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.prd-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+.prd-brand-mark img {
+  max-height: 50px;
+  max-width: 190px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pht-brand-lockup {
+  height: clamp(40px, 4.6vw, 58px);
+  width: auto;
+  display: block;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+.pht-shoot-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.pht-shoot-brand {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}

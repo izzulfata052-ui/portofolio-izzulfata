@@ -30,6 +30,17 @@ export function BehanceSectionDivider({ section }: BehanceSectionDividerProps) {
       </div>
 
       <div className="bh-div-right">
+        {section.code === '03' && (
+          <img
+            src="/media/logos/brands/bukanofficial-light.webp"
+            alt="Bukanofficial"
+            width={521}
+            height={320}
+            loading="eager"
+            className="bh-div-brand-mark"
+            data-brand-logo="section-03-bukanofficial"
+          />
+        )}
         <p className="bh-div-disciplines">
           {section.pillItems.join(' \\ ')}
         </p>

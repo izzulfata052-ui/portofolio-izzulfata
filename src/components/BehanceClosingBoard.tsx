@@ -153,7 +153,19 @@ export function BehanceClosingBoard({
             {profile.collaborators.map((item, idx) => (
               <div key={item.id} className="bh-client-cell">
                 {item.logoUrl ? (
-                  <img src={item.logoUrl} alt={item.name} width={120} height={54} loading="lazy" />
+                  <span
+                    className={`bh-client-logo-plate${item.logoSurface === 'dark' ? ' bh-client-logo-plate--dark' : ''}`}
+                    title={item.name}
+                  >
+                    <img
+                      src={item.logoUrl}
+                      alt={item.name}
+                      width={item.logoWidth ?? 160}
+                      height={item.logoHeight ?? 64}
+                      loading="eager"
+                      data-brand-logo={item.id}
+                    />
+                  </span>
                 ) : (
                   <span className={WORDMARK_CLASSES[idx % WORDMARK_CLASSES.length]}>
                     {item.name}

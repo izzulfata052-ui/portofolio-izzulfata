@@ -74,6 +74,7 @@ export interface ProductionPageData {
   heroSrc: string;
   heroWidth: number;
   heroHeight: number;
+  brandLogo?: { src: string; width: number; height: number; alt: string };
   drivePhotoUrl: string;
   driveVideoUrl?: string;
   gear: string[];
@@ -228,6 +229,12 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     heroSrc: '/media/productions/ace-one-radio/02-dscf1953-izzul-playback.webp',
     heroWidth: 1400,
     heroHeight: 788,
+    brandLogo: {
+      src: '/media/logos/brands/ace-one-radio.webp',
+      width: 560,
+      height: 310,
+      alt: 'Ace One Radio'
+    },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/1QGIDiEespkZLEoFUQi-CULYX5tJShTH-',
     driveVideoUrl: 'https://drive.google.com/drive/folders/1Fhn-sj0ESJ44XnAjv2sJkirXT6LyboDA',
     gear: ['Playback Laptop', 'Studio Headphones', 'Radio Broadcast Rack', 'Comms Headset', 'Cue Sheet & Rundown'],
@@ -857,6 +864,12 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     heroSrc: '/media/productions/flow-media/01-dsc01491-pedestal-silhouette.webp',
     heroWidth: 1400,
     heroHeight: 933,
+    brandLogo: {
+      src: '/media/logos/brands/flow-media-light.webp',
+      width: 560,
+      height: 196,
+      alt: 'Flow Media'
+    },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/1zQkoOlmSUKgxCsiKyIYMErjUPXhhSF-F',
     gear: ['Grass Valley Pedestal Cam', 'Teleprompter / Viewfinder', 'Intercom Headset', 'Studio Lighting Grid'],
     en: {
@@ -1407,6 +1420,12 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     heroSrc: '/media/productions/native-radio/01-wa0128-onair-control-wide.webp',
     heroWidth: 1400,
     heroHeight: 788,
+    brandLogo: {
+      src: '/media/logos/brands/native-radio.webp',
+      width: 560,
+      height: 234,
+      alt: 'Native Radio'
+    },
     drivePhotoUrl: 'https://drive.google.com/drive/folders/18CTo2qJlYZrUpIHeEUEU5B3jxVRbKcNk',
     driveVideoUrl: 'https://drive.google.com/drive/folders/1eVliFHsEfqE0Q4lq6Fi2EkndkP7t4Cwy',
     gear: ['vMix Live Switcher', 'Audio Mixing Console', 'Dual-Box Stream Output', 'ON AIR Tally Sign', 'Studio Intercom'],

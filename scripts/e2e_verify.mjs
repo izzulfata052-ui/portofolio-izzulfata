@@ -88,6 +88,8 @@ try {
   await page.waitForTimeout(250);
   await page.locator('#in-production .pia-photo-grid').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(300);
 
@@ -167,7 +169,31 @@ try {
   assert.equal(dhanisHref, 'https://dhanisproduction.vercel.app', `Unexpected 04A demo URL: ${dhanisHref}`);
   const closingHeadingText = (await page.locator('#clients-heading').textContent())?.trim() || '';
   assert.equal(closingHeadingText, 'Projects & Experience', `Expected Projects & Experience heading, got ${closingHeadingText}`);
-  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
+  const homeLogoAudit = await page.evaluate(() => {
+    const check = (sel) => {
+      const els = Array.from(document.querySelectorAll(sel));
+      return {
+        count: els.length,
+        bad: els.filter((i) => !i.complete || i.naturalWidth === 0 || !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src'))
+      };
+    };
+    return {
+      contact: check('#contact [data-brand-logo]'),
+      b01a: check('#proj-01a [data-brand-logo]'),
+      b01b: check('#proj-01b [data-brand-logo]'),
+      sec03: check('#section-03 [data-brand-logo]'),
+      b03a: check('#proj-03a [data-brand-logo]')
+    };
+  });
+  assert.equal(homeLogoAudit.contact.count, 6, `Expected 6 official collaborator logos in #contact, got ${homeLogoAudit.contact.count}`);
+  assert.equal(homeLogoAudit.b01a.count, 3, `Expected 3 station logos in #proj-01a, got ${homeLogoAudit.b01a.count}`);
+  assert.equal(homeLogoAudit.b01b.count, 1, `Expected 1 Ningkost logo in #proj-01b, got ${homeLogoAudit.b01b.count}`);
+  assert.equal(homeLogoAudit.sec03.count, 1, `Expected 1 Bukanofficial mark in #section-03, got ${homeLogoAudit.sec03.count}`);
+  assert.equal(homeLogoAudit.b03a.count, 2, `Expected 2 brand marks in #proj-03a, got ${homeLogoAudit.b03a.count}`);
+  for (const [k, v] of Object.entries(homeLogoAudit)) {
+    assert.deepEqual(v.bad, [], `Broken/unsized brand logos in ${k}: ${v.bad.join(', ')}`);
+  }
+  console.log(`CHECK 2 PASS: #0B0A09 darkroom ground, ${mediaStats.boards} boards, 04B removed, 1 WebGL, 13 official home logos, ${mediaStats.totalImgs}/${mediaStats.totalImgs} imgs`);
 
   // CHECK 3: Auto-crossfade Hero slideshow (4 frames, clean chrome) + Bukanofficial Photograph + Master Showreel MP4
   assert.equal(await page.locator('.hero-tc-readout').count(), 0, 'SMPTE timer next to 2026 must be removed');
@@ -411,7 +437,7 @@ try {
   await page.locator('#in-production').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#in-production .pia-video-bay').count(), 0, 'Redundant .pia-video-bay must be removed from #in-production');
   assert.equal(await page.locator('#in-production .pia-pages-block').count(), 0, 'Duplicate .pia-pages-block must be consolidated into #in-production grid');
-  const piaImgs = await page.locator('#in-production [data-pia-page] img').evaluateAll((els) =>
+  const piaImgs = await page.locator('#in-production [data-pia-page] .pia-photo-media img').evaluateAll((els) =>
     els.map((img) => ({
       ok: img.complete && img.naturalWidth > 0,
       sized: Boolean(img.getAttribute('width') && img.getAttribute('height')),
@@ -420,6 +446,15 @@ try {
   );
   assert.equal(piaImgs.length, 5, `Expected 5 unified production cards in #in-production, got ${piaImgs.length}`);
   assert.ok(piaImgs.every((i) => i.ok && i.sized), `Broken or unsized #in-production cards: ${JSON.stringify(piaImgs)}`);
+  const piaBrandLogos = await page.locator('#in-production [data-pia-page] .pia-brand-logo').evaluateAll((els) =>
+    els.map((img) => ({
+      ok: img.complete && img.naturalWidth > 0,
+      sized: Boolean(img.getAttribute('width') && img.getAttribute('height')),
+      src: img.getAttribute('src')
+    }))
+  );
+  assert.equal(piaBrandLogos.length, 3, `Expected 3 station brand logos in #in-production cards, got ${piaBrandLogos.length}`);
+  assert.ok(piaBrandLogos.every((l) => l.ok && l.sized), `Broken or unsized #in-production logos: ${JSON.stringify(piaBrandLogos)}`);
   for (const urlPath of [
     '/media/reels/bts-evio-vmix-ops.mp4',
     '/media/reels/doc-garis-tangan-pengrajin.mp4',
@@ -876,6 +911,17 @@ try {
     });
     assert.deepEqual(audit.broken, [], `${spec.slug} broken imgs: ${audit.broken.join(', ')}`);
     assert.deepEqual(audit.unsized, [], `${spec.slug} unsized imgs: ${audit.unsized.join(', ')}`);
+    if (spec.slug === 'ace-one-radio' || spec.slug === 'flow-media' || spec.slug === 'native-radio') {
+      const prdLogo = await page.locator('[data-brand-logo]').evaluateAll((els) =>
+        els.map((i) => ({
+          ok: i.complete && i.naturalWidth > 0,
+          sized: Boolean(i.getAttribute('width') && i.getAttribute('height')),
+          src: i.getAttribute('src')
+        }))
+      );
+      assert.equal(prdLogo.length, 1, `${spec.slug} expected 1 hero brand logo, got ${prdLogo.length}`);
+      assert.ok(prdLogo[0].ok && prdLogo[0].sized, `${spec.slug} broken/unsized hero logo: ${JSON.stringify(prdLogo)}`);
+    }
     if (spec.slug === 'native-radio') {
       const natP02Text = (await page.locator('[data-prd-photo="nat-p02"]').textContent()) || '';
       assert.ok(natP02Text.includes('vMix Playback Desk Side Angle'), `Expected Native Radio nat-p02 corrected title, got ${natP02Text}`);
@@ -942,6 +988,15 @@ try {
   await page.waitForSelector('h1.pht-h1');
   assert.equal(new URL(page.url()).pathname, '/photography', 'Expected /photography pathname');
   assert.equal((await page.locator('h1.pht-h1').textContent())?.trim(), 'Bukanofficial Photograph');
+  const phtHubLogo = await page.locator('[data-brand-logo="pht-hub-bukanofficial"]').evaluateAll((els) =>
+    els.map((i) => ({
+      ok: i.complete && i.naturalWidth > 0,
+      sized: Boolean(i.getAttribute('width') && i.getAttribute('height')),
+      src: i.getAttribute('src')
+    }))
+  );
+  assert.equal(phtHubLogo.length, 1, 'Expected Bukanofficial hub logo lockup on /photography');
+  assert.ok(phtHubLogo[0].ok && phtHubLogo[0].sized, `Broken/unsized /photography hub logo: ${JSON.stringify(phtHubLogo)}`);
   assert.equal(await page.locator('[data-pht-frame]').count(), 65, 'Expected 65 verified frames on /photography hub');
 
   await page.evaluate(async () => {

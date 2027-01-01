@@ -218,6 +218,15 @@ export function PhotographyPage({
             </div>
           ) : (
             <div className="arc-hero-body">
+              <img
+                src="/media/logos/brands/bukanofficial-light.webp"
+                alt="Bukanofficial"
+                width={521}
+                height={320}
+                loading="eager"
+                className="pht-brand-lockup"
+                data-brand-logo="pht-hub-bukanofficial"
+              />
               <h1 id="pht-heading" className="pht-h1">
                 {copy.heading}
               </h1>
@@ -348,12 +357,29 @@ export function PhotographyPage({
                     <div key={shoot.id} className="pht-shoot-group">
                       <div className="pht-shoot-head">
                         <div className="pht-shoot-copy">
-                          <h3 className="pht-shoot-title">
-                            {shoot.name}{' '}
-                            <span className="pht-shoot-count">
-                              ({shoot.frames.length})
-                            </span>
-                          </h3>
+                          <div className="pht-shoot-title-row">
+                            <h3 className="pht-shoot-title">
+                              {shoot.name}{' '}
+                              <span className="pht-shoot-count">
+                                ({shoot.frames.length})
+                              </span>
+                            </h3>
+                            {shoot.id === 'mahakal-band' && (
+                              <img
+                                src={
+                                  isDark
+                                    ? '/media/logos/brands/mahakal-light.webp'
+                                    : '/media/logos/brands/mahakal-dark.webp'
+                                }
+                                alt="M4HAKAL"
+                                width={560}
+                                height={isDark ? 196 : 191}
+                                loading="eager"
+                                className="pht-shoot-brand"
+                                data-brand-logo="pht-shoot-mahakal"
+                              />
+                            )}
+                          </div>
                           <p className="pht-shoot-sub">
                             {sLoc.subtitle} &middot; {sLoc.roleNote}
                           </p>

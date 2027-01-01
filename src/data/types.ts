@@ -57,6 +57,9 @@ export interface CollaboratorItem {
   name: string;
   category: string;
   logoUrl?: string;
+  logoWidth?: number;
+  logoHeight?: number;
+  logoSurface?: 'light' | 'dark';
   isTemplateSlot: boolean;
 }
 

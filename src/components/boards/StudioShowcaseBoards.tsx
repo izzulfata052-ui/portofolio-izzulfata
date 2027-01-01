@@ -220,6 +220,17 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       <div className="b02c-top">
         <div className="b02c-left">
           <div className="b02c-copy-pad">
+            <div className="board-brand-plate board-brand-plate--paper">
+              <img
+                src="/media/logos/brands/ningkost-podcast.webp"
+                alt="Podcast Ningkost"
+                width={301}
+                height={320}
+                loading="eager"
+                className="board-brand-plate-img"
+                data-brand-logo="01b-ningkost"
+              />
+            </div>
             <h3 id={`${project.id}-h`} className="b02c-title">{project.title}</h3>
             <p className="b02c-sub">1080&times;1920 Vertical Series &middot; Color Graded</p>
             <div className="bh-kv-lines">

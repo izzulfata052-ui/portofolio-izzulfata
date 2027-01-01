@@ -1854,6 +1854,13 @@
   color: var(--ink-secondary);
 }
 .bh-div-note { font-size: 0.82rem; color: var(--ink-secondary); }
+.bh-div-brand-mark {
+  height: clamp(32px, 3.6vw, 46px);
+  width: auto;
+  display: block;
+  margin-bottom: 6px;
+  object-fit: contain;
+}
 .bh-section-block--darkroom .bh-divider {
   border-top-color: var(--border-dark-strong);
 }
@@ -1890,11 +1897,11 @@
   border-left: 1px solid var(--border-soft);
 }
 @media (min-width: 780px) {
-  .bh-clients-ledger { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .bh-clients-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .bh-client-cell {
-  min-height: 76px;
-  padding: 16px 12px;
+  min-height: 92px;
+  padding: 18px 16px;
   border-right: 1px solid var(--border-soft);
   border-bottom: 1px solid var(--border-soft);
   display: flex;
@@ -1904,7 +1911,29 @@
   color: var(--ink-primary);
   font-size: 0.92rem;
 }
-.bh-client-cell img { max-height: 36px; width: auto; object-fit: contain; }
+.bh-client-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+.bh-client-logo-plate--dark {
+  background: #141311;
+  padding: 9px 16px;
+  border: 1px solid rgba(17, 17, 16, 0.14);
+}
+.bh-client-cell img {
+  max-height: 46px;
+  max-width: 156px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.bh-client-logo-plate--dark img {
+  max-height: 36px;
+  max-width: 132px;
+}
 .wm-client--bold { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
 .wm-client--tracked { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
 .wm-client--serif { font-family: var(--font-serif); font-size: 1.08rem; }

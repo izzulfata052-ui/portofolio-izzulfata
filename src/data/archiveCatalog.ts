@@ -940,10 +940,48 @@ export const DRIVE_FOLDER_GROUPS: DriveFolderGroup[] = [
         noteId: 'Dokumentasi film pendek'
       },
       {
-        name: 'NAMA STASIUN',
+        name: 'NAMA & LOGO STASIUN',
         url: 'https://drive.google.com/drive/folders/18OXBLzWGEq4HdjpQy-5PNCLoNaQVSrXe',
-        noteEn: 'Station identity folder',
-        noteId: 'Folder identitas stasiun'
+        noteEn: 'Ace One Radio, Flow Media & Native Radio logos',
+        noteId: 'Logo resmi Ace One Radio, Flow Media & Native Radio'
+      }
+    ]
+  },
+  {
+    id: 'logos',
+    code: '07',
+    titleEn: 'Brand & Project Logos',
+    titleId: 'Logo Proyek & Brand',
+    folders: [
+      {
+        name: 'Logo personal branding (bukanofficial)',
+        url: 'https://drive.google.com/drive/folders/1lUbiCcakc7J2FmneWMB-MZXFJoSkg2I6',
+        noteEn: 'Official Bukanofficial wordmark assets',
+        noteId: 'Aset logo resmi Bukanofficial'
+      },
+      {
+        name: 'Logo mahakal',
+        url: 'https://drive.google.com/drive/folders/1vnqOSVDpyKbQlqz7JKz-USx8Zel9LSsJ',
+        noteEn: 'M4HAKAL monochrome emblem variants',
+        noteId: 'Varian logo monokrom M4HAKAL'
+      },
+      {
+        name: 'Logo podcast nigkost',
+        url: 'https://drive.google.com/drive/folders/1RqSVTpXG0iOp5_Gkn-jUpLlSIU9RjM58',
+        noteEn: 'Podcast Ningkost official logo',
+        noteId: 'Logo resmi Podcast Ningkost'
+      },
+      {
+        name: 'Logo dhanis production',
+        url: 'https://drive.google.com/drive/folders/1HAlkAp1Al3YqBMZFXP-bhexL_7Ka26BG',
+        noteEn: 'Dhanis Production SVG logo file',
+        noteId: 'Berkas SVG logo Dhanis Production'
+      },
+      {
+        name: 'Logo showklik',
+        url: 'https://drive.google.com/drive/folders/1DcAsZVNkmgRSJ-kWeCEDLt_efXkKl2XU',
+        noteEn: 'Showklik SVG logo file',
+        noteId: 'Berkas SVG logo Showklik'
       }
     ]
   }
