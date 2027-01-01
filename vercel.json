@@ -2,11 +2,11 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/studies", "destination": "/index.html" },
-    { "source": "/archive", "destination": "/index.html" },
-    { "source": "/photography", "destination": "/index.html" },
-    { "source": "/photography/:slug", "destination": "/index.html" },
-    { "source": "/production/:slug", "destination": "/index.html" }
+    { "source": "/studies", "destination": "/" },
+    { "source": "/archive", "destination": "/" },
+    { "source": "/photography", "destination": "/" },
+    { "source": "/photography/:slug", "destination": "/" },
+    { "source": "/production/:slug", "destination": "/" }
   ],
   "headers": [
     {
