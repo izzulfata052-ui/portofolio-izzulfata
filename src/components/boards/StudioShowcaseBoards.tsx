@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
+import { sanitizeHref } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
 import { SlotVisual } from '../SlotVisual';
 import type { BoardRenderContext } from './HybridPillarBoards';
@@ -436,8 +436,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
     title: string;
     duration: string;
     poster: string;
-    videoSrc?: string;
-    embedUrl: string;
+    videoSrc: string;
     driveUrl: string;
     vertical?: boolean;
     posterContain?: boolean;
@@ -449,7 +448,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       title: 'Dokumenter Garis Tangan Pengrajin (Full Uncut)',
       duration: '08:39 FULL',
       poster: '/media/bts/poster-doc-pengrajin.webp',
-      embedUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/preview',
+      videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
       driveUrl: 'https://drive.google.com/file/d/1AcY7AEQ98I9yBSXsaQUaoEpDd2MDCzzt/view'
     },
     {
@@ -460,7 +459,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       duration: '03:31 FULL',
       poster: '/media/ingested/proj-01c/08-poster-kenapa.webp',
       videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
-      embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
       driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
       vertical: true,
       posterContain: true
@@ -470,9 +468,9 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       code: '03',
       shortLabel: 'Sebab Akibat',
       title: 'Sebab Akibat (Short Film · DOP Full)',
-      duration: 'FULL FILM',
+      duration: '06:28 FULL',
       poster: '/media/ingested/proj-01c/05-05-strip3-sebab-akibat-poster.webp',
-      embedUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/preview',
+      videoSrc: '/media/reels/film-sebab-akibat.mp4',
       driveUrl: 'https://drive.google.com/file/d/17JBy9qSQWYGUp5NrcedygsZCsVbFXaG-/view',
       posterContain: true
     },
@@ -481,9 +479,9 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       code: '04',
       shortLabel: 'Harga Sebuah Mimpi',
       title: 'Harga Sebuah Mimpi (Silent Short Film Full)',
-      duration: 'FULL FILM',
+      duration: '19:41 FULL',
       poster: '/media/ingested/proj-01c/06-poster-harga-sebuah-mimpi.webp',
-      embedUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/preview',
+      videoSrc: '/media/reels/film-harga-sebuah-mimpi.mp4',
       driveUrl: 'https://drive.google.com/file/d/18LuoUdMWQHgLxKnYjnLktLuTidE4gb1a/view',
       posterContain: true
     },
@@ -492,9 +490,9 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       code: '05',
       shortLabel: "How's It Going to End",
       title: "How's It Going to End: Finale (AC Full)",
-      duration: 'FULL FILM',
+      duration: '30:28 FULL',
       poster: '/media/ingested/proj-01c/07-poster-hows-it-going-to-end.webp',
-      embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
+      videoSrc: '/media/reels/film-hows-it-going-to-end.mp4',
       driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view',
       posterContain: true
     }
@@ -502,7 +500,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
   const [activeFilmIdx, setActiveFilmIdx] = useState(0);
   const [playingDoc, setPlayingDoc] = useState(false);
   const activeFilm = films[activeFilmIdx] ?? films[0];
-  const safeFilmEmbed = sanitizeVideoEmbedUrl(activeFilm.embedUrl);
   const safeFilmDrive = sanitizeHref(activeFilm.driveUrl);
   return (
     <article id={project.id} className="bh-board bh-board--cream" aria-labelledby={`${project.id}-h`}>
@@ -581,29 +578,18 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               );
             })}
           </div>
-          {playingDoc && (activeFilm.videoSrc || safeFilmEmbed) ? (
+          {playingDoc ? (
             <div className="b02d-doc-playing">
-              {activeFilm.videoSrc ? (
-                <video
-                  key={activeFilm.videoSrc}
-                  src={activeFilm.videoSrc}
-                  poster={activeFilm.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  preload="metadata"
-                  className={`reel-video-el ${activeFilm.vertical ? 'is-vertical' : ''}`}
-                />
-              ) : safeFilmEmbed ? (
-                <iframe
-                  key={safeFilmEmbed}
-                  src={safeFilmEmbed}
-                  title={activeFilm.title}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  className={`b02d-embed-iframe ${activeFilm.vertical ? 'is-vertical' : ''}`}
-                />
-              ) : null}
+              <video
+                key={activeFilm.videoSrc}
+                src={activeFilm.videoSrc}
+                poster={activeFilm.poster}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className={`reel-video-el ${activeFilm.vertical ? 'is-vertical' : ''}`}
+              />
               <div className="b02d-doc-actions">
                 {safeFilmDrive && (
                   <a
@@ -629,7 +615,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                         subtitle: project.title,
                         duration: activeFilm.duration,
                         videoSrc: activeFilm.videoSrc,
-                        embedUrl: activeFilm.videoSrc ? undefined : activeFilm.embedUrl,
                         driveUrl: activeFilm.driveUrl,
                         poster: activeFilm.poster,
                         vertical: activeFilm.vertical
@@ -664,19 +649,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                 aria-label={`${copy.watchDocReel} ${activeFilm.duration}, ${activeFilm.title}`}
                 onClick={() => {
                   playRelayClick(soundEnabled);
-                  const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
-                  if (!activeFilm.videoSrc && isMobileViewport && onOpenTheater) {
-                    onOpenTheater({
-                      title: activeFilm.title,
-                      subtitle: project.title,
-                      duration: activeFilm.duration,
-                      embedUrl: activeFilm.embedUrl,
-                      driveUrl: activeFilm.driveUrl,
-                      poster: activeFilm.poster,
-                      vertical: activeFilm.vertical
-                    });
-                    return;
-                  }
                   setPlayingDoc(true);
                 }}
               >
@@ -709,7 +681,6 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                         subtitle: project.title,
                         duration: activeFilm.duration,
                         videoSrc: activeFilm.videoSrc,
-                        embedUrl: activeFilm.videoSrc ? undefined : activeFilm.embedUrl,
                         driveUrl: activeFilm.driveUrl,
                         poster: activeFilm.poster,
                         vertical: activeFilm.vertical

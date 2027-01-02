@@ -254,7 +254,18 @@ export function ProductionDetailPage({
 
               <article className="prd-output-card">
                 <div className="prd-output-stage">
-                  {playingOutput && safeEmbed ? (
+                  {playingOutput && out.videoSrc ? (
+                    <video
+                      key={out.videoSrc}
+                      src={out.videoSrc}
+                      poster={out.poster}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      className="prd-output-video"
+                    />
+                  ) : playingOutput && safeEmbed ? (
                     <iframe
                       key={safeEmbed}
                       src={safeEmbed}
@@ -283,7 +294,7 @@ export function ProductionDetailPage({
                           playRelayClick(soundEnabled);
                           setPlayingId(null);
                           const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
-                          if (isMobileViewport && onOpenTheater && safeEmbed) {
+                          if (!out.videoSrc && isMobileViewport && onOpenTheater && safeEmbed) {
                             onOpenTheater({
                               title: outLoc.title,
                               subtitle: loc.title,
@@ -291,7 +302,7 @@ export function ProductionDetailPage({
                               embedUrl: out.embedUrl,
                               driveUrl: out.driveUrl,
                               poster: out.poster,
-                              vertical: out.height > out.width
+                              vertical: false
                             });
                             return;
                           }
@@ -335,10 +346,11 @@ export function ProductionDetailPage({
                             title: outLoc.title,
                             subtitle: loc.title,
                             duration: out.duration,
-                            embedUrl: out.embedUrl,
+                            videoSrc: out.videoSrc,
+                            embedUrl: out.videoSrc ? undefined : out.embedUrl,
                             driveUrl: out.driveUrl,
                             poster: out.poster,
-                            vertical: out.height > out.width
+                            vertical: false
                           });
                         }}
                       >
@@ -431,6 +443,7 @@ export function ProductionDetailPage({
                             aria-label={`${copy.playVideo} ${vid.duration}, ${vloc.title}`}
                             onClick={() => {
                               playRelayClick(soundEnabled);
+                              setPlayingOutput(false);
                               setPlayingId(vid.id);
                             }}
                           >

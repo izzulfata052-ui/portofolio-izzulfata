@@ -150,7 +150,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     aspectLabel: '16:9 FULL',
     src: '/media/archive/arc-v02-kismis.webp',
     videoSrc: '/media/reels/arc-drama-radio-kismis.mp4',
-    embedUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview',
     driveUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/view',
     duration: '20:55 FULL',
     en: {
@@ -158,7 +157,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tag: 'AUDIO DRAMA · FULL',
       project: 'Manaprodsi x Matekstosi Joint Practice',
       role: 'Broadcast Production Credit',
-      caption: 'Complete uncut 20:55 broadcast episode streamed directly from Google Drive (Ace One Radio joint production).',
+      caption: 'Complete uncut 20:55 broadcast episode playable directly here (Ace One Radio joint production; original master backed up on Drive).',
       alt: 'Title card frame from Drama Radio KISMIS Episode Bagandang Nyiru'
     },
     idText: {
@@ -166,7 +165,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tag: 'DRAMA AUDIO · FULL',
       project: 'Praktik Gabungan Manaprodsi x Matekstosi',
       role: 'Kredit Produksi Broadcast',
-      caption: 'Episode penuh 20:55 tanpa potongan langsung dari Google Drive (produksi gabungan Ace One Radio).',
+      caption: 'Episode penuh 20:55 tanpa potongan langsung bisa diputar di sini (produksi gabungan Ace One Radio; master asli tersimpan di Drive).',
       alt: 'Frame judul Drama Radio KISMIS Episode Bagandang Nyiru'
     }
   },
@@ -500,15 +499,14 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     aspectLabel: '16:9 FULL',
     src: '/media/archive/arc-v04-podcast-16x9.webp',
     videoSrc: '/media/reels/arc-podcast-ningkost-16x9.mp4',
-    embedUrl: 'https://drive.google.com/file/d/1Ob7XLO6VmWuDs9iJGO9gMgzwJHWFN5rm/preview',
     driveUrl: 'https://drive.google.com/file/d/1Ob7XLO6VmWuDs9iJGO9gMgzwJHWFN5rm/view',
-    duration: '11:45 FULL',
+    duration: '11:46 FULL',
     en: {
       title: 'Podcast Ningkost Eps 1: Rooftop Full Episode',
       tag: 'GRADED · FULL',
       project: 'Podcast Ningkost Eps 1 "Gacoan"',
       role: 'Video Editor & Colorist',
-      caption: 'Complete uncut 11:45 graded 16:9 rooftop episode streamed directly from Google Drive.',
+      caption: 'Complete uncut 11:46 graded 16:9 rooftop episode playable directly here (original master backed up on Drive).',
       alt: 'Wide sunset rooftop frame of two hosts recording Podcast Ningkost with audio mixer on the table'
     },
     idText: {
@@ -516,7 +514,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tag: 'GRADED · FULL',
       project: 'Podcast Ningkost Eps 1 "Gacoan"',
       role: 'Editor Video & Colorist',
-      caption: 'Episode penuh 11:45 tanpa potongan dalam rasio 16:9 hasil color grading langsung dari Google Drive.',
+      caption: 'Episode penuh 11:46 tanpa potongan dalam rasio 16:9 hasil color grading, langsung bisa diputar di sini (master asli di Drive).',
       alt: 'Frame lebar senja di rooftop dua pembawa acara merekam Podcast Ningkost dengan mixer audio'
     }
   },
@@ -528,15 +526,15 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     year: '2025',
     aspectLabel: '16:9 FULL',
     src: '/media/archive/arc-v05-ngobrol-film.webp',
-    embedUrl: 'https://drive.google.com/file/d/18dLYAAamx_ngoYDL5KoBkHcN_XVBvun4/preview',
+    videoSrc: '/media/reels/arc-ngobrol-film-full.mp4',
     driveUrl: 'https://drive.google.com/file/d/18dLYAAamx_ngoYDL5KoBkHcN_XVBvun4/view',
-    duration: 'FULL',
+    duration: '12:15 FULL',
     en: {
       title: 'Ngobrol Film (18 March 2025)',
       tag: 'TALKSHOW · FULL',
       project: 'STMM MMTC Broadcast Talkshow',
       role: 'Broadcast & Video Production Crew',
-      caption: 'Complete uncut broadcast talkshow master (596.3 MB on Google Drive) recorded 18 March 2025.',
+      caption: 'Complete uncut 12:15 broadcast talkshow playable directly here (596.3 MB master backed up on Drive).',
       alt: 'Title card slate for Ngobrol Film STMM MMTC broadcast talkshow 18 March 2025'
     },
     idText: {
@@ -544,7 +542,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tag: 'TALKSHOW · FULL',
       project: 'Program Talkshow Broadcast STMM MMTC',
       role: 'Kru Produksi Broadcast & Video',
-      caption: 'Master program talkshow utuh tanpa potongan (596,3 MB di Google Drive) rekaman 18 Maret 2025.',
+      caption: 'Program talkshow utuh 12:15 tanpa potongan langsung bisa diputar di sini (master 596,3 MB di Drive).',
       alt: 'Slate judul program talkshow broadcast STMM MMTC Ngobrol Film 18 Maret 2025'
     }
   },

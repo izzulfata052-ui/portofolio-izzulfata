@@ -320,16 +320,7 @@ export function ArchivePage({
                 return (
                   <article key={item.id} className="arc-video-card" data-arc-item="video">
                     <div className="arc-video-stage">
-                      {isPlaying && safeEmbed ? (
-                        <iframe
-                          key={safeEmbed}
-                          src={safeEmbed}
-                          title={loc.title}
-                          allow="autoplay; fullscreen"
-                          allowFullScreen
-                          className="arc-embed-iframe"
-                        />
-                      ) : isPlaying && item.videoSrc ? (
+                      {isPlaying && item.videoSrc ? (
                         <video
                           key={item.videoSrc}
                           src={item.videoSrc}
@@ -339,6 +330,15 @@ export function ArchivePage({
                           playsInline
                           preload="metadata"
                           className={`arc-video-el ${item.vertical ? 'is-vertical' : ''}`}
+                        />
+                      ) : isPlaying && safeEmbed ? (
+                        <iframe
+                          key={safeEmbed}
+                          src={safeEmbed}
+                          title={loc.title}
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          className="arc-embed-iframe"
                         />
                       ) : (
                         <>
@@ -358,7 +358,7 @@ export function ArchivePage({
                             onClick={() => {
                               playRelayClick(soundEnabled);
                               const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
-                              if (safeEmbed && isMobileViewport && onOpenTheater) {
+                              if (!item.videoSrc && safeEmbed && isMobileViewport && onOpenTheater) {
                                 onOpenTheater({
                                   title: loc.title,
                                   subtitle: `${loc.project} \u00b7 ${loc.role}`,
@@ -413,8 +413,8 @@ export function ArchivePage({
                                   title: loc.title,
                                   subtitle: `${loc.project} \u00b7 ${loc.role}`,
                                   duration: item.duration,
-                                  videoSrc: safeEmbed ? undefined : item.videoSrc,
-                                  embedUrl: safeEmbed ? item.embedUrl : undefined,
+                                  videoSrc: item.videoSrc,
+                                  embedUrl: item.videoSrc ? undefined : item.embedUrl,
                                   driveUrl: item.driveUrl,
                                   poster: item.src,
                                   vertical: item.vertical

@@ -39,6 +39,7 @@ import {
   type Locale
 } from './i18n/translations';
 import { playRelayClick } from './utils/studioSound';
+import { installGlobalMediaCoordinator, pauseAllVideos } from './utils/mediaCoordinator';
 
 const ArchivePage = lazy(() => import('./components/ArchivePage'));
 const StudiesPage = lazy(() => import('./components/StudiesPage'));
@@ -100,6 +101,13 @@ export function App() {
   const [activeSectionId, setActiveSectionId] = useState('top');
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const copy = UI_COPY[locale];
+
+  useEffect(() => installGlobalMediaCoordinator(), []);
+
+  const handleOpenTheater = (video: TheaterVideoRequest) => {
+    pauseAllVideos();
+    setTheaterVideo(video);
+  };
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -439,7 +447,7 @@ export function App() {
             onNavigateArchive={() => handleNavigateRoute('archive')}
             onNavigateStudies={() => handleNavigateRoute('studies')}
             onOpenCv={() => setCvOpen(true)}
-            onOpenTheater={setTheaterVideo}
+            onOpenTheater={handleOpenTheater}
           />
         </Suspense>
       ) : routeState.kind === 'photography' ? (
@@ -480,7 +488,7 @@ export function App() {
             onNavigatePhotography={() => handleNavigatePhotography()}
             onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
-            onOpenTheater={setTheaterVideo}
+            onOpenTheater={handleOpenTheater}
           />
         </Suspense>
       ) : routeState.kind === 'studies' ? (
@@ -500,7 +508,7 @@ export function App() {
             onNavigatePhotography={() => handleNavigatePhotography()}
             onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
-            onOpenTheater={setTheaterVideo}
+            onOpenTheater={handleOpenTheater}
           />
         </Suspense>
       ) : (
@@ -512,7 +520,7 @@ export function App() {
               soundEnabled={soundEnabled}
               copy={copy.hero}
               theaterLabel={copy.boards.watchTheater}
-              onOpenTheater={setTheaterVideo}
+              onOpenTheater={handleOpenTheater}
             />
 
             <BrandMarqueeRibbon
@@ -581,7 +589,7 @@ export function App() {
                         copy={copy.boards}
                         onOpenDossier={(proj) => setDossierProjectId(proj.id)}
                         onOpenPhotography={handleNavigatePhotography}
-                        onOpenTheater={setTheaterVideo}
+                        onOpenTheater={handleOpenTheater}
                       />
                     ))}
                   </div>

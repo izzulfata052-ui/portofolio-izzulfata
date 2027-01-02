@@ -210,7 +210,7 @@ export const PRODUCTION_STUDIES: ProductionStudyItem[] = [
     year: '2025 - 2026',
     videoSrc: '/media/reels/doc-garis-tangan-pengrajin.mp4',
     videoPoster: '/media/bts/poster-doc-pengrajin.webp',
-    videoDuration: '0:18',
+    videoDuration: '08:39 FULL',
     gear: ['Mirrorless Cinema Rig', 'Tripod & Gimbal', 'Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut', '1080x1920 Vertical Pipeline'],
     archiveCat: 'crew',
     en: {

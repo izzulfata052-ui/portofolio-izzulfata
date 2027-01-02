@@ -516,7 +516,7 @@ try {
   assert.ok(r02aAlgo.includes('motion-algoritma-scroll.mp4'), `Unexpected 02A Algoritma Scroll src: ${r02aAlgo}`);
   await page.locator('#proj-02a .reel-close-btn').click();
 
-  // Mobile 390x844 geometry & Theater modal check on 01B
+  // Mobile 390x844 geometry & Theater modal check on 01B + Global Single-Active-Video Auto-Pause
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
@@ -531,7 +531,55 @@ try {
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-video-theater="true"]').count(), 0);
   await page.setViewportSize({ width: 1360, height: 900 });
-  console.log('CHECK 12 PASS: 01B (3 native Shorts) & 02A (2 native Motion masters) + VideoTheaterModal + mobile 9:16 ratio verified');
+
+  // Global single-active-video auto-pause check (Hero -> 01B -> 01C Garis Tangan -> 02A -> Theater)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.bh-stmt-btn--primary').click();
+  await page.waitForSelector('.bh-pgm-video');
+  await page.evaluate(() => {
+    const hv = document.querySelector('.bh-pgm-video');
+    if (hv) { hv.muted = true; hv.play().catch(() => {}); }
+  });
+  await page.waitForTimeout(150);
+  await page.locator('#proj-01b').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01b .reel-play-overlay').click();
+  await page.waitForSelector('#proj-01b video.reel-video-el');
+  await page.evaluate(() => {
+    const v = document.querySelector('#proj-01b video.reel-video-el');
+    if (v) { v.muted = true; v.dispatchEvent(new Event('play', { bubbles: false })); }
+  });
+  assert.equal(await page.evaluate(() => document.querySelector('.bh-pgm-video')?.paused), true, 'Hero showreel must auto-pause when 01B starts playing');
+
+  await page.locator('#proj-01c').scrollIntoViewIfNeeded();
+  await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Garis Tangan' }).click();
+  await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
+  await page.waitForSelector('#proj-01c video.reel-video-el');
+  assert.equal(await page.locator('#proj-01c iframe').count(), 0, '01C Garis Tangan must play native MP4 with zero Drive iframe');
+  const docSrc = (await page.locator('#proj-01c video.reel-video-el').getAttribute('src')) || '';
+  assert.ok(docSrc.includes('doc-garis-tangan-pengrajin.mp4'), `Unexpected 01C doc src: ${docSrc}`);
+  await page.evaluate(() => {
+    const v = document.querySelector('#proj-01c video.reel-video-el');
+    if (v) { v.muted = true; v.dispatchEvent(new Event('play', { bubbles: false })); }
+  });
+  assert.equal(await page.evaluate(() => document.querySelector('#proj-01b video.reel-video-el')?.paused), true, '01B video must auto-pause when 01C starts playing');
+
+  await page.locator('#proj-02a').scrollIntoViewIfNeeded();
+  await page.locator('#proj-02a .reel-play-overlay').click();
+  await page.waitForSelector('#proj-02a video.reel-video-el');
+  await page.evaluate(() => {
+    const v = document.querySelector('#proj-02a video.reel-video-el');
+    if (v) { v.muted = true; v.dispatchEvent(new Event('play', { bubbles: false })); }
+  });
+  assert.equal(await page.evaluate(() => document.querySelector('#proj-01c video.reel-video-el')?.paused), true, '01C video must auto-pause when 02A starts playing');
+  await page.locator('[data-theater-trigger="02a"]').click();
+  await page.waitForSelector('[data-video-theater="true"] video.vt-video');
+  assert.equal(await page.locator('#proj-02a video.reel-video-el').count(), 0, '02A inline player must close when opened in Theater');
+  await page.keyboard.press('Escape');
+  await page.locator('#proj-01c .b02d-doc-close').click();
+  await page.locator('#proj-01b .reel-close-btn').click();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.bh-reel-stop:not(.bh-reel-theater)').click();
+  console.log('CHECK 12 PASS: 01B/01C/02A native MP4s + VideoTheaterModal + mobile 9:16 + global single-video auto-pause verified');
 
   // CHECK 18: Unified #in-production (5 clickable production cards only, zero redundant video bay or duplicate pages block) + 0:45 Hero Showreel
   const heroReelText = await page.locator('.bh-stmt-btn--primary').textContent();
@@ -561,6 +609,9 @@ try {
     '/media/reels/bts-evio-vmix-ops.mp4',
     '/media/reels/doc-garis-tangan-pengrajin.mp4',
     '/media/reels/film-kenapa-wrap-lagi.mp4',
+    '/media/reels/film-sebab-akibat.mp4',
+    '/media/reels/film-harga-sebuah-mimpi.mp4',
+    '/media/reels/film-hows-it-going-to-end.mp4',
     '/media/reels/concert-mahakal-lotm.mp4'
   ]) {
     const r = await fetch(new URL(urlPath, BASE_URL).href, { method: 'HEAD' });
@@ -742,16 +793,18 @@ try {
   await page.locator('[data-arc-media="all"]').click();
   await expectCounts(4, 13);
 
-  // Confirm Ngobrol Film full card exists + Play Drama Radio KISMIS full Drive /preview iframe + HEAD check 3 local MP4s
+  // Confirm Ngobrol Film full card exists + Play Drama Radio KISMIS native MP4 (zero Drive iframe) + HEAD check 4 local MP4s
   assert.equal(await page.locator('.arc-video-card', { hasText: 'Ngobrol Film' }).count(), 1, 'Expected Ngobrol Film video card in /archive');
   await page.locator('.arc-video-card', { hasText: 'KISMIS' }).locator('.reel-play-overlay').click();
-  await page.waitForSelector('.arc-video-stage iframe.arc-embed-iframe');
-  const kismisEmbedSrc = (await page.locator('.arc-video-stage iframe.arc-embed-iframe').getAttribute('src')) || '';
-  assert.ok(kismisEmbedSrc.includes('1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview'), `Unexpected KISMIS embed src: ${kismisEmbedSrc}`);
+  await page.waitForSelector('.arc-video-stage video.arc-video-el');
+  assert.equal(await page.locator('.arc-video-stage iframe').count(), 0, '/archive must play native MP4 with zero Drive iframe');
+  const kismisVideoSrc = (await page.locator('.arc-video-stage video.arc-video-el').getAttribute('src')) || '';
+  assert.ok(kismisVideoSrc.includes('arc-drama-radio-kismis.mp4'), `Unexpected KISMIS video src: ${kismisVideoSrc}`);
   for (const urlPath of [
     '/media/reels/arc-drama-radio-kismis.mp4',
     '/media/reels/arc-bbc-studio-visit.mp4',
-    '/media/reels/arc-podcast-ningkost-16x9.mp4'
+    '/media/reels/arc-podcast-ningkost-16x9.mp4',
+    '/media/reels/arc-ngobrol-film-full.mp4'
   ]) {
     const r = await fetch(new URL(urlPath, BASE_URL).href, { method: 'HEAD' });
     assert.equal(r.status, 200, `${urlPath} returned HTTP ${r.status}`);
@@ -988,10 +1041,21 @@ try {
     assert.ok(outDriveHref.includes(spec.outputId), `${spec.slug} unexpected output Drive URL: ${outDriveHref}`);
     if (spec.slug === 'evio-multimedia') {
       await page.locator('[data-prd-output-play="true"]').click();
-      await page.waitForSelector('iframe.prd-embed-iframe');
-      const evioEmbedSrc = (await page.locator('iframe.prd-embed-iframe').getAttribute('src')) || '';
-      assert.ok(evioEmbedSrc.includes(`${spec.outputId}/preview`), `Unexpected Evio output embed src: ${evioEmbedSrc}`);
+      await page.waitForSelector('video.prd-output-video');
+      assert.equal(await page.locator('iframe.prd-embed-iframe').count(), 0, 'Evio output must play native MP4 with zero Drive iframe');
+      const evioVideoSrc = (await page.locator('video.prd-output-video').getAttribute('src')) || '';
+      assert.ok(evioVideoSrc.includes('prd-evio-simpro-cut.mp4'), `Unexpected Evio output video src: ${evioVideoSrc}`);
       await page.locator('[data-prd-output-close="true"]').click();
+    }
+    for (const outMp4 of [
+      '/media/reels/prd-evio-simpro-cut.mp4',
+      '/media/reels/prd-flow-onair-cut.mp4',
+      '/media/reels/prd-native-bulletin-cut.mp4'
+    ]) {
+      if (spec.slug === 'evio-multimedia') {
+        const rr = await fetch(new URL(outMp4, BASE_URL).href, { method: 'HEAD' });
+        assert.equal(rr.status, 200, `${outMp4} returned HTTP ${rr.status}`);
+      }
     }
     if (spec.videos === 0) {
       assert.equal(await page.locator('.prd-videos').count(), 0, `${spec.slug} must omit video section when 0 videos`);

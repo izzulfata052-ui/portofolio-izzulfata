@@ -58,7 +58,8 @@ export interface ProductionPhotoItem {
 export interface ProductionProgramOutput {
   id: string;
   duration: string;
-  embedUrl: string;
+  videoSrc?: string;
+  embedUrl?: string;
   driveUrl: string;
   poster: string;
   width: number;
@@ -167,11 +168,11 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     driveVideoBtn: 'Open Video Folder (Drive)',
     driveRootBtn: 'All Drive Folders',
     outputHeading: 'Full Program Output',
-    outputSub: 'Watch the finished broadcast or film straight from Google Drive before scrolling through the behind-the-scenes shots below.',
-    watchFullLabel: 'Watch Full Output',
+    outputSub: 'Watch the finished broadcast or film right here before scrolling through the behind-the-scenes shots below.',
+    watchFullLabel: 'Watch Output',
     openDriveFullLabel: 'Open Full Video in Drive',
-    outputBadgeLabel: 'FULL UNCUT',
-    outputUnit: 'full output'
+    outputBadgeLabel: 'PROGRAM VIDEO',
+    outputUnit: 'program video'
   },
   id: {
     backToMonograph: 'Kembali ke Monograf',
@@ -209,12 +210,12 @@ export const PRODUCTION_PAGE_COPY: Record<Locale, ProductionPageUiCopy> = {
     drivePhotoBtn: 'Buka Folder Foto (Drive)',
     driveVideoBtn: 'Buka Folder Video (Drive)',
     driveRootBtn: 'Semua Folder Drive',
-    outputHeading: 'Hasil Tayangan Penuh',
-    outputSub: 'Tonton hasil siaran atau film lengkapnya dulu langsung dari Google Drive, baru cek foto dan video di balik layarnya di bawah.',
-    watchFullLabel: 'Tonton Tayangan Penuh',
+    outputHeading: 'Hasil Tayangan Program',
+    outputSub: 'Tonton hasil siaran atau filmnya langsung di sini tanpa pindah aplikasi, baru cek foto dan video di balik layarnya di bawah.',
+    watchFullLabel: 'Putar Tayangan',
     openDriveFullLabel: 'Buka Video Penuh di Drive',
-    outputBadgeLabel: 'FULL UTUH',
-    outputUnit: 'tayangan penuh'
+    outputBadgeLabel: 'VIDEO PROGRAM',
+    outputUnit: 'video program'
   }
 };
 
@@ -259,7 +260,7 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     programOutput: {
       id: 'ace-out-kismis',
       duration: '20:55 FULL',
-      embedUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/preview',
+      videoSrc: '/media/reels/arc-drama-radio-kismis.mp4',
       driveUrl: 'https://drive.google.com/file/d/1xv2WzEymSEC2mEm5VZWgSa7cIjJtPuJ1/view',
       poster: '/media/productions/ace-one-radio/output-kismis-poster.webp',
       width: 1280,
@@ -268,14 +269,14 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
         title: 'Drama Radio "KISMIS": Episode Bagandang Nyiru',
         tag: 'AUDIO DRAMA · FULL',
         role: 'Playback Operator (VT, Bumper & Audio Cueing)',
-        caption: 'Complete 20:55 joint practice broadcast (Manaprodsi x Matekstosi) served straight from KARYA YANG SAYA HASILKAN / VIDEO with no cuts.',
+        caption: 'Complete uncut 20:55 joint practice broadcast (Manaprodsi x Matekstosi) playable directly here; original master backed up on Drive.',
         alt: 'Moonlit road visual scene with audio spectrum from Drama Radio KISMIS Episode Bagandang Nyiru'
       },
       idText: {
         title: 'Drama Radio "KISMIS": Episode Bagandang Nyiru',
         tag: 'DRAMA RADIO · FULL',
         role: 'Operator Playback (Cueing VT, Bumper & Audio)',
-        caption: 'Tayangan penuh 20:55 praktik gabungan Manaprodsi x Matekstosi langsung dari folder KARYA YANG SAYA HASILKAN / VIDEO tanpa potongan.',
+        caption: 'Tayangan penuh 20:55 praktik gabungan Manaprodsi x Matekstosi langsung bisa diputar di sini; master asli tersimpan di Drive.',
         alt: 'Adegan visual jalan diterangi lentera dengan spektrum audio dari Drama Radio KISMIS Episode Bagandang Nyiru'
       }
     },
@@ -525,24 +526,24 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     },
     programOutput: {
       id: 'evio-out-simpro',
-      duration: 'FULL STREAM',
-      embedUrl: 'https://drive.google.com/file/d/1lQgRouk71DUlgsyud2N5EdG55MshysT8/preview',
+      duration: '06:00 CUT \u00b7 01:47:48 FULL',
+      videoSrc: '/media/reels/prd-evio-simpro-cut.mp4',
       driveUrl: 'https://drive.google.com/file/d/1lQgRouk71DUlgsyud2N5EdG55MshysT8/view',
       poster: '/media/productions/evio-multimedia/01-img2589-simulation-hall.webp',
       width: 1400,
       height: 788,
       en: {
         title: 'SIMPRO Evio Multimedia Batch #4 (Kelompok B)',
-        tag: 'LIVESTREAM · FULL',
+        tag: 'LIVESTREAM · 6 MIN CUT',
         role: 'vMix Operator & Stream Operator',
-        caption: 'Complete uncut livestream output recorded during the Evio Multimedia Batch #4 simulation production (1.01 GB master stored on Google Drive).',
+        caption: 'Direct 6-minute active broadcast cut playable right here; complete 1h 47m uncut master (1.01 GB) linked on Google Drive.',
         alt: 'Wide simulation hall production view from Evio Multimedia Batch 4 livestream setup'
       },
       idText: {
         title: 'SIMPRO Evio Multimedia Batch #4 (Kelompok B)',
-        tag: 'LIVESTREAM · FULL',
+        tag: 'LIVESTREAM · CUPLIKAN 6 MENIT',
         role: 'Operator vMix & Operator Stream',
-        caption: 'Hasil siaran langsung penuh tanpa potongan dari simulasi produksi Evio Multimedia Batch #4 (master 1,01 GB di Google Drive).',
+        caption: 'Potongan 6 menit siaran aktif langsung bisa diputar di sini; arsip penuh 1 jam 47 menit (1,01 GB) tersedia di Google Drive.',
         alt: 'Foto lebar aula simulasi produksi siaran langsung Evio Multimedia Batch 4'
       }
     },
@@ -899,24 +900,24 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     },
     programOutput: {
       id: 'flow-out-onair',
-      duration: 'FULL STREAM',
-      embedUrl: 'https://drive.google.com/file/d/1wdHTa09Yqn9qfONiamMKQPPQkB5ET_RC/preview',
+      duration: '06:00 CUT \u00b7 01:05:09 FULL',
+      videoSrc: '/media/reels/prd-flow-onair-cut.mp4',
       driveUrl: 'https://drive.google.com/file/d/1wdHTa09Yqn9qfONiamMKQPPQkB5ET_RC/view',
       poster: '/media/productions/flow-media/06-dsc01527-stage-drama.webp',
       width: 1400,
       height: 933,
       en: {
         title: 'ON AIR Flow Media: TKP - Tawa Kejadian Perkara',
-        tag: 'ON AIR · FULL',
+        tag: 'ON AIR · 6 MIN CUT',
         role: 'Camera Person (Grass Valley Pedestal)',
-        caption: 'Full uncut broadcast recording from the joint practice ON AIR Flow Media (Manaprodsi x Matekstosi 2), 1.63 GB master on Google Drive.',
+        caption: 'Direct 6-minute live show cut playable right here; complete 1h 05m broadcast master (1.63 GB) linked on Google Drive.',
         alt: 'Live studio comedy drama stage set during ON AIR Flow Media broadcast production'
       },
       idText: {
         title: 'ON AIR Flow Media: TKP - Tawa Kejadian Perkara',
-        tag: 'ON AIR · FULL',
+        tag: 'ON AIR · CUPLIKAN 6 MENIT',
         role: 'Camera Person (Pedestal Grass Valley)',
-        caption: 'Rekaman penuh tanpa potongan dari praktik gabungan ON AIR Flow Media (Manaprodsi x Matekstosi 2), master 1,63 GB di Google Drive.',
+        caption: 'Potongan 6 menit siaran aktif langsung bisa diputar di sini; arsip penuh 1 jam 05 menit (1,63 GB) tersedia di Google Drive.',
         alt: 'Panggung drama komedi studio saat siaran langsung ON AIR Flow Media'
       }
     },
@@ -1120,8 +1121,8 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     },
     programOutput: {
       id: 'higte-out-film',
-      duration: 'FULL FILM',
-      embedUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/preview',
+      duration: '30:28 FULL',
+      videoSrc: '/media/reels/film-hows-it-going-to-end.mp4',
       driveUrl: 'https://drive.google.com/file/d/1dSq01w1knCzz1xFfTJ-LYViaWsNuhxJ4/view',
       poster: '/media/ingested/proj-01c/07-poster-hows-it-going-to-end.webp',
       width: 960,
@@ -1130,14 +1131,14 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
         title: "HOW'S IT GOING TO END: Finale",
         tag: 'SHORT FILM · FULL',
         role: 'Assistant Camera (Rigging, Focus & Slate)',
-        caption: 'Full uncut short film finale (2.52 GB master on Google Drive) from the Numinous Production crew.',
+        caption: 'Complete uncut 30:28 short film playable directly here; original 2.52 GB master backed up on Google Drive.',
         alt: "Official poster for How's It Going to End (2026) by Numinous Production"
       },
       idText: {
         title: "HOW'S IT GOING TO END: Finale",
         tag: 'FILM PENDEK · FULL',
         role: 'Asisten Kamera (Rigging, Fokus & Slate)',
-        caption: 'Film pendek utuh tanpa potongan (master 2,52 GB di Google Drive) karya tim Numinous Production.',
+        caption: 'Film pendek utuh 30:28 tanpa potongan langsung bisa diputar di sini; master asli 2,52 GB tersimpan di Google Drive.',
         alt: "Poster resmi film How's It Going to End (2026) karya Numinous Production"
       }
     },
@@ -1462,24 +1463,24 @@ export const PRODUCTION_PAGES: ProductionPageData[] = [
     },
     programOutput: {
       id: 'nat-out-onair',
-      duration: 'FULL STREAM',
-      embedUrl: 'https://drive.google.com/file/d/1NU8wonDcxeK08zF17DWQm4S7AO84t_Yk/preview',
+      duration: '06:00 CUT \u00b7 01:04:27 FULL',
+      videoSrc: '/media/reels/prd-native-bulletin-cut.mp4',
       driveUrl: 'https://drive.google.com/file/d/1NU8wonDcxeK08zF17DWQm4S7AO84t_Yk/view',
       poster: '/media/productions/native-radio/01-wa0128-onair-control-wide.webp',
       width: 1400,
       height: 788,
       en: {
         title: 'ON AIR Kelompok 2: News Bulletin Radio',
-        tag: 'NEWS BULLETIN · FULL',
+        tag: 'NEWS BULLETIN · 6 MIN CUT',
         role: 'vMix Operator & Control Room Playback',
-        caption: 'Complete uncut broadcast stream from Native Radio Kelompok 2 News Bulletin Radio (511 MB master on Google Drive).',
+        caption: 'Direct 6-minute bulletin broadcast cut playable right here; complete 1h 04m master (511 MB) linked on Google Drive.',
         alt: 'Wide ON AIR control room view at Native Radio during live broadcast session'
       },
       idText: {
         title: 'ON AIR Kelompok 2: News Bulletin Radio',
-        tag: 'BULETIN BERITA · FULL',
+        tag: 'BULETIN BERITA · CUPLIKAN 6 MENIT',
         role: 'Operator vMix & Playback Ruang Kontrol',
-        caption: 'Hasil siaran penuh tanpa potongan dari program News Bulletin Radio Kelompok 2 Native Radio (master 511 MB di Google Drive).',
+        caption: 'Potongan 6 menit siaran buletin aktif langsung bisa diputar di sini; arsip penuh 1 jam 04 menit (511 MB) tersedia di Google Drive.',
         alt: 'Pandangan lebar ruang kontrol ON AIR Native Radio saat siaran langsung'
       }
     },
