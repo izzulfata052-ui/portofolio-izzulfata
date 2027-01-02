@@ -13,6 +13,7 @@ import { EditorialWorksIndex } from './components/EditorialWorksIndex';
 import { FloatingChapterNav } from './components/FloatingChapterNav';
 import { ProductionInActionSection } from './components/ProductionInActionSection';
 import { SelectedWorkGallery } from './components/SelectedWorkGallery';
+import { VideoTheaterModal, type TheaterVideoRequest } from './components/VideoTheaterModal';
 import { ARCHIVE_COPY, type ArchiveCategoryId } from './data/archiveCatalog';
 import {
   isPhotographySlug,
@@ -94,6 +95,7 @@ export function App() {
   const [motionPaused] = useState(false);
   const [soundEnabled] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const [theaterVideo, setTheaterVideo] = useState<TheaterVideoRequest | null>(null);
   const [dossierProjectId, setDossierProjectId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState('top');
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
@@ -140,6 +142,7 @@ export function App() {
     const onPopState = () => {
       setRouteState(readInitialRouteState());
       setFilter(readInitialFocus());
+      setTheaterVideo(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', onPopState);
@@ -200,6 +203,7 @@ export function App() {
     runViewTransition(() => {
       setRouteState({ kind: 'production', slug });
       setDossierProjectId(null);
+      setTheaterVideo(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }, 'h1.prd-h1');
   };
@@ -219,6 +223,7 @@ export function App() {
     runViewTransition(() => {
       setRouteState({ kind: 'photography', slug });
       setDossierProjectId(null);
+      setTheaterVideo(null);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }, slug ? 'h1.prd-h1' : 'h1.pht-h1');
   };
@@ -243,6 +248,7 @@ export function App() {
       runViewTransition(() => {
         setRouteState({ kind: 'archive' });
         setDossierProjectId(null);
+        setTheaterVideo(null);
         window.scrollTo({ top: 0, behavior: 'instant' });
       }, 'h1.arc-h1');
       return;
@@ -259,6 +265,7 @@ export function App() {
       runViewTransition(() => {
         setRouteState({ kind: 'studies' });
         setDossierProjectId(null);
+        setTheaterVideo(null);
         window.scrollTo({ top: 0, behavior: 'instant' });
       }, 'h1');
       return;
@@ -272,6 +279,7 @@ export function App() {
     window.history.pushState({}, '', targetUrl.pathname + targetUrl.search + cleanHash);
     runViewTransition(() => {
       setRouteState({ kind: 'home' });
+      setTheaterVideo(null);
     }, cleanHash ? undefined : 'h1.bh-morph-h1');
     if (cleanHash) {
       requestAnimationFrame(() => {
@@ -431,6 +439,7 @@ export function App() {
             onNavigateArchive={() => handleNavigateRoute('archive')}
             onNavigateStudies={() => handleNavigateRoute('studies')}
             onOpenCv={() => setCvOpen(true)}
+            onOpenTheater={setTheaterVideo}
           />
         </Suspense>
       ) : routeState.kind === 'photography' ? (
@@ -471,6 +480,7 @@ export function App() {
             onNavigatePhotography={() => handleNavigatePhotography()}
             onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
+            onOpenTheater={setTheaterVideo}
           />
         </Suspense>
       ) : routeState.kind === 'studies' ? (
@@ -490,6 +500,7 @@ export function App() {
             onNavigatePhotography={() => handleNavigatePhotography()}
             onNavigateProduction={handleNavigateProduction}
             onOpenCv={() => setCvOpen(true)}
+            onOpenTheater={setTheaterVideo}
           />
         </Suspense>
       ) : (
@@ -500,6 +511,8 @@ export function App() {
               motionPaused={motionPaused}
               soundEnabled={soundEnabled}
               copy={copy.hero}
+              theaterLabel={copy.boards.watchTheater}
+              onOpenTheater={setTheaterVideo}
             />
 
             <BrandMarqueeRibbon
@@ -568,6 +581,7 @@ export function App() {
                         copy={copy.boards}
                         onOpenDossier={(proj) => setDossierProjectId(proj.id)}
                         onOpenPhotography={handleNavigatePhotography}
+                        onOpenTheater={setTheaterVideo}
                       />
                     ))}
                   </div>
@@ -608,6 +622,12 @@ export function App() {
         copy={copy.cv}
         onPrintCv={handlePrintCv}
         onClose={() => setCvOpen(false)}
+      />
+
+      <VideoTheaterModal
+        video={theaterVideo}
+        copy={copy.boards}
+        onClose={() => setTheaterVideo(null)}
       />
     </div>
   );

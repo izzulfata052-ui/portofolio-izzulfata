@@ -15,6 +15,7 @@ import {
 import type { Locale, UiCopy } from '../i18n/translations';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../utils/security';
 import { playRelayClick } from '../utils/studioSound';
+import type { TheaterVideoRequest } from './VideoTheaterModal';
 
 export interface ArchivePageProps {
   locale: Locale;
@@ -25,6 +26,7 @@ export interface ArchivePageProps {
   onNavigatePhotography: () => void;
   onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 function readInitialCategory(): ArchiveCategoryId {
@@ -45,7 +47,8 @@ export function ArchivePage({
   onNavigateStudies,
   onNavigatePhotography,
   onNavigateProduction,
-  onOpenCv
+  onOpenCv,
+  onOpenTheater
 }: ArchivePageProps) {
   const copy = ARCHIVE_COPY[locale];
   const [category, setCategory] = useState<ArchiveCategoryId>(readInitialCategory);
@@ -354,6 +357,19 @@ export function ArchivePage({
                             aria-label={`${copy.playVideoLabel} ${item.duration ?? ''}, ${loc.title}`}
                             onClick={() => {
                               playRelayClick(soundEnabled);
+                              const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+                              if (safeEmbed && isMobileViewport && onOpenTheater) {
+                                onOpenTheater({
+                                  title: loc.title,
+                                  subtitle: `${loc.project} \u00b7 ${loc.role}`,
+                                  duration: item.duration,
+                                  embedUrl: item.embedUrl,
+                                  driveUrl: item.driveUrl,
+                                  poster: item.src,
+                                  vertical: item.vertical
+                                });
+                                return;
+                              }
                               setPlayingId(item.id);
                             }}
                           >
@@ -382,8 +398,32 @@ export function ArchivePage({
                         {loc.project} &middot; {loc.role}
                       </p>
                       <p className="arc-card-cap">{loc.caption}</p>
-                      {(safeDrive || isPlaying) && (
+                      {(safeDrive || isPlaying || onOpenTheater) && (
                         <div className="arc-video-actions">
+                          {onOpenTheater && (
+                            <button
+                              type="button"
+                              className="btn-theater"
+                              data-theater-trigger={`arc-${item.id}`}
+                              aria-label={`${boardCopy.theaterAria}: ${loc.title}`}
+                              onClick={() => {
+                                playRelayClick(soundEnabled);
+                                setPlayingId(null);
+                                onOpenTheater({
+                                  title: loc.title,
+                                  subtitle: `${loc.project} \u00b7 ${loc.role}`,
+                                  duration: item.duration,
+                                  videoSrc: safeEmbed ? undefined : item.videoSrc,
+                                  embedUrl: safeEmbed ? item.embedUrl : undefined,
+                                  driveUrl: item.driveUrl,
+                                  poster: item.src,
+                                  vertical: item.vertical
+                                });
+                              }}
+                            >
+                              {boardCopy.watchTheater}
+                            </button>
+                          )}
                           {safeDrive && (
                             <a
                               href={safeDrive}

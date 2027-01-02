@@ -207,6 +207,10 @@ export interface UiCopy {
     openDriveFull: string;
     watchConcertReel: string;
     closePlayer: string;
+    watchTheater: string;
+    theaterAria: string;
+    theaterNativeHint: string;
+    theaterDriveHint: string;
     selectReelAria: string;
     multiviewAria: string;
     contactSheetLabel: string;
@@ -559,6 +563,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDriveFull: 'Open Full Video in Drive',
       watchConcertReel: 'Live Stage Cut',
       closePlayer: 'Show Poster',
+      watchTheater: 'Theater',
+      theaterAria: 'Open video in fullscreen theater',
+      theaterNativeHint: 'Direct playback \u00b7 tap fullscreen inside the player',
+      theaterDriveHint: 'Full uncut master via Google Drive',
       selectReelAria: 'Select video reel',
       multiviewAria: 'Broadcast multiviewer mode',
       contactSheetLabel: 'Bukanofficial \u00b7 35mm Contact Sheet'
@@ -1083,6 +1091,10 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       openDriveFull: 'Buka Video Penuh di Drive',
       watchConcertReel: 'Video Panggung Live',
       closePlayer: 'Tutup Video',
+      watchTheater: 'Layar Penuh',
+      theaterAria: 'Buka video di mode layar penuh',
+      theaterNativeHint: 'Putar langsung \u00b7 ketuk ikon layar penuh di player',
+      theaterDriveHint: 'Master penuh tanpa potongan lewat Google Drive',
       selectReelAria: 'Pilih reel video',
       multiviewAria: 'Mode multiviewer siaran',
       contactSheetLabel: 'Bukanofficial \u00b7 Contact Sheet 35mm'

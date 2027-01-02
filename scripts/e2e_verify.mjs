@@ -236,7 +236,7 @@ try {
   assert.equal(masterSrc, '/media/reels/master-showreel-2026.mp4');
   const masterResp = await fetch(new URL(masterSrc, BASE_URL).href, { method: 'HEAD' });
   assert.equal(masterResp.status, 200, `Master Showreel returned HTTP ${masterResp.status}`);
-  await page.locator('.bh-reel-stop').click();
+  await page.locator('.bh-reel-stop:not(.bh-reel-theater)').click();
   await page.waitForSelector('.bh-hero-slide.is-active');
   console.log('CHECK 3 PASS: Clean Hero auto-crossfade slideshow (4 frames, timer/EV/01-04/CV3T removed) + Master Showreel MP4 HTTP 200');
 
@@ -466,28 +466,72 @@ try {
   assert.equal(await page.locator('.cv-pages').count(), 0);
   console.log(`CHECK 11 PASS: Real QR SVGs (${qrModules.join('/')}) + Unified 2-Page A4 CV (23/23 imgs, 0 tabs, zero KP/Sony/Dossier)`);
 
-  // CHECK 12: 01B (3 full vertical Shorts) & 02A (2 full Motion/ILM masters) Drive /preview embeds
+  // CHECK 12: Native full-length MP4s on 01B (3 vertical Shorts) & 02A (2 Motion/ILM masters) + Fullscreen Video Theater Modal + Mobile 390px geometry
+  for (const fullMp4 of [
+    '/media/reels/ningkost-01-fomo.mp4',
+    '/media/reels/ningkost-02-klitih.mp4',
+    '/media/reels/ningkost-03-zul.mp4',
+    '/media/reels/motion-ilm-balik-botol.mp4',
+    '/media/reels/motion-algoritma-scroll.mp4',
+    '/media/reels/film-kenapa-wrap-lagi.mp4'
+  ]) {
+    const r = await fetch(new URL(fullMp4, BASE_URL).href, { method: 'HEAD' });
+    assert.equal(r.status, 200, `${fullMp4} returned HTTP ${r.status}`);
+    const len = Number(r.headers.get('content-length') || '0');
+    assert.ok(len > 1_800_000, `${fullMp4} unexpectedly small (${len} bytes)`);
+  }
+
   await page.locator('#proj-01b').scrollIntoViewIfNeeded();
   await page.locator('#proj-01b .reel-pill-btn', { hasText: 'Remaja Klitih' }).click();
   await page.locator('#proj-01b .reel-play-overlay').click();
-  await page.waitForSelector('#proj-01b iframe.reel-embed-frame');
-  const r01bSrc = (await page.locator('#proj-01b iframe.reel-embed-frame').getAttribute('src')) || '';
-  assert.ok(r01bSrc.includes('1jVBmmWecIx3sNRqfVsAYjMqAJFQcTyJM/preview'), `Unexpected 01B Remaja Klitih embed src: ${r01bSrc}`);
-  await page.locator('#proj-01b .reel-close-btn').click();
+  await page.waitForSelector('#proj-01b video.reel-video-el');
+  assert.equal(await page.locator('#proj-01b iframe').count(), 0, '01B must play native MP4 instead of Drive iframe');
+  const r01bVideo = await page.locator('#proj-01b video.reel-video-el').evaluate((el) => ({
+    src: el.getAttribute('src') || '',
+    playsInline: el.playsInline,
+    controls: el.controls
+  }));
+  assert.ok(r01bVideo.src.includes('ningkost-02-klitih.mp4'), `Unexpected 01B Remaja Klitih src: ${r01bVideo.src}`);
+  assert.equal(r01bVideo.playsInline, true, '01B video must set playsInline');
+  assert.equal(r01bVideo.controls, true, '01B video must enable native controls');
+
+  await page.locator('[data-theater-trigger="01b"]').click();
+  await page.waitForSelector('[data-video-theater="true"] video.vt-video.is-vertical');
+  const vt01bSrc = (await page.locator('[data-video-theater="true"] video.vt-video').getAttribute('src')) || '';
+  assert.ok(vt01bSrc.includes('ningkost-02-klitih.mp4'), `Unexpected Theater 01B src: ${vt01bSrc}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-video-theater="true"]').count(), 0, 'Theater modal must close on Escape');
 
   await page.locator('#proj-02a').scrollIntoViewIfNeeded();
   await page.locator('#proj-02a .reel-pill-btn', { hasText: 'ILM Balik Botolnya' }).click();
   await page.locator('#proj-02a .reel-play-overlay').click();
-  await page.waitForSelector('#proj-02a iframe.reel-embed-frame');
-  const r02aIlm = (await page.locator('#proj-02a iframe.reel-embed-frame').getAttribute('src')) || '';
-  assert.ok(r02aIlm.includes('1i2c1JZXxVsY8hv-8Myw4fBciIENc-a2l/preview'), `Unexpected 02A ILM embed src: ${r02aIlm}`);
+  await page.waitForSelector('#proj-02a video.reel-video-el');
+  assert.equal(await page.locator('#proj-02a iframe').count(), 0, '02A ILM must play native MP4 instead of Drive iframe');
+  const r02aIlm = (await page.locator('#proj-02a video.reel-video-el').getAttribute('src')) || '';
+  assert.ok(r02aIlm.includes('motion-ilm-balik-botol.mp4'), `Unexpected 02A ILM src: ${r02aIlm}`);
   await page.locator('#proj-02a .reel-pill-btn', { hasText: 'Algoritma Scroll' }).click();
   await page.locator('#proj-02a .reel-play-overlay').click();
-  await page.waitForSelector('#proj-02a iframe.reel-embed-frame');
-  const r02aAlgo = (await page.locator('#proj-02a iframe.reel-embed-frame').getAttribute('src')) || '';
-  assert.ok(r02aAlgo.includes('1nOiXnP8gOYmiUlwiY2SChXx_C77X_-6P/preview'), `Unexpected 02A Algoritma Scroll embed src: ${r02aAlgo}`);
+  await page.waitForSelector('#proj-02a video.reel-video-el');
+  const r02aAlgo = (await page.locator('#proj-02a video.reel-video-el').getAttribute('src')) || '';
+  assert.ok(r02aAlgo.includes('motion-algoritma-scroll.mp4'), `Unexpected 02A Algoritma Scroll src: ${r02aAlgo}`);
   await page.locator('#proj-02a .reel-close-btn').click();
-  console.log('CHECK 12 PASS: 01B (3 full Shorts) & 02A (ILM 01:35 + Algoritma 01:09 full) Drive /preview embeds verified');
+
+  // Mobile 390x844 geometry & Theater modal check on 01B
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#proj-01b').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  const b01bBox = await page.locator('#proj-01b .b02c-reel-player').boundingBox();
+  assert.ok(b01bBox && b01bBox.width <= 325, `Expected 01B mobile player width <= 325, got ${JSON.stringify(b01bBox)}`);
+  const b01bRatio = b01bBox.width / b01bBox.height;
+  assert.ok(b01bRatio >= 0.54 && b01bRatio <= 0.59, `Expected 01B true 9:16 ratio (0.54..0.59), got ${b01bRatio.toFixed(3)}`);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, 'Horizontal overflow on 01B mobile');
+  await page.locator('[data-theater-trigger="01b"]').click();
+  await page.waitForSelector('[data-video-theater="true"]');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, 'Horizontal overflow in mobile Theater Modal');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-video-theater="true"]').count(), 0);
+  await page.setViewportSize({ width: 1360, height: 900 });
+  console.log('CHECK 12 PASS: 01B (3 native Shorts) & 02A (2 native Motion masters) + VideoTheaterModal + mobile 9:16 ratio verified');
 
   // CHECK 18: Unified #in-production (5 clickable production cards only, zero redundant video bay or duplicate pages block) + 0:45 Hero Showreel
   const heroReelText = await page.locator('.bh-stmt-btn--primary').textContent();
@@ -551,9 +595,13 @@ try {
   assert.equal(await page.locator('#proj-01c .reel-pill-btn').count(), 5, 'Expected 5 full films in 01C (Garis Tangan, Short Movie: Kenapa?, Sebab Akibat, Harga Sebuah Mimpi, Hows It Going to End)');
   await page.locator('#proj-01c .reel-pill-btn', { hasText: 'Short Movie: Kenapa?' }).click();
   await page.locator('#proj-01c .b02d-doc-bay .reel-play-overlay').click();
-  await page.waitForSelector('#proj-01c iframe.b02d-embed-iframe');
-  const wrapEmbedSrc = (await page.locator('#proj-01c iframe.b02d-embed-iframe').getAttribute('src')) || '';
-  assert.ok(wrapEmbedSrc.includes('1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview'), `Unexpected 01C Short Movie: Kenapa? embed src: ${wrapEmbedSrc}`);
+  await page.waitForSelector('#proj-01c video.reel-video-el.is-vertical');
+  const wrapVideoSrc = (await page.locator('#proj-01c video.reel-video-el.is-vertical').getAttribute('src')) || '';
+  assert.ok(wrapVideoSrc.includes('film-kenapa-wrap-lagi.mp4'), `Unexpected 01C Short Movie: Kenapa? src: ${wrapVideoSrc}`);
+  const wrapBox = await page.locator('#proj-01c video.reel-video-el.is-vertical').boundingBox();
+  assert.ok(wrapBox && wrapBox.height > wrapBox.width, `Expected vertical 01C box, got ${JSON.stringify(wrapBox)}`);
+  const wrapRatio = wrapBox.width / wrapBox.height;
+  assert.ok(wrapRatio >= 0.54 && wrapRatio <= 0.59, `Expected 01C Kenapa true 9:16 ratio (0.54..0.59), got ${wrapRatio.toFixed(3)}`);
   await page.locator('#proj-01c .b02d-doc-close').click();
   const avatarFilter = await page.locator('.ly-card-photo-frame img').evaluate((el) => getComputedStyle(el).filter);
   assert.equal(avatarFilter.includes('grayscale'), false, `Profile photo must be full color, got filter=${avatarFilter}`);

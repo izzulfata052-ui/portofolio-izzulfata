@@ -3,12 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import type { ProfileInfo } from '../data/types';
 import type { UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
+import type { TheaterVideoRequest } from './VideoTheaterModal';
 
 interface BehanceHeroProps {
   profile: ProfileInfo;
   motionPaused: boolean;
   soundEnabled: boolean;
   copy: UiCopy['hero'];
+  theaterLabel: string;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 const SLIDE_INTERVAL_MS = 5200;
@@ -17,7 +20,9 @@ export function BehanceHero({
   profile,
   motionPaused,
   soundEnabled,
-  copy
+  copy,
+  theaterLabel,
+  onOpenTheater
 }: BehanceHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [playingReel, setPlayingReel] = useState(false);
@@ -63,6 +68,38 @@ export function BehanceHero({
     <section className="bh-hero bh-hero--cinema theme-dark" aria-label="Portfolio cover">
       <div className="bh-hero-plate">
         <div className="bh-pgm-viewport bh-cinema-viewport">
+          {playingReel && (
+            <div className="bh-reel-toolbar print-hide">
+              {onOpenTheater && (
+                <button
+                  type="button"
+                  className="bh-reel-stop bh-reel-theater"
+                  data-theater-trigger="hero"
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setPlayingReel(false);
+                    onOpenTheater({
+                      title: 'Master Showreel 2026',
+                      subtitle: profile.displayName,
+                      duration: '0:45',
+                      videoSrc: '/media/reels/master-showreel-2026.mp4',
+                      poster: activeFrame.src
+                    });
+                  }}
+                >
+                  {theaterLabel}
+                </button>
+              )}
+              <button
+                type="button"
+                className="bh-reel-stop"
+                onClick={handleToggleReel}
+              >
+                {copy.pauseReel}
+              </button>
+            </div>
+          )}
+
           {playingReel ? (
             <>
               <video
@@ -107,16 +144,6 @@ export function BehanceHero({
           )}
 
           {!playingReel && <span className="bh-cinema-scrim print-hide" aria-hidden="true" />}
-
-          {playingReel && (
-            <button
-              type="button"
-              className="bh-reel-stop print-hide"
-              onClick={handleToggleReel}
-            >
-              {copy.pauseReel}
-            </button>
-          )}
 
           {!playingReel && (
             <div className="ed-container bh-cinema-overlay">

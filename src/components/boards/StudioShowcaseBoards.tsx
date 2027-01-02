@@ -5,7 +5,7 @@ import { SlotVisual } from '../SlotVisual';
 import type { BoardRenderContext } from './HybridPillarBoards';
 
 export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier, onOpenTheater } = ctx;
   const motionReels = [
     {
       id: 'ilm',
@@ -13,7 +13,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
       label: 'ILM Balik Botolnya (1080p25)',
       duration: '01:35 FULL',
       poster: slot('sceneMain') || '/media/ingested/proj-02a/02-02-scene-ilm-sajian.webp',
-      embedUrl: 'https://drive.google.com/file/d/1i2c1JZXxVsY8hv-8Myw4fBciIENc-a2l/preview',
+      videoSrc: '/media/reels/motion-ilm-balik-botol.mp4',
       driveUrl: 'https://drive.google.com/file/d/1i2c1JZXxVsY8hv-8Myw4fBciIENc-a2l/view'
     },
     {
@@ -22,14 +22,13 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
       label: 'Algoritma Scroll (16:9)',
       duration: '01:09 FULL',
       poster: project.coverImageUrl || slot('hero') || '/media/ingested/proj-02a/01-01-hero-algoritma.webp',
-      embedUrl: 'https://drive.google.com/file/d/1nOiXnP8gOYmiUlwiY2SChXx_C77X_-6P/preview',
+      videoSrc: '/media/reels/motion-algoritma-scroll.mp4',
       driveUrl: 'https://drive.google.com/file/d/1nOiXnP8gOYmiUlwiY2SChXx_C77X_-6P/view'
     }
   ];
   const [activeMotionIdx, setActiveMotionIdx] = useState(0);
   const [playingMotion, setPlayingMotion] = useState(false);
   const activeMotion = motionReels[activeMotionIdx] ?? motionReels[0];
-  const safeMotionEmbed = sanitizeVideoEmbedUrl(activeMotion.embedUrl);
   const safeMotionDrive = sanitizeHref(activeMotion.driveUrl);
 
   return (
@@ -82,15 +81,17 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
           </div>
 
           <div className="b02a-monitor-frame screening-room theme-dark">
-            {playingMotion && safeMotionEmbed ? (
+            {playingMotion ? (
               <>
-                <iframe
-                  key={safeMotionEmbed}
-                  src={safeMotionEmbed}
-                  title={activeMotion.label}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  className="b02d-embed-iframe reel-embed-frame print-hide"
+                <video
+                  key={activeMotion.videoSrc}
+                  src={activeMotion.videoSrc}
+                  poster={activeMotion.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="reel-video-el print-hide"
                 />
                 <img src={activeMotion.poster} alt={activeMotion.label} width={960} height={540} className="print-only-art reel-print-poster" />
               </>
@@ -136,15 +137,39 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
                 {copy.openDriveFull} &#8599;
               </a>
             )}
-            {playingMotion && (
-              <button
-                type="button"
-                className="reel-close-btn"
-                onClick={() => setPlayingMotion(false)}
-              >
-                {copy.closePlayer}
-              </button>
-            )}
+            <div className="reel-ctrl-group">
+              {onOpenTheater && (
+                <button
+                  type="button"
+                  className="btn-theater"
+                  data-theater-trigger="02a"
+                  aria-label={`${copy.theaterAria}: ${activeMotion.label}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setPlayingMotion(false);
+                    onOpenTheater({
+                      title: activeMotion.label,
+                      subtitle: project.title,
+                      duration: activeMotion.duration,
+                      videoSrc: activeMotion.videoSrc,
+                      driveUrl: activeMotion.driveUrl,
+                      poster: activeMotion.poster
+                    });
+                  }}
+                >
+                  {copy.watchTheater}
+                </button>
+              )}
+              {playingMotion && (
+                <button
+                  type="button"
+                  className="reel-close-btn"
+                  onClick={() => setPlayingMotion(false)}
+                >
+                  {copy.closePlayer}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -161,7 +186,7 @@ export function MidnightCgiBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier, onOpenTheater } = ctx;
   const reels: Array<{
     id: string;
     code: string;
@@ -171,7 +196,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
     duration: string;
     posterKey?: string;
     posterUrl?: string;
-    embedUrl: string;
+    videoSrc: string;
     driveUrl: string;
   }> = [
     {
@@ -182,7 +207,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       title: 'Fomo Bikin Gelisah (9:16)',
       duration: '01:26 FULL',
       posterKey: 'reelVertical',
-      embedUrl: 'https://drive.google.com/file/d/1dK2PgKGY-qNeicOC1QR3gisWgn4VtZB2/preview',
+      videoSrc: '/media/reels/ningkost-01-fomo.mp4',
       driveUrl: 'https://drive.google.com/file/d/1dK2PgKGY-qNeicOC1QR3gisWgn4VtZB2/view'
     },
     {
@@ -193,7 +218,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       title: 'Remaja Ikut Klitih (9:16)',
       duration: '01:40 FULL',
       posterKey: 'still1',
-      embedUrl: 'https://drive.google.com/file/d/1jVBmmWecIx3sNRqfVsAYjMqAJFQcTyJM/preview',
+      videoSrc: '/media/reels/ningkost-02-klitih.mp4',
       driveUrl: 'https://drive.google.com/file/d/1jVBmmWecIx3sNRqfVsAYjMqAJFQcTyJM/view'
     },
     {
@@ -204,7 +229,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       title: 'Fomo Bukan Salah Zul (9:16)',
       duration: '00:55 FULL',
       posterKey: 'still3',
-      embedUrl: 'https://drive.google.com/file/d/1M-M-JgiKSbL7Hk2d-Sh6rHgaOo9Ipehd/preview',
+      videoSrc: '/media/reels/ningkost-03-zul.mp4',
       driveUrl: 'https://drive.google.com/file/d/1M-M-JgiKSbL7Hk2d-Sh6rHgaOo9Ipehd/view'
     }
   ];
@@ -212,7 +237,6 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const activeReel = reels[activeReelIdx] ?? reels[0];
   const activePoster = activeReel.posterUrl || (activeReel.posterKey ? slot(activeReel.posterKey) : undefined) || slot('reelVertical') || project.coverImageUrl;
-  const safeReelEmbed = sanitizeVideoEmbedUrl(activeReel.embedUrl);
   const safeReelDrive = sanitizeHref(activeReel.driveUrl);
 
   return (
@@ -281,15 +305,17 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
       <div className="b02c-bottom">
         <div className="b02c-reel-player-wrap">
           <div className="b02c-reel-player screening-room theme-dark">
-            {isPlaying && safeReelEmbed ? (
+            {isPlaying ? (
               <>
-                <iframe
-                  key={safeReelEmbed}
-                  src={safeReelEmbed}
-                  title={activeReel.title}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  className="b02d-embed-iframe reel-embed-frame print-hide"
+                <video
+                  key={activeReel.videoSrc}
+                  src={activeReel.videoSrc}
+                  poster={activePoster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="reel-video-el is-vertical print-hide"
                 />
                 {activePoster && (
                   <img src={activePoster} alt={activeReel.title} width={540} height={960} className="print-only-art reel-print-poster" />
@@ -330,15 +356,40 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
                 {copy.openDriveFull} &#8599;
               </a>
             )}
-            {isPlaying && (
-              <button
-                type="button"
-                className="reel-close-btn"
-                onClick={() => setIsPlaying(false)}
-              >
-                {copy.closePlayer}
-              </button>
-            )}
+            <div className="reel-ctrl-group">
+              {onOpenTheater && (
+                <button
+                  type="button"
+                  className="btn-theater"
+                  data-theater-trigger="01b"
+                  aria-label={`${copy.theaterAria}: ${activeReel.title}`}
+                  onClick={() => {
+                    playRelayClick(soundEnabled);
+                    setIsPlaying(false);
+                    onOpenTheater({
+                      title: activeReel.title,
+                      subtitle: project.title,
+                      duration: activeReel.duration,
+                      videoSrc: activeReel.videoSrc,
+                      driveUrl: activeReel.driveUrl,
+                      poster: activePoster,
+                      vertical: true
+                    });
+                  }}
+                >
+                  {copy.watchTheater}
+                </button>
+              )}
+              {isPlaying && (
+                <button
+                  type="button"
+                  className="reel-close-btn"
+                  onClick={() => setIsPlaying(false)}
+                >
+                  {copy.closePlayer}
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -377,7 +428,7 @@ export function CrimsonCampaignBoard({ ctx }: { ctx: BoardRenderContext }) {
 }
 
 export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
-  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier } = ctx;
+  const { project, soundEnabled, copy, slot, openZoom, onOpenDossier, onOpenTheater } = ctx;
   const films: Array<{
     id: string;
     code: string;
@@ -385,6 +436,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
     title: string;
     duration: string;
     poster: string;
+    videoSrc?: string;
     embedUrl: string;
     driveUrl: string;
     vertical?: boolean;
@@ -407,6 +459,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
       title: 'Short Movie: Kenapa? (9:16 DOP Full)',
       duration: '03:31 FULL',
       poster: '/media/ingested/proj-01c/08-poster-kenapa.webp',
+      videoSrc: '/media/reels/film-kenapa-wrap-lagi.mp4',
       embedUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/preview',
       driveUrl: 'https://drive.google.com/file/d/1coMd5ya_ffDyRUCeWHRBfsR-K0WkEQGs/view',
       vertical: true,
@@ -528,16 +581,29 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               );
             })}
           </div>
-          {playingDoc && safeFilmEmbed ? (
+          {playingDoc && (activeFilm.videoSrc || safeFilmEmbed) ? (
             <div className="b02d-doc-playing">
-              <iframe
-                key={safeFilmEmbed}
-                src={safeFilmEmbed}
-                title={activeFilm.title}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className={`b02d-embed-iframe ${activeFilm.vertical ? 'is-vertical' : ''}`}
-              />
+              {activeFilm.videoSrc ? (
+                <video
+                  key={activeFilm.videoSrc}
+                  src={activeFilm.videoSrc}
+                  poster={activeFilm.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className={`reel-video-el ${activeFilm.vertical ? 'is-vertical' : ''}`}
+                />
+              ) : safeFilmEmbed ? (
+                <iframe
+                  key={safeFilmEmbed}
+                  src={safeFilmEmbed}
+                  title={activeFilm.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className={`b02d-embed-iframe ${activeFilm.vertical ? 'is-vertical' : ''}`}
+                />
+              ) : null}
               <div className="b02d-doc-actions">
                 {safeFilmDrive && (
                   <a
@@ -549,6 +615,30 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                     {copy.openDriveFull} &#8599;
                   </a>
                 )}
+                {onOpenTheater && (
+                  <button
+                    type="button"
+                    className="btn-theater"
+                    data-theater-trigger="01c"
+                    aria-label={`${copy.theaterAria}: ${activeFilm.title}`}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setPlayingDoc(false);
+                      onOpenTheater({
+                        title: activeFilm.title,
+                        subtitle: project.title,
+                        duration: activeFilm.duration,
+                        videoSrc: activeFilm.videoSrc,
+                        embedUrl: activeFilm.videoSrc ? undefined : activeFilm.embedUrl,
+                        driveUrl: activeFilm.driveUrl,
+                        poster: activeFilm.poster,
+                        vertical: activeFilm.vertical
+                      });
+                    }}
+                  >
+                    {copy.watchTheater}
+                  </button>
+                )}
                 <button
                   type="button"
                   className="reel-close-btn b02d-doc-close"
@@ -559,7 +649,7 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               </div>
             </div>
           ) : (
-            <div className="b02d-doc-poster">
+            <div className={`b02d-doc-poster ${activeFilm.vertical ? 'is-vertical' : ''}`}>
               <img
                 src={activeFilm.poster}
                 alt={activeFilm.title}
@@ -574,6 +664,19 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
                 aria-label={`${copy.watchDocReel} ${activeFilm.duration}, ${activeFilm.title}`}
                 onClick={() => {
                   playRelayClick(soundEnabled);
+                  const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+                  if (!activeFilm.videoSrc && isMobileViewport && onOpenTheater) {
+                    onOpenTheater({
+                      title: activeFilm.title,
+                      subtitle: project.title,
+                      duration: activeFilm.duration,
+                      embedUrl: activeFilm.embedUrl,
+                      driveUrl: activeFilm.driveUrl,
+                      poster: activeFilm.poster,
+                      vertical: activeFilm.vertical
+                    });
+                    return;
+                  }
                   setPlayingDoc(true);
                 }}
               >
@@ -588,17 +691,45 @@ export function CreamOrangeBoard({ ctx }: { ctx: BoardRenderContext }) {
               </button>
             </div>
           )}
-          {!playingDoc && safeFilmDrive && (
+          {!playingDoc && (safeFilmDrive || onOpenTheater) && (
             <div className="b02d-doc-footer">
               <span className="b02d-doc-caption">{activeFilm.title}</span>
-              <a
-                href={safeFilmDrive}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="b02d-drive-inline"
-              >
-                {copy.openDriveFull} &#8599;
-              </a>
+              <div className="b02d-doc-footer-actions">
+                {onOpenTheater && (
+                  <button
+                    type="button"
+                    className="btn-theater"
+                    data-theater-trigger="01c"
+                    aria-label={`${copy.theaterAria}: ${activeFilm.title}`}
+                    onClick={() => {
+                      playRelayClick(soundEnabled);
+                      setPlayingDoc(false);
+                      onOpenTheater({
+                        title: activeFilm.title,
+                        subtitle: project.title,
+                        duration: activeFilm.duration,
+                        videoSrc: activeFilm.videoSrc,
+                        embedUrl: activeFilm.videoSrc ? undefined : activeFilm.embedUrl,
+                        driveUrl: activeFilm.driveUrl,
+                        poster: activeFilm.poster,
+                        vertical: activeFilm.vertical
+                      });
+                    }}
+                  >
+                    {copy.watchTheater}
+                  </button>
+                )}
+                {safeFilmDrive && (
+                  <a
+                    href={safeFilmDrive}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="b02d-drive-inline"
+                  >
+                    {copy.openDriveFull} &#8599;
+                  </a>
+                )}
+              </div>
             </div>
           )}
         </div>

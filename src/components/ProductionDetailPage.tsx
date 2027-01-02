@@ -8,6 +8,7 @@ import {
 import type { Locale, UiCopy } from '../i18n/translations';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../utils/security';
 import { playRelayClick } from '../utils/studioSound';
+import type { TheaterVideoRequest } from './VideoTheaterModal';
 
 export interface ProductionDetailPageProps {
   slug: ProductionSlug;
@@ -19,6 +20,7 @@ export interface ProductionDetailPageProps {
   onNavigateArchive: () => void;
   onNavigateStudies: () => void;
   onOpenCv: () => void;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 export function ProductionDetailPage({
@@ -30,7 +32,8 @@ export function ProductionDetailPage({
   onNavigateProduction,
   onNavigateArchive,
   onNavigateStudies,
-  onOpenCv
+  onOpenCv,
+  onOpenTheater
 }: ProductionDetailPageProps) {
   const copy = PRODUCTION_PAGE_COPY[locale];
   const currentIdx = Math.max(
@@ -279,6 +282,19 @@ export function ProductionDetailPage({
                         onClick={() => {
                           playRelayClick(soundEnabled);
                           setPlayingId(null);
+                          const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+                          if (isMobileViewport && onOpenTheater && safeEmbed) {
+                            onOpenTheater({
+                              title: outLoc.title,
+                              subtitle: loc.title,
+                              duration: out.duration,
+                              embedUrl: out.embedUrl,
+                              driveUrl: out.driveUrl,
+                              poster: out.poster,
+                              vertical: out.height > out.width
+                            });
+                            return;
+                          }
                           setPlayingOutput(true);
                         }}
                       >
@@ -306,6 +322,29 @@ export function ProductionDetailPage({
                   <p className="arc-card-credit">{outLoc.role}</p>
                   <p className="arc-card-cap">{outLoc.caption}</p>
                   <div className="prd-output-actions">
+                    {onOpenTheater && (
+                      <button
+                        type="button"
+                        className="btn-theater"
+                        data-theater-trigger={`prd-out-${out.id}`}
+                        aria-label={`${boardCopy.theaterAria}: ${outLoc.title}`}
+                        onClick={() => {
+                          playRelayClick(soundEnabled);
+                          setPlayingOutput(false);
+                          onOpenTheater({
+                            title: outLoc.title,
+                            subtitle: loc.title,
+                            duration: out.duration,
+                            embedUrl: out.embedUrl,
+                            driveUrl: out.driveUrl,
+                            poster: out.poster,
+                            vertical: out.height > out.width
+                          });
+                        }}
+                      >
+                        {boardCopy.watchTheater}
+                      </button>
+                    )}
                     {safeDrive && (
                       <a
                         href={safeDrive}
@@ -417,15 +456,39 @@ export function ProductionDetailPage({
                       </div>
                       <h3 className="arc-card-title">{vloc.title}</h3>
                       <p className="arc-card-cap">{vloc.caption}</p>
-                      {isPlaying && (
-                        <button
-                          type="button"
-                          className="reel-close-btn arc-close-btn"
-                          onClick={() => setPlayingId(null)}
-                        >
-                          {copy.closeVideo}
-                        </button>
-                      )}
+                      <div className="arc-video-actions">
+                        {onOpenTheater && (
+                          <button
+                            type="button"
+                            className="btn-theater"
+                            data-theater-trigger={`prd-vid-${vid.id}`}
+                            aria-label={`${boardCopy.theaterAria}: ${vloc.title}`}
+                            onClick={() => {
+                              playRelayClick(soundEnabled);
+                              setPlayingId(null);
+                              onOpenTheater({
+                                title: vloc.title,
+                                subtitle: loc.title,
+                                duration: vid.duration,
+                                videoSrc: vid.videoSrc,
+                                poster: vid.poster,
+                                vertical: vid.vertical
+                              });
+                            }}
+                          >
+                            {boardCopy.watchTheater}
+                          </button>
+                        )}
+                        {isPlaying && (
+                          <button
+                            type="button"
+                            className="reel-close-btn arc-close-btn"
+                            onClick={() => setPlayingId(null)}
+                          >
+                            {copy.closeVideo}
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );

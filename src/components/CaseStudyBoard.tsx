@@ -19,6 +19,7 @@ import {
   MidnightCgiBoard
 } from './boards/StudioShowcaseBoards';
 import { SlotVisual } from './SlotVisual';
+import type { TheaterVideoRequest } from './VideoTheaterModal';
 
 interface CaseStudyBoardProps {
   project: PortfolioProject;
@@ -27,6 +28,7 @@ interface CaseStudyBoardProps {
   copy: UiCopy['boards'];
   onOpenDossier: (project: PortfolioProject) => void;
   onOpenPhotography?: (slug?: PhotographyCollectionSlug) => void;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 function getBoardCarouselFrames(project: PortfolioProject): Array<{ src: string; label: string }> {
@@ -85,7 +87,8 @@ export function CaseStudyBoard({
   soundEnabled,
   copy,
   onOpenDossier,
-  onOpenPhotography
+  onOpenPhotography,
+  onOpenTheater
 }: CaseStudyBoardProps) {
   const [lightboxState, setLightboxState] = useState<{
     frames: Array<{ src: string; label: string }>;
@@ -141,7 +144,8 @@ export function CaseStudyBoard({
     slot,
     openZoom,
     onOpenDossier,
-    onOpenPhotography
+    onOpenPhotography,
+    onOpenTheater
   };
 
   const renderBoard = () => {

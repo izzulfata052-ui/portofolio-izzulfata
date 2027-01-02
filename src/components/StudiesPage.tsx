@@ -13,6 +13,7 @@ import {
 } from '../data/productionPages';
 import type { Locale, UiCopy } from '../i18n/translations';
 import { playRelayClick } from '../utils/studioSound';
+import type { TheaterVideoRequest } from './VideoTheaterModal';
 
 export interface StudiesPageProps {
   locale: Locale;
@@ -23,6 +24,7 @@ export interface StudiesPageProps {
   onNavigatePhotography: () => void;
   onNavigateProduction: (slug: ProductionSlug) => void;
   onOpenCv: () => void;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 export function StudiesPage({
@@ -33,7 +35,8 @@ export function StudiesPage({
   onNavigateArchive,
   onNavigatePhotography,
   onNavigateProduction,
-  onOpenCv
+  onOpenCv,
+  onOpenTheater
 }: StudiesPageProps) {
   const copy = STUDIES_COPY[locale];
   const [filter, setFilter] = useState<StudyFilterId>('all');
@@ -243,15 +246,38 @@ export function StudiesPage({
                         </>
                       )}
                     </div>
-                    {isPlaying && (
-                      <button
-                        type="button"
-                        className={`reel-close-btn ${isDark ? 'arc-close-btn' : 'std-close-paper'}`}
-                        onClick={() => setPlayingId(null)}
-                      >
-                        {copy.closeCutLabel}
-                      </button>
-                    )}
+                    <div className="arc-video-actions">
+                      {onOpenTheater && (
+                        <button
+                          type="button"
+                          className="btn-theater"
+                          data-theater-trigger={`std-${study.id}`}
+                          aria-label={`${boardCopy.theaterAria}: ${loc.title}`}
+                          onClick={() => {
+                            playRelayClick(soundEnabled);
+                            setPlayingId(null);
+                            onOpenTheater({
+                              title: loc.title,
+                              subtitle: loc.subtitle,
+                              duration: study.videoDuration,
+                              videoSrc: study.videoSrc,
+                              poster: study.videoPoster
+                            });
+                          }}
+                        >
+                          {boardCopy.watchTheater}
+                        </button>
+                      )}
+                      {isPlaying && (
+                        <button
+                          type="button"
+                          className={`reel-close-btn ${isDark ? 'arc-close-btn' : 'std-close-paper'}`}
+                          onClick={() => setPlayingId(null)}
+                        >
+                          {copy.closeCutLabel}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="std-plates-col">

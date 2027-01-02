@@ -5,6 +5,7 @@ import type { UiCopy } from '../../i18n/translations';
 import { sanitizeHref, sanitizeVideoEmbedUrl } from '../../utils/security';
 import { playRelayClick } from '../../utils/studioSound';
 import { SlotVisual } from '../SlotVisual';
+import type { TheaterVideoRequest } from '../VideoTheaterModal';
 
 export interface BoardRenderContext {
   project: PortfolioProject;
@@ -15,6 +16,7 @@ export interface BoardRenderContext {
   openZoom: (src: string, label: string) => void;
   onOpenDossier: (project: PortfolioProject) => void;
   onOpenPhotography?: (slug?: PhotographyCollectionSlug) => void;
+  onOpenTheater?: (video: TheaterVideoRequest) => void;
 }
 
 export const PHOTO_FRAMES = [
